@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""重建 07_交互可视化 的 22 张交互图（p8s01~p8s22）的数据层
+"""重建 12_交互可视化 的 22 张交互图（p8s01~p8s22）的数据层
 
 设计
 ----
@@ -32,7 +32,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]      # 08_门店销量时序预测
 OUT = ROOT / "out"
-CARD_DIR = ROOT / "07_交互可视化"
+CARD_DIR = ROOT / "12_交互可视化"
 MANIFEST = CARD_DIR / "_items_manifest.json"
 
 # 每张图"该长什么样"的结构约束，与卡片实际 series 顺序一一对应
