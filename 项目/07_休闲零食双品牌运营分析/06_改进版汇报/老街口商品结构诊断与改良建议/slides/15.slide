@@ -1,0 +1,90 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            4,000 条评价 100% 好评——这个指标没有分辨力
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 30, flexDirection: 'row', gap: 44 }}>
+        <Box style={{ width: 452, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 16, color: '#808080' }}>去重后的有效评价</Text>
+            <Box style={{ height: 6 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>4,000</Text>
+                <Text style={{ fontSize: 20, color: '#44546A', paddingBottom: 6 }}>条</Text>
+            </Box>
+
+            <Box style={{ height: 22 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 18 }} />
+
+            <Text style={{ fontSize: 16, color: '#808080' }}>中评 / 差评</Text>
+            <Box style={{ height: 6 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#5A0E13', lineHeight: 1 }}>0</Text>
+                <Text style={{ fontSize: 20, color: '#44546A', paddingBottom: 6 }}>条 / 0 条</Text>
+            </Box>
+
+            <Box style={{ height: 22 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 18 }} />
+
+            <Text style={{ fontSize: 16, color: '#808080' }}>商家回复率</Text>
+            <Box style={{ height: 6 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Text style={{ fontSize: 64, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>0.07</Text>
+                <Text style={{ fontSize: 20, color: '#44546A', paddingBottom: 6 }}>%</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ width: 1, background: '#E7E6E6' }} />
+
+        <Box style={{ width: 560, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>
+                100% 是筛选条件的结果，不是口碑的结论
+            </Text>
+            <Box style={{ height: 18 }} />
+
+            <Text style={{ fontSize: 18, color: '#061F32', fontWeight: 'bold' }}>01　样本里根本没有中评和差评</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                导出条件是「好评」筛选，所以 100% 好评是导出口径决定的。用这个数比较两家店的口碑，等于比较两个都被筛过的样本。
+            </Text>
+
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 18, color: '#061F32', fontWeight: 'bold' }}>02　只覆盖 2 个商品，占在架商品的 0.2%</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                4,000 条评价全部来自两家的各 1 个商品（老街口为瓜子单品 539686923712）。这讲的是两个单品的口碑，不是两家店的口碑。
+            </Text>
+
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 18, color: '#061F32', fontWeight: 'bold' }}>03　良品那款商品不在商品表里</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                良品的 532655910243 无法对应到 570 行商品表的任何一行，因此它的评价无法与类目、价格、规格做交叉。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 600 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            所以本项目<span style={{ fontWeight: 'bold' }}>不用好评率比较口碑</span>。要比，只能比「同一套词典下，谁在追评里被提到的问题更多」——下一页就是这件事。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：6 份评价导出合并 4,200 行，按店铺-商品-买家-SKU-评价时间-内容去重后 4,000 行
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>15</Text>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>序列级整体高估 5.0%；最低销量档高估 20.3%，Q3~Q5 已收敛到 3.0%~5.1%</title>
+</head>
+<body>
+<h1 class="title">序列级整体高估 5.0%；最低销量档高估 20.3%，Q3~Q5 已收敛到 3.0%~5.1%</h1>
+<div class="subtitle">1,653 条有销量序列（另 129 条 16 天零销量无比值）· 上半=该档 预测合计÷实际合计（倍数，灰虚线为无偏 1.00）· 下半=该档 WAPE（%）· 两面板共用横轴，悬停联动</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "axisPointer": {"link": [{"xAxisIndex": "all"}]}, "grid": [{"left": 64, "right": 40, "top": 46, "height": "40%"}, {"left": 64, "right": 40, "top": "64%", "bottom": 56}], "legend": {"top": 8, "itemWidth": 14, "itemHeight": 8, "textStyle": {"fontSize": 11}}, "xAxis": [{"type": "category", "gridIndex": 0, "data": ["Q1 最低销量\n占销量 0.08%", "Q2 偏低\n占销量 0.42%", "Q3 中位\n占销量 2.11%", "Q4 偏高\n占销量 10.08%", "Q5 最高销量\n占销量 87.31%"], "axisLabel": {"show": false}}, {"type": "category", "gridIndex": 1, "data": ["Q1 最低销量\n占销量 0.08%", "Q2 偏低\n占销量 0.42%", "Q3 中位\n占销量 2.11%", "Q4 偏高\n占销量 10.08%", "Q5 最高销量\n占销量 87.31%"], "axisLabel": {"fontSize": 10, "lineHeight": 13}}], "yAxis": [{"type": "value", "gridIndex": 0, "name": "预测 ÷ 实际（倍）", "min": 0.9, "max": 1.3, "nameTextStyle": {"fontSize": 11}, "splitNumber": 3}, {"type": "value", "gridIndex": 1, "name": "WAPE（%）", "min": 0, "max": 35, "interval": 5, "nameTextStyle": {"fontSize": 11}}], "series": [{"type": "bar", "name": "预测 ÷ 实际", "xAxisIndex": 0, "yAxisIndex": 0, "barMaxWidth": 52, "data": [{"value": 1.203, "label": {"formatter": "1.203"}}, {"value": 1.073, "label": {"formatter": "1.073"}}, {"value": 1.03, "label": {"formatter": "1.030"}}, {"value": 1.042, "label": {"formatter": "1.042"}}, {"value": 1.051, "label": {"formatter": "1.051"}}], "markLine": {"silent": true, "symbol": "none", "lineStyle": {"color": "#94a8bd", "type": "dashed", "width": 1.4}, "label": {"formatter": "无偏 1.00", "fontSize": 10, "position": "insideEndTop"}, "data": [{"yAxis": 1.0}]}, "label": {"show": true, "position": "top", "fontSize": 10.5}}, {"type": "line", "name": "WAPE", "xAxisIndex": 1, "yAxisIndex": 1, "data": [{"value": 32.59, "label": {"formatter": "32.59%"}}, {"value": 17.19, "label": {"formatter": "17.19%"}}, {"value": 11.02, "label": {"formatter": "11.02%"}}, {"value": 10.51, "label": {"formatter": "10.51%"}}, {"value": 9.6, "label": {"formatter": "9.60%"}}], "symbolSize": 8, "label": {"show": true, "position": "top", "fontSize": 10}}]};
+</script>
+</body>
+</html>

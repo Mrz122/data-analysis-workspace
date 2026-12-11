@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目7 休闲零食双品牌运营分析 · 汇总报告</title>
+<style>
+  :root {
+    --bg:#ffffff; --fg:#1f2328; --muted:#5b6470; --line:#e3e6ea;
+    --accent:#b4272c; --accent2:#8a5a1a; --soft:#f7f8fa; --code:#f2f3f5;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.75;
+  }
+  .wrap { max-width:900px; margin:0 auto; padding:48px 28px 96px; }
+  h1 { font-size:26px; margin:0 0 18px; letter-spacing:.5px; }
+  h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); }
+  h3 { font-size:16.5px; margin:30px 0 10px; color:var(--accent2); }
+  h4 { font-size:15px; margin:22px 0 8px; }
+  p { margin:10px 0; }
+  strong { color:#111; }
+  code {
+    background:var(--code); padding:1px 5px; border-radius:3px;
+    font-family:ui-monospace,Consolas,monospace; font-size:13px;
+  }
+  blockquote {
+    margin:14px 0; padding:12px 16px; background:var(--soft);
+    border-left:3px solid #c8ccd2; color:#33383f; border-radius:0 4px 4px 0;
+  }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; white-space:nowrap; }
+  tbody tr:nth-child(even) { background:#fbfbfc; }
+  ul, ol { margin:10px 0; padding-left:26px; }
+  li { margin:6px 0; }
+  pre {
+    background:#f6f7f9; border:1px solid var(--line); border-radius:6px;
+    padding:14px 16px; overflow-x:auto; margin:16px 0;
+  }
+  pre code {
+    background:none; padding:0; font-size:12.5px; line-height:1.9;
+    white-space:pre; color:#2c333b;
+  }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+  @media print { .wrap { max-width:none; padding:0; } h2 { page-break-after:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>项目7 休闲零食双品牌运营分析 · 汇总报告</h1>
+<blockquote>分析对象：淘宝/天猫「老街口」与「良品铺子」两家休闲零食旗舰店的<strong>商品级截面快照</strong>（老街口 2022-07-16、良品铺子 2022-05-30）＋ 4,000 条评价 ＋ 1 份第三方降权附表。<br>全部口径以 <code>00_数据契约/README.md</code> 为准；38 项契约校验通过。</blockquote>
+<h2>〇 一句话结论</h2>
+<p><strong>两家店卖的不是同一类东西，所以它们的所有指标都不该拿来直接排名。</strong></p>
+<p>老街口是<strong>一城一厂一品类</strong>的量贩备货打法：408 个在架商品里 89.6% 的销售额集中在坚果炒货，单位价 4.98 元/100g，靠 700g 以上的大包装走量，供应链压在金华一个城市；</p>
+<p>良品铺子是<strong>全国代工 ＋ 多品类小包装</strong>的品牌溢价打法：570 个商品横跨 19 个二级类目，单位价 14.00 元/100g，62.9% 的销售额来自 300g 以下的小包装，背后是 23 个省的 178 家代工厂。</p>
+<p>两者的价格、规格、供应链、单品效率呈现<strong>同方向的系统性差异</strong>，不是个别类目的偶然——这才是本项目能说出口的那句话。</p>
+<h2>一 项目全景</h2>
+<p>原始资产 21 个文件，其中真正进入主分析的只有两张商品主表（411 行 / 574 行）与 4,000 条评价；其余为交叉校验、属性补充或弃用。</p>
+<table><thead><tr><th>块</th><th>回答的问题</th><th>关键发现</th><th>报告</th></tr></thead><tbody>
+<tr><td>1</td><td>数据能不能用</td><td>21 个文件盘点，剔除非实物 4 条、占位价 3 条；自带类目汇总表是子集统计，以明细重算为准</td><td><code>01_数据体检报告.md</code></td></tr>
+<tr><td>2</td><td>两店的商品结构差在哪</td><td>二级类目 HHI 8,067 vs 1,390；CR3 98.27% vs 57.63%；5 个重叠类目单 SKU 产出全部落后 4.44~42.88 倍</td><td><code>02_品类结构与竞争格局.md</code></td></tr>
+<tr><td>3</td><td>价格怎么比才公平</td><td>单位价 4.98 vs 14.00 元/100g（2.81 倍），件均价只差 1.22 倍——便宜是因为「装得多」</td><td><code>03_价格带与折扣策略.md</code></td></tr>
+<tr><td>4</td><td>单个商品谁更有效率</td><td>中位 SKU 月产出 2,938 vs 49,042 元（16.7 倍）；老街口均值÷中位 9.8 倍，极度依赖爆款</td><td><code>04_SKU效率与库存健康.md</code></td></tr>
+<tr><td>5</td><td>新品与老品的贡献</td><td>近 1.5 年新增 SKU 占 35.4% / 44.0%；老街口现金牛是 4-6 年档（贡献效率 3.32），良品是 2-4 年档</td><td><code>05_生命周期与上新结构.md</code></td></tr>
+<tr><td>6</td><td>供应链决定什么</td><td>12 家工厂/1 城 vs 178 家/23 省；工厂 CR3 95.0% vs 21.8%；保质期 240 vs 180 天</td><td><code>06_供应链与商品属性.md</code></td></tr>
+<tr><td>7</td><td>买家在说什么</td><td>4,000 条 100% 好评；追评的品质缺陷提及率是首评的 3.9 倍——<strong>好评率没有分辨力</strong></td><td><code>07_评价文本挖掘.md</code></td></tr>
+<tr><td>8</td><td>谁掉了权重</td><td>100 条疑似降权，94 条可关联；与价格/折扣/库存/店龄全部无关，类目分布也无差异</td><td><code>08_降权与异常商品.md</code></td></tr>
+</tbody></table>
+<h2>二 五个核心发现</h2>
+<h3>发现 1：便宜不是因为「件小」，是因为「一件装得多」</h3>
+<table><thead><tr><th>口径</th><th>老街口</th><th>良品铺子</th><th>倍数</th></tr></thead><tbody>
+<tr><td>件均价（金额加权，Σ销售额÷Σ销量）</td><td>29.92</td><td>36.38</td><td><strong>1.22 倍</strong></td></tr>
+<tr><td>单位价中位（元/100g）</td><td>4.98</td><td>14.00</td><td><strong>2.81 倍</strong></td></tr>
+</tbody></table>
+<p>件均价只差 22%，单位价差 2.81 倍。<strong>只看件均价会得出「两家价格差不多」的结论，而真实差距是 2.8 倍</strong>——因为老街口的「一件」是 700g 到 1kg 的量贩袋，良品的「一件」是 100~300g 的小包装。</p>
+<p><strong>含义</strong>：价格对比必须先统一到「每 100 克」这个物理口径，否则任何一个价格结论都是伪的。这一步没做对，后面所有「性价比」判断全部作废。</p>
+<h3>发现 2：集中度极高，但集中没换来效率</h3>
+<p>老街口把 89.6% 的销售额压进「山核桃/坚果/炒货」一个二级类目，HHI 8,067、CR3 98.27%——<strong>这已经是寡占级别的集中</strong>；良品铺子 HHI 只有 1,390、CR3 57.63%，19 个类目分散布局。</p>
+<p>按常识，集中应该带来规模效应。但把 5 个重叠类目逐一对照后发现：</p>
+<blockquote><strong>良品铺子在全部 5 个重叠类目上的单 SKU 产出都高于老街口</strong>（最低 4.44 倍于坚果炒货，最高 42.88 倍于饼干膨化）。<strong>方向完全一致</strong>，说明这是系统性效率差，不是个别类目的偶然。</blockquote>
+<p>最关键的一条：<strong>老街口在主战场也没赢</strong>。「山核桃/坚果/炒货」占它 89.6% 的销售额，是良品同类目份额（17.7%）的 5.1 倍，但单 SKU 产出仍只有良品的 1/4.44——<strong>在自己最集中、最该有规模效应的类目里，SKU 数量没有转化成单产</strong>。</p>
+<p><strong>含义</strong>：集中度是「结构」，不是「优势」。集中能不能变成效率，取决于这类商品是否存在规模经济——瓜子这类低单价、低差异度的商品，规模效应体现在采购端而不是货架端。</p>
+<h3>发现 3：供应链结构直接决定了两种打法能不能成立</h3>
+<table><thead><tr><th>项</th><th>老街口</th><th>良品铺子</th></tr></thead><tbody>
+<tr><td>工厂数</td><td>12</td><td>178</td></tr>
+<tr><td>覆盖省份 / 城市</td><td>2 省 / 1 城</td><td>23 省 / 57 城</td></tr>
+<tr><td>工厂 CR3（GMV）</td><td>95.0%</td><td>21.8%</td></tr>
+<tr><td>最大单厂份额</td><td>55.0%</td><td>10.3%</td></tr>
+<tr><td>保质期中位</td><td>240 天</td><td>180 天</td></tr>
+</tbody></table>
+<p>老街口 91.9% 的 GMV 来自金华两家工厂，其中一家占 55.0%——<strong>这意味着它可以一次备几百万件货压在一个 SKU 上</strong>，这正是「大包装、低单价、长保质期」模式的前提。</p>
+<p>良品铺子的 178 家代工厂按品类最优产地分布（福建西式糕点、浙江山核桃、江苏肉制品、河北饼干），换来 19 个类目的宽度，代价是必须接受 180 天的较短保质期与更高的协同成本。</p>
+<p><strong>含义</strong>：<strong>「大包装备货」和「多品类铺开」不是两个营销选择，是两套供应链能力的结果。</strong>反过来说，让老街口去做 19 个类目、或让良品去做 1kg 量贩装，都是拿供应链去赌。</p>
+<h3>发现 4：单品效率差 16.7 倍，但这个数字必须限定说法</h3>
+<table><thead><tr><th>项</th><th>老街口</th><th>良品铺子</th></tr></thead><tbody>
+<tr><td>在架商品数</td><td>408</td><td>570</td></tr>
+<tr><td>30 天 GMV</td><td>1,173 万元</td><td>9,438 万元</td></tr>
+<tr><td>中位 SKU 月产出</td><td>2,938 元</td><td>49,042 元</td></tr>
+<tr><td>均值 ÷ 中位</td><td>9.8 倍</td><td>3.4 倍</td></tr>
+<tr><td>前 10% SKU 贡献 GMV</td><td>82.1%</td><td>59.4%</td></tr>
+</tbody></table>
+<p>中位 SKU 月产出差 16.7 倍，看起来是「良品的商品效率高 16 倍」。<strong>但这个说法有三个必须加的限定</strong>：</p>
+<ol><li><strong>这是「单 SKU 产出」，不是「人效」或「坪效」</strong>——它同时取决于客单价和类目宽度，不能读成经营效率。</li><li><strong>良品的 SKU 摊得更薄、反而产出更高</strong>，说明它的「品牌溢价 + 小包装 + 多品类」确实提升了单品的成交额，而不是靠压 SKU 数量堆出来的。</li><li><strong>老街口的均值是中位的 9.8 倍</strong>，良品只有 3.4 倍——<strong>老街口的产出结构极端依赖少数爆款</strong>，这是「一品一爆」结构的必然结果，不是管理问题。</li></ol>
+<p><strong>含义</strong>：说「良品单品效率是老街口的 16.7 倍」是可以的，但必须紧跟一句「这是单 SKU 口径，两家客单价与类目宽度不同，不代表整体经营效率」。</p>
+<h3>发现 5：好评率是废指标，追评才是信号</h3>
+<p>4,000 条去重评价，<strong>100% 是好评</strong>（中评差评各 0 条），商家回复率 0.07%。</p>
+<p>两家店的「好评率」都是 100%——<strong>这个指标对质量差异没有任何分辨力</strong>。</p>
+<p>真正的信号在追评里。同一套词典、同一批商品，只看首次评价和只看追评，结论相反：</p>
+<table><thead><tr><th>主题</th><th>首次评价</th><th>追评</th><th>倍数</th></tr></thead><tbody>
+<tr><td>品质缺陷</td><td>3.9%</td><td>15.3%</td><td><strong>3.9 倍</strong></td></tr>
+<tr><td>口味好吃</td><td>50.5%</td><td>33.1%</td><td>0.66 倍</td></tr>
+</tbody></table>
+<p><strong>首评在说「好吃」，追评在说「有问题」</strong>——因为首评多是刚拆包时的即时感受，坏籽、霉粒、返潮这些问题要吃一段时间才暴露。追评间隔中位数 19 天，而 65% 的追评发生在收货 7 天之后，早已过了可退换的时点。</p>
+<p><strong>含义</strong>：想做质量监控，<strong>盯追评，不盯首评</strong>。把追评里的品质缺陷提及率做成周度指标，比看好评率有用得多。</p>
+<h2>三 跨块交叉验证：哪些结论被两个独立分析同时支持</h2>
+<p>单一分析块的结论可能是方法造成的。下面这几条，是在<strong>互不依赖的两个块</strong>里各自算出来、方向一致的：</p>
+<table><thead><tr><th>结论</th><th>证据 A</th><th>证据 B</th><th>是否一致</th></tr></thead><tbody>
+<tr><td>老街口走量贩低价、良品走品牌溢价</td><td>块3：单位价 4.98 vs 14.00（2.81 倍）</td><td>块7：评价里主动提「价格实惠」的比例 14.8% vs 5.0%</td><td>✅ 同向</td></tr>
+<tr><td>老街口备货型、良品快周转型</td><td>块6：12 家工厂挤在 1 城、CR3 95.0%</td><td>块3：49.8% GMV 来自 700g+ 大规格</td><td>✅ 同向</td></tr>
+<tr><td>老街口依赖少数爆款</td><td>块4：均值÷中位 9.8 倍，Top10 全是单品类大包装</td><td>块2：单一类目占 89.6% GMV</td><td>✅ 同向</td></tr>
+<tr><td>良品的宽度是「按品类选产地」堆出来的</td><td>块6：178 厂/23 省，按品类最优产地布局</td><td>块2：19 个二级类目、5 个类目份额 &gt;9%</td><td>✅ 同向</td></tr>
+<tr><td>「折扣深」不等于「卖得好」</td><td>块3：折扣率与单 SKU 产出 Spearman ρ≈0</td><td>块8：折扣率与权重下滑幅度也不显著（p=0.10）</td><td>✅ 同向（两次独立否证）</td></tr>
+</tbody></table>
+<p><strong>反向不一致的地方也要说</strong>：块4 显示良品单 SKU 产出高 16.7 倍、块2 显示重叠类目单产高 4.4~42.9 倍，</p>
+<p>两个倍数差距很大——原因是块4 用的是<strong>全店中位数</strong>（包含老街口的糕点、豆制品等弱势类目），块2 用的是<strong>同类目对比</strong>。<strong>同类目对比才是干净的</strong>，全店中位数会被类目结构污染。</p>
+<p>对外引用时应优先用块2 的同类目倍数，并在必要时说明两者差异来源。</p>
+<h2>四 三次自我纠错（本项目的真正价值在这里）</h2>
+<p>这个项目里有三个结论，第一版算出来都是错的，而且<strong>错得很像对的</strong>。</p>
+<p>把它们写出来，比多写十条结论更有用。</p>
+<h3>纠错 1：用绝对阈值比较两家不同体量的店（块5）</h3>
+<p><strong>第一版</strong>：把「月销 &lt; 3,000 元」定为「滞销」，得到老街口 55%、良品 7% 的滞销率，结论是「老街口广撒网、良品精挑细选」。</p>
+<p><strong>问题</strong>：老街口的中位 SKU 月产出只有 2,938 元——<strong>这个阈值本身就是按老街口的体量画的线</strong>，对良品（中位 49,042 元）等于没有约束。</p>
+<p><strong>改法</strong>：换成「店内相对分位」（各店自己最低的 30%）。结果 <strong>39% vs 38%，几乎相同</strong>——之前的 48pp 差距全部来自体量差。</p>
+<p><strong>教训</strong>：<strong>比较两家体量不同的店，任何绝对金额阈值都会把体量差伪装成结构差。</strong>要么用相对分位，要么用比值。</p>
+<h3>纠错 2：被抽样框骗了（块8）</h3>
+<p><strong>第一版</strong>：被标记降权的商品 30 天销量中位 2,871 件，其余商品 1,776 件，高 62%；总评价数高 175%。结论写成「降权专打大卖商品」。</p>
+<p><strong>问题</strong>：这张降权表是<strong>从约 294 行原始清单里筛出来的 100 行</strong>，抽样框本身偏向销量较高的商品。拿它跟全部 570 行比，比的是「抽样框」不是「降权」。</p>
+<p><strong>改法</strong>：把对照组限定为「销量前 294 名」再比一次——差异从 62% 缩到 6%，Mann-Whitney 检验 <strong>p = 0.85，不显著</strong>。真正站得住的只有命中率视角：低销量段 10.0%、中段 18.9%、高段 20.5%（p=0.012）。</p>
+<p><strong>教训</strong>：<strong>看到「A 群体比 B 群体高 X%」时，先问一句「这 A 群体是怎么被选出来的」。</strong>筛选条件本身就是最强的混淆变量。</p>
+<h3>纠错 3：中文正则会数错人（块7）</h3>
+<p><strong>第一版</strong>：用 <code>坏|霉|烂|虫</code> 统计品质问题，得到老街口 9.65%、良品 1.80%。</p>
+<p><strong>问题</strong>：核对原文发现三类误判——</p>
+<p>否定表述（「没什么坏的」「无坏种」）、轻微化表述（「坏的很少」）、以及<strong>包装问题被算成商品问题</strong>（「瓜子便宜好吃，包装箱烂了」）。同样的毛病在正面主题上也有：「物流慢」会被「物流」这个词算进「物流快」。</p>
+<p><strong>改法</strong>：先按标点分句，再对每个命中检查前 12 字有无否定词、后 6 字有无轻微化词、前文是否在讲包装快递。修正后老街口 <strong>9.65% → 6.55%</strong>，剔掉约 32% 的虚高。</p>
+<p><strong>教训</strong>：<strong>中文文本统计，正则匹配只是起点，否定与语境才是主要工作量。</strong>不做这一步，任何一个「提及率」都可能是假的。</p>
+<blockquote>三次纠错的共同点：<strong>第一版都是「跑得通、看起来合理、还能讲出故事」的结论</strong>。错不在代码，在于没说清楚「这个数字是在什么样本、什么口径下成立的」。</blockquote>
+<h2>五 不能说的话（红线清单）</h2>
+<p>这一节是给评审和自我检查用的：下面每一条都是<strong>数据不支持、但很容易顺手写出来</strong>的说法。</p>
+<table><thead><tr><th>不能说的</th><th>为什么不能说</th><th>能说的替代</th></tr></thead><tbody>
+<tr><td>「老街口好评率 100%」</td><td>样本里没有中评差评，好评率是筛选结果不是结论</td><td>「4,000 条样本全为好评，因此无法用好评率比较口碑」</td></tr>
+<tr><td>「老街口质量比良品差 5 倍」</td><td>两店卖的不是同类商品（葵花籽 vs 油炸豆），基准率不可比</td><td>「两家的问题结构不同：老街口集中坏籽，良品分散在油腻/受潮/份量」</td></tr>
+<tr><td>「良品的商品效率是老街口的 16.7 倍」</td><td>单 SKU 口径，受客单价与类目宽度影响，不等于经营效率</td><td>「中位 SKU 月产出差 16.7 倍（单 SKU 口径，不代表整体效率）」</td></tr>
+<tr><td>「老街口被淘宝降权 100 个商品」</td><td>第三方工具的怀疑标记，不是平台处罚记录</td><td>「第三方工具标记了 100 个疑似权重下滑商品」</td></tr>
+<tr><td>「权重下降了 225 位 / 30%」</td><td>权重差值的量纲未知，没有任何字段说明单位</td><td>「权重差值为 -225（工具自定义口径，不可换算成位次或比例）」</td></tr>
+<tr><td>「上新成功率高/低」</td><td>只看在架商品，已下架的新品不在表内，存在幸存者偏差</td><td>「在架商品中，近 1.5 年新增占 35.4% / 44.0%」</td></tr>
+<tr><td>「老街口坏籽率 6.6%，说明品控不合格」</td><td>没有行业基准率，葵花籽这个品类本身就有结构性坏籽</td><td>「6.6% 的样本提到坏籽，但没有外部基准，无法判定合格与否」</td></tr>
+<tr><td>任何月度趋势、「6 月大促」「双十一」</td><td>只有单日截面快照，没有时间序列</td><td>「快照日期为 2022-07-16 / 2022-05-30，无法观察趋势」</td></tr>
+<tr><td>「库存 77 万件，压了多少钱」</td><td>单 SKU 库存 777,461 件为口径异常，绝对值不可引用</td><td>「库存只做店内相对排序，不引用绝对值」</td></tr>
+<tr><td>「用 Python 搭了指标体系 / BI 看板」</td><td>本项目是离线脚本分析，没有交付 BI 看板</td><td>「用 Python 做口径统一与交叉校验，产出可复跑的分析脚本」</td></tr>
+</tbody></table>
+<p><strong>三条最容易被追问、也最容易翻车的</strong>：好评率、跨品类质量对比、单 SKU 产出倍数。这三条的共同点是「数字本身没错，但读法错了一层」。</p>
+<h2>六 如果只记三件事</h2>
+<ol><li><strong>价格必须换到物理口径再比。</strong> 件均价差 1.22 倍、单位价差 2.81 倍，选错口径会直接把结论反转。</li><li><strong>结构和效率是两件事。</strong> 老街口的类目集中度是良品的 5.8 倍（HHI 8,067 vs 1,390），但重叠类目单 SKU 产出全部落后 4.4~42.9 倍——<strong>集中没有转化成效率</strong>。</li><li><strong>先问样本怎么来的，再问数字说明什么。</strong> 三次纠错全部源于此：绝对阈值、抽样框、正则误配，都是「样本/口径问题」而不是「计算问题」。</li></ol>
+<hr>
+<h2>附录 A：21 个原始文件各自产出了什么</h2>
+<p>「把数据挖空」的标准不是分析块多，而是<strong>每个文件都能说清楚它被怎么用了、或者为什么没用</strong>。</p>
+<table><thead><tr><th>文件</th><th>用在</th><th>产出了什么</th><th>余量</th></tr></thead><tbody>
+<tr><td><code>商品_老街口_411.xls</code>（411×66）</td><td>块1–6 主表</td><td>类目结构、单位价、SKU 效率、生命周期、供应链</td><td>已用尽主要字段</td></tr>
+<tr><td><code>商品_良品铺子_574.xls</code>（574×102）</td><td>块1–6 主表</td><td>同上，另含 36 个品类属性字段</td><td>营养类字段覆盖率仅 3%–12%，已弃用</td></tr>
+<tr><td><code>商品_老街口_407.xls</code>（407×67）</td><td>块1 交叉校验</td><td>验证折扣率存在小数/百分数两种格式</td><td>—</td></tr>
+<tr><td><code>商品_老街口_413副本.xls</code>（413×66）</td><td>块1 交叉校验</td><td>多出 1 行空行，确认 411 为去空后行数</td><td>—</td></tr>
+<tr><td><code>商品_良品铺子_30天部分.xls</code>（77×113）</td><td>块1 属性参考</td><td>多 11 列属性，但只覆盖 77 行</td><td><strong>未合并</strong>：行数与主表对不上，强行合会造出缺失</td></tr>
+<tr><td><code>整理_老街口_14列.xls</code> / <code>整理_良品铺子_16列.xls</code></td><td>未使用</td><td>人工整理精简版，列不完整</td><td>无（原始表已覆盖）</td></tr>
+<tr><td><code>类目细分_老街口.xls</code> ＋ <code>补充/</code> 5 份</td><td>块1 校验</td><td>用于核对类目汇总；<strong>发现自带汇总表是子集</strong>（瓜子明细 86 个、汇总表只 28 个）</td><td>反向价值：证明不能信汇总表</td></tr>
+<tr><td><code>评价_*</code> 6 份（2000+2000+100+100+533+100）</td><td>块7</td><td>去重后 4,000 条，主题提及率、追评对比</td><td>追评仅 157 条，样本薄</td></tr>
+<tr><td><code>降权_良品铺子.xls</code>（100×7）</td><td>块8</td><td>权重差值分布、命中率、相关性检验</td><td>只有良品一家，无双品牌对照</td></tr>
+<tr><td><code>参考_文献_老街口品类策略.pdf</code></td><td>背景参考</td><td>用于理解品类结构，<strong>未作为数据证据引用</strong></td><td>—</td></tr>
+</tbody></table>
+<p><strong>明确说了「没用」的三类</strong>：<code>整理_*</code>（列不全）、<code>30天部分</code>（行数对不上）、营养字段（覆盖率过低）。<strong>「不用」也是结论</strong>——它说明数据边界在哪，而不是漏做。</p>
+<h2>附录 B：怎么复现</h2>
+<pre><code>01_数据准备/01_清洗与指标构建.py        # 产出 clean_*.csv + 数据体检报告
+00_数据契约/verify_contract.py          # 38 项契约断言，须全 PASS
+02_品类与商品结构/02_品类结构与竞争格局.py
+03_商品效率与口碑/03_价格带与折扣策略.py
+03_商品效率与口碑/04_SKU效率与库存健康.py
+03_商品效率与口碑/05_生命周期与上新结构.py
+04_竞品对标/06_供应链与商品属性.py
+03_商品效率与口碑/07_评价文本挖掘.py
+03_商品效率与口碑/08_降权与异常商品.py
+05_汇总报告/09_汇总报告.py              # 40 项数字回查，须全 PASS</code></pre>
+<p>三层校验的关系：<strong>契约层</strong>保证原始文件没被误读，<strong>common.py</strong> 保证口径只有一个来源，<strong>汇总层的数字回查</strong>保证各块报告与汇总结论不分叉。任一层失败都会中断。</p>
+<hr>
+<h3>附：本报告的数字可信度</h3>
+<p>报告里引用的 40 个关键数字，全部从对应分析块的报告中取，并由本脚本做<strong>固定串回查</strong>：</p>
+<p><strong>40 项回查，PASS 40，FAIL 0。</strong></p>
+<p><strong>方法上的一致性</strong>：全项目所有派生指标都由 <code>01_数据准备/common.py</code> 统一计算，所有文本统计都走 <code>common.match_kw()</code>（分句＋否定剔除），契约层 <code>00_数据契约/verify_contract.py</code> 有 38 项断言、当前全部 PASS。<strong>任何一个数字被改动，这三层中的至少一层会报错。</strong></p>
+</div>
+</body>
+</html>

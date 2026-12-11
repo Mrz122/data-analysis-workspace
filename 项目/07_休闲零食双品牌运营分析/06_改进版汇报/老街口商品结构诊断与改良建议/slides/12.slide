@@ -1,0 +1,82 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            39% 的库存金额，压在只贡献 1.1% 销售额的 96 个商品上
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 26, flexDirection: 'row', gap: 36 }}>
+        <Box style={{ width: 596, flexDirection: 'column' }}>
+            <Box style={{ width: 596, height: 386, position: 'relative' }}>
+                <Box style={{ position: 'absolute', left: 298, top: 14, width: 1, height: 344, background: '#808080' }} />
+                <Box style={{ position: 'absolute', left: 14, top: 200, width: 568, height: 1, background: '#808080' }} />
+
+                <Box style={{ position: 'absolute', left: 128, top: 40, width: 100, height: 100, borderRadius: 50, background: '#F47B39' }} />
+                <Box style={{ position: 'absolute', left: 396, top: 34, width: 112, height: 112, borderRadius: 56, background: '#061F32' }} />
+                <Box style={{ position: 'absolute', left: 156, top: 232, width: 56, height: 56, borderRadius: 28, background: '#99BDED' }} />
+                <Box style={{ position: 'absolute', left: 424, top: 226, width: 62, height: 62, borderRadius: 31, background: '#001965' }} />
+
+                <Text style={{ position: 'absolute', left: 30, top: 152, fontSize: 19, fontWeight: 'bold', color: '#F47B39' }}>低销 · 高库</Text>
+                <Text style={{ position: 'absolute', left: 432, top: 152, fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>高销 · 高库</Text>
+                <Text style={{ position: 'absolute', left: 30, top: 300, fontSize: 19, fontWeight: 'bold', color: '#44546A' }}>低销 · 低库</Text>
+                <Text style={{ position: 'absolute', left: 432, top: 300, fontSize: 19, fontWeight: 'bold', color: '#001965' }}>高销 · 低库</Text>
+
+                <Text style={{ position: 'absolute', left: 156, top: 4, fontSize: 15, color: '#808080' }}>← 库存高</Text>
+                <Text style={{ position: 'absolute', left: 156, top: 362, fontSize: 15, color: '#808080' }}>← 库存低</Text>
+                <Text style={{ position: 'absolute', left: 512, top: 210, fontSize: 15, color: '#808080' }}>销量高 →</Text>
+                <Text style={{ position: 'absolute', left: 20, top: 210, fontSize: 15, color: '#808080' }}>← 销量低</Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#808080', lineHeight: 1.5 }}>
+                圆面积对应「该象限占本店库存金额的比重」。切分点为各自的中位销量与中位库存。老街口 408 个商品。
+            </Text>
+        </Box>
+
+        <Box style={{ width: 454, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32', lineHeight: 1.3 }}>
+                四个格子，只有左上这格该动
+            </Text>
+            <Box style={{ height: 14 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 16 }} />
+
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                <span style={{ fontWeight: 'bold', color: '#F47B39' }}>低销高库</span>：96 个 SKU，占 23.5% 货架、<span style={{ fontWeight: 'bold', color: '#061F32' }}>39.0% 库存金额</span>，只贡献 1.1% 销售额。
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                对照良品同一格：18.9% SKU、5.5% GMV、31.1% 库存。良品也压钱，但它那格的产出是 5.5%，不是 1.1%。
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                高销高库那格占 48.8% 库存、贡献 66.3% GMV，是正常的备货结构，不是问题。
+            </Text>
+            <Box style={{ height: 16 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 14 }} />
+            <Text style={{ fontSize: 16, color: '#808080', lineHeight: 1.55 }}>
+                库存绝对值不引用：单 SKU 77 万件属口径异常，本页只用店内占比与相对排序。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 600 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            含义：这 96 个商品不是「卖得慢」，是<span style={{ fontWeight: 'bold' }}>「卖不动还在备货」</span>——销量在中位以下，库存却在中位以上。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：库存金额＝库存 × 售价；四象限以本店 30 天销量中位（130 件）与库存中位（16,716 件）切分
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>12</Text>
+        </Box>
+    </Box>
+</Slide>

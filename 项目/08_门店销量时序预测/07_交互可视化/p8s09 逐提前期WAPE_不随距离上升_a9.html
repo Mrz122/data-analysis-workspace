@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>误差不随提前期上升：最高点在 h=13（周六 08-12，26.3%），最远的 h=16 反而只有 14.3%</title>
+</head>
+<body>
+<h1 class="title">误差不随提前期上升：最高点在 h=13（周六 08-12，26.3%），最远的 h=16 反而只有 14.3%</h1>
+<div class="subtitle">直接多步一次输出 16 天 · 柱=该提前期的行级 WAPE（%）· 橙色=4 个落在周末的提前期（h=6/7/13/14）</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 62, "right": 30, "top": 40, "bottom": 56}, "xAxis": {"type": "category", "data": ["h=1", "h=2", "h=3", "h=4", "h=5", "h=6", "h=7", "h=8", "h=9", "h=10", "h=11", "h=12", "h=13", "h=14", "h=15", "h=16"], "axisLabel": {"fontSize": 10.5}}, "yAxis": {"type": "value", "name": "WAPE（%）", "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "该提前期 WAPE", "data": [12.17, 13.26, 11.53, 15.56, 15.89, 16.42, 14.69, 12.03, 12.91, 12.04, 15.03, 18.89, 26.35, 22.8, 11.76, 14.27], "barMaxWidth": 30, "label": {"show": true, "position": "top", "fontSize": 9.5, "formatter": "{c}"}}]};
+</script>
+</body>
+</html>

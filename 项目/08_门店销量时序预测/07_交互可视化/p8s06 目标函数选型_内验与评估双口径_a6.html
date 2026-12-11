@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>三个目标函数在内验集上差 0.14pp、在评估窗上差 0.87pp，差距都在噪声内</title>
+</head>
+<body>
+<h1 class="title">三个目标函数在内验集上差 0.14pp、在评估窗上差 0.87pp，差距都在噪声内</h1>
+<div class="subtitle">内验集 = 训练起点最后 2 个 × 16 天（3 种子均值）· 评估窗不参与任何选择 · 柱=WAPE（%）</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 62, "right": 30, "top": 46, "bottom": 58}, "legend": {"top": 8, "itemWidth": 14, "itemHeight": 8, "textStyle": {"fontSize": 11}}, "xAxis": {"type": "category", "data": ["tweedie (var=μ^1.2)", "poisson (var=μ)", "regression (L2)"], "axisLabel": {"fontSize": 11}}, "yAxis": {"type": "value", "name": "WAPE（%）", "min": 0, "max": 18, "interval": 3, "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "内验 WAPE", "data": [11.79, 11.94, 11.94], "barMaxWidth": 36, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": "{c}%"}}, {"type": "bar", "name": "评估窗 WAPE", "data": [15.34, 15.81, 16.21], "barMaxWidth": 36, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": "{c}%"}}]};
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>影子方案 W6 的序贯检验 16 期一次没碰边界：|z| 最高 1.37，而全程边界都不低于 1.96</title>
+</head>
+<body>
+<h1 class="title">影子方案 W6 的序贯检验 16 期一次没碰边界：|z| 最高 1.37，而全程边界都不低于 1.96</h1>
+<div class="subtitle">Lan–DeMets O'Brien–Fleming alpha spending（α=0.05，K=16）· 线=累计改善的 z 值（左轴，正=影子更优）· 虚线=该期允许的边界 · 柱=累计胜出率（右轴 %）</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 62, "right": 58, "top": 46, "bottom": 56}, "legend": {"top": 8, "itemWidth": 14, "itemHeight": 8, "textStyle": {"fontSize": 11}}, "xAxis": {"type": "category", "data": ["期1", "期2", "期3", "期4", "期5", "期6", "期7", "期8", "期9", "期10", "期11", "期12", "期13", "期14", "期15", "期16"], "axisLabel": {"fontSize": 9.5}}, "yAxis": [{"type": "value", "name": "z 值 / 边界", "nameTextStyle": {"fontSize": 11}}, {"type": "value", "name": "累计胜出率（%）", "position": "right", "min": 0, "max": 100, "nameTextStyle": {"fontSize": 11}}], "series": [{"type": "line", "name": "累计改善 z 值", "data": [NaN, 1.37, -0.45, 0.12, -0.17, 0.05, -0.0, -0.17, -0.09, 0.14, 0.38, 0.49, 0.69, 0.76, 0.74, 0.83], "lineStyle": {"width": 2.4, "color": "#2d5a4a"}, "symbolSize": 6}, {"type": "line", "name": "该期 OBF 边界", "data": [7.13, 5.54, 4.53, 3.92, 3.51, 3.2, 2.96, 2.77, 2.61, 2.48, 2.36, 2.26, 2.17, 2.1, 2.02, 1.96], "lineStyle": {"width": 1.8, "type": "dashed", "color": "#c2653a"}, "symbolSize": 5}, {"type": "bar", "name": "累计胜出率", "yAxisIndex": 1, "data": [100.0, 100.0, 66.7, 75.0, 60.0, 66.7, 57.1, 50.0, 55.6, 60.0, 63.6, 66.7, 69.2, 71.4, 66.7, 68.8], "barMaxWidth": 16, "itemStyle": {"color": "rgba(63,138,110,.28)"}}]};
+</script>
+</body>
+</html>

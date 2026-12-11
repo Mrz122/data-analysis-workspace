@@ -1,0 +1,98 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            老街口的集中度是良品的 5.8 倍，单 SKU 产出却全线落后
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 28, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 372, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#808080' }}>中位 SKU 月产出</Text>
+            <Box style={{ height: 8 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Text style={{ fontSize: 72, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>16.7</Text>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>倍</Text>
+            </Box>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.5 }}>
+                2,938 元　→　49,042 元
+            </Text>
+
+            <Box style={{ height: 24 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 20 }} />
+
+            <Text style={{ fontSize: 17, color: '#808080' }}>均值 ÷ 中位（产出有多依赖爆款）</Text>
+            <Box style={{ height: 8 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+                <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#5A0E13', lineHeight: 1 }}>9.8</Text>
+                <Text style={{ fontSize: 26, color: '#808080', lineHeight: 1, paddingBottom: 6 }}>vs 3.4</Text>
+            </Box>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                老街口一半商品月销不到 3 千元，但第一名卖到 227 万
+            </Text>
+
+            <Box style={{ height: 20 }} />
+            <Text style={{ fontSize: 16, color: '#808080', lineHeight: 1.5 }}>
+                HHI（二级类目）　8,067 vs 1,390
+            </Text>
+        </Box>
+
+        <Box style={{ width: 1, background: '#E7E6E6' }} />
+
+        <Box style={{ width: 648, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>
+                逐类目看：5 个共有类目，无一例外
+            </Text>
+            <Box style={{ height: 14 }} />
+            <Chart
+                style={{ width: 648, height: 300 }}
+                chartType='barChart'
+                barDirection='bar'
+                showLegend={false}
+                showDataLabels={true}
+                axisColor='#808080'
+                dataLabelColor='#061F32'
+                colors={['#061F32']}
+                data={[
+                    ['二级类目', '良品 ÷ 老街口 单 SKU 产出'],
+                    ['饼干/膨化', 42.88],
+                    ['牛肉干/猪肉脯/卤味', 15.56],
+                    ['中式糕点', 14.43],
+                    ['蜜饯/枣类/梅/果干', 10.78],
+                    ['山核桃/坚果/炒货', 4.44],
+                ]}
+            />
+            <Box style={{ height: 4 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                单 SKU 30 天产出比＝良品该类目（GMV ÷ SKU 数）÷ 老街口同值；大于 1 表示良品更高。
+            </Text>
+            <Box style={{ height: 14 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                关键在最上面和最后一行：老街口把 89.6% 押在坚果炒货，本该有规模效应，单产仍只有良品的 <span style={{ fontWeight: 'bold', color: '#5A0E13' }}>1/4.44</span>；而它几乎空白的肉类零食，良品单 SKU 产出是它的 15.6 倍。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 596 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            口径限定：<span style={{ fontWeight: 'bold' }}>这是单 SKU 口径，不是人效或坪效</span>，受客单价与类目宽度影响。全店中位差 16.7 倍会被类目结构污染，对外引用优先用逐类目倍数。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：单 SKU 产出＝类目 30 天 GMV ÷ 该类目在架 SKU 数；HHI 按二级类目 GMV 份额的平方和 × 10000
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>11</Text>
+        </Box>
+    </Box>
+</Slide>

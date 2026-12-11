@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>VIF 最高 301，但按共线簇删掉 9 个特征后，内验 WAPE 反而变差 0.43pp</title>
+</head>
+<body>
+<h1 class="title">VIF 最高 301，但按共线簇删掉 9 个特征后，内验 WAPE 反而变差 0.43pp</h1>
+<div class="subtitle">上=训练集（3,008,016 行）的 VIF（对数轴），只列超过 10 的 11 个 · 下=按相关系数阈值建簇、每簇留增益最高者后重训（内验集 × 3 种子）· 虚线=该档的 2σ 噪声门槛，柱低于线即「测不出差异」</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": [{"left": 76, "right": 36, "top": 66, "height": "26%"}, {"left": 76, "right": 36, "top": "62%", "height": "24%"}], "xAxis": [{"type": "category", "data": ["mean28", "mean56", "days_to_month_end", "day", "mean364", "s_mean", "s_med", "s_std", "val_T", "prof_wd", "val_T7"], "gridIndex": 0, "axisLabel": {"fontSize": 9.5, "rotate": 42, "interval": 0}}, {"type": "category", "data": ["0.99 档 · 删 2 个", "0.95 档 · 删 7 个", "0.9 档 · 删 9 个"], "gridIndex": 1, "axisLabel": {"fontSize": 10.5, "interval": 0}}], "yAxis": [{"type": "log", "gridIndex": 0, "min": 10, "max": 500, "axisLabel": {"fontSize": 9.5}}, {"type": "value", "gridIndex": 1, "max": 0.52, "axisLabel": {"fontSize": 9.5}}], "series": [{"type": "bar", "name": "VIF", "xAxisIndex": 0, "yAxisIndex": 0, "data": [301.2, 292.4, 140.1, 140.0, 106.8, 74.0, 27.2, 20.0, 15.9, 15.8, 15.2], "barMaxWidth": 26, "itemStyle": {"color": "#c9d7e4"}, "label": {"show": true, "position": "top", "fontSize": 9.5, "formatter": "{c}", "color": "#33475b"}}, {"type": "bar", "name": "ΔWAPE", "xAxisIndex": 1, "yAxisIndex": 1, "data": [0.023, 0.226, 0.433], "barMaxWidth": 48, "itemStyle": {"color": "#e0a49c"}, "label": {"show": true, "position": "top", "fontSize": 11, "formatter": "{c}pp", "color": "#8c2f22", "fontWeight": "bold", "backgroundColor": "rgba(255,255,255,.86)", "padding": [1, 3], "borderRadius": 3}}, {"type": "line", "name": "2σ 噪声门槛", "xAxisIndex": 1, "yAxisIndex": 1, "data": [{"value": 0.19, "label": {"show": true}}, {"value": 0.318, "label": {"show": false}}, {"value": 0.19, "label": {"show": false}}], "symbolSize": 6, "symbol": "circle", "lineStyle": {"type": "dashed", "width": 1.6, "color": "#5b7285"}, "itemStyle": {"color": "#5b7285"}, "label": {"position": "top", "fontSize": 9.5, "formatter": "2σ = {c}pp", "color": "#5b7285"}}]};
+</script>
+</body>
+</html>

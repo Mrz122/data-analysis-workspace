@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>聚合口径 LightGBM 领先 SARIMAX 4pp 以上，单序列口径 SARIMA 中位更低却只赢 40%——结论随层级反转</title>
+</head>
+<body>
+<h1 class="title">聚合口径 LightGBM 领先 SARIMAX 4pp 以上，单序列口径 SARIMA 中位更低却只赢 40%——结论随层级反转</h1>
+<div class="subtitle">SARIMAX：order=(p,1,q)、季节阶 (1,1,1,7)、外生 promo_share / is_holiday / is_payday / oil · 柱=WAPE（%）</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 62, "right": 30, "top": 46, "bottom": 62}, "legend": {"top": 8, "itemWidth": 14, "itemHeight": 8, "textStyle": {"fontSize": 11}}, "xAxis": {"type": "category", "data": ["日总量（全店合计 × 日）", "品类日总量（33 品类 × 16 天）", "单序列（90 条抽样中位）"], "axisLabel": {"fontSize": 10.5, "rotate": 12}}, "yAxis": {"type": "value", "name": "WAPE（%）", "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "LightGBM", "data": [6.13, 8.08, 24.63], "barMaxWidth": 40, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": "{c}%"}}, {"type": "bar", "name": "SARIMAX", "data": [10.5, 12.45, 22.31], "barMaxWidth": 40, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": "{c}%"}}]};
+</script>
+</body>
+</html>

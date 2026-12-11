@@ -1,0 +1,101 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            供应链能力决定了两种打法，互换就是拿命赌
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 26, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 640, flexDirection: 'column' }}>
+            <Table
+                style={{ width: 640, height: 400 }}
+                defaultTextStyle={{ fontSize: 17, textAlign: 'center', color: '#061F32' }}
+                defaultCellStyle={{
+                    border: {
+                        left: { width: 0, color: '#FFFFFF' },
+                        right: { width: 0, color: '#FFFFFF' },
+                        top: { width: 0, color: '#FFFFFF' },
+                        bottom: { width: 1, color: '#E7E6E6' },
+                    },
+                }}
+                cells={[
+                    [
+                        { text: '指标', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#061F32' } } },
+                        { text: '老街口', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#061F32' } } },
+                        { text: '良品铺子', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#061F32' } } },
+                    ],
+                    ['工厂数量', '12', '178'],
+                    ['覆盖省份', '2', '23'],
+                    ['覆盖城市', '1', '57'],
+                    [{ text: '工厂 CR3（GMV）', textStyle: { color: '#44546A' } }, { text: '95.0%', textStyle: { bold: true, color: '#5A0E13' } }, { text: '21.8%', textStyle: { bold: true } }],
+                    [{ text: '最大单厂份额', textStyle: { color: '#44546A' } }, { text: '55.0%', textStyle: { bold: true, color: '#5A0E13' } }, { text: '10.3%', textStyle: { bold: true } }],
+                    [{ text: '保质期中位', textStyle: { color: '#44546A' } }, '240 天', '180 天'],
+                ]}
+            />
+            <Box style={{ height: 14 }} />
+            <Text style={{ fontSize: 15, color: '#808080', lineHeight: 1.5 }}>
+                工厂口径为商品表「厂名」字段去重；CR3 = 前三大工厂的 GMV 占本店合计。
+            </Text>
+        </Box>
+
+        <Box style={{ width: 430, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>
+                集中度差 4.4 倍，是模式差异不是管理水平
+            </Text>
+            <Box style={{ height: 20 }} />
+
+            <Text style={{ fontSize: 16, color: '#44546A' }}>老街口　前三大工厂占 GMV</Text>
+            <Box style={{ height: 6 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Box style={{ width: 340, height: 18, background: '#E7E6E6', borderRadius: 2 }}>
+                    <Box style={{ width: 323, height: 18, background: '#061F32', borderRadius: 2 }} />
+                </Box>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>95.0%</Text>
+            </Box>
+
+            <Box style={{ height: 22 }} />
+
+            <Text style={{ fontSize: 16, color: '#44546A' }}>良品铺子　前三大工厂占 GMV</Text>
+            <Box style={{ height: 6 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Box style={{ width: 340, height: 18, background: '#E7E6E6', borderRadius: 2 }}>
+                    <Box style={{ width: 74, height: 18, background: '#99BDED', borderRadius: 2 }} />
+                </Box>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>21.8%</Text>
+            </Box>
+
+            <Box style={{ height: 24 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 18 }} />
+
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                老街口 91.9% 的 GMV 来自金华两家工厂，其中一家占 55.0%。这才能支撑「一次备几百万件、压在一个 SKU 上」的量贩模式。
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                良品 178 家代工厂按品类最优产地分布，换来 19 个类目的宽度，代价是更短的保质期和更高的协同成本。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 610 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            含义：<span style={{ fontWeight: 'bold' }}>「大包装备货」和「多品类铺开」不是两个营销选择，是两套供应链能力的结果。</span>让老街口去做 19 个类目、或让良品去做 1kg 量贩装，都是拿供应链去赌。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：商品表「生产厂家 / 厂址」字段；城市与省份按厂址解析，未知厂址不计入城市数
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>09</Text>
+        </Box>
+    </Box>
+</Slide>

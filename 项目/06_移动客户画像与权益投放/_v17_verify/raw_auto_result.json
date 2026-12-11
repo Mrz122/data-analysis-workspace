@@ -1,0 +1,692 @@
+{
+  "state": "done",
+  "exit_code": 0,
+  "metrics": {
+    "dataset": "mobile_fujian_train.csv",
+    "labels": null,
+    "target": "信用分",
+    "task": "regression",
+    "task_reason": "连续/计数型数值目标（278 个不同值，占比 0.6%，偏度 -0.86）",
+    "mode": "balanced",
+    "rank_metric": "rmse",
+    "shapes": {
+      "source": [
+        50000,
+        30
+      ],
+      "raw": [
+        50000,
+        30
+      ],
+      "clean": [
+        50000,
+        29
+      ],
+      "features": [
+        50000,
+        29
+      ]
+    },
+    "join": {},
+    "derive": {},
+    "split": {
+      "strategy": "随机切分",
+      "detail": "验证集占比 20%，seed=42"
+    },
+    "clean_actions": [
+      "ID 类列：删除 1 列（唯一值占比 > 98%）",
+      "缩尾（训练集拟合）：15 个数值列按 0.1%/99.9% 分位裁剪极端值",
+      "缩尾（训练集拟合）：15 个数值列按 0.1%/99.9% 分位裁剪极端值（应用到验证集）"
+    ],
+    "dropped_leak": [],
+    "dropped_long_text": [],
+    "duplicate_cols": [],
+    "added_features": [],
+    "forge_report": [
+      {
+        "foundry": "bin",
+        "label": "等频分箱",
+        "section": "§6",
+        "state": "rejected",
+        "detail": "新增 8 列，rmse -19.9915±0.0552 → -19.9912±0.0553（+0.0003，不可分辨（严格模式下回滚））",
+        "added": 0,
+        "gain": 0.00032,
+        "se": 0.0781,
+        "meta": {
+          "candidates": 11,
+          "low_card": [
+            "当月飞机类应用使用次数(仅1箱)",
+            "当月物流快递类应用使用次数(仅1箱)",
+            "当月火车类应用使用次数(仅1箱)"
+          ],
+          "failed": []
+        }
+      },
+      {
+        "foundry": "combo",
+        "label": "关键列组合",
+        "section": "§4",
+        "state": "rejected",
+        "detail": "新增 28 列，rmse -19.9915±0.0552 → -19.8931±0.0597（+0.0984，不可分辨（严格模式下回滚））",
+        "added": 0,
+        "gain": 0.09844,
+        "se": 0.08126,
+        "meta": {
+          "picked": [
+            "当月视频播放类应用使用次数",
+            "当月网购类应用使用次数",
+            "当月金融理财类应用使用总次数",
+            "用户当月账户余额（元）",
+            "当月旅游资讯类应用使用次数",
+            "用户账单当月总费用（元）",
+            "缴费用户最近一次缴费金额（元）",
+            "用户近6个月平均消费值（元）"
+          ],
+          "method": "variance",
+          "mapping": {
+            "combo_当月视频播放类应用使用次数_minus_当月网购类应用使用次数": [
+              "当月视频播放类应用使用次数",
+              "当月网购类应用使用次数"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_当月金融理财类应用使用总次数": [
+              "当月视频播放类应用使用次数",
+              "当月金融理财类应用使用总次数"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_用户当月账户余额（元）": [
+              "当月视频播放类应用使用次数",
+              "用户当月账户余额（元）"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_当月旅游资讯类应用使用次数": [
+              "当月视频播放类应用使用次数",
+              "当月旅游资讯类应用使用次数"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_用户账单当月总费用（元）": [
+              "当月视频播放类应用使用次数",
+              "用户账单当月总费用（元）"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_缴费用户最近一次缴费金额（元）": [
+              "当月视频播放类应用使用次数",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_当月视频播放类应用使用次数_minus_用户近6个月平均消费值（元）": [
+              "当月视频播放类应用使用次数",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_当月网购类应用使用次数_minus_当月金融理财类应用使用总次数": [
+              "当月网购类应用使用次数",
+              "当月金融理财类应用使用总次数"
+            ],
+            "combo_当月网购类应用使用次数_minus_用户当月账户余额（元）": [
+              "当月网购类应用使用次数",
+              "用户当月账户余额（元）"
+            ],
+            "combo_当月网购类应用使用次数_minus_当月旅游资讯类应用使用次数": [
+              "当月网购类应用使用次数",
+              "当月旅游资讯类应用使用次数"
+            ],
+            "combo_当月网购类应用使用次数_minus_用户账单当月总费用（元）": [
+              "当月网购类应用使用次数",
+              "用户账单当月总费用（元）"
+            ],
+            "combo_当月网购类应用使用次数_minus_缴费用户最近一次缴费金额（元）": [
+              "当月网购类应用使用次数",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_当月网购类应用使用次数_minus_用户近6个月平均消费值（元）": [
+              "当月网购类应用使用次数",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_当月金融理财类应用使用总次数_minus_用户当月账户余额（元）": [
+              "当月金融理财类应用使用总次数",
+              "用户当月账户余额（元）"
+            ],
+            "combo_当月金融理财类应用使用总次数_minus_当月旅游资讯类应用使用次数": [
+              "当月金融理财类应用使用总次数",
+              "当月旅游资讯类应用使用次数"
+            ],
+            "combo_当月金融理财类应用使用总次数_minus_用户账单当月总费用（元）": [
+              "当月金融理财类应用使用总次数",
+              "用户账单当月总费用（元）"
+            ],
+            "combo_当月金融理财类应用使用总次数_minus_缴费用户最近一次缴费金额（元）": [
+              "当月金融理财类应用使用总次数",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_当月金融理财类应用使用总次数_minus_用户近6个月平均消费值（元）": [
+              "当月金融理财类应用使用总次数",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_用户当月账户余额（元）_minus_当月旅游资讯类应用使用次数": [
+              "用户当月账户余额（元）",
+              "当月旅游资讯类应用使用次数"
+            ],
+            "combo_用户当月账户余额（元）_minus_用户账单当月总费用（元）": [
+              "用户当月账户余额（元）",
+              "用户账单当月总费用（元）"
+            ],
+            "combo_用户当月账户余额（元）_minus_缴费用户最近一次缴费金额（元）": [
+              "用户当月账户余额（元）",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_用户当月账户余额（元）_minus_用户近6个月平均消费值（元）": [
+              "用户当月账户余额（元）",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_当月旅游资讯类应用使用次数_minus_用户账单当月总费用（元）": [
+              "当月旅游资讯类应用使用次数",
+              "用户账单当月总费用（元）"
+            ],
+            "combo_当月旅游资讯类应用使用次数_minus_缴费用户最近一次缴费金额（元）": [
+              "当月旅游资讯类应用使用次数",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_当月旅游资讯类应用使用次数_minus_用户近6个月平均消费值（元）": [
+              "当月旅游资讯类应用使用次数",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_用户账单当月总费用（元）_minus_缴费用户最近一次缴费金额（元）": [
+              "用户账单当月总费用（元）",
+              "缴费用户最近一次缴费金额（元）"
+            ],
+            "combo_用户账单当月总费用（元）_minus_用户近6个月平均消费值（元）": [
+              "用户账单当月总费用（元）",
+              "用户近6个月平均消费值（元）"
+            ],
+            "combo_缴费用户最近一次缴费金额（元）_minus_用户近6个月平均消费值（元）": [
+              "缴费用户最近一次缴费金额（元）",
+              "用户近6个月平均消费值（元）"
+            ]
+          }
+        }
+      }
+    ],
+    "forge_summary": {
+      "metric": "rmse",
+      "base": -19.9915,
+      "base_se": 0.0552,
+      "final": -19.9915,
+      "final_se": 0.0552,
+      "delta": 0.0,
+      "cols_before": 29,
+      "cols_after": 29
+    },
+    "data_state": {
+      "rows": 50000,
+      "cols": 29,
+      "analyzed_cols": 28,
+      "n_numeric": 28,
+      "n_text": 0,
+      "n_datetime": 0,
+      "n_bool": 0,
+      "numeric_share": 1.0,
+      "missing_mean": 0.0,
+      "n_high_missing": 0,
+      "n_usable_missing": 0,
+      "n_high_card": 0,
+      "n_skewed": 19,
+      "n_pairs": 0,
+      "n_corr_pairs": 0,
+      "n_relations": 0,
+      "relation_rows": 0,
+      "n_rel_time": 0,
+      "n_rel_entity": 0,
+      "n_rel_status": 0,
+      "target_rate": null,
+      "key_col": null,
+      "high_card_cols": [],
+      "skewed_cols": [
+        "用户实名制是否通过核实",
+        "是否大学生客户",
+        "是否黑名单客户",
+        "是否4G不健康客户",
+        "缴费用户最近一次缴费金额（元）",
+        "用户近6个月平均消费值（元）"
+      ]
+    },
+    "match_decisions": [
+      {
+        "name": "agg",
+        "label": "关系聚合",
+        "section": "§2",
+        "enabled": false,
+        "reason": "无 1:N 明细表，单表无从聚合",
+        "evidence": "0 张明细表 / 0 行"
+      },
+      {
+        "name": "slice",
+        "label": "关系切片",
+        "section": "§3",
+        "enabled": false,
+        "reason": "明细表缺少时间/状态列，或未提供明细表",
+        "evidence": "时间列 0 张、状态列 0 张、可两级 0 张"
+      },
+      {
+        "name": "pair",
+        "label": "配对差值/比率",
+        "section": "§4",
+        "enabled": false,
+        "reason": "未识别到成对列（无 home_/away_ 一类前缀结构）",
+        "evidence": "识别到 0 对成对列"
+      },
+      {
+        "name": "time",
+        "label": "时间加工",
+        "section": "§5",
+        "enabled": false,
+        "reason": "无 datetime 列；字符串日期会先由清洗层尝试解析",
+        "evidence": "日期列 0 个"
+      },
+      {
+        "name": "freq",
+        "label": "频率编码",
+        "section": "§7",
+        "enabled": false,
+        "reason": "无高基数类别列，独热编码足够",
+        "evidence": "高基数类别 0 列"
+      },
+      {
+        "name": "na",
+        "label": "缺失指示",
+        "section": "§8",
+        "enabled": false,
+        "reason": "中等缺失列仅 0 个，缺失指示收益有限",
+        "evidence": "1%–95% 缺失列 0 个，整体缺失 0.0%"
+      },
+      {
+        "name": "bin",
+        "label": "分箱",
+        "section": "§6",
+        "enabled": true,
+        "reason": "长尾数值列足够多，等频分箱可降低非线性拟合难度（手册 §6）",
+        "evidence": "|偏度|≥1.5 的数值列 19 个"
+      },
+      {
+        "name": "combo",
+        "label": "关键列组合",
+        "section": "§4",
+        "enabled": true,
+        "reason": "数值列充足，关键列两两交互有搜索空间（手册 §4 通用化）",
+        "evidence": "数值列 28 个"
+      },
+      {
+        "name": "select",
+        "label": "相关性去冗余",
+        "section": "§10",
+        "enabled": false,
+        "reason": "高相关列对仅 0 组，无需去冗余",
+        "evidence": "|corr|>0.98 的列对 0 组"
+      }
+    ],
+    "relation_log": [],
+    "relation_brief": [],
+    "key_col": null,
+    "stages": [
+      {
+        "stage": "自动决策",
+        "state": "ran",
+        "detail": "目标 `信用分`；任务 regression；random 切分；模型池 5 个"
+      },
+      {
+        "stage": "载入特征表",
+        "state": "ran",
+        "detail": "50,000×30；跳过 0 长文本列"
+      },
+      {
+        "stage": "连接标签表",
+        "state": "skipped",
+        "detail": "未提供 --labels"
+      },
+      {
+        "stage": "目标派生",
+        "state": "skipped",
+        "detail": "未指定 --derive，使用已有目标列"
+      },
+      {
+        "stage": "防泄漏扫描",
+        "state": "skipped",
+        "detail": "非博彩语境或无命中，未剔除列（赛果源列仍按显式名单处理）"
+      },
+      {
+        "stage": "抽样",
+        "state": "skipped",
+        "detail": "未超阈值（50,000 行）"
+      },
+      {
+        "stage": "清洗 + 特征",
+        "state": "ran",
+        "detail": "1 项动作，(50000, 30) → (50000, 29)"
+      },
+      {
+        "stage": "关系表装载",
+        "state": "skipped",
+        "detail": "未提供 --detail，按单表处理"
+      },
+      {
+        "stage": "特征手法匹配",
+        "state": "ran",
+        "detail": "2/9 启用：bin, combo"
+      },
+      {
+        "stage": "特征锻造",
+        "state": "ran",
+        "detail": "2 批：显著提升 0、不可分辨 0、回滚 2，新增 0 列（含逐批增量评估）"
+      },
+      {
+        "stage": "EDA",
+        "state": "skipped",
+        "detail": "已指定 --no-eda"
+      },
+      {
+        "stage": "切分",
+        "state": "ran",
+        "detail": "验证集占比 20%，seed=42"
+      },
+      {
+        "stage": "训练",
+        "state": "ran",
+        "detail": "5 个候选（含基线）"
+      },
+      {
+        "stage": "融合",
+        "state": "ran",
+        "detail": "Blend(HistGBDT+LightGBM+XGBoost) 被采用"
+      }
+    ],
+    "leaderboard": [
+      {
+        "rank": 1,
+        "model": "HistGBDT",
+        "family": "gbdt",
+        "metrics": {
+          "rmse": 19.16628,
+          "mae": 14.777892,
+          "r2": 0.789963
+        }
+      },
+      {
+        "rank": 2,
+        "model": "LightGBM",
+        "family": "gbdt",
+        "metrics": {
+          "rmse": 19.16762,
+          "mae": 14.773477,
+          "r2": 0.789934
+        }
+      },
+      {
+        "rank": 3,
+        "model": "XGBoost",
+        "family": "gbdt",
+        "metrics": {
+          "rmse": 19.233203,
+          "mae": 14.820212,
+          "r2": 0.788494
+        }
+      },
+      {
+        "rank": 4,
+        "model": "Linear",
+        "family": "gbdt",
+        "metrics": {
+          "rmse": 22.795257,
+          "mae": 17.547087,
+          "r2": 0.702896
+        }
+      },
+      {
+        "rank": 5,
+        "model": "Baseline(mean)",
+        "family": "baseline",
+        "metrics": {
+          "rmse": 41.820685,
+          "mae": 32.957746,
+          "r2": -5e-06
+        }
+      }
+    ],
+    "blend": {
+      "names": [
+        "HistGBDT",
+        "LightGBM",
+        "XGBoost"
+      ],
+      "weights": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "score": -19.129536,
+      "adopted": true,
+      "score_kind": "out_of_fold",
+      "folds": 4,
+      "holdout_best_single": -19.175105,
+      "insample_score": -19.127232,
+      "diff_se": 0.009621,
+      "margin_used": 0.03835
+    },
+    "blend_note": "",
+    "final_model": "Blend(HistGBDT+LightGBM+XGBoost)",
+    "final_metrics": {
+      "rmse": 19.127232,
+      "mae": 14.744897,
+      "r2": 0.790818
+    },
+    "elapsed_seconds": 8.8,
+    "generated_at": "2026-11-12 01:35:03",
+    "auto_plan": {
+      "main_path": "/workspace/uploads/20261112-013452-6cb01f/mobile_fujian_train.csv",
+      "target": "信用分",
+      "target_reason": "列名精确命中目标词典（强先验）；连续/计数型数值列；可建模性探针 0.76（其余列能预测它）",
+      "target_board": [
+        {
+          "col": "信用分",
+          "score": 59.072,
+          "nunique": 257,
+          "missing": 0.0,
+          "kind": "numeric",
+          "signal": 0.7571581103229524,
+          "reasons": [
+            "列名精确命中目标词典（强先验）",
+            "连续/计数型数值列",
+            "可建模性探针 0.76（其余列能预测它）"
+          ]
+        },
+        {
+          "col": "缴费用户当前是否欠费缴费",
+          "score": 28.647,
+          "nunique": 2,
+          "missing": 0.0,
+          "kind": "numeric",
+          "signal": 0.39214494868594074,
+          "reasons": [
+            "「是否/is_*」常见于特征命名，语义先验从轻",
+            "二值目标",
+            "可建模性探针 0.39（其余列能预测它）"
+          ]
+        },
+        {
+          "col": "缴费用户最近一次缴费金额（元）",
+          "score": 25.926,
+          "nunique": 106,
+          "missing": 0.0,
+          "kind": "numeric",
+          "signal": 0.5094635558196794,
+          "reasons": [
+            "连续/计数型数值列",
+            "可建模性探针 0.51（其余列能预测它）"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "table": "mobile_fujian_train.csv",
+          "rows": 50000,
+          "cols": 30,
+          "role": "main",
+          "role_reason": "含目标候选 `信用分`，50,000 行（候选表中规模最大）",
+          "target_guess": "信用分",
+          "rows_exact": true
+        }
+      ],
+      "task": "regression",
+      "task_reason": "连续/计数型数值目标（257 个不同值，占比 2.1%，偏度 -0.87）",
+      "split": "random",
+      "split_reason": "回归任务且无时间列，随机切分即可",
+      "metric": "rmse",
+      "metric_reason": "回归任务；RMSE 与目标同量纲，且对大误差更敏感",
+      "sample": 0,
+      "sample_reason": "源表 50,000 行，未触发抽样阈值",
+      "preset": "medium_quality",
+      "time_limit": 240,
+      "models": [
+        "Linear",
+        "HistGBDT",
+        "LightGBM",
+        "XGBoost",
+        "AutoGluon"
+      ],
+      "model_reason": "线性模型作对照（可解释、小样本稳）；HistGBDT 为无外部依赖的强基线；LightGBM 适合中大规模表格数据；XGBoost 与 LightGBM 形成异质集成；样本 50,000 行、30 列，在 AutoGluon 的可控预算内",
+      "preprocess": {
+        "rare_merge": false,
+        "rare_threshold": 0.01,
+        "rare_max_card": 40,
+        "winsorize": true,
+        "winsor_lo": 0.001,
+        "winsor_hi": 0.999,
+        "log_target": false,
+        "text_freq": false,
+        "drop_high_missing": 0.95,
+        "linear_encode": "onehot",
+        "linear_scaler": "quantile",
+        "linear_n_cat": 0,
+        "linear_onehot_dim": 0
+      },
+      "feature_hint": [
+        "combo"
+      ],
+      "feature_reason": "由 DataProfiler 清洗后画像 + FoundryMatcher 声明式规则决定，本层只给先验提示",
+      "time_col": null,
+      "eda_mode": "minimal",
+      "source_path": "/workspace/uploads/20261112-013452-6cb01f/mobile_fujian_train.csv",
+      "labels": null,
+      "join_on": "id",
+      "main_key": null,
+      "details": [],
+      "notes": [
+        "缩尾：43% 的数值列强右偏，按 0.1%/99.9% 分位裁剪极端值",
+        "线性缩放：61% 的数值列 |偏度|≥2，用分位变换映射到正态（比标准化更抗长尾）"
+      ],
+      "join_log": [],
+      "elapsed": 3.0619912147521973
+    }
+  },
+  "autopilot": {
+    "main_path": "/workspace/uploads/20261112-013452-6cb01f/mobile_fujian_train.csv",
+    "target": "信用分",
+    "target_reason": "列名精确命中目标词典（强先验）；连续/计数型数值列；可建模性探针 0.76（其余列能预测它）",
+    "target_board": [
+      {
+        "col": "信用分",
+        "score": 59.072,
+        "nunique": 257,
+        "missing": 0.0,
+        "kind": "numeric",
+        "signal": 0.7571581103229524,
+        "reasons": [
+          "列名精确命中目标词典（强先验）",
+          "连续/计数型数值列",
+          "可建模性探针 0.76（其余列能预测它）"
+        ]
+      },
+      {
+        "col": "缴费用户当前是否欠费缴费",
+        "score": 28.647,
+        "nunique": 2,
+        "missing": 0.0,
+        "kind": "numeric",
+        "signal": 0.39214494868594074,
+        "reasons": [
+          "「是否/is_*」常见于特征命名，语义先验从轻",
+          "二值目标",
+          "可建模性探针 0.39（其余列能预测它）"
+        ]
+      },
+      {
+        "col": "缴费用户最近一次缴费金额（元）",
+        "score": 25.926,
+        "nunique": 106,
+        "missing": 0.0,
+        "kind": "numeric",
+        "signal": 0.5094635558196794,
+        "reasons": [
+          "连续/计数型数值列",
+          "可建模性探针 0.51（其余列能预测它）"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "table": "mobile_fujian_train.csv",
+        "rows": 50000,
+        "cols": 30,
+        "role": "main",
+        "role_reason": "含目标候选 `信用分`，50,000 行（候选表中规模最大）",
+        "target_guess": "信用分",
+        "rows_exact": true
+      }
+    ],
+    "task": "regression",
+    "task_reason": "连续/计数型数值目标（257 个不同值，占比 2.1%，偏度 -0.87）",
+    "split": "random",
+    "split_reason": "回归任务且无时间列，随机切分即可",
+    "metric": "rmse",
+    "metric_reason": "回归任务；RMSE 与目标同量纲，且对大误差更敏感",
+    "sample": 0,
+    "sample_reason": "源表 50,000 行，未触发抽样阈值",
+    "preset": "medium_quality",
+    "time_limit": 240,
+    "models": [
+      "Linear",
+      "HistGBDT",
+      "LightGBM",
+      "XGBoost",
+      "AutoGluon"
+    ],
+    "model_reason": "线性模型作对照（可解释、小样本稳）；HistGBDT 为无外部依赖的强基线；LightGBM 适合中大规模表格数据；XGBoost 与 LightGBM 形成异质集成；样本 50,000 行、30 列，在 AutoGluon 的可控预算内",
+    "preprocess": {
+      "rare_merge": false,
+      "rare_threshold": 0.01,
+      "rare_max_card": 40,
+      "winsorize": true,
+      "winsor_lo": 0.001,
+      "winsor_hi": 0.999,
+      "log_target": false,
+      "text_freq": false,
+      "drop_high_missing": 0.95,
+      "linear_encode": "onehot",
+      "linear_scaler": "quantile",
+      "linear_n_cat": 0,
+      "linear_onehot_dim": 0
+    },
+    "feature_hint": [
+      "combo"
+    ],
+    "feature_reason": "由 DataProfiler 清洗后画像 + FoundryMatcher 声明式规则决定，本层只给先验提示",
+    "time_col": null,
+    "eda_mode": "minimal",
+    "source_path": "/workspace/uploads/20261112-013452-6cb01f/mobile_fujian_train.csv",
+    "labels": null,
+    "join_on": "id",
+    "main_key": null,
+    "details": [],
+    "notes": [
+      "缩尾：43% 的数值列强右偏，按 0.1%/99.9% 分位裁剪极端值",
+      "线性缩放：61% 的数值列 |偏度|≥2，用分位变换映射到正态（比标准化更抗长尾）"
+    ],
+    "join_log": [],
+    "elapsed": 3.0619912147521973
+  },
+  "sanity": [],
+  "seconds": 9.4,
+  "fixes": []
+}

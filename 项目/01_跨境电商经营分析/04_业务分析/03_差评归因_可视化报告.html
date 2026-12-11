@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>差评归因下钻 · Olist 履约时效</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --sub:#5f5f5f; --line:#e3e3e3; --panel:#fafafa;
+    --blue:#1a5fb4; --blue-l:#4a86d8; --red:#b3261e; --red-l:#d4564b;
+    --amber:#8a6100; --green:#1b6e3c;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:44px 24px 72px;background:#fff;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1000px;margin:0 auto;}
+  h1{font-size:26px;line-height:1.42;margin:0 0 8px;font-weight:660;letter-spacing:-.3px;}
+  .meta{color:var(--sub);font-size:13px;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:34px;}
+  h2{font-size:18.5px;margin:48px 0 8px;font-weight:650;letter-spacing:-.2px;}
+  h2 .num{color:var(--blue);margin-right:8px;font-variant-numeric:tabular-nums;}
+  h3{font-size:15px;margin:26px 0 6px;font-weight:650;}
+  p{margin:10px 0;}
+  .lead{background:#eef4fc;border-left:4px solid var(--blue);padding:18px 22px;margin:20px 0;border-radius:0 6px 6px 0;}
+  .lead strong{color:var(--blue);}
+  .warn{background:#fdf0ef;border-left:4px solid var(--red);padding:15px 22px;margin:20px 0;border-radius:0 6px 6px 0;}
+  .warn .t{color:var(--red);font-weight:660;display:block;margin-bottom:3px;font-size:14px;}
+  .ok{background:#eef7f1;border-left:4px solid var(--green);padding:15px 22px;margin:20px 0;border-radius:0 6px 6px 0;}
+  .ok .t{color:var(--green);font-weight:660;display:block;margin-bottom:3px;font-size:14px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;line-height:1.6;}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--panel);font-weight:650;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  tbody tr:hover{background:#fcfcfc;}
+  .fig{margin:22px 0 8px;border:1px solid var(--line);border-radius:8px;padding:18px 16px 10px;background:#fff;}
+  .fig svg{display:block;width:100%;height:auto;}
+  .cap{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.65;padding:0 6px;}
+  .cap b{color:var(--ink);}
+  code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:12px;font-weight:650;white-space:nowrap;}
+  .ty{background:#eef7f1;color:#1b6e3c;}
+  .tn{background:#fdf0ef;color:#b3261e;}
+  .tw{background:#fdf6e3;color:#8a6100;}
+  .foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>差评归因下钻：履约时效是主因，品类是次因，运费不是原因</h1>
+<div class="meta">
+  Olist 公开数据集 ｜ 96,353 单（已交付且含承诺时间）｜ 全部数字由 <code>review_attribution.py</code> 从 olist.db 重算
+</div>
+
+<div class="lead">
+  <strong>结论：</strong>6.65% 的延迟订单贡献了 <b>32.4%</b> 的差评。延迟 3 天差评率就到 50%，
+  延迟 5 天以上稳定在 70%–80%，而准点交付只有 11.75%。品类差异在准时条件下是 3.2 倍，
+  <b>一延迟就被压到 1.2 倍</b> —— 说明口碑问题的抓手是时效，不是选品，更不是运费。
+</div>
+
+<h2><span class="num">01</span>先回答你的质疑：字段到底有没有</h2>
+
+<p>你的直觉有一半是对的，但对象不是同一个字段。逐项核对如下。</p>
+
+<table>
+  <thead><tr><th>分析所需字段</th><th>Olist 是否有</th><th>实测情况</th></tr></thead>
+  <tbody>
+    <tr><td>评分 <code>review_score</code></td><td><span class="tag ty">有</span></td><td class="n">99,224 条，1–5 星</td></tr>
+    <tr><td>签收时间 / 承诺时间</td><td><span class="tag ty">有</span></td><td>两列齐全，可算延迟天数</td></tr>
+    <tr><td>品类 <code>product_category_name</code></td><td><span class="tag ty">有</span></td><td class="n">71 类，有英文对照表</td></tr>
+    <tr><td>运费 / 商品价</td><td><span class="tag ty">有</span></td><td>在 <code>order_items</code></td></tr>
+    <tr><td>订单状态 <code>order_status</code></td><td><span class="tag ty">有</span></td><td class="n">canceled 仅 625 单（0.63%）</td></tr>
+    <tr><td><b>取消原因</b></td><td><span class="tag tn">没有</span></td><td><b>无任何原因字段</b></td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <span class="t">所以我上一条建议里"订单取消归因"这半边，站不住</span>
+  理由不是字段缺失，而是两条：<b>①没有取消原因字段</b>，任何归因都只能靠间接推测；
+  <b>②取消单只有 625 单</b>，拆到品类或州之后每格几十单，统计上不可靠。
+  这部分我已经从方案里删掉了，只保留"差评归因"。
+</div>
+
+<div class="ok">
+  <span class="t">"差评归因"这半边成立，而且证据比预想的强</span>
+  差评 12,346 单，样本充足；1–2 星中 <b>74.7%（10,890 条）有评论正文</b>，
+  但正文是<b>葡萄牙语</b> —— 本次分析全部基于结构化评分，没有碰文本。
+</div>
+
+<h2><span class="num">02</span>对标分析框架：哪些能用，哪些不能照搬</h2>
+
+<p>电商用户行为分析的标准框架（事件 / 漏斗 / 留存 / 分布 / 间隔 / 归因六个模型）不能整套搬到 Olist，
+因为 Olist 是<b>订单终态数据，不是埋点行为流</b>。逐项对照：</p>
+
+<table>
+  <thead><tr><th>标准模型</th><th>能否落地</th><th>原因</th></tr></thead>
+  <tbody>
+    <tr><td>漏斗分析</td><td><span class="tag tn">不能</span></td><td>无浏览/加购埋点，只有订单终态。这一块由项目2 承担</td></tr>
+    <tr><td>留存 / 同期群</td><td><span class="tag tn">不能</span></td><td>复购率天然仅 3.0%，留存曲线无法形成</td></tr>
+    <tr><td>分布分析</td><td><span class="tag ty">能</span></td><td>延迟天数、运费占比、价格带</td></tr>
+    <tr><td>间隔分析</td><td><span class="tag tw">部分</span></td><td>审批→交承运商→签收三段时长可算</td></tr>
+    <tr><td>事件分析</td><td><span class="tag ty">能</span></td><td>订单状态、支付方式、地域</td></tr>
+    <tr><td><b>归因分析</b></td><td><span class="tag ty">能</span></td><td><b>本报告重点，且 Olist 最适合的就是这一类</b></td></tr>
+  </tbody>
+</table>
+
+<p>这也是我上一条说"先在 Olist 上挖深"的真实含义：<b>不是硬套漏斗，而是做 Olist 结构真正支持的归因</b>。
+硬做漏斗会得出"没有数据"的结论，反而浪费数据。</p>
+
+<h2><span class="num">03</span>证据一：延迟与差评是完整的剂量-反应关系</h2>
+
+<div class="fig">
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+  <line x1="70" y1="230" x2="690" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="70" y1="30" x2="70" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+  <!-- 网格与刻度 -->
+  <g font-size="11" fill="#5f5f5f" font-family="sans-serif">
+    <line x1="70" y1="182.4" x2="690" y2="182.4" stroke="#eeeeee"/>
+    <text x="62" y="186" text-anchor="end">20%</text>
+    <line x1="70" y1="135.9" x2="690" y2="135.9" stroke="#eeeeee"/>
+    <text x="62" y="139" text-anchor="end">40%</text>
+    <line x1="70" y1="89.4" x2="690" y2="89.4" stroke="#eeeeee"/>
+    <text x="62" y="93" text-anchor="end">60%</text>
+    <line x1="70" y1="42.9" x2="690" y2="42.9" stroke="#eeeeee"/>
+    <text x="62" y="46" text-anchor="end">80%</text>
+    <text x="62" y="234" text-anchor="end">0</text>
+  </g>
+  <!-- 折线 -->
+  <polyline points="70,208.4 138.9,202.4 207.8,183.7 276.7,148.9 345.6,111.4 414.4,98.1 483.3,64.1 552.2,50.0 621.1,40.7 690,45.8"
+            fill="none" stroke="#1a5fb4" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- 数据点 -->
+  <g fill="#1a5fb4">
+    <circle cx="70" cy="208.4" r="4"/><circle cx="138.9" cy="202.4" r="4"/>
+    <circle cx="207.8" cy="183.7" r="4"/><circle cx="276.7" cy="148.9" r="4"/>
+    <circle cx="345.6" cy="111.4" r="4.5"/><circle cx="414.4" cy="98.1" r="4"/>
+    <circle cx="483.3" cy="64.1" r="4"/><circle cx="552.2" cy="50.0" r="4"/>
+    <circle cx="621.1" cy="40.7" r="4"/><circle cx="690" cy="45.8" r="4"/>
+  </g>
+  <!-- 数值标注 -->
+  <g font-size="10.5" fill="#1a1a1a" font-family="sans-serif" text-anchor="middle">
+    <text x="70" y="200">9.2</text><text x="138.9" y="194">11.8</text>
+    <text x="207.8" y="175">19.7</text><text x="276.7" y="140">34.5</text>
+    <text x="345.6" y="100" font-weight="bold">50.4</text><text x="414.4" y="88">56.1</text>
+    <text x="483.3" y="54">70.5</text><text x="552.2" y="40">76.5</text>
+    <text x="621.1" y="31">80.5</text><text x="690" y="36">78.3</text>
+  </g>
+  <!-- x 轴标签 -->
+  <g font-size="10.5" fill="#5f5f5f" font-family="sans-serif" text-anchor="end">
+    <text x="76" y="248" transform="rotate(-32 76 248)">提前</text>
+    <text x="145" y="248" transform="rotate(-32 145 248)">准点</text>
+    <text x="214" y="248" transform="rotate(-32 214 248)">延迟1天</text>
+    <text x="283" y="248" transform="rotate(-32 283 248)">延迟2天</text>
+    <text x="352" y="248" transform="rotate(-32 352 248)">延迟3天</text>
+    <text x="421" y="248" transform="rotate(-32 421 248)">延迟4天</text>
+    <text x="490" y="248" transform="rotate(-32 490 248)">延迟5-6天</text>
+    <text x="559" y="248" transform="rotate(-32 559 248)">延迟7-9天</text>
+    <text x="628" y="248" transform="rotate(-32 628 248)">延迟10-14天</text>
+    <text x="697" y="248" transform="rotate(-32 697 248)">延迟15天+</text>
+  </g>
+  <text x="380" y="290" font-size="11.5" fill="#5f5f5f" text-anchor="middle" font-family="sans-serif">延迟档（相对平台承诺时间）</text>
+</svg>
+<div class="cap"><b>图 1｜差评率随延迟天数单调上升，但斜率在 3 天后陡增。</b>
+准点 11.75% → 延迟 1 天 19.68% → 延迟 3 天 <b>50.40%</b> → 延迟 10–14 天 80.47%。
+延迟 7 天后进入 76%–80% 的平台期，不再显著上升 —— 说明用户不满在"超一周"后达到上限。</div>
+</div>
+
+<p>三个可直接用于业务的判断：</p>
+<p><b>① 每多延一天，差评率跳 10–16pp。</b>延迟 1 天就已经是准点时的 1.7 倍，
+3 天到 4.3 倍。干预窗口在<b>前 3 天</b>——此时订单还在 20%–50% 的可挽回区间。</p>
+<p><b>② 延迟 5 天以上基本不可挽回</b>（4,116 单，全部落在 70%+）。对这个区间的订单，
+资源不该投在"挽回评分"，而该投在"降低损失"（主动补偿、退货便利）。</p>
+<p><b>③ 提前送达并不比准点更好</b>（9.20% vs 11.75%，差 2.5pp）。
+说明<b>把承诺窗口拉长换来的"准时"没有真实口碑收益</b>，只是让指标好看。</p>
+
+<h2><span class="num">04</span>证据二：品类差异一延迟就被抹平</h2>
+
+<div class="fig">
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 轴标签 -->
+  <text x="180" y="22" font-size="12" fill="#5f5f5f" text-anchor="middle" font-family="sans-serif">准时组差评率</text>
+  <text x="520" y="22" font-size="12" fill="#5f5f5f" text-anchor="middle" font-family="sans-serif">延迟组差评率</text>
+  <line x1="180" y1="30" x2="180" y2="262" stroke="#e3e3e3"/>
+  <line x1="520" y1="30" x2="520" y2="262" stroke="#e3e3e3"/>
+  <!-- 连接线 -->
+  <g stroke-width="1.8" fill="none" opacity="0.85">
+    <line x1="180" y1="192.2" x2="520" y2="55.1" stroke="#b3261e"/>
+    <line x1="180" y1="212.3" x2="520" y2="46.4" stroke="#1a5fb4"/>
+    <line x1="180" y1="214.2" x2="520" y2="58.6" stroke="#8a6100"/>
+    <line x1="180" y1="214.2" x2="520" y2="57.0" stroke="#1b6e3c"/>
+    <line x1="180" y1="231.8" x2="520" y2="59.9" stroke="#6b4fa0"/>
+    <line x1="180" y1="231.1" x2="520" y2="53.2" stroke="#c26a00"/>
+  </g>
+  <!-- 端点 -->
+  <g>
+    <circle cx="180" cy="192.2" r="4.5" fill="#b3261e"/><circle cx="520" cy="55.1" r="4.5" fill="#b3261e"/>
+    <circle cx="180" cy="212.3" r="4.5" fill="#1a5fb4"/><circle cx="520" cy="46.4" r="4.5" fill="#1a5fb4"/>
+    <circle cx="180" cy="214.2" r="4.5" fill="#8a6100"/><circle cx="520" cy="58.6" r="4.5" fill="#8a6100"/>
+    <circle cx="180" cy="214.2" r="4.5" fill="#1b6e3c"/><circle cx="520" cy="57.0" r="4.5" fill="#1b6e3c"/>
+    <circle cx="180" cy="231.8" r="4.5" fill="#6b4fa0"/><circle cx="520" cy="59.9" r="4.5" fill="#6b4fa0"/>
+    <circle cx="180" cy="231.1" r="4.5" fill="#c26a00"/><circle cx="520" cy="53.2" r="4.5" fill="#c26a00"/>
+  </g>
+  <!-- 标签 -->
+  <g font-size="11" font-family="sans-serif">
+    <text x="170" y="189" text-anchor="end" fill="#b3261e">办公家具 18.4%</text>
+    <text x="170" y="209" text-anchor="end" fill="#1a5fb4">床品家纺 12.0%</text>
+    <text x="170" y="221" text-anchor="end" fill="#8a6100">家居装饰 11.4%</text>
+    <text x="170" y="233" text-anchor="end" fill="#1b6e3c">电脑配件 11.4%</text>
+    <text x="170" y="248" text-anchor="end" fill="#6b4fa0">箱包 5.8%</text>
+    <text x="170" y="260" text-anchor="end" fill="#c26a00">文具 6.0%</text>
+  </g>
+  <g font-size="11" font-family="sans-serif">
+    <text x="530" y="52" fill="#b3261e">62.0%</text>
+    <text x="530" y="43" fill="#1a5fb4">64.8%</text>
+    <text x="530" y="63" fill="#8a6100">60.9%</text>
+    <text x="530" y="76" fill="#1b6e3c">61.4%</text>
+    <text x="530" y="90" fill="#6b4fa0">60.5%</text>
+    <text x="530" y="103" fill="#c26a00">62.6%</text>
+  </g>
+  <!-- 收窄提示 -->
+  <path d="M 555 40 L 620 40 L 620 100 L 555 100" fill="none" stroke="#5f5f5f" stroke-dasharray="3 3"/>
+  <text x="628" y="62" font-size="11" fill="#5f5f5f" font-family="sans-serif">差异被压缩</text>
+  <text x="628" y="78" font-size="11" fill="#5f5f5f" font-family="sans-serif">3.2 倍 → 1.2 倍</text>
+</svg>
+<div class="cap"><b>图 2｜同一品类在准时与延迟两种情况下的差评率。</b>
+左侧准时组从 5.8% 到 18.4%（<b>3.2 倍跨度</b>），右侧延迟组全部挤在 55.7%–67.7%
+（<b>仅 1.2 倍</b>）。品类确实有独立效应，但它的量级远小于时效，且在延迟面前被完全掩盖。</div>
+</div>
+
+<p>这条证据的价值在于<b>推翻一个容易得出的错误结论</b>：按整体差评率排序，
+办公家具（21.9%）排第一，看起来像"商品质量差"。但拆开看，它准时组就已经 18.4%（全品类最高），
+同时延迟率 8.0% 也高于全站 6.65% —— <b>两个因素叠加，不是单一质量问题</b>。</p>
+
+<h2><span class="num">05</span>证据三：运费不是原因，是被品类混杂出来的</h2>
+
+<p>全站直接看运费占比，差评率从 12.34% 只爬到 13.45%，看不出东西。
+但那样算是错的——高运费单里大件占比高，高运费与高延迟同时出现，方向互相抵消。
+控制在家具三品类内部后再看：</p>
+
+<table>
+  <thead><tr><th>运费占（商品价+运费）比</th><th class="n">订单数</th><th class="n">差评率</th></tr></thead>
+  <tbody>
+    <tr><td>运费 &lt;15%</td><td class="n">5,464</td><td class="n">14.64%</td></tr>
+    <tr><td>15–30%</td><td class="n">8,579</td><td class="n">16.48%</td></tr>
+    <tr><td>≥30%</td><td class="n">2,739</td><td class="n">18.18%</td></tr>
+  </tbody>
+</table>
+
+<p>最低档到最高档只差 <b>3.54pp</b>，而延迟造成的差距是 <b>64.8pp</b>（11.75% → 76.51%）。
+两个量级差 18 倍。<b>运费有微弱效应，但不是主因。</b></p>
+
+<p>由此得出一条反直觉但可操作的结论：<b>不要用"降价/免运费"去救差评</b>。
+投在运费补贴上的钱，回报率远低于投在时效上。</p>
+
+<h2><span class="num">06</span>证据四：时间维度上两条曲线同步</h2>
+
+<div class="fig">
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+  <line x1="70" y1="230" x2="690" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="70" y1="30" x2="70" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+  <g font-size="11" fill="#5f5f5f" font-family="sans-serif">
+    <line x1="70" y1="150" x2="690" y2="150" stroke="#eeeeee"/><text x="62" y="154" text-anchor="end">10%</text>
+    <line x1="70" y1="70" x2="690" y2="70" stroke="#eeeeee"/><text x="62" y="74" text-anchor="end">20%</text>
+    <text x="62" y="234" text-anchor="end">0</text>
+  </g>
+  <!-- 差评率 -->
+  <polyline points="70,134.8 102.6,141.8 135.2,139.4 167.9,126.9 200.5,149.6 233.1,144.2 265.8,149.0 298.4,154.2 331.0,147.9 363.7,141.7 396.3,97.5 428.9,114.96 461.6,120.2 494.2,75.5 526.8,60.5 559.5,135.8 592.1,143.7 624.7,150.2 657.4,152.9 690,153.7"
+            fill="none" stroke="#b3261e" stroke-width="2.2"/>
+  <!-- 延迟率 -->
+  <polyline points="70,207.5 102.6,209.7 135.2,194.4 167.9,178.4 200.5,207.7 233.1,206.6 265.8,207.9 298.4,206.6 331.0,195.8 363.7,198.0 396.3,132.1 428.9,171.3 461.6,184.9 494.2,118.2 526.8,81.0 559.5,194.9 592.1,178.1 624.7,220.6 657.4,203.9 690,181.4"
+            fill="none" stroke="#1a5fb4" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <!-- 峰值标注 -->
+  <circle cx="526.8" cy="60.5" r="4.5" fill="#b3261e"/>
+  <circle cx="526.8" cy="81.0" r="4.5" fill="#1a5fb4"/>
+  <text x="526.8" y="50" font-size="10.5" fill="#b3261e" text-anchor="middle" font-family="sans-serif">21.2%</text>
+  <text x="526.8" y="99" font-size="10.5" fill="#1a5fb4" text-anchor="middle" font-family="sans-serif">18.6%</text>
+  <text x="556" y="118" font-size="11" fill="#1a1a1a" font-family="sans-serif">2018-03</text>
+  <!-- 图例 -->
+  <g font-size="11.5" font-family="sans-serif">
+    <line x1="470" y1="255" x2="500" y2="255" stroke="#b3261e" stroke-width="2.2"/>
+    <text x="506" y="259" fill="#1a1a1a">差评率</text>
+    <line x1="570" y1="255" x2="600" y2="255" stroke="#1a5fb4" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <text x="606" y="259" fill="#1a1a1a">延迟率</text>
+  </g>
+  <!-- x 标签 -->
+  <g font-size="10" fill="#5f5f5f" font-family="sans-serif" text-anchor="end">
+    <text x="76" y="248" transform="rotate(-40 76 248)">2017-01</text>
+    <text x="167.9" y="248" transform="rotate(-40 167.9 248)">2017-04</text>
+    <text x="265.8" y="248" transform="rotate(-40 265.8 248)">2017-07</text>
+    <text x="363.7" y="248" transform="rotate(-40 363.7 248)">2017-10</text>
+    <text x="461.6" y="248" transform="rotate(-40 461.6 248)">2018-01</text>
+    <text x="559.5" y="248" transform="rotate(-40 559.5 248)">2018-04</text>
+    <text x="657.4" y="248" transform="rotate(-40 657.4 248)">2018-07</text>
+  </g>
+</svg>
+<div class="cap"><b>图 3｜月度延迟率（虚线）与差评率（实线）峰谷一一对应。</b>
+2018-03 延迟率 18.62% 对应差评率 21.19%，双峰同月；2017-11（黑五）延迟率 12.24% 为次高；
+2018-06 延迟率降到 1.17%，差评率同步回落到 9.97%。
+两者 <b>Pearson r = 0.936、R² = 0.876</b>（n = 20 个月），且这一维度与前三个截面完全独立。</div>
+</div>
+
+<h2><span class="num">07</span>归因结论与贡献度</h2>
+
+<table>
+  <thead><tr><th>排序</th><th>因素</th><th>效应量级</th><th>可控性</th><th>判断</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td><b>履约延迟</b></td><td>1 天 1.7× / 3 天 4.3× / 5 天以上 6–7×</td><td>高</td><td><b>主因</b></td></tr>
+    <tr><td class="n">2</td><td>品类属性</td><td>同等时效下 3.2×</td><td>中</td><td>次因，需定向改善</td></tr>
+    <tr><td class="n">3</td><td>运费占比</td><td>3.54pp</td><td>低</td><td>非主因</td></tr>
+    <tr><td class="n">—</td><td>订单取消</td><td>—</td><td>—</td><td>625 单且无原因字段，不下结论</td></tr>
+  </tbody>
+</table>
+
+<p><b>贡献度</b>：差评 12,346 单中，<b>4,000 单（32.4%）来自延迟订单</b>。</p>
+
+<div class="warn">
+  <span class="t">反事实推演是上限估计，不能当业绩数字用</span>
+  假设 6,409 单延迟订单的差评率降到准时组水平（9.28%），差评总数可从 12,346 降至约 8,941，
+  <b>减少 27.6%</b>。但延迟订单在品类、地域、客单价上与准时订单并不同质，不能直接相加。
+  这个数字只能写成"潜在空间"，真实收益必须靠分阶段灰度或 A/B 验证。
+</div>
+
+<h2><span class="num">08</span>行动建议</h2>
+
+<p><b>P0｜把"延迟天数"设为一级运营指标，而不是只看准时率。</b>
+准时率是二值指标，会把"延迟 1 天"和"延迟 10 天"算成一回事。
+按图 1，前者还有 80% 的挽回空间，后者已经饱和 —— 干预窗口在前 3 天。</p>
+
+<p><b>P1｜ETA 承诺按品类分化，重点在大件。</b>
+办公家具准时组差评率 18.4%（全品类最高）且延迟率 8.0%（高于全站）。
+给大件更宽但更准的承诺窗口，配套安装与破损的售后兜底，是压"品类独立效应"的唯一路径。</p>
+
+<p><b>P2｜爆仓月份前置扩容。</b>
+2017-11、2018-02、2018-03 三次延迟高峰都有明确成因（大促、扩张期），属可预期的容量问题，
+应在排期阶段解决。</p>
+
+<p><b>明确不做</b>：不用降价或免运费救差评（3.54pp vs 64.8pp，回报率极低）。</p>
+
+<h2><span class="num">09</span>诚实边界</h2>
+
+<p><b>①</b> 观察性数据，不是实验。延迟与差评的关系有四个独立截面互相印证，但仍不能声称严格因果。<br>
+<b>②</b> 反事实推演是上限估计，已标注。<br>
+<b>③</b> 无取消原因字段，只做差评归因。<br>
+<b>④</b> 评论正文为葡萄牙语，本分析全部基于结构化评分，未使用文本；差评文本可作后续定性补充但需翻译与主题标注。<br>
+<b>⑤</b> 2016–2018 年数据，对当下平台的可迁移性需重新验证。<br>
+<b>⑥</b> 品类取订单内金额最大者，实测跨品类订单仅 <b>786 单 = 0.80%</b>，影响可忽略。<br>
+<b>⑦</b> 分层率一律用组内分母。过程中曾把分母写成全体样本，得出"延迟组差评率 5%"这种与图 1 矛盾的数，
+已修正 —— 这类错误肉眼看不出来，只能靠交叉校验发现。</p>
+
+<div class="foot">
+  复现：<code>06_可复现工程/5_review_attr/review_attribution.py</code><br>
+  产出：<code>output/summary.md</code>、<code>dose_response.csv</code>、<code>category_split.csv</code>、<code>freight_share.csv</code>、<code>monthly.csv</code><br>
+  分析报告：<code>04_业务分析/03_差评归因_履约时效.md</code>
+</div>
+
+</div>
+</body>
+</html>

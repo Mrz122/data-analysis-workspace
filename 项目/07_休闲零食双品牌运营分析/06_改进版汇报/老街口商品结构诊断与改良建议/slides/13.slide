@@ -1,0 +1,85 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            撑住老街口的是 4–6 年的老爆款，1–2 年档几乎不产出
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 24, flexDirection: 'row', gap: 36 }}>
+        <Box style={{ width: 640, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 640, height: 380 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='clustered'
+                showLegend={true}
+                showDataLabels={true}
+                legendColor='#44546A'
+                axisColor='#808080'
+                dataLabelColor='#061F32'
+                colors={['#061F32', '#99BDED']}
+                data={[
+                    ['上架年限', '老街口', '良品铺子'],
+                    ['4–6 年', 3.32, 1.14],
+                    ['6 年以上', 1.62, 1.14],
+                    ['1 年以内', 0.91, 0.72],
+                    ['2–4 年', 0.37, 1.39],
+                    ['1–2 年', 0.35, 0.75],
+                ]}
+            />
+            <Box style={{ height: 6 }} />
+            <Text style={{ fontSize: 14, color: '#808080', lineHeight: 1.5 }}>
+                贡献效率＝该龄档 GMV 占比 ÷ SKU 占比。等于 1 表示「占多少货架就产出多少销售」，大于 1 是现金牛，小于 1 是陪跑。
+            </Text>
+        </Box>
+
+        <Box style={{ width: 436, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32', lineHeight: 1.3 }}>
+                一条腿，还有年龄
+            </Text>
+            <Box style={{ height: 14 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 16 }} />
+
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                <span style={{ fontWeight: 'bold', color: '#061F32' }}>4–6 年档</span>：48 个 SKU（11.8%）贡献 39.1% 销售额，效率 <span style={{ fontWeight: 'bold' }}>3.32</span>，是全表唯一超过 3 的一档。
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                <span style={{ fontWeight: 'bold', color: '#061F32' }}>1–2 年档</span>：93 个 SKU（22.8%）只贡献 7.9%，效率 0.35——一批「上架一年、没成气候、也还没被清掉」的商品。
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                对照良品：五档分布在 0.72–1.39，最高在 2–4 年（1.39），没有断点，也没有单点依赖。
+            </Text>
+
+            <Box style={{ height: 18 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 14 }} />
+            <Text style={{ fontSize: 16, color: '#808080', lineHeight: 1.55 }}>
+                只看在架商品，已下架的新品不在表内，因此不能算「上新成功率」。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 596 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            含义：<span style={{ fontWeight: 'bold' }}>老街口的现金牛是「一款老品」，良品的是「一批中生代」。</span>一旦那 48 个老品衰退，2–4 年与 1–2 年档都接不住。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：上架年限＝快照日 − 商品创建日，按 &lt;1 / 1–2 / 2–4 / 4–6 / 大于 6 年五档分组
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>13</Text>
+        </Box>
+    </Box>
+</Slide>

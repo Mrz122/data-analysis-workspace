@@ -1,0 +1,46 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box style={{ paddingLeft: 48, paddingTop: 128, width: 880 }}>
+        <Text style={{ fontSize: 15, color: '#808080', letterSpacing: 2 }}>
+            休闲零食 · 双品牌对标
+        </Text>
+
+        <Box style={{ height: 22 }} />
+
+        <Text style={{ fontSize: 68, fontWeight: 'bold', color: '#061F32', lineHeight: 1.18 }}>
+            老街口商品结构
+            <br />
+            诊断与改良建议
+        </Text>
+
+        <Box style={{ height: 26 }} />
+
+        <Box style={{ width: 96, height: 2, background: '#061F32' }} />
+
+        <Box style={{ height: 26 }} />
+
+        <Text style={{ fontSize: 24, color: '#44546A', lineHeight: 1.5 }}>
+            基于双品牌截面数据与 4,000 条评价的对标分析
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 108, bottom: 76, width: 900, flexDirection: 'row', gap: 56 }}>
+        <Box>
+            <Text style={{ fontSize: 14, color: '#808080' }}>数据快照</Text>
+            <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>
+                老街口 2022-07-16
+                <br />
+                良品铺子 2022-05-30
+            </Text>
+        </Box>
+        <Box>
+            <Text style={{ fontSize: 14, color: '#808080' }}>分析口径</Text>
+            <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>
+                978 个在架商品
+                <br />
+                25 个二级类目
+            </Text>
+        </Box>
+    </Box>
+</Slide>
