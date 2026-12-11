@@ -61,7 +61,12 @@ class Dataset:
     back>0 时把评估窗向前平移 back 个 16 天窗口，训练集随之截断，口径不变。
     """
 
-    def __init__(self, n_starts=45, verbose=True, back=0):
+    def __init__(self, n_starts=45, verbose=True, back=0, win_start=None):
+        """win_start 指定评估窗首日（不传则按 back 从数据末端回退）。
+
+        用于按月等非 16 天整倍数对齐的分段复核：评估窗固定 16 天，
+        起点可以是任意日期，训练集仍只到评估窗首日之前一天。
+        """
         pf, cf, sf = (OUT / "02_panel.parquet", OUT / "02_calendar.parquet",
                       OUT / "02_stores.parquet")
         if not pf.exists():
@@ -75,7 +80,8 @@ class Dataset:
         self.mat = D.to_matrix(panel, "sales").astype(np.float64)
         self.promo = D.to_matrix(panel, "onpromotion").astype(np.float64)
         self.dates = self.mat.columns
-        end = len(self.dates) - H * back
+        end = len(self.dates) - H * back if win_start is None else self.dates.get_loc(
+            pd.Timestamp(win_start)) + H
         self.T = self.dates[end - H - 1]
         self.ev_dates = self.dates[end - H: end]
         self.n_seq = len(self.mat)
