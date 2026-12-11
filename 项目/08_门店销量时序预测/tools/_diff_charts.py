@@ -11,10 +11,10 @@ PREFIX = {"01": "p8s01", "02": "p8s02"}
 
 
 def old_opt(prefix):
-    p = ROOT / "07_交互可视化" / f"{prefix}_*.html"
-    f = list(ROOT.glob(f"07_交互可视化/{prefix}_*.html"))
+    p = ROOT / "12_交互可视化" / f"{prefix}_*.html"
+    f = list(ROOT.glob(f"12_交互可视化/{prefix}_*.html"))
     if not f:
-        f = list(ROOT.glob(f"07_交互可视化/{prefix}*.html"))
+        f = list(ROOT.glob(f"12_交互可视化/{prefix}*.html"))
     txt = f[0].read_text(encoding="utf-8")
     m = re.search(r"var chartOption\s*=\s*(\{.*?\});\s*\n", txt, re.S) or re.search(r"var chartOption\s*=\s*(\{.*\})\s*;", txt, re.S)
     return json.loads(m.group(1))
