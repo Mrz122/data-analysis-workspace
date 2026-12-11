@@ -26,6 +26,7 @@ mon = pd.read_csv(OUT / "06i_月度汇总.csv", encoding="utf-8-sig")
 
 seg["E1−E0"] = seg["E1 WAPE"] - seg["E0 WAPE"]
 seg["EW−E0"] = seg["EW WAPE"] - seg["E0 WAPE"]
+seg = seg[seg["月份"].isin(mon["月份"])].reset_index(drop=True)
 seg["标签"] = seg["评估窗"].str.replace("2017-", "", regex=False).str.replace(" ~ ", "–", regex=False)
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.6), gridspec_kw={"width_ratios": [1, 1.35]})
@@ -43,7 +44,7 @@ for i, (col, color, label) in enumerate([("E1−E0", WARN, "周期日历（E1）
 
 ax1.axhline(0, color=INK, lw=1.0, zorder=2)
 lo, hi = mon[["E1−E0", "EW−E0"]].values.min() * 100, mon[["E1−E0", "EW−E0"]].values.max() * 100
-ax1.set_ylim(lo - 0.28, hi + 0.40)
+ax1.set_ylim(lo - 0.30, hi + 0.30)
 ax1.set_xticks(x)
 labels = [("合计" if r["月份"] == "合计" else r["月份"].replace("2017-", "") + " 月") + f"\n{r['天数']} 天"
           for _, r in mon.iterrows()]
@@ -54,11 +55,19 @@ ax1.grid(axis="y", color=SOFT, lw=0.7, zorder=0)
 ax1.set_axisbelow(True)
 for s in ("top", "right"):
     ax1.spines[s].set_visible(False)
-ax1.legend(frameon=False, fontsize=9, loc="upper left")
+ax1.legend(frameon=False, fontsize=9, loc="upper right")
 
 x2 = np.arange(len(seg))
-for a, b in [(0, 1), (2, 3), (4, 4)]:
-    ax2.axvspan(a - 0.45, b + 0.45, color=SOFT, alpha=0.30, lw=0)
+bands, cur = [], [0]
+for i in range(1, len(seg)):
+    if seg.loc[i, "月份"] == seg.loc[i - 1, "月份"]:
+        cur.append(i)
+    else:
+        bands.append(cur)
+        cur = [i]
+bands.append(cur)
+for band in bands:
+    ax2.axvspan(band[0] - 0.45, band[-1] + 0.45, color=SOFT, alpha=0.30, lw=0)
 ax2.axhline(0, color=INK, lw=1.0)
 ax2.plot(x2, seg["E1−E0"] * 100, "-o", color=WARN, lw=1.8, ms=5, label="周期日历（E1）")
 ax2.plot(x2, seg["EW−E0"] * 100, "-s", color=ACCENT, lw=1.8, ms=4.5, label="周内异质（EW）")
@@ -73,12 +82,12 @@ ax2.grid(axis="y", color=SOFT, lw=0.7)
 ax2.set_axisbelow(True)
 for s in ("top", "right"):
     ax2.spines[s].set_visible(False)
-ax2.set_ylim(min(v1.min(), v2.min()) - 0.32, max(v1.max(), v2.max()) + 0.22)
+ax2.set_ylim(min(v1.min(), v2.min()) - 0.38, max(v1.max(), v2.max()) + 0.22)
 ax2.legend(frameon=False, fontsize=9, loc="upper right")
-y0 = ax2.get_ylim()[0] + 0.07
-ax2.annotate("6 月", (0.5, y0), ha="center", fontsize=8.5, color="#64748B")
-ax2.annotate("7 月", (2.5, y0), ha="center", fontsize=8.5, color="#64748B")
-ax2.annotate("8 月半月", (4.0, y0), ha="center", fontsize=8.5, color="#64748B")
+y0 = ax2.get_ylim()[0] + 0.09
+for band in bands:
+    m = seg.loc[band[0], "月份"].replace("2017-", "")
+    ax2.annotate(f"{m} 月", ((band[0] + band[-1]) / 2, y0), ha="center", fontsize=8.5, color="#64748B")
 
 fig.text(0.01, 0.015,
          "口径：基准 E0 = 基础特征；E1 = E0 + 周期日历 8 项；EW = E0 + 周内异质 24 项。"
