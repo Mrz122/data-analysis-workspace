@@ -1,6 +1,9 @@
 import pandas as pd, sqlite3
 
-conn = sqlite3.connect(r'c:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析\1_sql\olist.db')
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent
+
+conn = sqlite3.connect(str(ROOT / "1_sql/olist.db"))
 
 q1 = """
 SELECT COUNT(*) AS n FROM orders o

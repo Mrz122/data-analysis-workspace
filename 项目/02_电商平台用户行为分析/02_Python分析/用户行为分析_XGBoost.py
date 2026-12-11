@@ -403,7 +403,8 @@ y_prob_p = pipeline.predict_proba(X_test_p)[:, 1]
 auc_p = roc_auc_score(y_test_p, y_prob_p)
 print(f"XGBoost Pipeline AUC: {auc_p:.4f}")
 # ⚠️ 此AUC(≈0.99)含半泄漏特征engagement_score(由product_page/payment_page参与计算),
-#    仅演示Pipeline工程用法, 不可作为模型效果结论; 正式口径见【4】(CV 0.9168)与_verify脚本(保守口径CV 0.7335)
+#    仅演示Pipeline工程用法, 不可作为模型效果结论; 现行口径见 _verify_13dim.py 落盘的 model_cv_verify.txt
+#    (14 维 CV 0.9457 / 13 维 CV 0.6775, 2026-12-11 全量 99,998 行重跑)
 
 selector = pipeline.named_steps['selector']
 ohe = pipeline.named_steps['preprocessor'].named_transformers_['cat'].named_steps['onehot']

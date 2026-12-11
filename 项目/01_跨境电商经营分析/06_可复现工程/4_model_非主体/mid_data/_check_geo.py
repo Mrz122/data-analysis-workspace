@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 import sqlite3
-con = sqlite3.connect(r"C:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析\1_sql\olist.db")
+
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent.parent.parent
+con = sqlite3.connect(str(ROOT / "1_sql/olist.db"))
 cur = con.cursor()
 cur.execute("SELECT name FROM sqlite_master WHERE type='table'")
 print([r[0] for r in cur.fetchall()])

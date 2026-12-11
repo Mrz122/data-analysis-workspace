@@ -2,7 +2,10 @@
 """演示：阈值是怎么从数据分布里"读"出来的。"""
 import pandas as pd
 
-FACT = r'c:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析\2_metrics\output\fact_orders.csv'
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent.parent
+
+FACT = str(ROOT / "2_metrics/output/fact_orders.csv")
 df = pd.read_csv(FACT)
 df = df[df['purchase_month'] >= '2017-01']
 

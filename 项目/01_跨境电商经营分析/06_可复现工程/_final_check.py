@@ -1,6 +1,9 @@
 import pandas as pd, sqlite3
 
-base = r'c:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析'
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent
+
+base = str(ROOT)
 
 kpi = pd.read_csv(base + r'\2_metrics\output\monthly_kpi.csv')
 print('角度1 月度KPI表:', len(kpi), '行, GMV合计 =', round(kpi['gmv'].sum(), 2))
