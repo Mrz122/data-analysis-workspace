@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """阶段 6i · 月度三窗口复核
 
-按自然月划分评估期，取数据末端最后三个月（2017-06、07、08 上半月）。
+按自然月划分评估期，取数据末端的三个完整自然月（2017-05、06、07）。
 模型是 16 天直接预测，一个月无法一次覆盖，故每月用两个相邻 16 天前向窗
 （月初、月中各一个起点，超出月末的部分裁掉），月内先合并 Σ|误差| 与 Σ|销量|
 再算 WAPE / BIAS，三个月再合并出合计。
@@ -24,14 +24,18 @@ ARMS = {
     "EW": F.BASE_FEAT + F.WEEK_FEAT,
 }
 
-# (月份, 窗口起点, 计入的起日, 计入的止日)；8 月窗口回溯到 07-31 以对齐数据末端
+# (月份, 窗口起点, 计入的起日, 计入的止日)
 ROUNDS = [
+    ("2017-05", "2017-05-01", "2017-05-01", "2017-05-31"),
+    ("2017-05", "2017-05-17", "2017-05-17", "2017-05-31"),
     ("2017-06", "2017-06-01", "2017-06-01", "2017-06-30"),
     ("2017-06", "2017-06-17", "2017-06-17", "2017-06-30"),
     ("2017-07", "2017-07-01", "2017-07-01", "2017-07-31"),
     ("2017-07", "2017-07-17", "2017-07-17", "2017-07-31"),
+    # 8 月只有半月（数据止于 08-15），只作补充读数，不计入三月合计
     ("2017-08", "2017-07-31", "2017-08-01", "2017-08-15"),
 ]
+MONTHS = ["2017-05", "2017-06", "2017-07"]
 
 SUMS = [f"Σabs_{t}" for t in ARMS] + [f"Σy_{t}" for t in ARMS] \
        + [f"Σerr_{t}" for t in ARMS] + [f"Σyraw_{t}" for t in ARMS]
@@ -41,12 +45,13 @@ done = {}
 if cache_path.exists():
     old = pd.read_csv(cache_path, encoding="utf-8-sig")
     if set(SUMS).issubset(old.columns):
-        done = {r["窗口起点"]: r for _, r in old.iterrows()}
+        wanted = {r[1] for r in ROUNDS}
+        done = {r["窗口起点"]: r for _, r in old.iterrows() if r["窗口起点"] in wanted}
 
 rows = []
 for month, start, lo, hi in ROUNDS:
     if start in done:
-        rows.append(done[start])
+        rows.append(done[start].to_dict())
         print(f"{month} {start} 复用缓存", flush=True)
         continue
 
@@ -87,8 +92,8 @@ seg.to_csv(cache_path, index=False, encoding="utf-8-sig")
 
 HIDDEN = [s for s in SUMS]
 summ = []
-groups = [(m, seg[seg["月份"] == m]) for m in ["2017-06", "2017-07", "2017-08"]]
-groups.append(("合计", seg))
+groups = [(m, seg[seg["月份"] == m]) for m in MONTHS]
+groups.append(("合计", seg[seg["月份"].isin(MONTHS)]))
 for name, g in groups:
     r = {"月份": name, "窗数": len(g),
          "评估窗": f"{g['评估窗'].iloc[0].split(' ~ ')[0]} ~ {g['评估窗'].iloc[-1].split(' ~ ')[1]}",
