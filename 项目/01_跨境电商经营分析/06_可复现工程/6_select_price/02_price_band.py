@@ -9,9 +9,12 @@
   out/04_主力品类价格带.csv      Top8 品类内部的价位分布
   out/05_价格需求弹性.csv       产品级 log-log 回归（控制评分与品类）
   out/06_降价保本测算.csv       不同毛利率下，降价 x% 需要的销量增幅 vs 弹性可带来的增量
+  out/07_同款价格稳定性.csv     同一商品跨订单单价变异（中位 CV / P90 / 零变动占比）
 
 重要边界：
-  Olist 同一商品的价格几乎不变（同款价格变异系数中位数仅约 2.6%），
+  Olist 同一商品的价格几乎不动：出现两次以上的商品里 60% 价格完全不变，
+  同款价格变异系数中位数 0.0%、P90 约 9.7%（由 07_同款价格稳定性.csv 实算）。
+  价格不动 → 没有时间维度的价格变动可识别，
   因此这里估的是"跨商品的价格—销量关系"（横截面），不是同一商品降价后的因果弹性。
   结论用于判断价格带结构与折扣可行性，不能当作 A/B 实验结论。
 """
@@ -159,6 +162,32 @@ def breakeven(b_hat):
     return pd.DataFrame(rows)
 
 
+def price_stability(f):
+    """同款价格稳定性：同一 product_id 在不同订单里的单价变异
+    用于支撑"Olist 标价刚性、无法用时间维度识别价格效应"这一边界声明"""
+    p = (f.groupby("product_id", observed=True)["price"]
+           .agg(n="size", mean="mean", std=lambda x: x.std(ddof=0))
+           .reset_index())
+    p["cv"] = p["std"] / p["mean"]
+    multi = p[p["n"] >= 2]
+    dev = (f["price"] - f.groupby("product_id")["price"].transform("median")).abs() \
+        / f.groupby("product_id")["price"].transform("median")
+    rows = [
+        ("商品数（2017 起 delivered）", len(p)),
+        ("出现 2 次及以上的商品数", len(multi)),
+        ("多件商品占比%", round(len(multi) / len(p) * 100, 2)),
+        ("全部商品 CV 中位数%", round(p["cv"].median() * 100, 4)),
+        ("多件商品 CV 中位数%", round(multi["cv"].median() * 100, 4)),
+        ("多件商品 CV 均值%", round(multi["cv"].mean() * 100, 4)),
+        ("多件商品 CV P90%", round(multi["cv"].quantile(0.9) * 100, 4)),
+        ("多件商品 CV 最大值%", round(multi["cv"].max() * 100, 2)),
+        ("多件商品中价格完全不变的比例%", round((multi["cv"] < 1e-9).mean() * 100, 2)),
+        ("多件商品中 CV>1% 的比例%", round((multi["cv"] > 0.01).mean() * 100, 2)),
+        ("订单行价格偏离同款中位价>5% 的占比%", round((dev > 0.05).mean() * 100, 3)),
+    ]
+    return pd.DataFrame(rows, columns=["指标", "数值"])
+
+
 def main():
     f = load_fact()
 
@@ -190,6 +219,11 @@ def main():
     be.to_csv(os.path.join(OUT, "06_降价保本测算.csv"), index=False, encoding="utf-8-sig")
     print("\n=== 降价保本测算 ===")
     print(be.to_string(index=False))
+
+    ps = price_stability(f)
+    ps.to_csv(os.path.join(OUT, "07_同款价格稳定性.csv"), index=False, encoding="utf-8-sig")
+    print("\n=== 同款价格稳定性（边界证据）===")
+    print(ps.to_string(index=False))
 
     print("\n=== 全局校验 ===")
     print("GMV 合计 %.2f，单量 %d，商品项 %d" % (f["gmv"].sum(), f["order_id"].nunique(), len(f)))

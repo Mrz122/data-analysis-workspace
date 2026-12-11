@@ -105,7 +105,7 @@ body { font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Noto 
   <div class="chart-wrapper">
     <div id="chart" class="chart"></div>
   </div>
-  <div class="annotation">发现：浏览深度是转化的强预测信号，但「高浏览未转化」人群才是支付流程优化的直接靶人群。证据：低活跃(1-3页) 0.00%（35,522 会话）→ 中活跃(4-8页) 0.51%（45,575）→ 高活跃(9-15页) 4.95%（13,869）→ 核心(16页+) 29.53%（5,032），平均浏览页数从 2.54 升至 18.61；浏览 ≥15 页的 5,989 条会话中 4,362 条（72.8%）未转化，是意图强而未成交的群体。边界：total_pages_visited 会话结束才可知，属事后归因口径（该口径 5 折 CV AUC 0.942），不可用于实时干预特征（实时可用口径 5 折 CV AUC 仅 0.673）。</div>
+  <div class="annotation">发现：浏览深度是转化的强预测信号，但「高浏览未转化」人群才是支付流程优化的直接靶人群。证据：低活跃(1-3页) 0.00%（35,522 会话）→ 中活跃(4-8页) 0.51%（45,575）→ 高活跃(9-15页) 4.95%（13,869）→ 核心(16页+) 29.53%（5,032），平均浏览页数从 2.54 升至 18.61；浏览 ≥15 页的 5,989 条会话中 4,362 条（72.8%）未转化，是意图强而未成交的群体。边界：total_pages_visited 会话结束才可知，属事后归因口径（该口径 5 折 CV AUC 0.946、测试 0.944），不可用于实时干预（实时可用口径 5 折 CV AUC 0.678、测试 0.667）。</div>
   <div class="footer">由 Smart Charts 生成 &middot; ECharts 5.4.4</div>
 </div>
 <script>
@@ -326,7 +326,7 @@ chart.setOption(chartOption);
 window.addEventListener('resize', function() { chart.resize(); });
 new ResizeObserver(function() { chart.resize(); }).observe(chartDom);
 // 保存图片时使用的文件名，随标题内联编辑动态更新
-var currentDownloadName = "浏览深度与转化强正相关：核心层（16页+）转化 28.96%";
+var currentDownloadName = "浏览深度与转化强正相关：核心层（16页+）转化 29.53%";
 function saveAsImage() {
   // 先把已拖拽的 graphic 轴名位置持久化为绝对 x/y（清除 left/right/top/bottom 相对定位）。
   // 否则后面重置 dataZoom 触发的重渲染会按相对定位把轴名复位到初始位置。

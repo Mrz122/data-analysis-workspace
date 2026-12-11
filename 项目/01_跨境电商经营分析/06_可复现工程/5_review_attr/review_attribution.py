@@ -30,6 +30,20 @@ if not os.path.exists(DB):
 con = sqlite3.connect(DB)
 q = lambda s: con.execute(s).fetchall()
 
+# 评价去重（物化成临时表，避免窗口函数在每行上重复计算）
+# 同一订单多条评价时取最新一条，与主口径 review_dist.csv 一致
+con.execute("DROP TABLE IF EXISTS temp.latest_review")
+con.execute("""
+create temp table latest_review as
+select order_id, review_score from (
+  select order_id, review_score,
+         row_number() over (partition by order_id
+                            order by review_answer_timestamp desc, review_creation_date desc) rn
+  from order_reviews) where rn = 1
+""")
+con.commit()
+print("[去重] 评价订单数 =", con.execute("select count(*) from latest_review").fetchone()[0])
+
 # ---------------------------------------------------------------- 公共 CTE
 # 主品类：订单内金额最大的品类（金额 = 商品价 + 运费）
 BASE = """
@@ -51,7 +65,7 @@ base as (
                    - julianday(o.order_estimated_delivery_date) >= 1 then 1 else 0 end late,
          substr(o.order_purchase_timestamp, 1, 7) ym
   from orders o
-  join order_reviews r on o.order_id = r.order_id
+  join latest_review r on o.order_id = r.order_id
   left join main_cat m on o.order_id = m.order_id
   where o.order_status = 'delivered'
     and o.order_delivered_customer_date is not null
@@ -171,7 +185,7 @@ select case when f/(p+f) < 0.15 then '运费<15%'
             when f/(p+f) < 0.30 then '15–30%' else '≥30%' end k,
        count(*) n, sum(case when r.review_score <= 2 then 1 else 0 end) bad
 from oi join orders o on oi.order_id = o.order_id
-join order_reviews r on o.order_id = r.order_id
+join latest_review r on o.order_id = r.order_id
 where o.order_status = 'delivered' and p + f > 0
 group by 1 order by 1""")
 fr = []

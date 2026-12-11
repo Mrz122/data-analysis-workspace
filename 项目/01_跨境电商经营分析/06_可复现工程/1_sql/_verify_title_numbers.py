@@ -1,6 +1,9 @@
 import pandas as pd
 
-m = pd.read_csv(r'c:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析\2_metrics\output\monthly_kpi.csv')
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent.parent
+
+m = pd.read_csv(str(ROOT / "2_metrics/output/monthly_kpi.csv"))
 m = m[m.ym >= '2017-01']
 print('月份范围:', m.ym.min(), '->', m.ym.max(), '=', len(m), '个月')
 first = m.iloc[0]

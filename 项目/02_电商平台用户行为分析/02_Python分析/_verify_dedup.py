@@ -32,7 +32,7 @@ def h(t):
 df = pd.read_csv(CSV)
 COLS = list(df.columns)
 N = len(df)
-# 占位值修复口径（与 01_build_db.py 一致：非 '0' 值众数，并列取最小标签）
+# 占位值修复口径（仅本敏感性检验内部使用；主口径 01_build_db.py 是保留 '0' 为未知、不填众数）
 PLACEHOLDER = ['sex', 'device', 'operative_system', 'source']
 
 df_ok = df[df.age <= 100].copy()            # 只剔真异常

@@ -2,7 +2,10 @@
 import sqlite3, numpy as np, pandas as pd
 from pathlib import Path
 from sklearn.metrics import roc_auc_score
-BASE = Path(r'c:\Users\feng\OneDrive\桌面\文档\数据分析\data\实战项目_跨境电商经营分析')
+
+from pathlib import Path   # 路径基准：06_可复现工程
+ROOT = Path(__file__).resolve().parent.parent.parent
+BASE = ROOT
 con = sqlite3.connect(BASE / '1_sql' / 'olist.db')
 sql = '''
 SELECT o.order_id, o.order_purchase_timestamp, o.order_estimated_delivery_date, o.order_delivered_customer_date
