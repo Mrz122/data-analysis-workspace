@@ -173,8 +173,8 @@ def price_stability(f):
     dev = (f["price"] - f.groupby("product_id")["price"].transform("median")).abs() \
         / f.groupby("product_id")["price"].transform("median")
     rows = [
-        ("商品数（2017 起 delivered）", len(p)),
-        ("出现 2 次及以上的商品数", len(multi)),
+        ("商品数（2017 起 delivered）", int(len(p))),
+        ("出现 2 次及以上的商品数", int(len(multi))),
         ("多件商品占比%", round(len(multi) / len(p) * 100, 2)),
         ("全部商品 CV 中位数%", round(p["cv"].median() * 100, 4)),
         ("多件商品 CV 中位数%", round(multi["cv"].median() * 100, 4)),
@@ -221,6 +221,7 @@ def main():
     print(be.to_string(index=False))
 
     ps = price_stability(f)
+    ps["数值"] = ps["数值"].map(lambda v: f"{v:g}")   # 计数不带小数，比率保留有效位
     ps.to_csv(os.path.join(OUT, "07_同款价格稳定性.csv"), index=False, encoding="utf-8-sig")
     print("\n=== 同款价格稳定性（边界证据）===")
     print(ps.to_string(index=False))
