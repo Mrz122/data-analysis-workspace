@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目7 价值深挖与行动建议</title>
+<style>
+  :root{
+    --ink:#13202E; --sub:#5A6C80; --line:#E3E9F0; --bg:#F6F8FB; --card:#FFFFFF;
+    --accent:#3E7BFA;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       line-height:1.75;font-size:15.5px;}
+  .wrap{max-width:1000px;margin:0 auto;padding:48px 28px 90px;}
+  header.top{margin-bottom:40px;}
+  header.top .kick{font-size:13px;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase;}
+  header.top h1{font-size:32px;margin:10px 0 14px;letter-spacing:-.4px;}
+  header.top p{color:var(--sub);margin:0;max-width:760px;}
+  header.top .meta{margin-top:18px;font-size:13px;color:var(--sub);
+       border-top:1px solid var(--line);padding-top:14px;}
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:34px 38px 30px;margin:26px 0;border-top:3px solid var(--accent);}
+  .blabel{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--accent);
+       text-transform:uppercase;margin-bottom:8px;}
+  h2{font-size:23px;margin:34px 0 12px;letter-spacing:-.2px;padding-bottom:8px;
+     border-bottom:1px solid var(--line);}
+  h2:first-of-type{margin-top:6px;}
+  h3{font-size:17.5px;margin:26px 0 8px;}
+  h4{font-size:15.5px;margin:18px 0 6px;color:var(--sub);}
+  p{margin:9px 0;}
+  strong{font-weight:700;}
+  code{background:#EEF3FA;padding:1.5px 5px;border-radius:4px;font-size:13.5px;
+       font-family:ui-monospace,Consolas,monospace;color:#1F4E9C;}
+  pre{background:#0F1B2A;color:#D8E4F2;padding:16px 18px;border-radius:10px;
+      overflow-x:auto;font-size:13px;line-height:1.6;}
+  pre code{background:none;color:inherit;padding:0;}
+  blockquote.hl{margin:14px 0;padding:14px 18px;background:#F2F6FD;
+      border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:#243447;font-size:15px;}
+  blockquote.hl strong{color:#0D2F63;}
+  .tw{overflow-x:auto;margin:14px 0;}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;}
+  th{background:#F0F4FA;text-align:left;padding:9px 11px;border-bottom:2px solid var(--line);
+     font-weight:700;white-space:nowrap;}
+  td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#FAFCFF;}
+  ul,ol{margin:10px 0;padding-left:24px;}
+  li{margin:5px 0;}
+  hr{border:none;border-top:1px solid var(--line);margin:30px 0;}
+  .flag{font-size:13px;font-weight:900;}
+  .flag.red{color:#E5484D;} .flag.green{color:#12A594;} .flag.amber{color:#E5A50A;}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:22px 28px;margin:26px 0;}
+  .toc h3{margin:0 0 12px;font-size:15px;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;}
+  .toc ol{margin:0;padding-left:20px;font-size:14.5px;}
+  .toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line);}
+  .toc a:hover{color:var(--accent);}
+  @media (max-width:720px){
+    .wrap{padding:28px 14px 60px;}
+    section.block{padding:22px 18px;}
+    header.top h1{font-size:24px;}
+    h2{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kick">项目7 · 休闲零食双品牌运营分析</div>
+    <h1>把数据集挖到底：三块新证据 + 一份行动建议</h1>
+    <p>在原有 9 块分析之外，又找到四个从未使用过的字段（评价标签、生产日期、付款人数、邮费），
+       从中挖出三条此前完全没有的结论，并据此给出可执行的建议。</p>
+    <div class="meta">
+      数据源：老街口 / 良品铺子 天猫旗舰店生意参谋商品级导出（21 个文件，6.4 MB）<br>
+      快照日：老街口 2022-07-16 · 良品铺子 2022-05-30　|　口径层：<code>01_数据准备/common.py</code>（唯一来源）
+    </div>
+  </header>
+
+  <div class="toc">
+    <h3>四份报告</h3>
+    <ol>
+      <li><a href="#b0">块10 买家印象标签：平台替我们做过的语义归类</a></li>
+      <li><a href="#b1">块11 货龄与临期风险：食品类最该盯的指标</a></li>
+      <li><a href="#b2">块12 客单价结构：同样的客单价，两种拼法</a></li>
+      <li><a href="#b3">块13 经营诊断与行动建议</a></li>
+    </ol>
+  </div>
+
+<section id="b0" class="block" style="--accent:#3E7BFA"><div class="blabel">块10 · 买家印象标签</div><h2 id="h0">一 这一列到底是什么</h2>
+<p><code>评价标签</code> 字段的原始形态是 <code>很好吃(13685);价格很便宜(3753);日期没过半(3446)</code> 这样的串——</p>
+<p><strong>平台从商品评价里抽出的买家印象词，括号里是提到这个词的评价条数</strong>。</p>
+<ul><li>老街口：311 / 411 个商品有标签（75.7%），覆盖 <strong>98.5%</strong> 的 GMV</li><li>良品铺子：524 / 574 个商品有标签（91.3%），覆盖 <strong>96.3%</strong> 的 GMV</li></ul>
+<p>两家合计 368 种标签，其中 161 种两家都有。</p>
+<blockquote class="hl"><strong>和块7 的关系</strong>：块7 那批评价文本，每店只覆盖 <strong>1 个商品</strong>（老街口 <code>539686923712</code>，良品 <code>532655910243</code> 甚至不在商品表内）。标签这一列覆盖 96%+ 的 GMV。<br>所以两边的定位要反过来：<strong>标签是全店顾客之声，块7 降级为单商品深描</strong>。</blockquote>
+<h2 id="h6">二 用之前必须先搞清机制（这里差点做错）</h2>
+<p>第一版我的做法很自然：把所有标签的提及次数加起来，按主题分「口味 / 品质 / 价格 / 份量 / 包装」，</p>
+<p>算每个主题的占比。跑出来是口味占 67%（老街口）/ 70%（良品），看上去是个漂亮结论——</p>
+<p><strong>但它是假的</strong>。做一致性检验时露了马脚：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>有标签商品</th><th>标签位数_中位</th><th>标签位数_最大</th><th>同时有「很好吃」和「口感味道好」的商品</th></tr></thead><tbody>
+<tr><td>老街口</td><td>311</td><td>6</td><td>6</td><td>0</td></tr>
+<tr><td>良品铺子</td><td>524</td><td>6</td><td>6</td><td>0</td></tr>
+</tbody></table></div>
+<p>两个同义正面标签，<strong>同时出现在同一个商品上的数量是 0</strong>。再算相关系数：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>标签A</th><th>标签B</th><th>有效样本数</th><th>rho</th><th>p</th></tr></thead><tbody>
+<tr><td>老街口</td><td>很好吃</td><td>口感味道好</td><td>179</td><td>-0.846</td><td>+0.000</td></tr>
+<tr><td>老街口</td><td>很好吃</td><td>不好吃</td><td>133</td><td>-0.510</td><td>+0.000</td></tr>
+<tr><td>老街口</td><td>会回购</td><td>不会回购</td><td>168</td><td>-0.428</td><td>+0.000</td></tr>
+<tr><td>老街口</td><td>质量好</td><td>质量差</td><td>92</td><td>-0.580</td><td>+0.000</td></tr>
+<tr><td>老街口</td><td>日期没过半</td><td>会回购</td><td>194</td><td>-0.606</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>很好吃</td><td>口感味道好</td><td>253</td><td>-0.854</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>很好吃</td><td>不好吃</td><td>172</td><td>-0.596</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>会回购</td><td>不会回购</td><td>294</td><td>-0.422</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>质量好</td><td>质量差</td><td>135</td><td>-0.708</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>日期没过半</td><td>会回购</td><td>287</td><td>-0.564</td><td>+0.000</td></tr>
+</tbody></table></div>
+<blockquote class="hl"><strong>「很好吃」与「口感味道好」相关系数 −0.85</strong>。两个意思一样的词，怎么可能强负相关？<br>唯一解释是：<strong>它们互相挤占名额</strong>。</blockquote>
+<p>再看标签位数的分布就明白了：每个商品的标签数<strong>上限恰好是 6</strong>（老街口最大 6、良品最大 6，中位都是 6）。</p>
+<p><strong>结论：这一列不是「独立计数」，而是「6 个展示位上的零和竞争」。</strong></p>
+<p>同义标签谁抢到位置算谁的，所以：</p>
+<ul><li><span class="flag red">✕</span> <strong>不能算主题占比</strong>——口味词种最多，天然更容易抢到位置，占比高是词表结构造成的，不是买家真的更在意口味</li><li><span class="flag red">✕</span> <strong>不能跨标签比提及次数</strong>——「很好吃」13685 次不是因为被提了 13685 次，而是它抢到了 104 个商品的名额</li><li><span class="flag green">✓</span> <strong>能算商品覆盖率</strong>——某标签在多少比例的商品上出现过，这个是二元信息，受名额影响的机制对两家一样</li><li><span class="flag green">✓</span> <strong>能比同一标签跨商品的量级</strong>——比如「质量差」在 A 商品 58 次、B 商品 27 次</li></ul>
+<p>下面全部改用覆盖率口径。<strong>这是本块最重要的一段，后面所有数字都以它为前提。</strong></p>
+<h2 id="h33">三 核心发现：良品的复购意愿表达比老街口弱</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>商品数</th><th>「会回购」覆盖率%</th><th>「不会回购」覆盖率%</th><th>净复购意愿_pp</th></tr></thead><tbody>
+<tr><td>老街口</td><td>311</td><td>40.8</td><td>21.5</td><td>19.3</td></tr>
+<tr><td>良品铺子</td><td>524</td><td>31.1</td><td>36.6</td><td>-5.5</td></tr>
+</tbody></table></div>
+<blockquote class="hl">老街口净 <strong>+19.3pp</strong>，良品净 <strong>-5.5pp</strong>——<strong>良品说「不会回购」的商品，比说「会回购」的还多</strong>。<br>这个方向跟「良品是高端品牌、客单更高」的直觉是相反的，所以必须排除混杂因素再下结论。</blockquote>
+<h3>3.1 先排除「评价多所以负面多」</h3>
+<div class="tw"><table><thead><tr><th>评价数分层</th><th>老街口 n</th><th>老街口%</th><th>良品 n</th><th>良品%</th><th>差_pp</th><th>p值</th></tr></thead><tbody>
+<tr><td>Q1 最少</td><td>110</td><td>10.0</td><td>99</td><td>7.1</td><td>2.9</td><td>0.6</td></tr>
+<tr><td>Q2</td><td>118</td><td>31.4</td><td>91</td><td>39.6</td><td>-8.2</td><td>0.3</td></tr>
+<tr><td>Q3</td><td>58</td><td>29.3</td><td>150</td><td>58.0</td><td>-28.7</td><td>0.0</td></tr>
+<tr><td>Q4 最多</td><td>25</td><td>8.0</td><td>184</td><td>33.7</td><td>-25.7</td><td></td></tr>
+</tbody></table></div>
+<blockquote class="hl">分层之后差异<strong>没有消失，反而在评价较多的两档里拉大到 28.7pp / 25.7pp</strong>（Q3 卡方 p=0.0004；Q4 因老街口样本仅 25 个、格值不足 3 未做卡方）。评价数最少的 Q1 反而方向翻转且不显著（p=0.61）——<br>说明「评价多所以负面多」这个解释不成立，<strong>样本量太小的商品才看不出差别</strong>。</blockquote>
+<h3>3.2 再排除「卖的东西不一样」</h3>
+<p>只保留两家都在卖的二级类目：中式糕点、山核桃/坚果/炒货、牛肉干/猪肉脯/卤味零食、蜜饯/枣类/梅/果干/冻干、饼干/膨化</p>
+<div class="tw"><table><thead><tr><th>店</th><th>商品数</th><th>「不会回购」覆盖率%</th><th>「会回购」覆盖率%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>310</td><td>21.6</td><td>40.6</td></tr>
+<tr><td>良品铺子</td><td>345</td><td>33.3</td><td>30.1</td></tr>
+</tbody></table></div>
+<blockquote class="hl">同一批类目里，良品「不会回购」仍然是老街口的 1.5 倍。<strong>类目结构不是原因。</strong></blockquote>
+<h3>3.3 还有一个反向的偏，但它让结论更强</h3>
+<p>良品的标签池更大（316 种 vs 老街口 213 种）。池子越大，任何一个词抢到 6 个位置的概率应当越低——</p>
+<p>那样良品的「不会回购」覆盖率应该<strong>更低</strong>才对。实际却高了 15.1pp。</p>
+<blockquote class="hl"><strong>这个混杂的方向与观测相反，因此不构成威胁，反而强化了结论。</strong></blockquote>
+<h2 id="h58">四 两家买家的印象结构差在哪</h2>
+<div class="tw"><table><thead><tr><th>标签</th><th>老街口%</th><th>良品铺子%</th><th>差_pp</th></tr></thead><tbody>
+<tr><td>不会回购</td><td>21.5</td><td>36.6</td><td>-15.1</td></tr>
+<tr><td>适合送人</td><td>0.6</td><td>7.8</td><td>-7.2</td></tr>
+<tr><td>日期没过半</td><td>28.6</td><td>33.4</td><td>-4.8</td></tr>
+<tr><td>种类比较繁多</td><td>1.0</td><td>5.2</td><td>-4.2</td></tr>
+<tr><td>很新鲜</td><td>13.2</td><td>16.6</td><td>-3.4</td></tr>
+<tr><td>品牌强大</td><td>7.4</td><td>7.8</td><td>-0.4</td></tr>
+<tr><td>质量差</td><td>12.2</td><td>11.5</td><td>0.8</td></tr>
+<tr><td>量大</td><td>2.3</td><td>1.0</td><td>1.3</td></tr>
+<tr><td>没出现坏果</td><td>4.5</td><td>2.9</td><td>1.6</td></tr>
+<tr><td>口感味道好</td><td>24.1</td><td>21.9</td><td>2.2</td></tr>
+<tr><td>份量很足</td><td>10.3</td><td>7.8</td><td>2.5</td></tr>
+<tr><td>味道非常好</td><td>5.8</td><td>1.9</td><td>3.9</td></tr>
+<tr><td>很大个</td><td>8.0</td><td>3.8</td><td>4.2</td></tr>
+<tr><td>质量好</td><td>20.3</td><td>15.8</td><td>4.4</td></tr>
+<tr><td>口感味道差</td><td>10.9</td><td>5.5</td><td>5.4</td></tr>
+<tr><td>不好吃</td><td>16.4</td><td>9.5</td><td>6.9</td></tr>
+<tr><td>很好吃</td><td>33.4</td><td>26.3</td><td>7.1</td></tr>
+<tr><td>包装精致</td><td>15.8</td><td>6.9</td><td>8.9</td></tr>
+<tr><td>会回购</td><td>40.8</td><td>31.1</td><td>9.7</td></tr>
+<tr><td>价格很便宜</td><td>48.2</td><td>35.1</td><td>13.1</td></tr>
+</tbody></table></div>
+<p><strong>按差异读，两家的印象结构是两种不同的商品逻辑：</strong></p>
+<div class="tw"><table><thead><tr><th>只有良品多的</th><th>倍数</th><th>说明什么</th></tr></thead><tbody>
+<tr><td>适合送人</td><td>12 倍</td><td>礼品属性，老街口几乎为零</td></tr>
+<tr><td>种类比较繁多</td><td>5.3 倍</td><td>19 个二级类目的真正回报</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>只有老街口多的</th><th>倍数</th><th>说明什么</th></tr></thead><tbody>
+<tr><td>很大个</td><td>2.1 倍</td><td>大果径，量贩定位的物理支撑</td></tr>
+<tr><td>包装精致</td><td>2.3 倍</td><td>大袋/箱装的朴素包装被读成「实在」</td></tr>
+<tr><td>价格很便宜</td><td>1.4 倍</td><td>低价认知确实存在</td></tr>
+<tr><td>不好吃</td><td>1.7 倍</td><td><strong>这一条是负面，见下</strong></td></tr>
+</tbody></table></div>
+<h3>4.1 老街口唯一明显更差的一项：口味</h3>
+<div class="tw"><table><thead><tr><th>店</th><th>「不好吃」%</th><th>「口感味道差」%</th><th>「很好吃」%</th><th>「口感味道好」%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>16.4</td><td>10.9</td><td>33.4</td><td>24.1</td></tr>
+<tr><td>良品铺子</td><td>9.5</td><td>5.5</td><td>26.3</td><td>21.9</td></tr>
+</tbody></table></div>
+<blockquote class="hl">正反两面是相反的：老街口<strong>正面略高、负面也高</strong>。这不是「口味更差」，是<strong>评价更两极</strong>——<br>原味瓜子/坚果只有「香」和「不香」两档，没有调味去中和；良品大量是调味零食（辣、甜、卤），口味容错度高。<br><span class="flag red">●</span> 这条只说明<strong>印象分布的形状</strong>，不能推断产品谁更好吃。</blockquote>
+<h2 id="h98">五 「质量差」两家其实差不多——别被块7 的印象带偏</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>「质量差」覆盖率%</th><th>「质量好」覆盖率%</th><th>「没出现坏果」%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>12.2</td><td>20.3</td><td>4.5</td></tr>
+<tr><td>良品铺子</td><td>11.5</td><td>15.8</td><td>2.9</td></tr>
+</tbody></table></div>
+<blockquote class="hl">「质量差」两家几乎持平（12.2% vs 11.5%），<strong>块7 那 6.55% vs 1.30% 的巨大落差在这份全店口径里并不存在</strong>。<br>原因就是块7 只测了每店 1 个商品。<strong>这份数据里没有「老街口质量更差」的证据。</strong></blockquote>
+<h2 id="h104">六 负面标签是分散的，不是几个爆款拖后腿</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>有标签商品</th><th>含任一负面标签的商品%</th><th>负面提及合计</th><th>负面提及占总提及%</th><th>Top10商品占负面%</th><th>Top10商品占GMV%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>311</td><td>83.6</td><td>1,253</td><td>2.6</td><td>20.9</td><td>11.6</td></tr>
+<tr><td>良品铺子</td><td>524</td><td>83.8</td><td>2,899</td><td>1.4</td><td>13.4</td><td>5.0</td></tr>
+</tbody></table></div>
+<blockquote class="hl"><strong>八成以上的商品都带负面标签，Top10 商品只解释 21% / 13% 的负面提及。</strong><br>这意味着质量问题是<strong>摊在长尾上的</strong>——「找出几个差评商品整改一下」这条路走不通，<br>只能靠工艺/批次管控这类系统性动作。</blockquote>
+<h2 id="h110">七 这一块能说与不能说</h2>
+<p><strong>能说：</strong></p>
+<ol><li>每商品标签位固定 6 个、同义标签互斥（同现商品数 0），所以这一列只能做覆盖率，不能做占比。</li><li>良品「不会回购」覆盖 36.6% 的商品，老街口 21.5%，净复购意愿 -5.5pp 对 +19.3pp；分层控制评价数与类目后方向不变。</li><li>老街口的印象锚点是「很大个 / 包装精致 / 价格便宜」，良品是「适合送人 / 种类繁多」。</li><li>负面标签高度分散，不集中在少数商品。</li></ol>
+<p><strong>不能说：</strong></p>
+<div class="tw"><table><thead><tr><th>不能说</th><th>为什么</th></tr></thead><tbody>
+<tr><td>「口味占买家关注的 67%」</td><td>6 个展示位零和竞争，占比由词表结构决定，不是买家权重</td></tr>
+<tr><td>「老街口质量更差」</td><td>全店口径「质量差」覆盖率 12.2% vs 11.5%，基本持平；块7 的落差是单商品样本</td></tr>
+<tr><td>「买家提到了 13685 次好吃」</td><td>这个数字是抢到名额的商品上的提及量，不是提及总次数</td></tr>
+<tr><td>「良品复购率比老街口低 5pp」</td><td>这是<strong>评价文本里表达出的意愿</strong>，不是真实复购率，没有订单数据</td></tr>
+<tr><td>「标签反映全部评价」</td><td>标签由平台抽取，只覆盖 75.7% / 91.3% 的商品，且含跨类目噪声</td></tr>
+</tbody></table></div>
+<p><strong>跨类目噪声的实证</strong>：良品「手撕面包」的标签里有「砸开很完整」「不易上头」「没出现坏果」，</p>
+<p>老街口「紫皮腰果仁」里有「饮用方便」「设计大气」——这些词与商品完全不搭，</p>
+<p>说明标签池是类目/店铺层面共享的。<strong>因此不能做「某标签缺席 = 某属性不存在」的推断。</strong></p></section>
+<section id="b1" class="block" style="--accent:#1FBF9F"><div class="blabel">块11 · 货龄与临期风险</div><h2 id="h0">一 先说清这一列是什么</h2>
+<p><code>生产日期</code> 的原始形态是 <code>2022年05月16日 至 2022年05月26日</code>——</p>
+<p>这是<strong>商品详情页上标注的「本批生产日期」文案</strong>，由店铺运营人工维护，不是逐件批次号。</p>
+<p>所以它的可靠性必须先验，验不过就不能用：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>商品数</th><th>生产日期唯一值数</th><th>「已耗保质期&gt;100%」商品数</th><th>这些商品 30 天合计销量</th></tr></thead><tbody>
+<tr><td>老街口</td><td>408</td><td>152</td><td>3</td><td>1,731</td></tr>
+<tr><td>良品铺子</td><td>570</td><td>336</td><td>5</td><td>7,311</td></tr>
+</tbody></table></div>
+<blockquote class="hl"><strong>「已耗保质期超过 100%」= 按页面写的生产日期，这批货已经过期了，但仍在正常在售卖。</strong><br>这证明字段存在更新滞后，<strong>不能当作真实货龄</strong>。</blockquote>
+<p>老街口最极端的三个：</p>
+<div class="tw"><table><thead><tr><th>标题</th><th>页面生产日期</th><th>保质期天</th><th>货龄天</th><th>已耗保质期%</th></tr></thead><tbody>
+<tr><td>老街口一袋回忆巨型零食大礼包/26袋3639g网红休…</td><td>2021年10月18日 至 2021年10月18日</td><td>180</td><td>271</td><td>151</td></tr>
+<tr><td>老街口绿豆糕225g绿豆饼冰糕点礼盒老式传统美食小吃…</td><td>2022年02月17日 至 2022年03月06日</td><td>90</td><td>132</td><td>147</td></tr>
+<tr><td>【专区69元任选10件】老街口原味抹茶味雪花酥250…</td><td>2022年01月15日 至 2022年03月31日</td><td>90</td><td>107</td><td>119</td></tr>
+</tbody></table></div>
+<h3>但它不是纯噪声</h3>
+<div class="tw"><table><thead><tr><th>店</th><th>n</th><th>rho(货龄, 库存可售天数)</th><th>p</th></tr></thead><tbody>
+<tr><td>老街口</td><td>406</td><td>+0.189</td><td>+0.000</td></tr>
+<tr><td>良品铺子</td><td>549</td><td>+0.042</td><td>+0.328</td></tr>
+</tbody></table></div>
+<blockquote class="hl">如果货龄纯粹是「页面没更新」，它跟库存周转不该有任何关系。<br>老街口这一项 <strong>rho=+0.189、p=0.0001</strong>——货龄长的商品，库存也确实压得久。<br>说明这一列<strong>部分反映了真实周转</strong>，可以作为店内相对排序用。</blockquote>
+<p><span class="flag red">●</span> <strong>使用边界</strong>：只做<strong>店内</strong>相对比较（同一家店的运营习惯一致），</p>
+<p>不做跨店绝对值断言，也不做「这家库存周转是那家的 N 倍」这种结论。</p>
+<h2 id="h23">二 两家差多少</h2>
+<p>两家快照日不同（老街口 2022-07-16、良品 2022-05-30，差 <strong>47 天</strong>），</p>
+<p>所以货龄要先做同口径修正：<strong>修正货龄 = 原始货龄 − 快照日差</strong>。</p>
+<div class="tw"><table><thead><tr><th>店</th><th>n</th><th>货龄中位_天</th><th>修正后中位_天</th><th>P90_天</th><th>最大_天</th><th>保质期中位_天</th></tr></thead><tbody>
+<tr><td>老街口</td><td>407</td><td>107</td><td>60</td><td>134</td><td>271</td><td>240</td></tr>
+<tr><td>良品铺子</td><td>570</td><td>8</td><td>8</td><td>72</td><td>286</td><td>180</td></tr>
+</tbody></table></div>
+<blockquote class="hl">原始差 13.4 倍，修正快照日差后仍有 7.5 倍。<br><strong>老街口的页面新鲜度明显落后于良品</strong>——良品在快照前 8 天刚做过一次批次信息更新，<br>老街口的中位批次停在快照前 2 个月。</blockquote>
+<h3>2.1 临期敞口</h3>
+<div class="tw"><table><thead><tr><th>店</th><th>n</th><th>已耗保质期中位%</th><th>&gt;50%（临期）商品数</th><th>占比%</th><th>&gt;70%（高度临期）商品数</th><th>占比%_70</th></tr></thead><tbody>
+<tr><td>老街口</td><td>407</td><td>36.0</td><td>110</td><td>27.0</td><td>34</td><td>8.4</td></tr>
+<tr><td>良品铺子</td><td>567</td><td>5.3</td><td>27</td><td>4.8</td><td>12</td><td>2.1</td></tr>
+</tbody></table></div>
+<blockquote class="hl"><strong>老街口 27.0% 的商品已耗掉一半以上保质期，良品 4.8%</strong>，差 5.7 倍。<br>「已耗一半」是食品行业常见的临期红线——过了这条线就要开始打折清货。</blockquote>
+<h3>2.2 这笔敞口有多大</h3>
+<p><span class="flag red">●</span> <strong>绝对不能直接用 <code>库存 × 件均价</code> 当金额。</strong> 先看一眼库存本身：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>库存合计_万件</th><th>对标月销_万件</th><th>静态可售_月</th><th>库存中位_件</th><th>库存&gt;10万件商品数</th></tr></thead><tbody>
+<tr><td>老街口</td><td>1,457.8</td><td>39.2</td><td>37.2</td><td>16,716.5</td><td>29</td></tr>
+<tr><td>良品铺子</td><td>589.8</td><td>259.4</td><td>2.3</td><td>2,803.5</td><td>8</td></tr>
+</tbody></table></div>
+<blockquote class="hl">老街口库存合计 <strong>1458 万件</strong>，而月销只有 39 万件——<strong>静态可售 37 个月</strong>。<br>这不是真实库存，是字段口径问题（可能含多仓/累计/在途）。<br><strong>所以金额绝对数一律不用，只看「占比」这一个相对量。</strong></blockquote>
+<div class="tw"><table><thead><tr><th>店</th><th>临期商品数占比%</th><th>占库存件数%</th><th>占GMV%</th><th>库存与GMV占比之差_pp</th><th>临期件均价中位</th><th>非临期件均价中位</th></tr></thead><tbody>
+<tr><td>老街口</td><td>27.0</td><td>23.2</td><td>5.3</td><td>18.0</td><td>22.6</td><td>27.7</td></tr>
+<tr><td>良品铺子</td><td>4.7</td><td>4.1</td><td>4.6</td><td>-0.5</td><td>30.8</td><td>27.0</td></tr>
+</tbody></table></div>
+<blockquote class="hl">老街口临期商品占了 <strong>23.2%</strong> 的库存件数，却只贡献 <strong>5.3%</strong> 的 GMV——<br>库存占比比 GMV 占比高 <strong>18.0pp</strong>，<strong>货押在卖不动的商品上</strong>。<br><span class="flag red">●</span> <code>库存可售天数</code> 在老街口不可用（中位数千天，因库存字段本身异常），这里不引用。<br>这是可以直接变成动作的一条：这批商品要么打折清、要么调拨、要么停补，<br>但前提是先按店铺自身口径重算一次真实库龄（当前字段不足以支撑金额测算）。</blockquote>
+<h2 id="h49">三 与买家印象互相印证</h2>
+<p>块10 的标签里有一个 <code>日期没过半</code>——买家自己在说「生产日期没过一半保质期」。</p>
+<p>这是<strong>完全独立于生产日期字段</strong>的另一份证据：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>「日期没过半」商品覆盖率%</th><th>「很新鲜」商品覆盖率%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>28.6</td><td>13.2</td></tr>
+<tr><td>良品铺子</td><td>33.4</td><td>16.6</td></tr>
+</tbody></table></div>
+<blockquote class="hl">良品「日期没过半」覆盖率更高、「很新鲜」也更高——<strong>与货龄数据方向一致</strong>。<br>两条独立证据都指向同一件事：<strong>良品的在售批次更新鲜</strong>。<br>这比单看一个字段可信得多。</blockquote>
+<h2 id="h57">四 货龄长的商品卖得差吗</h2>
+<p><strong>老街口</strong>：rho(货龄, 30天GMV) = -0.248，p = 0.0000（n=407）</p>
+<p><strong>良品铺子</strong>：rho(货龄, 30天GMV) = -0.120，p = 0.0043（n=567）</p>
+<p>老街口按货龄四分位：</p>
+<div class="tw"><table><thead><tr><th>档</th><th>n</th><th>货龄中位</th><th>销量中位</th><th>GMV中位</th><th>收藏转化中位</th></tr></thead><tbody>
+<tr><td>最新25%</td><td>117</td><td>49.0</td><td>177.0</td><td>5,398.8</td><td>0.1</td></tr>
+<tr><td>25-50%</td><td>134</td><td>107.0</td><td>166.5</td><td>4,057.2</td><td>0.1</td></tr>
+<tr><td>50-75%</td><td>80</td><td>108.0</td><td>52.0</td><td>1,124.6</td><td>0.1</td></tr>
+<tr><td>最旧25%</td><td>76</td><td>134.0</td><td>65.0</td><td>1,775.7</td><td>0.1</td></tr>
+</tbody></table></div>
+<blockquote class="hl">最新一档的 GMV 中位是最旧一档的 3.0 倍。</blockquote>
+<p><span class="flag red">●</span> <strong>但这里不能写「货龄新所以卖得好」</strong>。反过来更可能是真的：</p>
+<p><strong>卖得好的商品持续补货，批次自然就新</strong>。这份截面数据分不出因果方向。</p>
+<p>能确定的只有一条：<strong>滞销 + 货龄长是同一批商品的两个侧面</strong>，</p>
+<p>所以「按货龄排序处理滞销」是可行的操作路径，但不能声称「更新鲜能提升销量」。</p>
+<h3>4.1 老街口自己标的「是否新货」</h3>
+<p>只有 <strong>16 / 408</strong> 个商品标了「是」（3.9%）。</p>
+<blockquote class="hl">这个字段几乎全是「否」，等于没有信息量。<strong>它本身也是一个发现</strong>：<br>老街口没有把「新货」当成一个运营标签在用，而良品干脆没有这个字段。</blockquote>
+<h2 id="h75">五 这一块能说与不能说</h2>
+<p><strong>能说：</strong></p>
+<ol><li>「生产日期」是详情页人工维护字段，存在滞后（3 / 5 个商品已过期仍在售）。</li><li>修正快照日差后，老街口页面货龄中位仍约为良品的 7.5 倍。</li><li>老街口 27.0% 的商品已耗保质期过半，良品 4.8%，差 5.7 倍。</li><li>独立证据（买家标签「日期没过半」）方向一致，两条线互相支持。</li></ol>
+<p><strong>不能说：</strong></p>
+<div class="tw"><table><thead><tr><th>不能说</th><th>为什么</th></tr></thead><tbody>
+<tr><td>「老街口库存周转天数是良品的 N 倍」</td><td>这是页面文案的滞后，不是真实库龄；只能做店内相对比较</td></tr>
+<tr><td>「更新鲜能提升销量」</td><td>截面数据，因果方向无法确定，更可能是畅销→补货→批次新</td></tr>
+<tr><td>「临期敞口 = 库存金额 × 比例」当财务数字</td><td>库存字段本身口径异常（单 SKU 77 万件），只能看量级</td></tr>
+<tr><td>「良品货龄 8 天就是真实库存只有 8 天」</td><td>快照前 8 天做过批次更新，只能说明维护及时，不能说明库存深度</td></tr>
+</tbody></table></div></section>
+<section id="b2" class="block" style="--accent:#B36BE0"><div class="blabel">块12 · 客单价结构</div><h2 id="h0">一 先把口径摆正</h2>
+<p>块3 用的「件均价」是 <code>销售额 ÷ 销量</code>——<strong>它衡量一件货多少钱，不是一次交易多少钱</strong>。</p>
+<p>真正的客单价要用 <code>近30天付款</code>（付款人数）：</p>
+<pre><code>客单价 = 30天销售额 ÷ 近30天付款人数 = 件单价 × 件每人</code></pre>
+<blockquote class="hl"><span class="flag red">●</span> <code>近30天付款</code> 的单位是<strong>人数</strong>（不是笔数），所以算出来的是「人均花了多少」，<br>同一人下两单会被合并。这是这份数据能做到的最接近客单价的口径。</blockquote>
+<h2 id="h5">二 客单价几乎一样，但拆开完全不同</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>商品数</th><th>付款人数合计</th><th>GMV合计_万元</th><th>件单价_元</th><th>件每人</th><th>客单价_元</th></tr></thead><tbody>
+<tr><td>老街口</td><td>393</td><td>251,756</td><td>1,172.82</td><td>29.91</td><td>1.56</td><td>46.59</td></tr>
+<tr><td>良品铺子</td><td>569</td><td>1,987,298</td><td>9,437.98</td><td>36.38</td><td>1.31</td><td>47.49</td></tr>
+</tbody></table></div>
+<blockquote class="hl"><strong>客单价 46.59 元 vs 47.49 元，只差 1.9%。</strong><br>但拆开看：件单价 <strong>29.91 vs 36.38</strong>（良品高 22%），件每人 <strong>1.56 vs 1.31</strong>（老街口高 19%）。<br><strong>两个因子方向相反，乘起来正好抵消。</strong></blockquote>
+<p>这条结论直接修正了前面几块反复出现的「老街口便宜」：</p>
+<div class="tw"><table><thead><tr><th>说法</th><th>对不对</th><th>正确的说法</th></tr></thead><tbody>
+<tr><td>老街口件单价便宜</td><td><span class="flag green">✓</span> 对，29.9 元 vs 36.4 元</td><td>单件更便宜</td></tr>
+<tr><td>老街口客单价低</td><td><span class="flag red">✕</span> 错</td><td>客单价 46.6  vs 47.5，基本一样</td></tr>
+<tr><td>老街口靠低价走量</td><td><span class="flag amber">!</span> 半对</td><td>便宜的不是「一单」，是「一件」；一单的钱靠件数补回来</td></tr>
+</tbody></table></div>
+<h2 id="h17">三 两家的客单价是两条不同的路径</h2>
+<div class="tw"><table><thead><tr><th></th><th>老街口</th><th>良品铺子</th></tr></thead><tbody>
+<tr><td>件单价（一件多少钱）</td><td>29.9 元</td><td>36.4 元</td></tr>
+<tr><td>件每人（一件买几份）</td><td>1.56</td><td>1.31</td></tr>
+<tr><td>客单价（一人多少钱）</td><td>46.6 元</td><td>47.5 元</td></tr>
+<tr><td>主要靠哪个因子</td><td><strong>件数</strong>（行业常识里这叫囤货）</td><td><strong>单价</strong>（溢价）</td></tr>
+</tbody></table></div>
+<p>件每人的分布能把这个差异看得更清楚：</p>
+<div class="tw"><table><thead><tr><th>店</th><th>n</th><th>中位</th><th>P10</th><th>P25</th><th>P75</th><th>P90</th><th>件每人&gt;2的商品%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>393</td><td>1.49</td><td>0.83</td><td>1.07</td><td>2.05</td><td>3.14</td><td>26.21</td></tr>
+<tr><td>良品铺子</td><td>569</td><td>1.25</td><td>1.03</td><td>1.13</td><td>1.41</td><td>1.67</td><td>7.21</td></tr>
+</tbody></table></div>
+<blockquote class="hl">老街口 P90 到 <strong>3.14</strong>，良品只到 <strong>1.67</strong>——<br>良品的件每人被压在很窄的区间里（P10 到 P90 只有 1.03～1.67），<strong>几乎没有「一次买好几份」的商品</strong>。<br>老街口反过来，P10 到 P90 是 0.83～3.14，跨度是良品的 3.6 倍。</blockquote>
+<h3>3.1 这个指标<strong>不能</strong>当连带率用</h3>
+<p><code>件每人 = 30天销量 ÷ 近30天付款人数</code> 是<strong>逐个商品链接</strong>算的，不是按订单算的。</p>
+<p>一个人在同一个链接买 2 袋，会让这个链接的件每人变成 2；</p>
+<p>他在两个不同链接各买 1 袋，两个链接的件每人还是各 1。</p>
+<blockquote class="hl"><span class="flag red">●</span> <strong>所以 <code>件每人</code> 衡量的是「同一款货被重复购买的份数」，不是「一单买了几种货」。</strong><br>真正的跨品类连带率需要<strong>订单明细</strong>（一个订单里有哪些商品），这份数据没有。<br>网上常见的那种「连带率 1.3 件/单」的说法，在这里算不出来。</blockquote>
+<p>这决定了下面这条结论的写法：</p>
+<ul><li><span class="flag green">✓</span> 能说：<strong>老街口的买家更倾向于一次买多份同一款货</strong>（中位 1.49 份），良品更接近买一份（1.25 份）</li><li><span class="flag red">✕</span> 不能说：老街口的连带率比良品高——<strong>没有订单数据，连带率算不出来</strong></li></ul>
+<h2 id="h37">四 件单价越低，一次买得越多</h2>
+<p>把商品按件单价四分位切开，看件每人怎么变：</p>
+<p><strong>老街口</strong>（rho = -0.391，p = 0.0000）</p>
+<div class="tw"><table><thead><tr><th>档</th><th>n</th><th>件单价中位</th><th>件每人中位</th><th>GMV中位</th></tr></thead><tbody>
+<tr><td>最便宜25%</td><td>99</td><td>9.90</td><td>1.83</td><td>4,247.10</td></tr>
+<tr><td>中低</td><td>98</td><td>18.90</td><td>1.71</td><td>2,285.70</td></tr>
+<tr><td>中高</td><td>101</td><td>30.20</td><td>1.31</td><td>3,502.40</td></tr>
+<tr><td>最贵25%</td><td>95</td><td>59.90</td><td>1.12</td><td>2,635.60</td></tr>
+</tbody></table></div>
+<p><strong>良品铺子</strong>（rho = -0.336，p = 0.0000）</p>
+<div class="tw"><table><thead><tr><th>档</th><th>n</th><th>件单价中位</th><th>件每人中位</th><th>GMV中位</th></tr></thead><tbody>
+<tr><td>最便宜25%</td><td>143</td><td>14.90</td><td>1.35</td><td>38,728.80</td></tr>
+<tr><td>中低</td><td>142</td><td>23.75</td><td>1.25</td><td>42,342.00</td></tr>
+<tr><td>中高</td><td>142</td><td>33.00</td><td>1.21</td><td>87,048.55</td></tr>
+<tr><td>最贵25%</td><td>142</td><td>61.00</td><td>1.15</td><td>55,256.80</td></tr>
+</tbody></table></div>
+<blockquote class="hl">两家都是<strong>负相关</strong>：单件越贵，一次买得越少。这是标准的价格弹性，<br>但<strong>老街口的斜率明显更陡</strong>——最便宜档 1.83 份，最贵档 1.12 份；<br>良品从 1.35 份只降到 1.15 份。<br>含义：<strong>老街口的低价是真能拉动件数的</strong>；良品即使把价格降下来，件数也上不去。<br>这条对「良品要不要做低价款」是个警告——低价未必带来囤货。</blockquote>
+<h2 id="h54">五 一个必须先排除的口径异常</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>&lt;1（逻辑异常）%</th><th>≈1 %</th><th>&gt;1 %</th></tr></thead><tbody>
+<tr><td>老街口</td><td>15.8</td><td>9.2</td><td>77.4</td></tr>
+<tr><td>良品铺子</td><td>7.9</td><td>6.2</td><td>87.7</td></tr>
+</tbody></table></div>
+<blockquote class="hl">一人至少买 1 件，所以 <code>件每人 &lt; 1</code> 在逻辑上不成立。<br>老街口有 <strong>15.8%</strong> 的商品出现这种情况，良品 <strong>7.9%</strong>。<br>最可能的解释是「销量」与「付款人数」两个字段的统计时点/口径不完全一致（比如退款不计销量但对人数仍有记录）。<br><strong>所以本块的件人比只看中位与分位，不看均值</strong>（均值会被这些异常拉偏）。</blockquote>
+<h2 id="h60">六 邮费：一个被忽略的差异</h2>
+<div class="tw"><table><thead><tr><th>店</th><th>是否包邮</th><th>商品数</th><th>占商品数%</th><th>件单价中位</th><th>GMV中位</th></tr></thead><tbody>
+<tr><td>老街口</td><td>不包邮</td><td>29</td><td>7.4</td><td>9.8</td><td>4,468.8</td></tr>
+<tr><td>老街口</td><td>包邮</td><td>364</td><td>92.6</td><td>27.8</td><td>2,889.8</td></tr>
+<tr><td>良品铺子</td><td>不包邮</td><td>133</td><td>23.4</td><td>26.9</td><td>55,041.7</td></tr>
+<tr><td>良品铺子</td><td>包邮</td><td>436</td><td>76.6</td><td>28.8</td><td>47,852.2</td></tr>
+</tbody></table></div>
+<blockquote class="hl">老街口 <strong>7.4%</strong> 的商品要邮费（多为 8 元），良品 <strong>23.4%</strong>（多为 10 元）——<br>良品收邮费的商品比例是老街口的 <strong>3.2 倍</strong>。<br>但两家的邮费逻辑不一样：老街口不包邮的件单价中位 <strong>9.8 元</strong>，包邮的 <strong>27.8 元</strong>——<strong>明显是低价品在收邮费</strong>，符合「低价单件运费占比高」的常理。<br>良品不包邮的件单价中位 <strong>26.9 元</strong>，包邮的 <strong>28.8 元</strong>——<strong>几乎一样</strong>。<br>所以良品的邮费<strong>不是按价位设的</strong>，更像是按品类/活动/店铺类型设的。<br>这份数据看不出设置规则，只能说：<strong>良品有近四分之一的商品在收 10 元邮费，而价格并不低。</strong><br>如果这些商品承担拉新作用，那这笔邮费是个真实的摩擦点；<br>但反过来也可能是刻意用它保护低毛利款的收益——<strong>数据分辨不出意图，只能指出这个事实</strong>。</blockquote>
+<h2 id="h68">七 这一块能说与不能说</h2>
+<p><strong>能说：</strong></p>
+<ol><li>客单价 46.59 vs 47.49，差 1.9%，<strong>两家基本一样</strong>。</li><li>拆开后方向相反：件单价老街口低 18%，件每人老街口高 19%，正好抵消。</li><li>件单价与件每人显著负相关，且老街口斜率更陡——低价的拉件效应在老街口成立，在良品不明显。</li><li>良品 23.4% 的商品收邮费（老街口 7.4%），且集中在低价引流款上。</li></ol>
+<p><strong>不能说：</strong></p>
+<div class="tw"><table><thead><tr><th>不能说</th><th>为什么</th></tr></thead><tbody>
+<tr><td>「连带率 1.31 件/单」</td><td><code>件每人</code> 是单链接的重复购买份数，<strong>没有订单明细，连带率算不出来</strong></td></tr>
+<tr><td>「老街口客单价更低」</td><td>46.59 vs 47.49，差 1.9%，这个差异不足以支撑任何结论</td></tr>
+<tr><td>「降低单价能提升良品的件数」</td><td>截面相关，且良品斜率本来就平；要做需 A/B 测试</td></tr>
+<tr><td>「良品靠礼包拉客单」当成因果</td><td>礼包占比高是事实（37.7% GMV），但礼包与客单的因果需要订单数据</td></tr>
+</tbody></table></div></section>
+<section id="b3" class="block" style="--accent:#F0932B"><div class="blabel">块13 · 经营诊断与行动建议</div><blockquote class="hl">前 12 块把这批数据能出的结论都出了。这一份只做一件事：<strong>把结论变成动作</strong>。<br>老街口是改良对象（原参赛作品的主体），良品铺子是对标基准。<br>每条动作都标了<strong>证据强度</strong>：<span class="flag green">●</span> 数据直接支持 / <span class="flag amber">●</span> 合理推断 / <span class="flag red">●</span> 需要补数据才能定。</blockquote>
+<h2 id="h1">一 先看全景：两家到底差在哪</h2>
+<div class="tw"><table><thead><tr><th>维度</th><th>老街口</th><th>良品铺子</th><th>倍数</th></tr></thead><tbody>
+<tr><td>月 GMV</td><td>1,173 万</td><td>9,438 万</td><td>8.0x</td></tr>
+<tr><td>在架商品数</td><td>408</td><td>570</td><td>1.4x</td></tr>
+<tr><td>单 SKU 月产出（中位）</td><td>2,938 元</td><td>49,042 元</td><td>16.7x</td></tr>
+<tr><td>件单价</td><td>29.9 元</td><td>36.4 元</td><td>—</td></tr>
+<tr><td>件每人（同款买几份）</td><td>1.56</td><td>1.31</td><td>—</td></tr>
+<tr><td>客单价</td><td>46.6 元</td><td>47.5 元</td><td>1.02x</td></tr>
+<tr><td>二级类目数</td><td>6</td><td>19</td><td>—</td></tr>
+<tr><td>代工厂数</td><td>12</td><td>178</td><td>14.8x</td></tr>
+</tbody></table></div>
+<p><strong>一句话诊断：</strong></p>
+<blockquote class="hl">老街口不是「便宜的店」，是<strong>「一件便宜、一单不少」</strong>的店——客单价 46.6 元与良品 47.5 元几乎相同，<br>靠的是件每人 1.56 份（良品 1.31）；良品则是<strong>「一件贵、一单一件」</strong>。<br>两条路都能走到 47 元的客单价，但<strong>老街口这两条路都很挤</strong>：<br>想涨价，件数会掉（块12：件单价与件每人 rho = -0.39）；<br>想提件数，只能靠更低的件单价——最便宜那档件每人是 1.83 份，<br>而最贵那档只有 1.12 份。<br><strong>在现有单品形态里怎么调，都是左手倒右手。</strong><br>真正的第三条路是「件单价与件数同时成立」的商品形态——也就是下一节的动作 3。</blockquote>
+<h2 id="h14">二 三件马上能做、且能验证的事</h2>
+<h3>动作 1｜把临期商品的钱先收回来  <span class="flag green">●</span></h3>
+<div class="tw"><table><thead><tr><th></th><th>老街口</th><th>良品铺子</th></tr></thead><tbody>
+<tr><td>已耗保质期 &gt;50% 的商品数</td><td><strong>110 个（27.0%）</strong></td><td>27 个（4.7%）</td></tr>
+<tr><td>这些商品占库存件数</td><td><strong>23.2%</strong></td><td>4.1%</td></tr>
+<tr><td>这些商品占 GMV</td><td><strong>5.3%</strong></td><td>4.6%</td></tr>
+<tr><td>库存占比 − GMV 占比</td><td><strong>+18.0pp</strong></td><td>-0.5pp</td></tr>
+</tbody></table></div>
+<p><strong>怎么读</strong>：老街口有将近四分之一的库存件数压在「已耗一半保质期」的商品上，</p>
+<p>而这批货只产出 5.3% 的 GMV——库存占比比产出占比高 <strong>18 个百分点</strong>。良品这一项是负的，说明它的库存配置与产出基本匹配。</p>
+<p><strong>动作</strong>（按优先级）：</p>
+<div class="tw"><table><thead><tr><th>档</th><th>条件</th><th>处理方式</th></tr></thead><tbody>
+<tr><td>立即</td><td>已耗保质期 &gt;70%</td><td>停止补货 + 折价清仓（可与「任选 N 件」活动合并）</td></tr>
+<tr><td>两周内</td><td>50%~70%</td><td>停止补货 + 调拨到出货快的渠道</td></tr>
+<tr><td>观察</td><td>30%~50%</td><td>降低补货频率，纳入周度跟踪</td></tr>
+</tbody></table></div>
+<p><strong>验证方式</strong>：3 个月后重跑同一口径，看「库存占比 − GMV 占比」这个差值是否收窄。</p>
+<p><strong>当前基线：老街口 +18pp。</strong></p>
+<p><span class="flag red">●</span> <strong>前提</strong>：这批判断基于详情页的生产日期，需要先让仓库按真实批次核一遍（见第三节）。</p>
+<h3>动作 2｜把详情页的批次信息当回事  <span class="flag green">●</span></h3>
+<div class="tw"><table><thead><tr><th></th><th>老街口</th><th>良品铺子</th></tr></thead><tbody>
+<tr><td>页面货龄中位（原始）</td><td><strong>107 天</strong></td><td>8 天</td></tr>
+<tr><td>页面货龄中位（扣除快照日差 47 天）</td><td><strong>60 天</strong></td><td>8 天</td></tr>
+<tr><td>「已耗保质期&gt;100%」仍在售</td><td>3 个</td><td>5 个</td></tr>
+<tr><td>买家标签「日期没过半」覆盖率</td><td>28.6%</td><td><strong>33.4%</strong></td></tr>
+</tbody></table></div>
+<p><strong>为什么值得做</strong>：</p>
+<p>买家自己在评价里说「日期没过半」——这个标签出现在老街口 <strong>28.6%</strong> 的商品上，良品 <strong>33.4%</strong>。</p>
+<p>说明<strong>生产日期是买家实际会看的决策信息</strong>，不是填给平台看的。</p>
+<p>而老街口的中位批次停在快照前 2 个月。</p>
+<blockquote class="hl"><span class="flag amber">!</span> 公平地说：<strong>「已过期仍在售」两家都有</strong>（老街口 3 个、良品 5 个），说明这是详情页字段的行业性维护问题。<strong>老街口真正落后的是中位滞后，不是个别链接。</strong></blockquote>
+<p><strong>动作</strong>：</p>
+<ol><li>建一条 SOP：每批次入库后 48 小时内更新详情页的「生产日期」区间</li><li>把「页面货龄 &gt;30 天」纳入运营日报（当前老街口中位 60 天，良品 8 天）</li><li>顺手清掉 3 个「已过期仍在售」的链接——这是合规风险，不只是运营问题</li></ol>
+<p><strong>验证方式</strong>：下个月同一口径重跑，页面货龄中位从 60 天降到 30 天以内。</p>
+<h3>动作 3｜组合装要卖「值」，不是卖「便宜」  <span class="flag green">●</span></h3>
+<div class="tw"><table><thead><tr><th>店</th><th>单品件单价中位</th><th>捆绑装数</th><th>其中价值型</th><th>价值型占比%</th><th>价值型件单价中位</th><th>价值型占GMV%</th><th>促销型占GMV%</th></tr></thead><tbody>
+<tr><td>老街口</td><td>27.2</td><td>99</td><td>38</td><td>38.4</td><td>59.9</td><td>5.9</td><td>3.9</td></tr>
+<tr><td>良品铺子</td><td>25.8</td><td>93</td><td>78</td><td>83.9</td><td>50.8</td><td>35.6</td><td>2.1</td></tr>
+</tbody></table></div>
+<blockquote class="hl">判据：<strong>捆绑装里件单价高于本店单品中位数的，算价值型；低于的算促销型。</strong><br>这个判据不需要额外数据，只用价格结构就能分。</blockquote>
+<blockquote class="hl"><strong>这是全项目最有对比价值的一张表。</strong> 两家的「组合装」是两种完全不同的东西：<br>- <strong>良品</strong>：93 个捆绑装里 <strong>78 个（84%）是价值型</strong>，件单价中位 51 元，贡献 <strong>35.6%</strong> 的 GMV<br>- <strong>老街口</strong>：99 个捆绑装里只有 <strong>38 个（38%）是价值型</strong>，贡献 <strong>5.9%</strong> 的 GMV；剩下 61 个是促销型，件单价中位只有 10 元<br><strong>价值型组合装占 GMV：5.9% vs 35.6%，差 6.0 倍。</strong><br>老街口的组合装大多是「69 元任选 10 件」这类型号——它的作用是把滞销 SKU 打包卖掉，<br>本质上是一次<strong>降价</strong>，不是一次<strong>加购</strong>。</blockquote>
+<p><strong>动作</strong>：把组合装分成两类，分开考核</p>
+<div class="tw"><table><thead><tr><th>类型</th><th>特征</th><th>建议</th></tr></thead><tbody>
+<tr><td>促销型组合</td><td>件单价显著低于单品（如任选 N 件）</td><td>保留，但<strong>限定使用场景</strong>（清临期、清滞销），计入清货成本而非销售增长</td></tr>
+<tr><td>价值型组合</td><td>件单价高于单品（礼盒、场景装）</td><td><strong>当前只占 5.9% GMV，这是最大的单点机会</strong></td></tr>
+</tbody></table></div>
+<p><strong>证据支撑</strong>：老街口的买家标签里「适合送人」覆盖率只有 <strong>0.6%</strong>，良品是 <strong>7.8%</strong>——不是老街口不能送礼，是<strong>它没有给买家一个可以送礼的商品形态</strong>。</p>
+<p><strong>验证方式</strong>：上 3~5 个价值型组合（大包装 ×2 组合、节日礼盒），看 30 天内件单价是否高于单品、</p>
+<p>件每人是否 ≥1.5。<strong>如果组合装的件单价仍低于单品，说明定价策略没立住，要停。</strong></p>
+<h2 id="h63">三 需要补数据才能定的事（这些我不猜）</h2>
+<div class="tw"><table><thead><tr><th>想知道</th><th>为什么现在算不出来</th><th>需要补什么</th></tr></thead><tbody>
+<tr><td>真实库存周转天数</td><td><code>库存</code> 字段口径异常：老街口合计 1,458 万件、月销 39 万件，静态可售 37 个月，显然不是真实可售库存</td><td>仓库 WMS 的实时库存 + 批次</td></tr>
+<tr><td>跨品类连带率</td><td><code>件每人</code> 是单商品链接的重复购买份数，不是一单买了几种</td><td>订单明细（订单号 + 商品 + 件数）</td></tr>
+<tr><td>新品成功率</td><td>只有当前在架快照，看不到已下架商品</td><td>商品上下架历史</td></tr>
+<tr><td>毛利与盈亏</td><td>没有成本、没有券后价</td><td>采购成本 + 促销费用台账</td></tr>
+<tr><td>复购率（真实）</td><td>标签里的「会回购 / 不会回购」是<strong>意愿表达</strong>，不是行为</td><td>用户 ID + 订单流水</td></tr>
+<tr><td>流量与转化率</td><td>没有访客数</td><td>生意参谋流量模块（本批导出未包含）</td></tr>
+</tbody></table></div>
+<blockquote class="hl">这六项里，<strong>订单明细</strong>的优先级最高。有了它，连带率、真实客单价、复购率三件事同时能算，<br>而这三件事恰好是当前所有结论里最薄弱的环节。</blockquote>
+<h2 id="h73">四 明确不建议做的</h2>
+<p>这几条都是数据明确反对的方向，写下来是为了防止拍脑袋：</p>
+<h3><span class="flag red">✕</span> 不要靠扩类目找增长</h3>
+<p>两家重叠的二级类目有 5 个。<strong>在每一个重叠类目里，老街口的单 SKU 产出都远低于良品</strong>（块2：差距 4.4x ~ 42.9x）。</p>
+<p>也就是说：<strong>不是「类目不够多」，是「已有的类目没做深」</strong>。再上新品只会摊薄。</p>
+<h3><span class="flag red">✕</span> 不要靠涨价提客单价</h3>
+<p>客单价 46.6 元 vs 47.5 元，已经基本持平。老街口提客单的钱只能从<strong>件数</strong>来，</p>
+<p>而件单价一旦上移，件每人会掉（块12：rho = -0.39）。涨价会把现有的客单结构打破。</p>
+<h3><span class="flag red">✕</span> 不要指望「整改几个差评商品」解决质量</h3>
+<p>块10：<strong>83.6% 的老街口商品都带至少一个负面标签</strong>，负面提及最多的前 10 个商品只解释了 21%。</p>
+<p>问题是摊在长尾上的，只能靠工艺与批次管控，不能靠单品整改。</p>
+<h3><span class="flag red">✕</span> 不要用好评率做质量监控</h3>
+<p>块7：评价样本 100% 是好评，但<strong>追评里的品质缺陷提及率是首评的 3.9 倍</strong>，</p>
+<p>同时追评里说「好吃」的比例反而降到首评的 0.66 倍。</p>
+<p><strong>好评率没有分辨力，要盯追评</strong>（追评间隔中位 19 天，65% 发生在收货 7 天后）。</p>
+<h3><span class="flag red">✕</span> 不要把「生产日期」当库存周转指标</h3>
+<p>它是详情页的人工文案，存在滞后（3 个商品已过期仍在售）。</p>
+<p>可以用来排店内优先级，不能用来算周转天数，更不能跨店比「谁的库存周转快 N 倍」。</p>
+<h2 id="h91">五 日常该盯的 6 个指标</h2>
+<p>这份数据里能稳定算出来、且能反映经营质量的 6 个指标。<strong>建议直接做成周报的固定六栏。</strong></p>
+<div class="tw"><table><thead><tr><th>指标</th><th>老街口基线</th><th>良品基线</th><th>盯它是因为</th></tr></thead><tbody>
+<tr><td>临期商品库存占比 − GMV 占比</td><td>+18pp</td><td>-0.5pp</td><td>库存错配的直接度量，越小越好</td></tr>
+<tr><td>页面货龄中位</td><td>60 天</td><td>8 天</td><td>买家真的会看（标签「日期没过半」）</td></tr>
+<tr><td>价值型组合装占 GMV</td><td>5.9%</td><td>35.6%</td><td>客单价向上唯一的通道</td></tr>
+<tr><td>「不会回购」商品覆盖率</td><td>21.5%</td><td>36.6%</td><td>比好评率灵敏得多的口碑预警</td></tr>
+<tr><td>件每人（同款买几份）</td><td>1.56</td><td>1.31</td><td>老街口客单价的核心杠杆</td></tr>
+<tr><td>单 SKU 月产出中位</td><td>2,938 元</td><td>49,042 元</td><td>货架效率，比总 GMV 更能看出问题</td></tr>
+</tbody></table></div>
+<blockquote class="hl">六个指标里有三个直接用「占比」而不是「绝对值」——因为这份数据的绝对值普遍不可靠<br>（库存、评价数、标签提及量都有口径问题），<strong>比值才稳</strong>。</blockquote>
+<h2 id="h102">六 反过来看良品：它的软肋在哪</h2>
+<p>良品在这份数据里是全面领先的一方，但它有三处明显不对劲，对做竞品分析更有价值：</p>
+<ol><li><strong>复购意愿为负</strong>（块10）：「不会回购」覆盖 36.6% 的商品，「会回购」只有 31.1%——说不会回购的比说会的还多。老街口是 21.5% vs 40.8%，净值为正。</li><li><strong>件每人被压在 1.3 附近</strong>（块12）：P10~P90 只有 1.03~1.67，几乎没有囤货型商品。它的客单全靠单价撑，一旦价格优势被追平就没有第二引擎。</li><li><strong>近四分之一商品收 10 元邮费</strong>（块12），且不包邮商品的件单价（26.9 元）与包邮的（28.8 元）几乎一样——<strong>收邮费不是按价位定的</strong>，规则不可解释。</li></ol>
+<blockquote class="hl">对老街口的启示：良品的规模优势来自<strong>类目宽度 + 代工网络 + 礼品场景</strong>这三样，<br>而不是「更便宜」或「质量更好」（块10：「质量差」覆盖率两家是 12.2% vs 11.5%，基本持平）。<br>反而<strong>复购与囤货这两件事，老街口是赢的</strong>——这是它该守住并放大的基本盘。</blockquote>
+<h2 id="h106">七 证据强度一览</h2>
+<p>分析师和拍脑袋的区别就在这里：<strong>知道自己在哪一句上是有数据的，哪一句是猜的。</strong></p>
+<div class="tw"><table><thead><tr><th>结论</th><th>强度</th><th>依据</th></tr></thead><tbody>
+<tr><td>客单价两家基本持平（46.6 vs 47.5）</td><td><span class="flag green">●</span></td><td>块12，ΣGMV ÷ Σ付款人数</td></tr>
+<tr><td>老街口靠件数、良品靠单价</td><td><span class="flag green">●</span></td><td>块12，件单价 29.9/36.4、件每人 1.56/1.31</td></tr>
+<tr><td>老街口 27% 商品已耗半数保质期</td><td><span class="flag green">●</span></td><td>块11，详情页生产日期 + 快照日</td></tr>
+<tr><td>老街口临期库存错配 18pp</td><td><span class="flag green">●</span></td><td>块11，库存占比 vs GMV 占比</td></tr>
+<tr><td>良品「不会回购」覆盖率更高</td><td><span class="flag green">●</span></td><td>块10，控制评价数与类目后仍成立（Q3 p=0.0004）</td></tr>
+<tr><td>良品组合装是价值型、老街口是促销型</td><td><span class="flag green">●</span></td><td>块13，件单价 39.9 vs 9.9，GMV 占比 37.7% vs 9.8%</td></tr>
+<tr><td>标签每商品只有 6 个展示位</td><td><span class="flag green">●</span></td><td>块10，同义标签同现商品数 = 0</td></tr>
+<tr><td>老街口该做价值型组合装</td><td><span class="flag amber">●</span></td><td>良品验证过这条路，但老街口的品类是否适配未验证</td></tr>
+<tr><td>页面货龄长影响转化</td><td><span class="flag amber">●</span></td><td>相关显著（rho=-0.25），但因果方向无法确定</td></tr>
+<tr><td>清临期能释放多少现金</td><td><span class="flag red">●</span></td><td>库存字段口径异常，算不出来</td></tr>
+<tr><td>组合装能提升多少 GMV</td><td><span class="flag red">●</span></td><td>需要小规模上架测试，不能外推</td></tr>
+</tbody></table></div></section>
+
+  <footer style="margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+                 font-size:13px;color:var(--sub);">
+    生成脚本：<code>07_价值深挖/14_生成HTML.py</code>　|　
+    本页只做排版，所有数字以各块 <code>.md</code> 为准
+  </footer>
+</div>
+</body>
+</html>

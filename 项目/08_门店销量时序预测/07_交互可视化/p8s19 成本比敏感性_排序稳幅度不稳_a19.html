@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>缺货:积压 从 1:1 到 4:1，最优方案始终是模型点预测；但对现状的降幅从 12.8% 扩大到 28.3%——排序稳，幅度不稳</title>
+</head>
+<body>
+<h1 class="title">缺货:积压 从 1:1 到 4:1，最优方案始终是模型点预测；但对现状的降幅从 12.8% 扩大到 28.3%——排序稳，幅度不稳</h1>
+<div class="subtitle">三个成本比 × 五个备货方案 · 柱=相对「现状：近 4 周同星期均值」的加权成本降幅（%）· 0 线为与现状持平 · 负值=比现状更贵</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 66, "right": 34, "top": 46, "bottom": 52}, "legend": {"top": 8, "itemWidth": 14, "itemHeight": 8, "textStyle": {"fontSize": 11}}, "xAxis": {"type": "category", "data": ["1:1", "2:1", "4:1"], "axisLabel": {"fontSize": 11}}, "yAxis": {"type": "value", "name": "相对现状的成本降幅（%）", "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "模型点预测", "barMaxWidth": 22, "data": [{"value": 12.8, "label": {"position": "top"}}, {"value": 21.3, "label": {"position": "top"}}, {"value": 28.3, "label": {"position": "top"}}], "label": {"show": true, "fontSize": 8.5, "formatter": "{c}"}}, {"type": "bar", "name": "模型 q50", "barMaxWidth": 22, "data": [{"value": 8.4, "label": {"position": "top"}}, {"value": 14.5, "label": {"position": "top"}}, {"value": 19.6, "label": {"position": "top"}}], "label": {"show": true, "fontSize": 8.5, "formatter": "{c}"}}, {"type": "bar", "name": "模型 q90", "barMaxWidth": 22, "data": [{"value": -63.4, "label": {"position": "bottom"}}, {"value": -17.5, "label": {"position": "bottom"}}, {"value": 20.0, "label": {"position": "top"}}], "label": {"show": true, "fontSize": 8.5, "formatter": "{c}"}}, {"type": "bar", "name": "模型 q95", "barMaxWidth": 22, "data": [{"value": -105.6, "label": {"position": "bottom"}}, {"value": -43.4, "label": {"position": "bottom"}}, {"value": 7.4, "label": {"position": "top"}}], "label": {"show": true, "fontSize": 8.5, "formatter": "{c}"}}]};
+</script>
+</body>
+</html>

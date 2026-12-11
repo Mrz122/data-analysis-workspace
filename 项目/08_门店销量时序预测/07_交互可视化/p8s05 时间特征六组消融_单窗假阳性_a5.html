@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>周期日历在单窗上掉 0.43pp，但它 8 个特征只占 gain 的 0.5%——改善与重要性对不上</title>
+</head>
+<body>
+<h1 class="title">周期日历在单窗上掉 0.43pp，但它 8 个特征只占 gain 的 0.5%——改善与重要性对不上</h1>
+<div class="subtitle">同一评估窗、同一超参、只改特征集 · 柱=相对 E0 的 WAPE 变化（pp，负=更好）· 0 线为基准</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 70, "right": 30, "top": 40, "bottom": 74}, "xAxis": {"type": "category", "data": ["E0 基准 26 特征", "E1 +A 周期日历", "E2 +B 绝对时间轴", "E3 +C 序列趋势", "E4 +A+C", "E5 +A+B+C"], "axisLabel": {"fontSize": 10, "rotate": 24}}, "yAxis": {"type": "value", "name": "相对 E0 的 WAPE 变化（pp）", "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "ΔWAPE", "barMaxWidth": 44, "data": [{"value": 0.0, "label": {"position": "top"}}, {"value": -0.43, "label": {"position": "bottom"}}, {"value": -0.24, "label": {"position": "bottom"}}, {"value": 0.32, "label": {"position": "top"}}, {"value": -0.36, "label": {"position": "bottom"}}, {"value": -0.64, "label": {"position": "bottom"}}], "label": {"show": true, "fontSize": 10.5, "formatter": "{c}pp", "color": "#33475b", "backgroundColor": "rgba(255,255,255,.86)", "padding": [1, 3], "borderRadius": 3}}]};
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# 数据与产物（体积大、可再生，不入库）
+data/
+raw/
+train/
+out/
+output/
+artifacts/
+runs/
+uploads/
+*.csv
+*.parquet
+*.zip
+*.xlsx
+*.npy
+*.pkl
+*.joblib
+*.png
+*.pdf
+*.log
+
+# 凭据
+.env
+.kaggle/
+gate_config.json
+*secret*
+*credential*
+
+# 缓存与备份
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.bak
+*.bak_*
+
+# 交付/预览
+_build/base.xlsx
+node_modules/

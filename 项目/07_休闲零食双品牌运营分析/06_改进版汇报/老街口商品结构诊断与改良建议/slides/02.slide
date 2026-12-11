@@ -1,0 +1,85 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#061F32' }}>目录</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 14, color: '#808080', letterSpacing: 2 }}>CONTENTS</Text>
+        <Box style={{ height: 12 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 34, flexDirection: 'row', flexWrap: 'wrap', gap: 30 }}>
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>01</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>结论</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                问题不在品类太像，在于只有一条腿
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 04 – 05</Text>
+        </Box>
+
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>02</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>结构</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                类目宽度、单位价与规格、供应链集中度
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 07 – 09</Text>
+        </Box>
+
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>03</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>效率</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                单 SKU 产出、库存分布、生命周期贡献效率
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 11 – 13</Text>
+        </Box>
+
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>04</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>口碑</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                好评率为什么失效，信号藏在追评里
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 15 – 16</Text>
+        </Box>
+
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>05</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>建议</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                三条可证伪的动作，与 90 天推进节奏
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 18 – 19</Text>
+        </Box>
+
+        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>06</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>复核</Text>
+            <Box style={{ height: 10 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                对原汇报材料的 6 处口径复核与复算路径
+            </Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 21 – 22</Text>
+        </Box>
+    </Box>
+</Slide>

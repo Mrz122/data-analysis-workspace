@@ -1,0 +1,91 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            同一批商品：只看首评说好吃，只看追评说有问题
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 26, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 592, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 592, height: 320 }}
+                chartType='barChart'
+                barDirection='column'
+                grouping='clustered'
+                showLegend={true}
+                showDataLabels={true}
+                legendColor='#44546A'
+                axisColor='#808080'
+                dataLabelColor='#061F32'
+                colors={['#99BDED', '#061F32']}
+                data={[
+                    ['主题', '首次评价', '追评'],
+                    ['品质缺陷', 3.9, 15.3],
+                    ['口味好吃', 50.5, 33.1],
+                ]}
+            />
+            <Box style={{ height: 6 }} />
+            <Text style={{ fontSize: 14, color: '#808080', lineHeight: 1.5 }}>
+                同一套词典、同一批商品，仅改变「只看首评」还是「只看追评」。追评 157 条。单位：提及率 %。
+            </Text>
+        </Box>
+
+        <Box style={{ width: 480, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32', lineHeight: 1.3 }}>
+                两条线方向相反，这才是信号
+            </Text>
+            <Box style={{ height: 14 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 16 }} />
+
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#5A0E13', lineHeight: 1 }}>3.9</Text>
+                <Text style={{ fontSize: 20, color: '#061F32', paddingBottom: 8 }}>倍　品质缺陷提及率抬升</Text>
+            </Box>
+            <Box style={{ height: 6 }} />
+            <Text style={{ fontSize: 16, color: '#44546A' }}>
+                3.9% → 15.3%
+            </Text>
+
+            <Box style={{ height: 18 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>0.66</Text>
+                <Text style={{ fontSize: 20, color: '#061F32', paddingBottom: 8 }}>倍　口味好吃提及率下降</Text>
+            </Box>
+            <Box style={{ height: 6 }} />
+            <Text style={{ fontSize: 16, color: '#44546A' }}>
+                50.5% → 33.1%
+            </Text>
+
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
+                这符合问题的暴露节奏：首评是拆包时的即时感受，坏籽、返潮要吃一段时间才发现。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 548 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.5 }}>
+            追评间隔中位 <span style={{ fontWeight: 'bold' }}>19 天</span>，<span style={{ fontWeight: 'bold' }}>65%</span> 发生在收货 7 天之后——发现问题时早已过退换窗口，情绪只能落在评价区。
+        </Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.5 }}>
+            含义：<span style={{ fontWeight: 'bold' }}>盯追评，不盯首评。</span>把追评品质缺陷提及率做成周度指标（基线 6.55% / 1.30%），比看好评率有用。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：文本匹配走 `common.match_kw()`——按标点分句，逐命中断言否定词、轻微化词与包装语境，非裸正则
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>16</Text>
+        </Box>
+    </Box>
+</Slide>

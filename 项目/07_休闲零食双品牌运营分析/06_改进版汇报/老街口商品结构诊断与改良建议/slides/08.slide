@@ -1,0 +1,103 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            便宜是因为一件装得多，不是因为成本低
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 30, flexDirection: 'row', gap: 40 }}>
+        <Box style={{ width: 380, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#808080' }}>单位价中位　元 / 100g</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#44546A', lineHeight: 1.2 }}>
+                4.98　→　14.00
+            </Text>
+            <Box style={{ height: 10 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>2.81</Text>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>倍</Text>
+            </Box>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                换到物理口径，差距才显出来
+            </Text>
+
+            <Box style={{ height: 26 }} />
+            <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+            <Box style={{ height: 22 }} />
+
+            <Text style={{ fontSize: 17, color: '#808080' }}>件均价（金额加权）　元 / 件</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#44546A', lineHeight: 1.2 }}>
+                29.92　→　36.38
+            </Text>
+            <Box style={{ height: 8 }} />
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#99BDED', lineHeight: 1 }}>1.22</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#99BDED' }}>倍</Text>
+            </Box>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
+                按件比，两家几乎一样贵
+            </Text>
+        </Box>
+
+        <Box style={{ width: 1, background: '#E7E6E6' }} />
+
+        <Box style={{ width: 630, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>
+                为什么差在这里：规格结构完全不同
+            </Text>
+            <Box style={{ height: 16 }} />
+            <Chart
+                style={{ width: 630, height: 210 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='percentStacked'
+                showLegend={true}
+                showDataLabels={true}
+                legendColor='#44546A'
+                axisColor='#808080'
+                dataLabelColor='#FFFFFF'
+                colors={['#99BDED', '#001965', '#061F32']}
+                data={[
+                    ['店铺', '≤300g', '300–700g', '700g 以上'],
+                    ['老街口', 6.9, 43.3, 49.8],
+                    ['良品铺子', 62.9, 30.5, 6.6],
+                ]}
+            />
+            <Box style={{ height: 6 }} />
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                各规格档贡献的 30 天 GMV 比重（%）。净含量按商品标题的 ×N 倍数还原为总重（校正老街口 41 条、良品 98 条），并剔除捆绑装。
+            </Text>
+
+            <Box style={{ height: 22 }} />
+
+            <Text style={{ fontSize: 18, color: '#44546A', lineHeight: 1.6 }}>
+                老街口近一半销售额来自 <span style={{ fontWeight: 'bold', color: '#061F32' }}>700g 以上的量贩袋</span>，良品近三分之二来自 <span style={{ fontWeight: 'bold', color: '#061F32' }}>300g 以下的小包装</span>。
+                同一个「一件」，一边是 1 公斤装，一边是 150 克装。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 620 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
+            含义：<span style={{ fontWeight: 'bold' }}>「老街口更便宜」这句话只在按斤买的时候成立。</span>按件比只差 22%，任何用件均价做的比价都会把 2.8 倍的差距读成 1.2 倍。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：单位价取商品级中位数（元/100g），剔除捆绑装 104 / 93 条及净重缺失、越界值后，n = 老街口 303 / 良品 469；件均价为 Σ销售额 ÷ Σ销量
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>08</Text>
+        </Box>
+    </Box>
+</Slide>

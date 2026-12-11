@@ -1,0 +1,163 @@
+{
+  "score_psi": 0.016145,
+  "base_rate": 0.2466,
+  "tier_table": [
+    {
+      "tier": "S(前5%)",
+      "n": 2498,
+      "share": 0.05,
+      "score_lo": 0.5425,
+      "score_hi": 1.0,
+      "hit": 0.6337,
+      "lift": 2.57,
+      "cover": 0.1285,
+      "cum_cover": 0.1285,
+      "cost_per_target": 4.73,
+      "hit_per_1k": 633.7,
+      "budget_10k": 3333.0
+    },
+    {
+      "tier": "A(5-20%)",
+      "n": 7494,
+      "share": 0.15,
+      "score_lo": 0.381,
+      "score_hi": 0.5425,
+      "hit": 0.4436,
+      "lift": 1.8,
+      "cover": 0.2698,
+      "cum_cover": 0.3983,
+      "cost_per_target": 6.76,
+      "hit_per_1k": 443.6,
+      "budget_10k": 3333.0
+    },
+    {
+      "tier": "B(20-40%)",
+      "n": 9992,
+      "share": 0.2,
+      "score_lo": 0.2619,
+      "score_hi": 0.381,
+      "hit": 0.3313,
+      "lift": 1.34,
+      "cover": 0.2687,
+      "cum_cover": 0.667,
+      "cost_per_target": 9.06,
+      "hit_per_1k": 331.3,
+      "budget_10k": 3333.0
+    },
+    {
+      "tier": "C(40-70%)",
+      "n": 14987,
+      "share": 0.3,
+      "score_lo": 0.1371,
+      "score_hi": 0.2619,
+      "hit": 0.2007,
+      "lift": 0.81,
+      "cover": 0.2442,
+      "cum_cover": 0.9112,
+      "cost_per_target": 14.95,
+      "hit_per_1k": 200.7,
+      "budget_10k": 3333.0
+    },
+    {
+      "tier": "D(70-100%)",
+      "n": 14987,
+      "share": 0.3,
+      "score_lo": 0.0,
+      "score_hi": 0.1371,
+      "hit": 0.073,
+      "lift": 0.3,
+      "cover": 0.0888,
+      "cum_cover": 1.0,
+      "cost_per_target": 41.1,
+      "hit_per_1k": 73.0,
+      "budget_10k": 3333.0
+    }
+  ],
+  "threshold": [
+    {
+      "C_over_R": 0.15,
+      "share": 0.6645,
+      "n": 33196,
+      "hit": 0.3308,
+      "net_per_head": 0.1808
+    },
+    {
+      "C_over_R": 0.2,
+      "share": 0.5312,
+      "n": 26540,
+      "hit": 0.3685,
+      "net_per_head": 0.1685
+    },
+    {
+      "C_over_R": 0.2425,
+      "share": 0.4394,
+      "n": 21951,
+      "hit": 0.398,
+      "net_per_head": 0.1555
+    },
+    {
+      "C_over_R": 0.3,
+      "share": 0.3247,
+      "n": 16222,
+      "hit": 0.4382,
+      "net_per_head": 0.1382
+    },
+    {
+      "C_over_R": 0.4,
+      "share": 0.1717,
+      "n": 8576,
+      "hit": 0.5068,
+      "net_per_head": 0.1068
+    },
+    {
+      "C_over_R": 0.5,
+      "share": 0.0697,
+      "n": 3483,
+      "hit": 0.5935,
+      "net_per_head": 0.0935
+    },
+    {
+      "C_over_R": 0.6,
+      "share": 0.0293,
+      "n": 1463,
+      "hit": 0.6644,
+      "net_per_head": 0.0644
+    }
+  ],
+  "rule_card": {
+    "rules": [
+      "IF 当月金融理财类应用使用总次数 > 186.5 AND 当月通话交往圈人数 > 40.5 AND 当月火车类应用使用次数 > 0.5",
+      "IF 当月金融理财类应用使用总次数 > 186.5 AND 当月通话交往圈人数 <= 40.5 AND 当月火车类应用使用次数 > 0.5"
+    ],
+    "leaves": [
+      {
+        "leaf": 14,
+        "rule": "IF 当月金融理财类应用使用总次数 > 186.5 AND 当月通话交往圈人数 > 40.5 AND 当月火车类应用使用次数 > 0.5",
+        "n_train": 1380,
+        "hit_train": 0.6457,
+        "n_ext": 1335,
+        "hit_ext": 0.6412,
+        "cover_ext": 0.0695
+      },
+      {
+        "leaf": 11,
+        "rule": "IF 当月金融理财类应用使用总次数 > 186.5 AND 当月通话交往圈人数 <= 40.5 AND 当月火车类应用使用次数 > 0.5",
+        "n_train": 774,
+        "hit_train": 0.4884,
+        "n_ext": 860,
+        "hit_ext": 0.5186,
+        "cover_ext": 0.0362
+      }
+    ],
+    "coverage_ext": 0.0439,
+    "n_ext": 2195,
+    "hit_ext": 0.5932
+  },
+  "same_coverage": {
+    "n": 2195,
+    "model_hit": 0.6401,
+    "card_hit": 0.5932,
+    "base": 0.2466
+  },
+  "cost_per_contact": 3.0
+}

@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#061F32' }} />
+
+    <Box>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
+            老街口的问题不是「品类太像」，而是「只有一条腿」
+        </Text>
+        <Box style={{ height: 10 }} />
+        <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
+    </Box>
+
+    <Box style={{ paddingTop: 26, flexDirection: 'row', gap: 24 }}>
+        <Box style={{ width: 338, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>背景</Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 19, color: '#44546A', lineHeight: 1.6 }}>
+                408 个在架商品里，<span style={{ fontWeight: 'bold', color: '#061F32' }}>89.6% 的销售额来自「山核桃 / 坚果 / 炒货」一个二级类目</span>，其余 5 个类目合计只有 10.4%，其中 3 个不到 1.3%。这是一家把全部身家压在一个类目上的店。
+            </Text>
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#061F32', lineHeight: 1.1 }}>89.6%</Text>
+            <Text style={{ fontSize: 15, color: '#808080' }}>单一类目销售额占比</Text>
+        </Box>
+
+        <Box style={{ width: 1, background: '#E7E6E6' }} />
+
+        <Box style={{ width: 338, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>冲突</Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 19, color: '#44546A', lineHeight: 1.6 }}>
+                这条腿恰是全店单位价最低的一段（4.98 元/100g，良品 14.00）。集中没有换来效率：5 个共有类目里单 SKU 产出<span style={{ fontWeight: 'bold', color: '#061F32' }}>全部落后 4.4～42.9 倍</span>，包括它占九成的主战场。而 39.1% 的销售额由 48 个 4–6 年的老品撑着。
+            </Text>
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#5A0E13', lineHeight: 1.1 }}>42.9×</Text>
+            <Text style={{ fontSize: 15, color: '#808080' }}>同类目单 SKU 产出最高落后倍数</Text>
+        </Box>
+
+        <Box style={{ width: 1, background: '#E7E6E6' }} />
+
+        <Box style={{ width: 338, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>解法</Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontSize: 19, color: '#44546A', lineHeight: 1.6 }}>
+                不提「扩品类做差异化」。先做三件不动供应链的事：把比价口径统一到元/100g；把品控指标从好评率换成追评缺陷提及率；清掉低销高库的 96 个 SKU——它们占 23.5% 货架、39.0% 库存金额，只贡献 1.1% 销售额。
+            </Text>
+            <Box style={{ height: 18 }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#061F32', lineHeight: 1.1 }}>39.0%</Text>
+            <Text style={{ fontSize: 15, color: '#808080' }}>库存金额，对应 1.1% 销售额</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 556 }}>
+        <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
+        <Box style={{ height: 16 }} />
+        <Text style={{ fontSize: 20, color: '#061F32', lineHeight: 1.5 }}>
+            所以第一优先不是「再长一条腿」，而是<span style={{ fontWeight: 'bold' }}>先让现有这条腿的单位产出提高</span>——口径、品控、库存三件事，都不需要新的供应商。
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#808080' }}>
+                Source：老街口 2022-07-16 商品表 408 行 / 良品铺子 2022-05-30 商品表 570 行，均由 `01_数据准备/common.py` 统一口径计算
+            </Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>04</Text>
+        </Box>
+    </Box>
+</Slide>

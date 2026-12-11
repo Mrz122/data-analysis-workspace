@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>同一模型从行级 15.34% 降到日总量 6.13%，那是正负误差相互抵消，不是预测变准</title>
+</head>
+<body>
+<h1 class="title">同一模型从行级 15.34% 降到日总量 6.13%，那是正负误差相互抵消，不是预测变准</h1>
+<div class="subtitle">同一份预测结果、同一评估窗，只改聚合粒度 · 柱=WAPE（%）· 样本数骤降使指标失去可解释性</div>
+<script>/* engine placeholder: 合并时用 P1 的 ECharts 引擎 */</script>
+<script>
+var chartOption = {"tooltip": {"trigger": "axis"}, "grid": {"left": 62, "right": 30, "top": 40, "bottom": 78}, "xAxis": {"type": "category", "data": ["① 行级 店×品类×日\n28,512 行", "② 序列级 每序列 16 天合计\n1,782 条", "③ 品类级 54 店汇总×日\n528 行", "④ 日总量 全店合计×日\n16 行"], "axisLabel": {"fontSize": 10, "lineHeight": 14}}, "yAxis": {"type": "value", "name": "WAPE（%）", "nameTextStyle": {"fontSize": 11}}, "series": [{"type": "bar", "name": "WAPE", "data": [15.34, 9.78, 8.08, 6.13], "barMaxWidth": 56, "label": {"show": true, "position": "top", "fontSize": 11, "formatter": "{c}%"}}]};
+</script>
+</body>
+</html>

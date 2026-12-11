@@ -1,0 +1,13 @@
+<Slide style={{ width: 1280, height: 720, background: '#062032', position: 'relative', padding: '60px' }}>
+    <Box style={{ position: 'absolute', left: 40, top: 180 }}>
+        <Text style={{ fontSize: 210, fontWeight: 'bold', color: '#0E3450', lineHeight: 1 }}>06</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 476, top: 268, width: 700 }}>
+        <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.2 }}>复核</Text>
+        <Box style={{ height: 20 }} />
+        <Box style={{ width: 72, height: 2, background: '#08A6F6' }} />
+        <Box style={{ height: 20 }} />
+        <Text style={{ fontSize: 20, color: '#99BDED', lineHeight: 1.5 }}>Re-audit of the original deck</Text>
+    </Box>
+</Slide>
