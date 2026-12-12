@@ -1,0 +1,83 @@
+{
+  "W_08": {
+    "rows": 579734,
+    "new_features": 20,
+    "end_day": 91,
+    "nan_share": {
+      "p_interval_mean": 0.822,
+      "p_interval_std": 0.928,
+      "p_interval_cv": 0.962,
+      "p_due_ratio": 0.929,
+      "p_overdue_ratio": 0.929,
+      "p_interval_trend": 0.929,
+      "p_share_last7": 0.0,
+      "p_share_last30": 0.0,
+      "u_interval_mean": 0.068,
+      "u_interval_std": 0.13,
+      "u_interval_cv": 0.142,
+      "u_n_buy_days": 0.0,
+      "u_due_ratio": 0.095,
+      "p_due_ratio_user": 0.095,
+      "p_rhythm_vs_user": 0.831,
+      "p_cat_share": 0.0,
+      "u_cat_hhi": 0.0,
+      "u_top_cat_share": 0.0,
+      "p_is_main_cat": 0.0,
+      "days_to_promo": 0.0
+    }
+  },
+  "W_09": {
+    "rows": 787007,
+    "new_features": 20,
+    "end_day": 122,
+    "nan_share": {
+      "p_interval_mean": 0.819,
+      "p_interval_std": 0.926,
+      "p_interval_cv": 0.958,
+      "p_due_ratio": 0.921,
+      "p_overdue_ratio": 0.921,
+      "p_interval_trend": 0.921,
+      "p_share_last7": 0.0,
+      "p_share_last30": 0.0,
+      "u_interval_mean": 0.053,
+      "u_interval_std": 0.102,
+      "u_interval_cv": 0.111,
+      "u_n_buy_days": 0.0,
+      "u_due_ratio": 0.073,
+      "p_due_ratio_user": 0.073,
+      "p_rhythm_vs_user": 0.826,
+      "p_cat_share": 0.0,
+      "u_cat_hhi": 0.0,
+      "u_top_cat_share": 0.0,
+      "p_is_main_cat": 0.0,
+      "days_to_promo": 0.0
+    }
+  },
+  "W_10": {
+    "rows": 1061707,
+    "new_features": 20,
+    "end_day": 152,
+    "nan_share": {
+      "p_interval_mean": 0.816,
+      "p_interval_std": 0.924,
+      "p_interval_cv": 0.955,
+      "p_due_ratio": 0.915,
+      "p_overdue_ratio": 0.915,
+      "p_interval_trend": 0.915,
+      "p_share_last7": 0.0,
+      "p_share_last30": 0.0,
+      "u_interval_mean": 0.042,
+      "u_interval_std": 0.08,
+      "u_interval_cv": 0.087,
+      "u_n_buy_days": 0.0,
+      "u_due_ratio": 0.057,
+      "p_due_ratio_user": 0.057,
+      "p_rhythm_vs_user": 0.821,
+      "p_cat_share": 0.0,
+      "u_cat_hhi": 0.0,
+      "u_top_cat_share": 0.0,
+      "p_is_main_cat": 0.0,
+      "days_to_promo": 0.0
+    }
+  }
+}

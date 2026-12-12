@@ -1,0 +1,368 @@
+{
+  "sellers": 4920,
+  "prior": 0.0372,
+  "dist": {
+    "n_cand_median": 99,
+    "n_cand_p90": 501,
+    "n_cand_max": 9107,
+    "rate_raw_std": 0.0287,
+    "rate_shrunk200_std": 0.0128,
+    "tiny_sellers_le5": 131,
+    "tiny_sellers_rate_100pct": 0
+  },
+  "curves": {
+    "by_pos_count": {
+      "top1%": {
+        "sellers": 49,
+        "pos_share": 0.3849,
+        "cand_share": 0.1265,
+        "pos_rate_within": 0.1133
+      },
+      "top2%": {
+        "sellers": 98,
+        "pos_share": 0.4895,
+        "cand_share": 0.1868,
+        "pos_rate_within": 0.0976
+      },
+      "top5%": {
+        "sellers": 246,
+        "pos_share": 0.6553,
+        "cand_share": 0.3099,
+        "pos_rate_within": 0.0787
+      },
+      "top10%": {
+        "sellers": 492,
+        "pos_share": 0.7777,
+        "cand_share": 0.4391,
+        "pos_rate_within": 0.0659
+      }
+    },
+    "by_rate_raw": {
+      "top1%": {
+        "sellers": 49,
+        "pos_share": 0.2002,
+        "cand_share": 0.0479,
+        "pos_rate_within": 0.1555
+      },
+      "top2%": {
+        "sellers": 98,
+        "pos_share": 0.2942,
+        "cand_share": 0.078,
+        "pos_rate_within": 0.1403
+      },
+      "top5%": {
+        "sellers": 246,
+        "pos_share": 0.4623,
+        "cand_share": 0.1478,
+        "pos_rate_within": 0.1165
+      },
+      "top10%": {
+        "sellers": 492,
+        "pos_share": 0.5983,
+        "cand_share": 0.2252,
+        "pos_rate_within": 0.0989
+      }
+    },
+    "by_rate_shrunk": {
+      "top1%": {
+        "sellers": 49,
+        "pos_share": 0.3489,
+        "cand_share": 0.0999,
+        "pos_rate_within": 0.1299
+      },
+      "top2%": {
+        "sellers": 98,
+        "pos_share": 0.4392,
+        "cand_share": 0.1392,
+        "pos_rate_within": 0.1174
+      },
+      "top5%": {
+        "sellers": 246,
+        "pos_share": 0.5711,
+        "cand_share": 0.2102,
+        "pos_rate_within": 0.1011
+      },
+      "top10%": {
+        "sellers": 492,
+        "pos_share": 0.6824,
+        "cand_share": 0.2897,
+        "pos_rate_within": 0.0877
+      }
+    },
+    "by_n_cand": {
+      "top1%": {
+        "sellers": 49,
+        "pos_share": 0.3539,
+        "cand_share": 0.1386,
+        "pos_rate_within": 0.095
+      },
+      "top2%": {
+        "sellers": 98,
+        "pos_share": 0.4483,
+        "cand_share": 0.2065,
+        "pos_rate_within": 0.0808
+      },
+      "top5%": {
+        "sellers": 246,
+        "pos_share": 0.599,
+        "cand_share": 0.3439,
+        "pos_rate_within": 0.0648
+      },
+      "top10%": {
+        "sellers": 492,
+        "pos_share": 0.7271,
+        "cand_share": 0.4867,
+        "pos_rate_within": 0.0556
+      }
+    }
+  },
+  "k_sensitivity": {
+    "k50": {
+      "sellers": 98,
+      "pos_share": 0.3952,
+      "cand_share": 0.1175,
+      "pos_rate_within": 0.1252
+    },
+    "k100": {
+      "sellers": 98,
+      "pos_share": 0.4122,
+      "cand_share": 0.1255,
+      "pos_rate_within": 0.1223
+    },
+    "k200": {
+      "sellers": 98,
+      "pos_share": 0.4392,
+      "cand_share": 0.1392,
+      "pos_rate_within": 0.1174
+    },
+    "k500": {
+      "sellers": 98,
+      "pos_share": 0.4562,
+      "cand_share": 0.149,
+      "pos_rate_within": 0.114
+    }
+  },
+  "top_sellers_min200": [
+    {
+      "seller_id": 3677,
+      "n_cand": 2101,
+      "n_pos": 444,
+      "pos_rate": 0.2113,
+      "shrunk": 0.1962
+    },
+    {
+      "seller_id": 3213,
+      "n_cand": 2159,
+      "n_pos": 397,
+      "pos_rate": 0.1839,
+      "shrunk": 0.1714
+    },
+    {
+      "seller_id": 3698,
+      "n_cand": 3568,
+      "n_pos": 612,
+      "pos_rate": 0.1715,
+      "shrunk": 0.1644
+    },
+    {
+      "seller_id": 3828,
+      "n_cand": 9107,
+      "n_pos": 1466,
+      "pos_rate": 0.161,
+      "shrunk": 0.1583
+    },
+    {
+      "seller_id": 1102,
+      "n_cand": 6217,
+      "n_pos": 930,
+      "pos_rate": 0.1496,
+      "shrunk": 0.1461
+    },
+    {
+      "seller_id": 3760,
+      "n_cand": 8717,
+      "n_pos": 1295,
+      "pos_rate": 0.1486,
+      "shrunk": 0.1461
+    },
+    {
+      "seller_id": 1393,
+      "n_cand": 4166,
+      "n_pos": 618,
+      "pos_rate": 0.1483,
+      "shrunk": 0.1433
+    },
+    {
+      "seller_id": 4173,
+      "n_cand": 6249,
+      "n_pos": 890,
+      "pos_rate": 0.1424,
+      "shrunk": 0.1392
+    },
+    {
+      "seller_id": 4044,
+      "n_cand": 4617,
+      "n_pos": 644,
+      "pos_rate": 0.1395,
+      "shrunk": 0.1352
+    },
+    {
+      "seller_id": 2677,
+      "n_cand": 938,
+      "n_pos": 139,
+      "pos_rate": 0.1482,
+      "shrunk": 0.1287
+    },
+    {
+      "seller_id": 2639,
+      "n_cand": 449,
+      "n_pos": 72,
+      "pos_rate": 0.1604,
+      "shrunk": 0.1224
+    },
+    {
+      "seller_id": 4094,
+      "n_cand": 2929,
+      "n_pos": 367,
+      "pos_rate": 0.1253,
+      "shrunk": 0.1197
+    },
+    {
+      "seller_id": 1,
+      "n_cand": 2601,
+      "n_pos": 321,
+      "pos_rate": 0.1234,
+      "shrunk": 0.1173
+    },
+    {
+      "seller_id": 606,
+      "n_cand": 4327,
+      "n_pos": 512,
+      "pos_rate": 0.1183,
+      "shrunk": 0.1147
+    },
+    {
+      "seller_id": 1945,
+      "n_cand": 246,
+      "n_pos": 43,
+      "pos_rate": 0.1748,
+      "shrunk": 0.1131
+    },
+    {
+      "seller_id": 3491,
+      "n_cand": 2558,
+      "n_pos": 300,
+      "pos_rate": 0.1173,
+      "shrunk": 0.1115
+    },
+    {
+      "seller_id": 1810,
+      "n_cand": 864,
+      "n_pos": 110,
+      "pos_rate": 0.1273,
+      "shrunk": 0.1104
+    },
+    {
+      "seller_id": 3295,
+      "n_cand": 639,
+      "n_pos": 85,
+      "pos_rate": 0.133,
+      "shrunk": 0.1102
+    },
+    {
+      "seller_id": 28,
+      "n_cand": 1420,
+      "n_pos": 167,
+      "pos_rate": 0.1176,
+      "shrunk": 0.1077
+    },
+    {
+      "seller_id": 759,
+      "n_cand": 1096,
+      "n_pos": 132,
+      "pos_rate": 0.1204,
+      "shrunk": 0.1076
+    }
+  ],
+  "top2_by_count_profile": {
+    "n_sellers": 98,
+    "pos_share": 0.4895,
+    "cand_share": 0.1868,
+    "pos_rate_mean": 0.0902,
+    "pos_rate_p25": 0.0649,
+    "pos_rate_p75": 0.1096,
+    "share_of_top2_above_prior": 0.9796
+  },
+  "band_deciles": [
+    {
+      "band": 1,
+      "sellers": 492,
+      "cand_share": 0.1936,
+      "actual_rate": 0.0071,
+      "shrunk": 0.0175
+    },
+    {
+      "band": 2,
+      "sellers": 493,
+      "cand_share": 0.1164,
+      "actual_rate": 0.0114,
+      "shrunk": 0.0229
+    },
+    {
+      "band": 3,
+      "sellers": 491,
+      "cand_share": 0.0852,
+      "actual_rate": 0.0132,
+      "shrunk": 0.0257
+    },
+    {
+      "band": 4,
+      "sellers": 495,
+      "cand_share": 0.075,
+      "actual_rate": 0.0165,
+      "shrunk": 0.028
+    },
+    {
+      "band": 5,
+      "sellers": 496,
+      "cand_share": 0.0595,
+      "actual_rate": 0.0188,
+      "shrunk": 0.0301
+    },
+    {
+      "band": 6,
+      "sellers": 493,
+      "cand_share": 0.0461,
+      "actual_rate": 0.0213,
+      "shrunk": 0.032
+    },
+    {
+      "band": 7,
+      "sellers": 486,
+      "cand_share": 0.0381,
+      "actual_rate": 0.0254,
+      "shrunk": 0.0338
+    },
+    {
+      "band": 8,
+      "sellers": 495,
+      "cand_share": 0.0303,
+      "actual_rate": 0.0308,
+      "shrunk": 0.0357
+    },
+    {
+      "band": 9,
+      "sellers": 489,
+      "cand_share": 0.0663,
+      "actual_rate": 0.0416,
+      "shrunk": 0.0388
+    },
+    {
+      "band": 10,
+      "sellers": 490,
+      "cand_share": 0.2895,
+      "actual_rate": 0.0877,
+      "shrunk": 0.0598
+    }
+  ]
+}

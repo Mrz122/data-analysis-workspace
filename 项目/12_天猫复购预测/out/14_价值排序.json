@@ -1,0 +1,55 @@
+{
+  "rows": 1061707,
+  "mu_stats": {
+    "mean_on_pos": 0.452,
+    "mean_on_neg": 0.065
+  },
+  "by_probability": {
+    "5%": {
+      "persons_per_1k": 252.2,
+      "counts_per_1k": 768.7,
+      "person_capture": 0.3388,
+      "count_capture": 0.479
+    },
+    "10%": {
+      "persons_per_1k": 179.7,
+      "counts_per_1k": 493.4,
+      "person_capture": 0.4828,
+      "count_capture": 0.6149
+    },
+    "20%": {
+      "persons_per_1k": 121.9,
+      "counts_per_1k": 305.6,
+      "person_capture": 0.6549,
+      "count_capture": 0.7616
+    }
+  },
+  "by_value": {
+    "5%": {
+      "persons_per_1k": 249.0,
+      "counts_per_1k": 772.4,
+      "person_capture": 0.3345,
+      "count_capture": 0.4813
+    },
+    "10%": {
+      "persons_per_1k": 178.1,
+      "counts_per_1k": 496.4,
+      "person_capture": 0.4785,
+      "count_capture": 0.6186
+    },
+    "20%": {
+      "persons_per_1k": 121.3,
+      "counts_per_1k": 306.4,
+      "person_capture": 0.6516,
+      "count_capture": 0.7637
+    }
+  },
+  "delta_at_10pct": {
+    "counts_per_1k": 3.0,
+    "persons_per_1k": -1.6,
+    "count_capture": 0.0037,
+    "person_capture": -0.0043
+  },
+  "spearman_p_mu": 0.9751,
+  "verdict": "按价值排序在同样触达量下多拿件数、少拿人数，件数捕获 +0.37pp、人数捕获 -0.43pp，证明「按人数排」与「按价值排」是两条不同的预算线，投放目标决定用哪条"
+}
