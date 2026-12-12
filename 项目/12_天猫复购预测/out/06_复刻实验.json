@@ -1,0 +1,198 @@
+{
+  "rows": 1061707,
+  "pos_rate": 0.0372,
+  "majority_baseline_acc": 0.9628,
+  "feature_steps": {
+    "1_相关性筛除": {
+      "in": 54,
+      "out": 45,
+      "thr": 0.95,
+      "dropped": [
+        "p_buy_items",
+        "p_last_lag",
+        "p_first_lag",
+        "u_buy_items",
+        "u_last_buy_lag",
+        "s_buy_users",
+        "p_intent_nobuy",
+        "p_share_user_sellers",
+        "p_buy_per_browse"
+      ]
+    },
+    "2_重要性剔除": {
+      "in": 45,
+      "out": 36,
+      "gain_share_thr": 0.003,
+      "dropped": [
+        "gender",
+        "p_buy_brands",
+        "p_buys_last7",
+        "p_cart_cnt",
+        "p_fav_cnt",
+        "p_n_weekend",
+        "p_weekend_share",
+        "u_fav_cnt",
+        "u_fav_per_browse"
+      ],
+      "auc_before": 0.8206,
+      "auc_after": 0.8201
+    },
+    "3_最终特征": {
+      "n": 45,
+      "features": [
+        "p_buy_cnt",
+        "p_buy_days",
+        "p_buy_cats",
+        "p_buy_brands",
+        "p_first_day",
+        "p_last_day",
+        "p_n_weekend",
+        "p_span",
+        "p_weekend_share",
+        "p_avg_interval",
+        "p_buys_last7",
+        "p_buys_last30",
+        "p_browse_cnt",
+        "p_cart_cnt",
+        "p_fav_cnt",
+        "u_buy_cnt",
+        "u_buy_days",
+        "u_buy_sellers",
+        "u_buy_cats",
+        "u_first_day",
+        "u_last_day",
+        "u_buy_span",
+        "u_buys_last7",
+        "u_buys_last30",
+        "u_browse_cnt",
+        "u_cart_cnt",
+        "u_fav_cnt",
+        "u_active_days",
+        "u_last_active_lag",
+        "s_buy_rows",
+        "s_items",
+        "s_cats",
+        "s_days",
+        "s_repeat_pair_rate",
+        "s_avg_buy_per_user",
+        "p_share_user_buys",
+        "p_conv",
+        "p_vs_s_avg",
+        "u_buy_per_active_day",
+        "u_buy_per_browse",
+        "u_cart_per_browse",
+        "u_fav_per_browse",
+        "u_sellers_per_buy",
+        "age_range",
+        "gender"
+      ]
+    }
+  },
+  "models": {
+    "LightGBM_固定400轮": {
+      "fold_auc": [
+        0.821,
+        0.816,
+        0.8267,
+        0.8188,
+        0.8255
+      ],
+      "oof_auc": 0.8215,
+      "oof_ks": 0.4851,
+      "acc_at_top10": 0.8987,
+      "thr_top10": 0.084483,
+      "best_iters": []
+    },
+    "LightGBM_早停": {
+      "fold_auc": [
+        0.8212,
+        0.8164,
+        0.8274,
+        0.8191,
+        0.8259
+      ],
+      "oof_auc": 0.822,
+      "oof_ks": 0.4858,
+      "acc_at_top10": 0.8988,
+      "thr_top10": 0.084585,
+      "best_iters": [
+        467,
+        446,
+        795,
+        545,
+        601
+      ]
+    },
+    "随机森林": {
+      "fold_auc": [
+        0.8162,
+        0.8096,
+        0.8222,
+        0.8135,
+        0.82
+      ],
+      "oof_auc": 0.8162,
+      "oof_ks": 0.4753,
+      "acc_at_top10": 0.8979,
+      "thr_top10": 0.085739,
+      "best_iters": []
+    }
+  },
+  "acc_at_0.5": {
+    "LightGBM": 0.9634,
+    "随机森林": 0.9634,
+    "全判负基线": 0.9628
+  },
+  "importance_share_top12": {
+    "s_repeat_pair_rate": 0.1483,
+    "p_buy_days": 0.134,
+    "p_span": 0.0747,
+    "s_avg_buy_per_user": 0.0551,
+    "p_last_day": 0.0498,
+    "p_browse_cnt": 0.0487,
+    "p_buy_cats": 0.0473,
+    "u_buys_last30": 0.0465,
+    "s_items": 0.0393,
+    "s_buy_rows": 0.0305,
+    "p_avg_interval": 0.0294,
+    "p_buy_cnt": 0.0247
+  },
+  "preference": {
+    "users": 56830,
+    "n_classes": 20,
+    "top20_cats": [
+      662,
+      1505,
+      737,
+      1577,
+      1271,
+      302,
+      821,
+      1467,
+      1095,
+      602,
+      177,
+      407,
+      1238,
+      1397,
+      1438,
+      1075,
+      154,
+      387,
+      656,
+      351
+    ],
+    "acc_top1": 0.1848,
+    "acc_top3": 0.4086,
+    "macro_f1": 0.0746,
+    "most_frequent_class_acc": 0.1544,
+    "note": "目标=用户下月购买件数最多的品类（限观察期 top20 品类）；仅覆盖下月有购买的用户"
+  },
+  "runtime_sec": 1150.8,
+  "caveats": [
+    "原始分布正例率 3.72%，全判负准确率即 96.28%，准确率单独看无意义",
+    "早停使用验证折，存在乐观偏置，故与固定轮数并列报告",
+    "平衡集准确率（1:1 抽样）只用于对齐参考口径，不可与原始分布混用"
+  ],
+  "acc_metric_note": "准确率口径已单列核定，见 out/07_准确率口径.json；本文件不再报告平衡抽样准确率，避免口径混用"
+}

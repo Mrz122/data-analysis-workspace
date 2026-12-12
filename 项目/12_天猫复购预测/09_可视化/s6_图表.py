@@ -146,6 +146,26 @@ def fig_segments(res):
     plt.close(fig)
 
 
+def fig_models():
+    """两模型五折对照（数据源：out/06_复刻实验.json）。"""
+    rep = load_json("06_复刻实验.json")
+    m = rep["models"]
+    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    labels = ["LightGBM\n固定 400 轮", "LightGBM\n早停 50 轮", "随机森林\n深度 16"]
+    vals = [m["LightGBM_固定400轮"]["oof_auc"], m["LightGBM_早停"]["oof_auc"], m["随机森林"]["oof_auc"]]
+    colors = [C_MAIN, "#6D9FCC", C_GREY]
+    bars = ax.bar(labels, vals, color=colors, width=0.52)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.0015, f"{v:.4f}", ha="center", fontsize=9)
+    ax.set_ylim(0.79, 0.83)
+    ax.set_ylabel("五折 OOF AUC")
+    ax.set_title("随机森林与 LightGBM 同折对比：LightGBM 每折全胜（差距 0.53pp）", fontsize=10.5)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG, "07_两模型对比.png"))
+    plt.close(fig)
+
+
 def main():
     ev = load_json("04_模型评估.json")
     seg = load_json("05_分层与预算.json")
@@ -155,6 +175,7 @@ def main():
     fig_importance(ev)
     fig_windows(ev)
     fig_segments(seg)
+    fig_models()
     print("figs:", sorted(os.listdir(FIG)))
 
 
