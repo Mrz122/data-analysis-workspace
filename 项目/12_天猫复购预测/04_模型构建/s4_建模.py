@@ -129,7 +129,9 @@ def main():
                         ("buy", "first", "last", "span", "weekend", "n", "avg", "share", "vs", "buys")],
         "G3_商家侧": [c for c in feats if c.startswith("s_")],
         "G4_意图侧": [c for c in feats if c in ("p_browse_cnt", "p_cart_cnt", "p_fav_cnt", "p_intent_nobuy",
-                                                "p_conv", "p_buy_per_browse")],
+                                                "p_conv", "p_buy_per_browse",
+                                                "p_browse_days", "p_browse_max_day", "p_browse_max_day_cap",
+                                                "p_browse_per_day")],
         "G5_活跃度": [c for c in feats if c.startswith(("u_browse", "u_cart", "u_fav", "u_active",
                                                         "u_buy_per", "u_cart_per", "u_fav_per", "u_sellers_per"))],
     }
