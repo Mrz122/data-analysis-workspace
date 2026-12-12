@@ -1,0 +1,138 @@
+{
+ "rows": {
+  "olist_customers_dataset.csv": 99441,
+  "olist_orders_dataset.csv": 99441,
+  "olist_order_items_dataset.csv": 112650,
+  "olist_order_payments_dataset.csv": 103886,
+  "olist_order_reviews_dataset.csv": 99224
+ },
+ "cols": {
+  "olist_customers_dataset.csv": [
+   "customer_id",
+   "customer_unique_id",
+   "customer_zip_code_prefix",
+   "customer_city",
+   "customer_state"
+  ],
+  "olist_orders_dataset.csv": [
+   "order_id",
+   "customer_id",
+   "order_status",
+   "order_purchase_timestamp",
+   "order_approved_at",
+   "order_delivered_carrier_date",
+   "order_delivered_customer_date",
+   "order_estimated_delivery_date"
+  ],
+  "olist_order_items_dataset.csv": [
+   "order_id",
+   "order_item_id",
+   "product_id",
+   "seller_id",
+   "shipping_limit_date",
+   "price",
+   "freight_value"
+  ],
+  "olist_order_payments_dataset.csv": [
+   "order_id",
+   "payment_sequential",
+   "payment_type",
+   "payment_installments",
+   "payment_value"
+  ],
+  "olist_order_reviews_dataset.csv": [
+   "review_id",
+   "order_id",
+   "review_score",
+   "review_comment_title",
+   "review_comment_message",
+   "review_creation_date",
+   "review_answer_timestamp"
+  ]
+ },
+ "orders_dup_order_id": 0,
+ "status_dist": {
+  "delivered": 96478,
+  "shipped": 1107,
+  "canceled": 625,
+  "unavailable": 609,
+  "invoiced": 314,
+  "processing": 301,
+  "created": 5,
+  "approved": 2
+ },
+ "time_missing": {
+  "order_purchase_timestamp": 0,
+  "order_approved_at": 160,
+  "order_delivered_customer_date": 2965,
+  "order_estimated_delivery_date": 0
+ },
+ "purchase_range": [
+  "2016-09-04 21:15:19",
+  "2018-10-17 17:30:18"
+ ],
+ "monthly_rows": {
+  "2016-09": 4,
+  "2016-10": 324,
+  "2016-12": 1,
+  "2017-01": 800,
+  "2017-02": 1780,
+  "2017-03": 2682,
+  "2017-04": 2404,
+  "2017-05": 3700,
+  "2017-06": 3245,
+  "2017-07": 4026,
+  "2017-08": 4331,
+  "2017-09": 4285,
+  "2017-10": 4631,
+  "2017-11": 7544,
+  "2017-12": 5673,
+  "2018-01": 7269,
+  "2018-02": 6728,
+  "2018-03": 7211,
+  "2018-04": 6939,
+  "2018-05": 6873,
+  "2018-06": 6167,
+  "2018-07": 6292,
+  "2018-08": 6512,
+  "2018-09": 16,
+  "2018-10": 4
+ },
+ "customers_rows": 99441,
+ "customer_id_unique": 99441,
+ "unique_id_unique": 96096,
+ "cust_missing": {
+  "customer_id": 0,
+  "customer_unique_id": 0,
+  "customer_zip_code_prefix": 0,
+  "customer_city": 0,
+  "customer_state": 0
+ },
+ "state_n": 27,
+ "items_price_le0": 0,
+ "items_price_null": 0,
+ "items_dup_full": 0,
+ "pay_value_le0": 9,
+ "pay_type_dist": {
+  "credit_card": 76795,
+  "boleto": 19784,
+  "voucher": 5775,
+  "debit_card": 1529,
+  "not_defined": 3
+ },
+ "pay_multi_order_share": 0.02977674979887369,
+ "installments_median": 1.0,
+ "review_score_dist": {
+  "1": 11424,
+  "2": 3151,
+  "3": 8179,
+  "4": 19142,
+  "5": 57328
+ },
+ "review_missing_text": 58247,
+ "items_order_cover": 1.0,
+ "pays_order_cover": 1.0,
+ "orders_with_items": 0.9922064339658692,
+ "orders_with_pay": 0.9999899437857624,
+ "orders_with_cust": 1.0
+}

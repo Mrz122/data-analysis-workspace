@@ -1,0 +1,39 @@
+{
+ "raw_orders": 99441,
+ "raw_unique_customers": 96096,
+ "dup_full_rows_orders": 0,
+ "dup_order_id_orders": 0,
+ "dup_full_rows_items": 0,
+ "dup_full_rows_pays": 0,
+ "outside_window": 349,
+ "status_dropped": {
+  "shipped": 1097,
+  "unavailable": 602,
+  "canceled": 580,
+  "processing": 299,
+  "invoiced": 296,
+  "created": 5,
+  "approved": 2
+ },
+ "orders_after_filter": 96211,
+ "payment_value_le0_rows": 9,
+ "amount_missing_after_fill": 0,
+ "amount_p999": 2332.8,
+ "amount_gt_p999": 97,
+ "approved_before_purchase": 0,
+ "accuracy_before": 1.0,
+ "accuracy_after": 1.0,
+ "rows_before": 96211,
+ "rows_after": 96114,
+ "customers": 93009,
+ "repeat_customers": 2787,
+ "repeat_rate": 0.03,
+ "one_time_share": 0.97,
+ "snapshot": "2018-09-01",
+ "window": [
+  "2017-01-01",
+  "2018-08-31"
+ ],
+ "gmv": 15049721.31,
+ "orders_final": 96114
+}
