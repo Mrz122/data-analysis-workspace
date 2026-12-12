@@ -24,7 +24,7 @@ for d in (OUT, DATA, FIG):
 ACT_BROWSE, ACT_FAV, ACT_CART, ACT_BUY = 0, 1, 2, 3
 
 # 滚动窗口：观察窗自 5 月 1 日起算，标签窗为其后一个自然月
-# time_stamp 为 MMDD 编码（无年份），源数据覆盖 2015-05-01 ~ 2015-11-11
+# time_stamp 为 MMDD 编码（无年份），源数据覆盖 2015-05-11 ~ 2015-11-12（11-12 仅 46 行残行）
 WINDOWS = [
     {"name": "W_08", "obs": (501, 731), "label": (801, 831)},
     {"name": "W_09", "obs": (501, 831), "label": (901, 930)},
