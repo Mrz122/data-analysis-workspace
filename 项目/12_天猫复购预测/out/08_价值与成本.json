@@ -1,0 +1,595 @@
+{
+  "main_W10": {
+    "rows": 1061707,
+    "persons": 39519,
+    "person_rate": 0.0372,
+    "counts": 85188,
+    "count_per_pair": 0.08,
+    "positives_with_multi": 15382,
+    "multi_share_of_pos": 0.3892
+  },
+  "auc": {
+    "person_weighted": 0.8217,
+    "count_weighted": 0.8739,
+    "ks_person": 0.4847,
+    "note": "件数加权 AUC 略高说明高价值对更靠前；差异小说明排序对价值不敏感"
+  },
+  "topk_dual": {
+    "model": {
+      "1%": {
+        "k": 10617,
+        "person_capture": 0.1221,
+        "count_capture": 0.2292,
+        "person_precision": 0.4545,
+        "count_per_pair": 1.839,
+        "person_lift": 12.209,
+        "count_lift": 22.919
+      },
+      "5%": {
+        "k": 53085,
+        "person_capture": 0.3388,
+        "count_capture": 0.479,
+        "person_precision": 0.2522,
+        "count_per_pair": 0.769,
+        "person_lift": 6.777,
+        "count_lift": 9.581
+      },
+      "10%": {
+        "k": 106171,
+        "person_capture": 0.4828,
+        "count_capture": 0.6149,
+        "person_precision": 0.1797,
+        "count_per_pair": 0.493,
+        "person_lift": 4.828,
+        "count_lift": 6.149
+      },
+      "20%": {
+        "k": 212341,
+        "person_capture": 0.6549,
+        "count_capture": 0.7616,
+        "person_precision": 0.1219,
+        "count_per_pair": 0.306,
+        "person_lift": 3.274,
+        "count_lift": 3.808
+      },
+      "30%": {
+        "k": 318512,
+        "person_capture": 0.7647,
+        "count_capture": 0.8464,
+        "person_precision": 0.0949,
+        "count_per_pair": 0.226,
+        "person_lift": 2.549,
+        "count_lift": 2.821
+      },
+      "base": {
+        "pos_rate": 0.0372,
+        "count_per_pair": 0.08
+      }
+    },
+    "B1_商家先验": {
+      "1%": {
+        "k": 10617,
+        "person_capture": 0.0305,
+        "count_capture": 0.052,
+        "person_precision": 0.1136,
+        "count_per_pair": 0.417,
+        "person_lift": 3.052,
+        "count_lift": 5.203
+      },
+      "5%": {
+        "k": 53085,
+        "person_capture": 0.1856,
+        "count_capture": 0.2679,
+        "person_precision": 0.1382,
+        "count_per_pair": 0.43,
+        "person_lift": 3.712,
+        "count_lift": 5.358
+      },
+      "10%": {
+        "k": 106171,
+        "person_capture": 0.3201,
+        "count_capture": 0.4366,
+        "person_precision": 0.1192,
+        "count_per_pair": 0.35,
+        "person_lift": 3.201,
+        "count_lift": 4.366
+      },
+      "20%": {
+        "k": 212341,
+        "person_capture": 0.5087,
+        "count_capture": 0.6338,
+        "person_precision": 0.0947,
+        "count_per_pair": 0.254,
+        "person_lift": 2.543,
+        "count_lift": 3.169
+      },
+      "30%": {
+        "k": 318512,
+        "person_capture": 0.6404,
+        "count_capture": 0.7506,
+        "person_precision": 0.0795,
+        "count_per_pair": 0.201,
+        "person_lift": 2.135,
+        "count_lift": 2.502
+      },
+      "base": {
+        "pos_rate": 0.0372,
+        "count_per_pair": 0.08
+      }
+    },
+    "B4_频次+近期": {
+      "1%": {
+        "k": 10617,
+        "person_capture": 0.0905,
+        "count_capture": 0.1641,
+        "person_precision": 0.3368,
+        "count_per_pair": 1.316,
+        "person_lift": 9.049,
+        "count_lift": 16.406
+      },
+      "5%": {
+        "k": 53085,
+        "person_capture": 0.2508,
+        "count_capture": 0.3528,
+        "person_precision": 0.1867,
+        "count_per_pair": 0.566,
+        "person_lift": 5.015,
+        "count_lift": 7.057
+      },
+      "10%": {
+        "k": 106171,
+        "person_capture": 0.3768,
+        "count_capture": 0.4898,
+        "person_precision": 0.1403,
+        "count_per_pair": 0.393,
+        "person_lift": 3.768,
+        "count_lift": 4.898
+      },
+      "20%": {
+        "k": 212341,
+        "person_capture": 0.5051,
+        "count_capture": 0.6,
+        "person_precision": 0.094,
+        "count_per_pair": 0.241,
+        "person_lift": 2.526,
+        "count_lift": 3.0
+      },
+      "30%": {
+        "k": 318512,
+        "person_capture": 0.6066,
+        "count_capture": 0.6862,
+        "person_precision": 0.0753,
+        "count_per_pair": 0.184,
+        "person_lift": 2.022,
+        "count_lift": 2.287
+      },
+      "base": {
+        "pos_rate": 0.0372,
+        "count_per_pair": 0.08
+      }
+    }
+  },
+  "per_1k_top10": {
+    "model": {
+      "persons": 179.7,
+      "counts": 493.0
+    },
+    "B1_商家先验": {
+      "persons": 119.2,
+      "counts": 350.0
+    },
+    "B4_频次+近期": {
+      "persons": 140.3,
+      "counts": 393.0
+    },
+    "增量_模型vsB4": {
+      "persons": 39.4,
+      "counts": 100.0
+    }
+  },
+  "marginal_curve": [
+    {
+      "to_frac": 0.05,
+      "k": 53085,
+      "marginal_persons_per_1k": 252.2,
+      "marginal_counts_per_1k": 768.7,
+      "cum_capture_person": 0.3388,
+      "cum_capture_count": 0.479
+    },
+    {
+      "to_frac": 0.1,
+      "k": 106171,
+      "marginal_persons_per_1k": 107.1,
+      "marginal_counts_per_1k": 218.0,
+      "cum_capture_person": 0.4828,
+      "cum_capture_count": 0.6149
+    },
+    {
+      "to_frac": 0.15,
+      "k": 159256,
+      "marginal_persons_per_1k": 72.9,
+      "marginal_counts_per_1k": 137.0,
+      "cum_capture_person": 0.5807,
+      "cum_capture_count": 0.7003
+    },
+    {
+      "to_frac": 0.2,
+      "k": 212341,
+      "marginal_persons_per_1k": 55.3,
+      "marginal_counts_per_1k": 98.5,
+      "cum_capture_person": 0.6549,
+      "cum_capture_count": 0.7616
+    },
+    {
+      "to_frac": 0.3,
+      "k": 318512,
+      "marginal_persons_per_1k": 40.9,
+      "marginal_counts_per_1k": 68.0,
+      "cum_capture_person": 0.7647,
+      "cum_capture_count": 0.8464
+    },
+    {
+      "to_frac": 0.4,
+      "k": 424683,
+      "marginal_persons_per_1k": 28.3,
+      "marginal_counts_per_1k": 43.5,
+      "cum_capture_person": 0.8407,
+      "cum_capture_count": 0.9006
+    },
+    {
+      "to_frac": 0.5,
+      "k": 530854,
+      "marginal_persons_per_1k": 20.2,
+      "marginal_counts_per_1k": 29.2,
+      "cum_capture_person": 0.895,
+      "cum_capture_count": 0.937
+    }
+  ],
+  "cost_benefit": {
+    "assumption": {
+      "aov_yuan": [
+        80,
+        120,
+        200
+      ],
+      "gross_margin": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "coupon_yuan": [
+        5,
+        10,
+        20,
+        30
+      ],
+      "redeem_rate_for_net": 0.35,
+      "unit": "每千次触达（元）",
+      "delta_basis": "模型 vs B4 规则：每千次多 39.4 人、100.0 件"
+    },
+    "net_matrix": [
+      {
+        "aov": 80,
+        "gross_margin": 0.2,
+        "gross_per_1k": 1600.0,
+        "net_c035_r5": -150.0,
+        "net_c035_r10": -1900.0,
+        "net_c035_r20": -5400.0,
+        "net_c035_r30": -8900.0
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.3,
+        "gross_per_1k": 2400.0,
+        "net_c035_r5": 650.0,
+        "net_c035_r10": -1100.0,
+        "net_c035_r20": -4600.0,
+        "net_c035_r30": -8100.0
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.4,
+        "gross_per_1k": 3200.0,
+        "net_c035_r5": 1450.0,
+        "net_c035_r10": -300.0,
+        "net_c035_r20": -3800.0,
+        "net_c035_r30": -7300.0
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.2,
+        "gross_per_1k": 2400.0,
+        "net_c035_r5": 650.0,
+        "net_c035_r10": -1100.0,
+        "net_c035_r20": -4600.0,
+        "net_c035_r30": -8100.0
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.3,
+        "gross_per_1k": 3600.0,
+        "net_c035_r5": 1850.0,
+        "net_c035_r10": 100.0,
+        "net_c035_r20": -3400.0,
+        "net_c035_r30": -6900.0
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.4,
+        "gross_per_1k": 4800.0,
+        "net_c035_r5": 3050.0,
+        "net_c035_r10": 1300.0,
+        "net_c035_r20": -2200.0,
+        "net_c035_r30": -5700.0
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.2,
+        "gross_per_1k": 4000.0,
+        "net_c035_r5": 2250.0,
+        "net_c035_r10": 500.0,
+        "net_c035_r20": -3000.0,
+        "net_c035_r30": -6500.0
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.3,
+        "gross_per_1k": 6000.0,
+        "net_c035_r5": 4250.0,
+        "net_c035_r10": 2500.0,
+        "net_c035_r20": -1000.0,
+        "net_c035_r30": -4500.0
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.4,
+        "gross_per_1k": 8000.0,
+        "net_c035_r5": 6250.0,
+        "net_c035_r10": 4500.0,
+        "net_c035_r20": 1000.0,
+        "net_c035_r30": -2500.0
+      }
+    ],
+    "breakeven_redeem": [
+      {
+        "aov": 80,
+        "gross_margin": 0.2,
+        "coupon": 5,
+        "breakeven_redeem": 0.32
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.2,
+        "coupon": 10,
+        "breakeven_redeem": 0.16
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.2,
+        "coupon": 20,
+        "breakeven_redeem": 0.08
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.2,
+        "coupon": 30,
+        "breakeven_redeem": 0.0533
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.3,
+        "coupon": 5,
+        "breakeven_redeem": 0.48
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.3,
+        "coupon": 10,
+        "breakeven_redeem": 0.24
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.3,
+        "coupon": 20,
+        "breakeven_redeem": 0.12
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.3,
+        "coupon": 30,
+        "breakeven_redeem": 0.08
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.4,
+        "coupon": 5,
+        "breakeven_redeem": 0.64
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.4,
+        "coupon": 10,
+        "breakeven_redeem": 0.32
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.4,
+        "coupon": 20,
+        "breakeven_redeem": 0.16
+      },
+      {
+        "aov": 80,
+        "gross_margin": 0.4,
+        "coupon": 30,
+        "breakeven_redeem": 0.1067
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.2,
+        "coupon": 5,
+        "breakeven_redeem": 0.48
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.2,
+        "coupon": 10,
+        "breakeven_redeem": 0.24
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.2,
+        "coupon": 20,
+        "breakeven_redeem": 0.12
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.2,
+        "coupon": 30,
+        "breakeven_redeem": 0.08
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.3,
+        "coupon": 5,
+        "breakeven_redeem": 0.72
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.3,
+        "coupon": 10,
+        "breakeven_redeem": 0.36
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.3,
+        "coupon": 20,
+        "breakeven_redeem": 0.18
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.3,
+        "coupon": 30,
+        "breakeven_redeem": 0.12
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.4,
+        "coupon": 5,
+        "breakeven_redeem": 0.96
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.4,
+        "coupon": 10,
+        "breakeven_redeem": 0.48
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.4,
+        "coupon": 20,
+        "breakeven_redeem": 0.24
+      },
+      {
+        "aov": 120,
+        "gross_margin": 0.4,
+        "coupon": 30,
+        "breakeven_redeem": 0.16
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.2,
+        "coupon": 5,
+        "breakeven_redeem": 0.8
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.2,
+        "coupon": 10,
+        "breakeven_redeem": 0.4
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.2,
+        "coupon": 20,
+        "breakeven_redeem": 0.2
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.2,
+        "coupon": 30,
+        "breakeven_redeem": 0.1333
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.3,
+        "coupon": 5,
+        "breakeven_redeem": 1.2
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.3,
+        "coupon": 10,
+        "breakeven_redeem": 0.6
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.3,
+        "coupon": 20,
+        "breakeven_redeem": 0.3
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.3,
+        "coupon": 30,
+        "breakeven_redeem": 0.2
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.4,
+        "coupon": 5,
+        "breakeven_redeem": 1.6
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.4,
+        "coupon": 10,
+        "breakeven_redeem": 0.8
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.4,
+        "coupon": 20,
+        "breakeven_redeem": 0.4
+      },
+      {
+        "aov": 200,
+        "gross_margin": 0.4,
+        "coupon": 30,
+        "breakeven_redeem": 0.2667
+      }
+    ],
+    "note": "本数据无价格与券字段，客单价/毛利率/核销率均为假设；结论只用于给决策者算盈亏平衡，不得当实测投放结果"
+  },
+  "redeem_sensitivity": [
+    {
+      "redeem": 0.2,
+      "net_aov120_gm030_r10": 1600.0,
+      "net_aov120_gm030_r20": -400.0
+    },
+    {
+      "redeem": 0.35,
+      "net_aov120_gm030_r10": 100.0,
+      "net_aov120_gm030_r20": -3400.0
+    },
+    {
+      "redeem": 0.5,
+      "net_aov120_gm030_r10": -1400.0,
+      "net_aov120_gm030_r20": -6400.0
+    },
+    {
+      "redeem": 0.7,
+      "net_aov120_gm030_r10": -3400.0,
+      "net_aov120_gm030_r20": -10400.0
+    }
+  ]
+}
