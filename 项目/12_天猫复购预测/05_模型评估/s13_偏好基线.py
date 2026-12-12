@@ -61,7 +61,7 @@ def main():
     p3 = [pred3.get(u, [popular]) for u in cohort]
     acc3 = float(np.mean([yy in row for yy, row in zip(y.to_numpy(), p3)]))
 
-    # 只在「有历史主品类」的子集上再看一遍（去掉用热门类兜底的部分）
+    # 仅在「有历史主品类」的子集上复核一次（剔除以热门类兜底的部分）
     sub = y.index.isin(has_hist)
     acc1_sub = float((p1[sub].to_numpy() == y[sub].to_numpy()).mean())
     acc3_sub = float(np.mean([yy in row for yy, row in zip(y[sub].to_numpy(), [pred3.get(u, [popular]) for u in y.index[sub]])]))
