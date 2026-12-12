@@ -1,0 +1,515 @@
+{
+ "n_customers": 93009,
+ "f_dist": {
+  "1": 90222,
+  "2": 2560,
+  "3": 180,
+  "4": 28,
+  "5": 9,
+  "6": 5
+ },
+ "items_dist": {
+  "1": 81459,
+  "2": 8762,
+  "3-5": 2491,
+  "6+": 297
+ },
+ "r_dist": {
+  "0.1": 43.0,
+  "0.25": 116.0,
+  "0.5": 220.0,
+  "0.75": 347.0,
+  "0.9": 465.0
+ },
+ "m_dist": {
+  "0.1": 40.1,
+  "0.25": 63.0,
+  "0.5": 107.8,
+  "0.75": 182.0,
+  "0.9": 316.3,
+  "0.99": 1043.5
+ },
+ "aov_median": 105.44,
+ "review_mean": 4.154,
+ "thresholds": {
+  "R": {
+   "3": "≤180 天",
+   "2": "181~365 天",
+   "1": ">365 天"
+  },
+  "F": {
+   "3": "≥3 单",
+   "2": "2 单",
+   "1": "1 单"
+  },
+  "M": {
+   "3": "≥151.50",
+   "2": "75.16~151.50",
+   "1": "<75.16"
+  }
+ },
+ "segments": [
+  {
+   "segment": "一般挽留",
+   "customers": 36815,
+   "share": 0.3958,
+   "gmv": 2908552.1,
+   "gmv_share": 0.1933,
+   "aov_median": 74.16,
+   "monetary_median": 74.16,
+   "recency_median": 316.0,
+   "repeat_rate": 0.0,
+   "review_mean": 4.164
+  },
+  {
+   "segment": "一般发展",
+   "customers": 24445,
+   "share": 0.2628,
+   "gmv": 1952033.43,
+   "gmv_share": 0.1297,
+   "aov_median": 75.42,
+   "monetary_median": 75.42,
+   "recency_median": 94.0,
+   "repeat_rate": 0.0,
+   "review_mean": 4.243
+  },
+  {
+   "segment": "重要挽留",
+   "customers": 16887,
+   "share": 0.1816,
+   "gmv": 5428880.31,
+   "gmv_share": 0.3607,
+   "aov_median": 228.67,
+   "monetary_median": 228.67,
+   "recency_median": 313.0,
+   "repeat_rate": 0.0,
+   "review_mean": 4.031
+  },
+  {
+   "segment": "重要发展",
+   "customers": 12075,
+   "share": 0.1298,
+   "gmv": 3910632.53,
+   "gmv_share": 0.2598,
+   "aov_median": 225.02,
+   "monetary_median": 225.02,
+   "recency_median": 97.0,
+   "repeat_rate": 0.0,
+   "review_mean": 4.108
+  },
+  {
+   "segment": "重要保持",
+   "customers": 1126,
+   "share": 0.0121,
+   "gmv": 409377.15,
+   "gmv_share": 0.0272,
+   "aov_median": 135.19,
+   "monetary_median": 277.61,
+   "recency_median": 288.0,
+   "repeat_rate": 1.0,
+   "review_mean": 4.135
+  },
+  {
+   "segment": "重要价值",
+   "customers": 915,
+   "share": 0.0098,
+   "gmv": 358906.21,
+   "gmv_share": 0.0238,
+   "aov_median": 138.28,
+   "monetary_median": 291.67,
+   "recency_median": 91.0,
+   "repeat_rate": 1.0,
+   "review_mean": 4.254
+  },
+  {
+   "segment": "一般保持",
+   "customers": 444,
+   "share": 0.0048,
+   "gmv": 48440.29,
+   "gmv_share": 0.0032,
+   "aov_median": 55.37,
+   "monetary_median": 112.09,
+   "recency_median": 312.5,
+   "repeat_rate": 1.0,
+   "review_mean": 4.184
+  },
+  {
+   "segment": "一般价值",
+   "customers": 302,
+   "share": 0.0032,
+   "gmv": 32899.29,
+   "gmv_share": 0.0022,
+   "aov_median": 55.47,
+   "monetary_median": 111.87,
+   "recency_median": 92.0,
+   "repeat_rate": 1.0,
+   "review_mean": 4.337
+  }
+ ],
+ "segment_empty": [],
+ "state_top10": [
+  {
+   "state": "SP",
+   "customers": 39033,
+   "gmv_share": 0.377,
+   "aov_median": 93.82
+  },
+  {
+   "state": "RJ",
+   "customers": 11865,
+   "gmv_share": 0.1326,
+   "aov_median": 113.03
+  },
+  {
+   "state": "MG",
+   "customers": 10951,
+   "gmv_share": 0.1178,
+   "aov_median": 108.72
+  },
+  {
+   "state": "RS",
+   "customers": 5148,
+   "gmv_share": 0.0567,
+   "aov_median": 108.89
+  },
+  {
+   "state": "PR",
+   "customers": 4742,
+   "gmv_share": 0.0508,
+   "aov_median": 105.28
+  },
+  {
+   "state": "BA",
+   "customers": 3147,
+   "gmv_share": 0.0381,
+   "aov_median": 118.17
+  },
+  {
+   "state": "SC",
+   "customers": 3430,
+   "gmv_share": 0.0378,
+   "aov_median": 109.86
+  },
+  {
+   "state": "GO",
+   "customers": 1886,
+   "gmv_share": 0.022,
+   "aov_median": 114.57
+  },
+  {
+   "state": "DF",
+   "customers": 2005,
+   "gmv_share": 0.0217,
+   "aov_median": 108.51
+  },
+  {
+   "state": "ES",
+   "customers": 1923,
+   "gmv_share": 0.0201,
+   "aov_median": 108.2
+  }
+ ],
+ "state_n": 27,
+ "category_top10": [
+  {
+   "category": "beleza_saude",
+   "gmv_share": 0.0927,
+   "orders": 8593
+  },
+  {
+   "category": "cama_mesa_banho",
+   "gmv_share": 0.0823,
+   "orders": 9223
+  },
+  {
+   "category": "relogios_presentes",
+   "gmv_share": 0.0817,
+   "orders": 5446
+  },
+  {
+   "category": "esporte_lazer",
+   "gmv_share": 0.0728,
+   "orders": 7470
+  },
+  {
+   "category": "informatica_acessorios",
+   "gmv_share": 0.0659,
+   "orders": 6476
+  },
+  {
+   "category": "moveis_decoracao",
+   "gmv_share": 0.0579,
+   "orders": 6135
+  },
+  {
+   "category": "utilidades_domesticas",
+   "gmv_share": 0.0489,
+   "orders": 5639
+  },
+  {
+   "category": "cool_stuff",
+   "gmv_share": 0.0446,
+   "orders": 3501
+  },
+  {
+   "category": "automotivo",
+   "gmv_share": 0.0444,
+   "orders": 3795
+  },
+  {
+   "category": "ferramentas_jardim",
+   "gmv_share": 0.0365,
+   "orders": 3407
+  }
+ ],
+ "pay_type": [
+  {
+   "type": "boleto",
+   "orders": 19120,
+   "amount_median": 93.65
+  },
+  {
+   "type": "credit_card",
+   "orders": 73660,
+   "amount_median": 108.73
+  },
+  {
+   "type": "debit_card",
+   "orders": 1478,
+   "amount_median": 89.44
+  },
+  {
+   "type": "voucher",
+   "orders": 1856,
+   "amount_median": 74.87
+  }
+ ],
+ "review_dist": {
+  "1": 9259,
+  "2": 2944,
+  "3": 7890,
+  "4": 18877,
+  "5": 56503
+ },
+ "review_mean_order": 4.157,
+ "monthly": [
+  {
+   "month": "2017-01",
+   "orders": 749,
+   "gmv": 124529.66,
+   "customers": 717,
+   "aov_median": 103.91
+  },
+  {
+   "month": "2017-02",
+   "orders": 1649,
+   "gmv": 252987.91,
+   "customers": 1626,
+   "aov_median": 105.74
+  },
+  {
+   "month": "2017-03",
+   "orders": 2540,
+   "gmv": 396041.47,
+   "customers": 2502,
+   "aov_median": 101.23
+  },
+  {
+   "month": "2017-04",
+   "orders": 2296,
+   "gmv": 366054.67,
+   "customers": 2268,
+   "aov_median": 103.11
+  },
+  {
+   "month": "2017-05",
+   "orders": 3542,
+   "gmv": 551052.15,
+   "customers": 3475,
+   "aov_median": 104.33
+  },
+  {
+   "month": "2017-06",
+   "orders": 3129,
+   "gmv": 473669.39,
+   "customers": 3070,
+   "aov_median": 100.0
+  },
+  {
+   "month": "2017-07",
+   "orders": 3870,
+   "gmv": 560874.96,
+   "customers": 3800,
+   "aov_median": 102.03
+  },
+  {
+   "month": "2017-08",
+   "orders": 4192,
+   "gmv": 643520.03,
+   "customers": 4113,
+   "aov_median": 100.05
+  },
+  {
+   "month": "2017-09",
+   "orders": 4149,
+   "gmv": 687505.91,
+   "customers": 4082,
+   "aov_median": 104.37
+  },
+  {
+   "month": "2017-10",
+   "orders": 4474,
+   "gmv": 739506.47,
+   "customers": 4413,
+   "aov_median": 106.17
+  },
+  {
+   "month": "2017-11",
+   "orders": 7281,
+   "gmv": 1128927.63,
+   "customers": 7175,
+   "aov_median": 103.55
+  },
+  {
+   "month": "2017-12",
+   "orders": 5509,
+   "gmv": 831701.42,
+   "customers": 5446,
+   "aov_median": 105.8
+  },
+  {
+   "month": "2018-01",
+   "orders": 7068,
+   "gmv": 1074780.06,
+   "customers": 6973,
+   "aov_median": 104.45
+  },
+  {
+   "month": "2018-02",
+   "orders": 6552,
+   "gmv": 957612.32,
+   "customers": 6397,
+   "aov_median": 102.77
+  },
+  {
+   "month": "2018-03",
+   "orders": 6999,
+   "gmv": 1107159.49,
+   "customers": 6910,
+   "aov_median": 106.67
+  },
+  {
+   "month": "2018-04",
+   "orders": 6790,
+   "gmv": 1109669.93,
+   "customers": 6736,
+   "aov_median": 109.1
+  },
+  {
+   "month": "2018-05",
+   "orders": 6738,
+   "gmv": 1095905.45,
+   "customers": 6682,
+   "aov_median": 108.5
+  },
+  {
+   "month": "2018-06",
+   "orders": 6092,
+   "gmv": 988811.7,
+   "customers": 6054,
+   "aov_median": 112.09
+  },
+  {
+   "month": "2018-07",
+   "orders": 6151,
+   "gmv": 994955.62,
+   "customers": 6092,
+   "aov_median": 108.83
+  },
+  {
+   "month": "2018-08",
+   "orders": 6344,
+   "gmv": 964455.07,
+   "customers": 6303,
+   "aov_median": 100.57
+  }
+ ],
+ "quarter_repeat": [
+  {
+   "quarter": "2017Q1",
+   "customers": 4838,
+   "repeat_rate": 0.0178,
+   "gmv": 773559.04
+  },
+  {
+   "quarter": "2017Q2",
+   "customers": 8777,
+   "repeat_rate": 0.0206,
+   "gmv": 1390776.21
+  },
+  {
+   "quarter": "2017Q3",
+   "customers": 11927,
+   "repeat_rate": 0.0218,
+   "gmv": 1891900.9
+  },
+  {
+   "quarter": "2017Q4",
+   "customers": 16945,
+   "repeat_rate": 0.0176,
+   "gmv": 2700135.52
+  },
+  {
+   "quarter": "2018Q1",
+   "customers": 20203,
+   "repeat_rate": 0.0198,
+   "gmv": 3139551.87
+  },
+  {
+   "quarter": "2018Q2",
+   "customers": 19365,
+   "repeat_rate": 0.0127,
+   "gmv": 3194387.08
+  },
+  {
+   "quarter": "2018Q3",
+   "customers": 12358,
+   "repeat_rate": 0.0105,
+   "gmv": 1959410.69
+  }
+ ],
+ "aov_bands": [
+  {
+   "band": "<50",
+   "customers": 15640,
+   "gmv_share": 0.0392
+  },
+  {
+   "band": "50~100",
+   "customers": 28464,
+   "gmv_share": 0.144
+  },
+  {
+   "band": "100~200",
+   "customers": 30157,
+   "gmv_share": 0.2955
+  },
+  {
+   "band": "200~500",
+   "customers": 14897,
+   "gmv_share": 0.2964
+  },
+  {
+   "band": "500+",
+   "customers": 3851,
+   "gmv_share": 0.225
+  }
+ ],
+ "totals": {
+  "customers": 93009,
+  "gmv": 15049721.31,
+  "orders": 96114,
+  "repeat_rate": 0.03,
+  "aov_median": 105.44
+ }
+}

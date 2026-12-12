@@ -1,0 +1,177 @@
+{
+ "aov_median": 105.44,
+ "gross_margin": 0.3,
+ "unit_gross_per_person": 31.63,
+ "base_repeat_6m": 0.0118,
+ "segments": [
+  {
+   "id": "A",
+   "name": "高客单单次客户",
+   "n": 44100,
+   "base_rate": 0.0118,
+   "aov_median": 178.57
+  },
+  {
+   "id": "B",
+   "name": "多单客户",
+   "n": 2787,
+   "base_rate": 0.0416,
+   "aov_median": 109.97
+  },
+  {
+   "id": "C",
+   "name": "低客单单次客户",
+   "n": 46122,
+   "base_rate": 0.0118,
+   "aov_median": 62.78
+  }
+ ],
+ "coupon_grid": [
+  {
+   "seg": "A",
+   "coupon": 20,
+   "assumed_lift": 0.005,
+   "inc_persons_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "breakeven_redeem": 0.0079
+  },
+  {
+   "seg": "A",
+   "coupon": 20,
+   "assumed_lift": 0.01,
+   "inc_persons_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "breakeven_redeem": 0.0158
+  },
+  {
+   "seg": "A",
+   "coupon": 20,
+   "assumed_lift": 0.02,
+   "inc_persons_per_1k": 20.0,
+   "inc_gross_per_1k": 632.6,
+   "breakeven_redeem": 0.0316
+  },
+  {
+   "seg": "A",
+   "coupon": 10,
+   "assumed_lift": 0.005,
+   "inc_persons_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "breakeven_redeem": 0.0158
+  },
+  {
+   "seg": "A",
+   "coupon": 10,
+   "assumed_lift": 0.01,
+   "inc_persons_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "breakeven_redeem": 0.0316
+  },
+  {
+   "seg": "A",
+   "coupon": 10,
+   "assumed_lift": 0.02,
+   "inc_persons_per_1k": 20.0,
+   "inc_gross_per_1k": 632.6,
+   "breakeven_redeem": 0.0633
+  },
+  {
+   "seg": "B",
+   "coupon": 8,
+   "assumed_lift": 0.005,
+   "inc_persons_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "breakeven_redeem": 0.0198
+  },
+  {
+   "seg": "B",
+   "coupon": 8,
+   "assumed_lift": 0.01,
+   "inc_persons_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "breakeven_redeem": 0.0395
+  },
+  {
+   "seg": "B",
+   "coupon": 8,
+   "assumed_lift": 0.02,
+   "inc_persons_per_1k": 20.0,
+   "inc_gross_per_1k": 632.6,
+   "breakeven_redeem": 0.0791
+  },
+  {
+   "seg": "C",
+   "coupon": 12,
+   "assumed_lift": 0.005,
+   "inc_persons_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "breakeven_redeem": 0.0132
+  },
+  {
+   "seg": "C",
+   "coupon": 12,
+   "assumed_lift": 0.01,
+   "inc_persons_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "breakeven_redeem": 0.0264
+  },
+  {
+   "seg": "C",
+   "coupon": 12,
+   "assumed_lift": 0.02,
+   "inc_persons_per_1k": 20.0,
+   "inc_gross_per_1k": 632.6,
+   "breakeven_redeem": 0.0527
+  }
+ ],
+ "zero_cost": [
+  {
+   "channel": "站内推荐位 + 品类扩展（无券）",
+   "assumed_lift": 0.003,
+   "inc_persons_per_1k": 3.0,
+   "inc_gross_per_1k": 94.9,
+   "cost_per_1k": 0.0,
+   "net_per_1k": 94.9
+  },
+  {
+   "channel": "站内推荐位 + 品类扩展（无券）",
+   "assumed_lift": 0.005,
+   "inc_persons_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "cost_per_1k": 0.0,
+   "net_per_1k": 158.2
+  },
+  {
+   "channel": "站内推荐位 + 品类扩展（无券）",
+   "assumed_lift": 0.01,
+   "inc_persons_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "cost_per_1k": 0.0,
+   "net_per_1k": 316.3
+  }
+ ],
+ "free_shipping": [
+  {
+   "channel": "满额免邮",
+   "assumed_lift": 0.005,
+   "inc_orders_per_1k": 5.0,
+   "inc_gross_per_1k": 158.2,
+   "ship_cost_per_1k": 75.0,
+   "net_per_1k": 83.2
+  },
+  {
+   "channel": "满额免邮",
+   "assumed_lift": 0.01,
+   "inc_orders_per_1k": 10.0,
+   "inc_gross_per_1k": 316.3,
+   "ship_cost_per_1k": 150.0,
+   "net_per_1k": 166.3
+  }
+ ],
+ "verdict": "以 20 元券拉二购：盈亏平衡核销率仅 0.8%~1.6%，远低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 6.3%，仍不可行。可行方向是零成本触达（推荐位、站内信、品类扩展）与低面额免邮门槛。",
+ "rules": [
+  "所有响应率为假设上限，须以 A/B 实测替换；未实测前不得对外声称增量",
+  "毛利 30%、券面、核销率均为参数，可按财务口径替换后重算",
+  "同一客户只进入一个策略组，避免重复触达"
+ ]
+}
