@@ -1,0 +1,104 @@
+{
+  "source": {
+    "log": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\user_log_format1.csv",
+    "train": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\train_format1.csv",
+    "user_info": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\user_info_format1.csv"
+  },
+  "log": {
+    "rows": 54925330,
+    "ts_min": 511,
+    "ts_max": 1112,
+    "action_rows": {
+      "browse_0": 48550713,
+      "favorite_1": 76750,
+      "cart_2": 3292144,
+      "buy_3": 3005723
+    },
+    "action_share": {
+      "browse_0": 0.0,
+      "favorite_1": 0.0,
+      "cart_2": 0.0,
+      "buy_3": 0.0
+    },
+    "month_rows": {
+      "5": 2765666,
+      "6": 6356739,
+      "7": 4884718,
+      "8": 5180187,
+      "9": 6437179,
+      "10": 8698747,
+      "11": 20602094
+    },
+    "month_users": {
+      "5": 219960,
+      "6": 282021,
+      "7": 270920,
+      "8": 273375,
+      "9": 304572,
+      "10": 341605,
+      "11": 424170
+    },
+    "n_users": 424170,
+    "n_items": 1090390,
+    "n_sellers": 4995,
+    "n_cats": 1658,
+    "buy_pairs_obs_0501_0930": 1061707,
+    "buy_pairs_label_1001_1031": 446478,
+    "buy_pairs_label_0901_0930": 301172,
+    "buy_pairs_label_0801_0831": 225483,
+    "buy_users_label_1001_1031": 117543,
+    "buy_users_obs_0501_0930": 164678
+  },
+  "window_w10_selflabel": {
+    "candidates": 1061707,
+    "positives": 39519,
+    "pos_rate": 0.0372
+  },
+  "rolling_windows": {
+    "W_08": {
+      "obs": "0501-0731",
+      "label": "0801-0831",
+      "candidates": 579734,
+      "pos_rate": 0.0314
+    },
+    "W_09": {
+      "obs": "0501-0831",
+      "label": "0901-0930",
+      "candidates": 787007,
+      "pos_rate": 0.0336
+    },
+    "W_10": {
+      "obs": "0501-0930",
+      "label": "1001-1031",
+      "candidates": 1061707,
+      "pos_rate": 0.0372
+    }
+  },
+  "official": {
+    "train_rows": 260864,
+    "train_pos_rate": 0.0612,
+    "train_unique_users": 212062,
+    "train_unique_merchants": 1993,
+    "train_pairs_in_obs_window": 5543,
+    "train_pos_rate_in_obs": 0.114,
+    "train_pos_rate_not_in_obs": 0.06,
+    "user_info_rows": 424170,
+    "user_info_age_share": {
+      "0.0": 0.2202,
+      "1.0": 0.0001,
+      "2.0": 0.1253,
+      "3.0": 0.2646,
+      "4.0": 0.1896,
+      "5.0": 0.0966,
+      "6.0": 0.084,
+      "7.0": 0.0166,
+      "8.0": 0.003
+    },
+    "user_info_gender_share": {
+      "0.0": 0.6838,
+      "1.0": 0.2913,
+      "2.0": 0.025
+    },
+    "user_info_coverage_of_train_users": 1.0
+  }
+}
