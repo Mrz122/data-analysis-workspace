@@ -138,6 +138,7 @@ def build_window(buy: pd.DataFrame, win: dict) -> pd.DataFrame:
     p_browse = np.zeros(n_cand, dtype=np.int32)
     p_cart = np.zeros(n_cand, dtype=np.int32)
     p_fav = np.zeros(n_cand, dtype=np.int32)
+    br_parts = []  # (候选序号, 天) → 浏览条数，用于刻画「同日反复看」的犹豫强度
     max_uid = 0
     u_browse_chunks, u_cart_chunks, u_fav_chunks = [], [], []
     day_rows, day_cols = [], []
@@ -175,6 +176,11 @@ def build_window(buy: pd.DataFrame, win: dict) -> pd.DataFrame:
                 p_browse += np.bincount(idx_ok[act_ok == ACT_BROWSE], minlength=n_cand).astype(np.int32)
                 p_cart += np.bincount(idx_ok[act_ok == ACT_CART], minlength=n_cand).astype(np.int32)
                 p_fav += np.bincount(idx_ok[act_ok == ACT_FAV], minlength=n_cand).astype(np.int32)
+                mb = act_ok == ACT_BROWSE
+                if mb.any():
+                    dsel = didx[nb][ok][mb]
+                    br_parts.append(pd.DataFrame({"ci": idx_ok[mb], "d": dsel})
+                                    .groupby(["ci", "d"], sort=False).size())
 
     def fold_sum(parts, n):
         out = np.zeros(n, dtype=np.int64)
@@ -203,6 +209,21 @@ def build_window(buy: pd.DataFrame, win: dict) -> pd.DataFrame:
     pair["p_browse_cnt"] = p_browse
     pair["p_cart_cnt"] = p_cart
     pair["p_fav_cnt"] = p_fav
+
+    # 犹豫强度：同一商品在同一天被反复浏览的条数（时间戳仅到天，条数即「当天看了几次」的代理）
+    # 与「跨天关注度」分开：前者刻画集中反复，后者不受采集重复影响
+    p_browse_days = np.zeros(n_cand, dtype=np.int32)
+    p_browse_max_day = np.zeros(n_cand, dtype=np.int32)
+    if br_parts:
+        bt = pd.concat(br_parts).groupby(level=[0, 1]).sum()  # 跨块合并同一 (候选, 天)
+        agg = bt.groupby(level=0).agg(days="size", mx="max")
+        ci = agg.index.to_numpy()
+        p_browse_days[ci] = agg["days"].to_numpy()
+        p_browse_max_day[ci] = agg["mx"].to_numpy()
+    pair["p_browse_days"] = p_browse_days
+    pair["p_browse_max_day"] = p_browse_max_day
+    pair["p_browse_max_day_cap"] = np.minimum(p_browse_max_day, 10).astype("int16")  # 右尾截尾
+    pair["p_browse_per_day"] = p_browse / np.maximum(p_browse_days, 1)
 
     # ---------- 合并与派生 ----------
     df = pair.merge(u, on="user_id", how="left").merge(uf, on="user_id", how="left").merge(s, on="seller_id", how="left")

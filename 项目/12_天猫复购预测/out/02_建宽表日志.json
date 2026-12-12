@@ -19,7 +19,7 @@
       "sellers": 4548,
       "positives": 18210,
       "pos_rate": 0.0314,
-      "n_features": 54
+      "n_features": 58
     },
     "W_09": {
       "obs": [
@@ -35,7 +35,7 @@
       "sellers": 4765,
       "positives": 26472,
       "pos_rate": 0.0336,
-      "n_features": 54
+      "n_features": 58
     },
     "W_10": {
       "obs": [
@@ -51,7 +51,7 @@
       "sellers": 4920,
       "positives": 39519,
       "pos_rate": 0.0372,
-      "n_features": 54
+      "n_features": 58
     }
   }
 }
