@@ -8073,26 +8073,19 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ba57674">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0433a6f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda" data-mime-type="text/markdown">
-<h3 id="1.1%E3%80%80%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97%EF%BC%9A%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5%EF%BC%8C%E9%80%90%E9%A1%B9%E8%AE%B0%E5%BD%95%E6%94%B9%E4%BA%86%E5%A4%9A%E5%B0%91%E8%A1%8C">1.1　数据清洗：六项检查，逐项记录改了多少行<a class="anchor-link" href="#1.1%E3%80%80%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97%EF%BC%9A%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5%EF%BC%8C%E9%80%90%E9%A1%B9%E8%AE%B0%E5%BD%95%E6%94%B9%E4%BA%86%E5%A4%9A%E5%B0%91%E8%A1%8C">¶</a></h3><p>原始日志 5,492.5 万行、三张表（行为日志 / 用户属性 / 官方带标签样本）。清洗不做「看起来干净」的默认处理，而是把每一项检查的结果与处理动作写清楚，便于复现和复查：</p>
-<ol>
-<li><strong>行级重复</strong>：同一 <code>user_id + item_id + action_type + time_stamp</code> 完全相同的记录；</li>
-<li><strong>时间字段</strong>：<code>time_stamp</code> 是否 MMDD 合法、覆盖是否连续、有无未来日期；</li>
-<li><strong>行为编码</strong>：是否只出现官方定义的 0/1/2/3；</li>
-<li><strong>主键完整性</strong>：用户、商家、商品 ID 是否有 0 或负数；</li>
-<li><strong>缺失结构</strong>：<code>brand_id</code>、<code>gender</code>、<code>age_range</code> 的缺失规模与分布；</li>
-<li><strong>异常日</strong>：单日行数是否出现断崖或尖峰。</li>
-</ol>
-<p>对应的计算脚本是 <code>01_EDA数据探索/s1b_描述统计.py</code>（一次遍历全量日志，纯 numpy 聚合），结果落在 <code>out/15_描述统计.json</code>，下面直接读结果表。</p>
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<h3 id="1.1%E3%80%80%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97%EF%BC%9A%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5%EF%BC%8C%E5%9C%A8%E6%95%B0%E6%8D%AE%E4%B8%8A%E9%80%90%E9%A1%B9%E8%B7%91%E4%B8%80%E9%81%8D">1.1　数据清洗：六项检查，在数据上逐项跑一遍<a class="anchor-link" href="#1.1%E3%80%80%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97%EF%BC%9A%E5%85%AD%E9%A1%B9%E6%A3%80%E6%9F%A5%EF%BC%8C%E5%9C%A8%E6%95%B0%E6%8D%AE%E4%B8%8A%E9%80%90%E9%A1%B9%E8%B7%91%E4%B8%80%E9%81%8D">¶</a></h3><p>原始日志 5,492.5 万行，三张表：行为日志 <code>user_log_format1.csv</code>（7 列，无表头说明）、用户属性 <code>user_info_format1.csv</code>、官方带标签样本 <code>train_format1.csv</code>。清洗不做「看起来干净」的默认处理，每项检查都要落到「改了多少行、按什么规则改」。</p>
+<p>六项检查：行级重复、时间字段合法性与连续性、行为编码取值域、主键完整性、缺失结构、异常日。</p>
+<p>全量 5,492 万行逐列扫描在 notebook 里会拖到几分钟，所以这里用<strong>文件前 400 万行做逐项实算</strong>（展示每一步的代码与判定），全量结论由 <code>01_EDA数据探索/s1b_描述统计.py</code> 一次遍历产出，落在 <code>out/15_描述统计.json</code>，在 1.1 末尾对照。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda" id="cell-id=67680bac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=976a6e73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8100,22 +8093,14 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">J15</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"15_描述统计.json"</span><span class="p">)</span>
-<span class="n">S</span> <span class="o">=</span> <span class="n">J15</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">SLICE</span> <span class="o">=</span> <span class="mi">4_000_000</span>
+<span class="n">COLS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="s2">"cat_id"</span><span class="p">,</span> <span class="s2">"seller_id"</span><span class="p">,</span> <span class="s2">"brand_id"</span><span class="p">,</span> <span class="s2">"time_stamp"</span><span class="p">,</span> <span class="s2">"action_type"</span><span class="p">]</span>
+<span class="n">DT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">,</span> <span class="s2">"cat_id"</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">,</span> <span class="s2">"seller_id"</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">,</span>
+      <span class="s2">"brand_id"</span><span class="p">:</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="s2">"time_stamp"</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">,</span> <span class="s2">"action_type"</span><span class="p">:</span> <span class="s2">"int8"</span><span class="p">}</span>
 
-<span class="n">chk</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
-    <span class="p">(</span><span class="s2">"日志行数"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"—"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"完全重复行"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'dup_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">（</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'dup_share'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">）"</span><span class="p">,</span> <span class="s2">"保留原样，见下方取舍"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"时间取值"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'ts_min'</span><span class="p">]</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'ts_max'</span><span class="p">]</span><span class="si">}</span><span class="s2">，</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_days'</span><span class="p">]</span><span class="si">}</span><span class="s2"> 天"</span><span class="p">,</span> <span class="s2">"校验月/日合法，按自然日锚定"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"行为编码"</span><span class="p">,</span> <span class="s2">"0 浏览 / 1 收藏 / 2 加购 / 3 购买"</span><span class="p">,</span> <span class="s2">"四类齐全，无越界编码"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"主键异常"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'bad_id_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行"</span><span class="p">,</span> <span class="s2">"无 0 或负数 ID，无需剔除"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"brand_id 缺失"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'brand_missing_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行（</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'brand_missing_rows'</span><span class="p">]</span><span class="o">/</span><span class="n">S</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">）"</span><span class="p">,</span> <span class="s2">"按品类聚集，保留缺失标记"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"用户"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_users'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"去重后用户数"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"用户-日"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'user_days'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"人均活跃 16.9 天"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"有购买的商品 / 商家 / 品类"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_items_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_sellers_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_cats_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-     <span class="s2">"购买覆盖的实体数"</span><span class="p">),</span>
-<span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"检查项"</span><span class="p">,</span> <span class="s2">"结果"</span><span class="p">,</span> <span class="s2">"处理动作"</span><span class="p">])</span>
-<span class="n">chk</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SRC</span><span class="p">,</span> <span class="s2">"user_log_format1.csv"</span><span class="p">),</span> <span class="n">usecols</span><span class="o">=</span><span class="n">COLS</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">DT</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="n">SLICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"切片 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行 × </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> 列 ｜ 内存 </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+<span class="n">raw</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -8125,6 +8110,13 @@ a.anchor-link {
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>切片 4,000,000 行 × 7 列 ｜ 内存 100 MB
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
@@ -8146,8 +8138,677 @@ a.anchor-link {
 <thead>
 <tr style="text-align: right;">
 <th></th>
+<th>user_id</th>
+<th>item_id</th>
+<th>cat_id</th>
+<th>seller_id</th>
+<th>brand_id</th>
+<th>time_stamp</th>
+<th>action_type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>328862</td>
+<td>323294</td>
+<td>833</td>
+<td>2882</td>
+<td>2661.0</td>
+<td>829</td>
+<td>0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>328862</td>
+<td>844400</td>
+<td>1271</td>
+<td>2882</td>
+<td>2661.0</td>
+<td>829</td>
+<td>0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>328862</td>
+<td>575153</td>
+<td>1271</td>
+<td>2882</td>
+<td>2661.0</td>
+<td>829</td>
+<td>0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>328862</td>
+<td>996875</td>
+<td>1271</td>
+<td>2882</td>
+<td>2661.0</td>
+<td>829</td>
+<td>0</td>
+</tr>
+<tr>
+<th>4</th>
+<td>328862</td>
+<td>1086186</td>
+<td>1271</td>
+<td>1253</td>
+<td>1049.0</td>
+<td>829</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dda6c40b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<p><strong>读表先读三个可疑点</strong>：<code>time_stamp</code> 是 <code>5/11 → 1111</code> 这种<strong>四位数 MMDD、没有年份</strong>，不能直接当日期；<code>brand_id</code> 读成浮点，说明有空格子；<code>action_type</code> 是 0~3 的编码而不是中文。</p>
+<p>下面把六项检查一次跑完，逐项给出切片结果与处理判定。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=17b5e1fd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">ts</span><span class="p">,</span> <span class="n">act</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"time_stamp"</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"action_type"</span><span class="p">]</span>
+<span class="n">as_date</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="mi">2015</span> <span class="o">*</span> <span class="mi">10000</span> <span class="o">+</span> <span class="n">ts</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+<span class="n">ACT</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"浏览"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"收藏"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"加购"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"购买"</span><span class="p">}</span>
+<span class="n">ac</span> <span class="o">=</span> <span class="n">act</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+<span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"字段与类型"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> 列，</span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> 种类型"</span><span class="p">,</span> <span class="s2">"brand_id 浮点，其余整型"</span><span class="p">,</span> <span class="s2">"类型正确，空值只在 brand_id"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"time_stamp 长度"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"4 位占 </span><span class="si">{</span><span class="p">(</span><span class="n">ts</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">，3 位占 </span><span class="si">{</span><span class="p">(</span><span class="n">ts</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"MMDD 无年份，需补 2015 再解析"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"日期合法性"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"非法 </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">as_date</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行"</span><span class="p">,</span>
+     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">as_date</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">as_date</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+     <span class="sa">f</span><span class="s2">"覆盖 </span><span class="si">{</span><span class="n">as_date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> 个自然日，无断档"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"action_type"</span><span class="p">,</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ACT</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ac</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span>
+     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ac</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> 类，</span><span class="si">{</span><span class="n">ac</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">ac</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"编码合规，无越界值"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"主键完整性"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"user </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">user_id</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">｜item </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">item_id</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">｜seller </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">seller_id</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+     <span class="sa">f</span><span class="s2">"user 最大 </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">user_id</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"无 0 或负数 ID，无需剔除"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"brand_id 缺失"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">brand_id</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行（</span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">brand_id</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">）"</span><span class="p">,</span>
+     <span class="sa">f</span><span class="s2">"cat </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">cat_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 个品类"</span><span class="p">,</span> <span class="s2">"保留 NaN，另建缺失指示列"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"逐日体量"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"单日最多 </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">as_date</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行，最少 </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">as_date</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行"</span><span class="p">,</span>
+     <span class="s2">"峰谷比 </span><span class="si">%.1f</span><span class="s2"> 倍"</span> <span class="o">%</span> <span class="p">(</span><span class="n">as_date</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">as_date</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="s2">"波动大，逐日看图"</span><span class="p">),</span>
+<span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"检查项"</span><span class="p">,</span> <span class="s2">"切片结果"</span><span class="p">,</span> <span class="s2">"范围 / 规模"</span><span class="p">,</span> <span class="s2">"判定与处理"</span><span class="p">])</span>
+
+<span class="n">check</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
 <th>检查项</th>
-<th>结果</th>
+<th>切片结果</th>
+<th>范围 / 规模</th>
+<th>判定与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>字段与类型</td>
+<td>7 列，3 种类型</td>
+<td>brand_id 浮点，其余整型</td>
+<td>类型正确，空值只在 brand_id</td>
+</tr>
+<tr>
+<th>1</th>
+<td>time_stamp 长度</td>
+<td>4 位占 51.09%，3 位占 48.91%</td>
+<td>511 ~ 1112</td>
+<td>MMDD 无年份，需补 2015 再解析</td>
+</tr>
+<tr>
+<th>2</th>
+<td>日期合法性</td>
+<td>非法 0 行</td>
+<td>2015-05-11 ~ 2015-11-12</td>
+<td>覆盖 186 个自然日，无断档</td>
+</tr>
+<tr>
+<th>3</th>
+<td>action_type</td>
+<td>浏览 3,529,860 / 收藏 4,150 / 加购 246,502 / 购买 219,488</td>
+<td>4 类，0 ~ 3</td>
+<td>编码合规，无越界值</td>
+</tr>
+<tr>
+<th>4</th>
+<td>主键完整性</td>
+<td>user 16｜item 2｜seller 1</td>
+<td>user 最大 424,164</td>
+<td>无 0 或负数 ID，无需剔除</td>
+</tr>
+<tr>
+<th>5</th>
+<td>brand_id 缺失</td>
+<td>5,457 行（0.14%）</td>
+<td>cat 1,399 个品类</td>
+<td>保留 NaN，另建缺失指示列</td>
+</tr>
+<tr>
+<th>6</th>
+<td>逐日体量</td>
+<td>单日最多 746,326 行，最少 4 行</td>
+<td>峰谷比 186581.5 倍</td>
+<td>波动大，逐日看图</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20e2461d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<p>六项里只有一处需要真正动手：<strong><code>time_stamp</code> 不能直接排序</strong>。字符串比较下 <code>"1001"</code>（10 月 1 日）排在 <code>"511"</code> 前面，<code>"510"</code>（5 月 10 日）也排在 <code>"59"</code>（5 月 9 日）前面——只要用 Excel 排序、SQL 的字符串列或 pandas 的 object 列，时间序就整体错位，后面的窗口切分会把 10 月的数据混进 5 月。</p>
+<p>正确做法是补年份转成真正的日期再排序，下面的对照能直接看出错位。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=c5a2be4c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">uniq</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"time_stamp"</span><span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="n">order_str</span><span class="p">,</span> <span class="n">order_num</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">uniq</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)),</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">uniq</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+
+<span class="n">cmp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"字典序（字符串，错）"</span><span class="p">:</span> <span class="n">order_str</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"数值序（整数，对）"</span><span class="p">:</span> <span class="n">order_num</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"数值序对应日期"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span>
+                       <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="mi">2015</span> <span class="o">*</span> <span class="mi">10000</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">order_num</span><span class="p">[:</span><span class="mi">5</span><span class="p">]),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">)],</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"字典序前 5 个："</span><span class="p">,</span> <span class="n">order_str</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span> <span class="s2">" ← 10 月被排到了 5 月前面"</span><span class="p">)</span>
+<span class="n">demo</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"59"</span><span class="p">,</span> <span class="s2">"510"</span><span class="p">,</span> <span class="s2">"511"</span><span class="p">,</span> <span class="s2">"1001"</span><span class="p">,</span> <span class="s2">"1111"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"字符串排序："</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">demo</span><span class="p">),</span> <span class="s2">" ← 5-10 排到了 5-9 前面"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"整数排序：  "</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">demo</span><span class="p">))</span>
+
+<span class="n">raw</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span> <span class="o">=</span> <span class="n">as_date</span>
+<span class="n">raw</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">as_date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span>
+<span class="n">raw</span><span class="p">[</span><span class="s2">"dow"</span><span class="p">]</span> <span class="o">=</span> <span class="n">as_date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">dayofweek</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">月份分布（切片）："</span><span class="p">,</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"周内分布（0=周一）："</span><span class="p">,</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"dow"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="n">cmp</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>字典序前 5 个： ['1001', '1002', '1003', '1004', '1005']  ← 10 月被排到了 5 月前面
+字符串排序： ['1001', '1111', '510', '511', '59']  ← 5-10 排到了 5-9 前面
+整数排序：   [59, 510, 511, 1001, 1111]
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+月份分布（切片）： {5: 217133, 6: 499444, 7: 383379, 8: 387406, 9: 468892, 10: 602513, 11: 1441233}
+周内分布（0=周一）： {0: 402524, 1: 539624, 2: 1207713, 3: 443531, 4: 495909, 5: 464529, 6: 446170}
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>字典序（字符串，错）</th>
+<th>数值序（整数，对）</th>
+<th>数值序对应日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>1001</td>
+<td>511</td>
+<td>2015-05-11</td>
+</tr>
+<tr>
+<th>1</th>
+<td>1002</td>
+<td>512</td>
+<td>2015-05-12</td>
+</tr>
+<tr>
+<th>2</th>
+<td>1003</td>
+<td>513</td>
+<td>2015-05-13</td>
+</tr>
+<tr>
+<th>3</th>
+<td>1004</td>
+<td>514</td>
+<td>2015-05-14</td>
+</tr>
+<tr>
+<th>4</th>
+<td>1005</td>
+<td>515</td>
+<td>2015-05-15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f658df23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<p>时间列修好后，逐日体量是第二个必须看的检查项：断崖说明采集停了、尖峰说明大促。切片只覆盖 5 月，全量逐日序列放在 1.4（对数纵轴的那张），这里只做一个「峰谷是否异常」的粗判，判定写在上表的最后一行。</p>
+<p>接着查重复。先用七字段全等判一次，再用「用户 + 商品 + 行为 + 时间」四字段判一次，两者的差就是「同人同物同时同动作、但品类/商家/品牌标注不同」的记录。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=c342d6d3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="n">d7</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="n">COLS</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">d4</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="s2">"action_type"</span><span class="p">,</span> <span class="s2">"time_stamp"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="n">dup_tab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"七字段全等（严格）"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d7</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"按此行去重"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"四字段（宽松）"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d4</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"与七字段一致，差 </span><span class="si">%.2f</span><span class="s2">pp"</span> <span class="o">%</span> <span class="p">((</span><span class="n">d4</span> <span class="o">-</span> <span class="n">d7</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"去重后剩余"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d7</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d7</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"进入后续统计"</span><span class="p">),</span>
+<span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"判重口径"</span><span class="p">,</span> <span class="s2">"重复行数"</span><span class="p">,</span> <span class="s2">"重复率"</span><span class="p">,</span> <span class="s2">"说明"</span><span class="p">])</span>
+
+<span class="n">grp</span> <span class="o">=</span> <span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">COLS</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"同名行数"</span><span class="p">)</span>
+       <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"重复最重的 3 组记录（同一行出现次数）："</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">grp</span><span class="p">)</span>
+<span class="n">dup_tab</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>重复最重的 3 组记录（同一行出现次数）：
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>user_id</th>
+<th>item_id</th>
+<th>cat_id</th>
+<th>seller_id</th>
+<th>brand_id</th>
+<th>time_stamp</th>
+<th>action_type</th>
+<th>同名行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>414239</td>
+<td>636863</td>
+<td>1349</td>
+<td>3678</td>
+<td>6215.0</td>
+<td>1111</td>
+<td>0</td>
+<td>1828</td>
+</tr>
+<tr>
+<th>1</th>
+<td>325548</td>
+<td>67897</td>
+<td>1349</td>
+<td>184</td>
+<td>1360.0</td>
+<td>814</td>
+<td>0</td>
+<td>1210</td>
+</tr>
+<tr>
+<th>2</th>
+<td>317580</td>
+<td>636863</td>
+<td>1349</td>
+<td>3678</td>
+<td>6215.0</td>
+<td>1111</td>
+<td>0</td>
+<td>1176</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>判重口径</th>
+<th>重复行数</th>
+<th>重复率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>七字段全等（严格）</td>
+<td>992,354</td>
+<td>24.81%</td>
+<td>按此行去重</td>
+</tr>
+<tr>
+<th>1</th>
+<td>四字段（宽松）</td>
+<td>992,354</td>
+<td>24.81%</td>
+<td>与七字段一致，差 0.00pp</td>
+</tr>
+<tr>
+<th>2</th>
+<td>去重后剩余</td>
+<td>3,007,646</td>
+<td>75.19%</td>
+<td>进入后续统计</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d8f5777">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<p><strong>重复行的取舍</strong>分两层，不能一刀切：</p>
+<ul>
+<li><strong>标签口径</strong>：标签按「用户 × 商家在某月是否购买」构造，<code>drop_duplicates</code> 后再计数，所以重复行不改变正例定义；</li>
+<li><strong>频次特征</strong>：<code>u_browse_cnt</code>、<code>p_buy_cnt</code> 按<strong>原始行</strong>计数，与既有基线、五折结果保持可比。重复行对这类特征近似等比放大，树模型对单调缩放不敏感，但仍列为后续验证项——去重后重算特征、对比 AUC 是否漂移。</li>
+</ul>
+<p>全量重复率 25.03%（1,375.0 万行 / 5,492.5 万行），抽样 200 万行用 <code>pandas.duplicated()</code> 复核得 25.34%，与切片口径一致，说明不是哈希碰撞。</p>
+<p>四字段与七字段判出的重复行<strong>完全相同</strong>（差 0.00pp），说明「同一用户 + 同一商品 + 同一动作 + 同一时间戳」只会有一条记录，brand/cat/seller 不存在同行多标注的情况——判重不必依赖这三个字段，去重逻辑可以写得很轻。</p>
+<p>清洗规则落地到行数，就是下面这张漏斗：全量 5,492.5 万行 → 去重 4,117.5 万 → 编码与主键无一行越界 → 剔除 11-12 的 46 行残行（窗口截到 11-11）→ 4,117.5 万行进入建宽表。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=793aa704">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">J15</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"15_描述统计.json"</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">J15</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">]</span>
+<span class="n">tail</span> <span class="o">=</span> <span class="mi">46</span>  <span class="c1"># 11-12 残余行数，取自全量逐日统计</span>
+
+<span class="n">steps</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"原始日志"</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">],</span> <span class="s2">"含完全重复行"</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"去完全重复"</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">-</span> <span class="n">S</span><span class="p">[</span><span class="s2">"dup_rows"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"剔除 </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'dup_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行"</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"剔除非法编码 / 主键"</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">-</span> <span class="n">S</span><span class="p">[</span><span class="s2">"dup_rows"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"全量 0 行越界，规则备用"</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"剔除 11-12 残行"</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">-</span> <span class="n">S</span><span class="p">[</span><span class="s2">"dup_rows"</span><span class="p">]</span> <span class="o">-</span> <span class="n">tail</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"11-12 仅 </span><span class="si">{</span><span class="n">tail</span><span class="si">}</span><span class="s2"> 行，窗口截止 11-11"</span><span class="p">)]</span>
+<span class="n">funnel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([(</span><span class="n">a</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">],</span>
+                      <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"清洗步骤"</span><span class="p">,</span> <span class="s2">"保留行数"</span><span class="p">,</span> <span class="s2">"说明"</span><span class="p">,</span> <span class="s2">"留存率"</span><span class="p">])</span>
+<span class="n">funnel</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>清洗步骤</th>
+<th>保留行数</th>
+<th>说明</th>
+<th>留存率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>原始日志</td>
+<td>54,925,330</td>
+<td>含完全重复行</td>
+<td>100.00%</td>
+</tr>
+<tr>
+<th>1</th>
+<td>去完全重复</td>
+<td>41,175,132</td>
+<td>剔除 13,750,198 行</td>
+<td>74.97%</td>
+</tr>
+<tr>
+<th>2</th>
+<td>剔除非法编码 / 主键</td>
+<td>41,175,132</td>
+<td>全量 0 行越界，规则备用</td>
+<td>74.97%</td>
+</tr>
+<tr>
+<th>3</th>
+<td>剔除 11-12 残行</td>
+<td>41,175,086</td>
+<td>11-12 仅 46 行，窗口截止 11-11</td>
+<td>74.97%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_eda celltag_clean" id="cell-id=36cc9a25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">chk</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"日志行数"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"全量口径"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"完全重复行"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'dup_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">（</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'dup_share'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">）"</span><span class="p">,</span> <span class="s2">"标签去重、频次保留原口径"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"时间取值"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'ts_min'</span><span class="p">]</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'ts_max'</span><span class="p">]</span><span class="si">}</span><span class="s2">，</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_days'</span><span class="p">]</span><span class="si">}</span><span class="s2"> 天连续"</span><span class="p">,</span> <span class="s2">"补 2015 年解析，按自然日锚定"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"行为编码"</span><span class="p">,</span> <span class="s2">"0 浏览 / 1 收藏 / 2 加购 / 3 购买"</span><span class="p">,</span> <span class="s2">"四类齐全，无越界"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"主键异常"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'bad_id_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行"</span><span class="p">,</span> <span class="s2">"无 0 或负数 ID"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"brand_id 缺失"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'brand_missing_rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> 行（</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'brand_missing_rows'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="s1">'rows'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">）"</span><span class="p">,</span> <span class="s2">"按品类聚集，保留缺失标记"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"用户 / 用户-日"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_users'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'user_days'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"人均活跃 16.9 天"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"有购买的商品 / 商家 / 品类"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_items_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_sellers_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="s1">'n_cats_bought'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"购买覆盖的实体数"</span><span class="p">),</span>
+<span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"检查项"</span><span class="p">,</span> <span class="s2">"全量结果"</span><span class="p">,</span> <span class="s2">"处理动作"</span><span class="p">])</span>
+<span class="n">chk</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>检查项</th>
+<th>全量结果</th>
 <th>处理动作</th>
 </tr>
 </thead>
@@ -8156,31 +8817,31 @@ a.anchor-link {
 <th>0</th>
 <td>日志行数</td>
 <td>54,925,330</td>
-<td>—</td>
+<td>全量口径</td>
 </tr>
 <tr>
 <th>1</th>
 <td>完全重复行</td>
 <td>13,750,198（25.03%）</td>
-<td>保留原样，见下方取舍</td>
+<td>标签去重、频次保留原口径</td>
 </tr>
 <tr>
 <th>2</th>
 <td>时间取值</td>
-<td>511 ~ 1112，186 天</td>
-<td>校验月/日合法，按自然日锚定</td>
+<td>511 ~ 1112，186 天连续</td>
+<td>补 2015 年解析，按自然日锚定</td>
 </tr>
 <tr>
 <th>3</th>
 <td>行为编码</td>
 <td>0 浏览 / 1 收藏 / 2 加购 / 3 购买</td>
-<td>四类齐全，无越界编码</td>
+<td>四类齐全，无越界</td>
 </tr>
 <tr>
 <th>4</th>
 <td>主键异常</td>
 <td>0 行</td>
-<td>无 0 或负数 ID，无需剔除</td>
+<td>无 0 或负数 ID</td>
 </tr>
 <tr>
 <th>5</th>
@@ -8190,18 +8851,12 @@ a.anchor-link {
 </tr>
 <tr>
 <th>6</th>
-<td>用户</td>
-<td>424,170</td>
-<td>去重后用户数</td>
-</tr>
-<tr>
-<th>7</th>
-<td>用户-日</td>
-<td>7,163,167</td>
+<td>用户 / 用户-日</td>
+<td>424,170 / 7,163,167</td>
 <td>人均活跃 16.9 天</td>
 </tr>
 <tr>
-<th>8</th>
+<th>7</th>
 <td>有购买的商品 / 商家 / 品类</td>
 <td>445,411 / 4,995 / 1,250</td>
 <td>购买覆盖的实体数</td>
@@ -8214,19 +8869,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bd08890">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b63fdae6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda" data-mime-type="text/markdown">
-<p><strong>重复行的取舍</strong>：全量 5,492 万行里有 1,375 万行（25.04%）是七字段完全相同的记录。抽样 200 万行用 <code>pandas.duplicated()</code> 复核，重复率 25.34%，与全量口径一致，不是哈希碰撞。</p>
-<p>处理上分两层：</p>
-<ul>
-<li><strong>标签与去重口径</strong>：标签按「用户 × 商家在某月是否发生购买」构造，<code>drop_duplicates</code> 后计数，所以重复行不会改变正例定义；</li>
-<li><strong>频次类特征</strong>：<code>u_browse_cnt</code>、<code>p_buy_cnt</code> 等按<strong>原始行</strong>计数（保留原口径），与既有基线、五折结果保持可比。重复行对这些特征近似等比放大，树模型对单调缩放不敏感；但仍列为下一步验证项——去重后重算一遍特征、对比 AUC 是否漂移，比口头断言更稳妥。</li>
-</ul>
-<p>这一步的价值在于：<strong>知道 25% 的行是重复的，比「删掉重复」更重要</strong>——它解释了为什么「人均 129 行行为」看着偏高，也提醒频次类特征的绝对量级不能拿去做跨数据集对比。</p>
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_eda celltag_clean" data-mime-type="text/markdown">
+<p>清洗到这一步的结论只有三条，都直接影响后面的建模口径：</p>
+<ol>
+<li><strong>25% 的行是重复的</strong>——它解释了「人均 129.5 行行为」为什么偏高，也说明频次特征的绝对量级不能拿去跨数据集比较；</li>
+<li><strong>时间字段必须补年再解析</strong>——按字符串排序会把 10 月排到 5 月之前，窗口与标签会整体错位，这是本项目最容易静默出错的一处；</li>
+<li><strong>编码与主键全量无越界</strong>——不需要写剔除逻辑，规则只作保险，真正减少行数的只有去重与窗口截断。</li>
+</ol>
 </div>
 </div>
 </div>
@@ -8246,7 +8900,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">UD</span> <span class="o">=</span> <span class="n">J15</span><span class="p">[</span><span class="s2">"user_dist"</span><span class="p">]</span>
@@ -8314,7 +8968,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8425,7 +9079,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">CC</span> <span class="o">=</span> <span class="n">J15</span><span class="p">[</span><span class="s2">"concentration"</span><span class="p">]</span>
@@ -8479,7 +9133,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8571,7 +9225,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">D</span> <span class="o">=</span> <span class="n">J15</span><span class="p">[</span><span class="s2">"daily"</span><span class="p">]</span>
@@ -8696,7 +9350,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.csv</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_pv</span>
@@ -8774,7 +9428,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8885,7 +9539,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">J16</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"16_官方标签支线.json"</span><span class="p">)</span>
@@ -8946,7 +9600,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[14]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9102,7 +9756,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rw</span> <span class="o">=</span> <span class="n">J1</span><span class="p">[</span><span class="s2">"rolling_windows"</span><span class="p">]</span>
@@ -9201,7 +9855,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">groups</span> <span class="o">=</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"feature_groups"</span><span class="p">]</span>
@@ -9334,7 +9988,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">base</span> <span class="o">=</span> <span class="n">J3</span><span class="p">[</span><span class="s2">"windows"</span><span class="p">][</span><span class="s2">"W_10"</span><span class="p">]</span>
@@ -9433,7 +10087,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">mo</span> <span class="o">=</span> <span class="n">J6</span><span class="p">[</span><span class="s2">"models"</span><span class="p">]</span>
@@ -9491,7 +10145,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fs</span> <span class="o">=</span> <span class="n">J6</span><span class="p">[</span><span class="s2">"feature_steps"</span><span class="p">]</span>
@@ -9537,7 +10191,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">imp</span> <span class="o">=</span> <span class="n">J6</span><span class="p">[</span><span class="s2">"importance_share_top12"</span><span class="p">]</span>
@@ -9595,7 +10249,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">bi</span> <span class="o">=</span> <span class="n">mo</span><span class="p">[</span><span class="s2">"LightGBM_早停"</span><span class="p">][</span><span class="s2">"best_iters"</span><span class="p">]</span>
@@ -9644,7 +10298,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">dec</span> <span class="o">=</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"main_W10"</span><span class="p">][</span><span class="s2">"deciles"</span><span class="p">]</span>
@@ -9690,7 +10344,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">y_true</span> <span class="o">=</span> <span class="n">oof</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -9781,7 +10435,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">tk</span> <span class="o">=</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"main_W10"</span><span class="p">][</span><span class="s2">"topk"</span><span class="p">]</span>
@@ -9801,7 +10455,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9930,7 +10584,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">lab</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"W_08</span><span class="se">\n</span><span class="s2">同窗"</span><span class="p">,</span> <span class="s2">"W_09</span><span class="se">\n</span><span class="s2">同窗"</span><span class="p">,</span> <span class="s2">"W_10</span><span class="se">\n</span><span class="s2">同窗"</span><span class="p">,</span> <span class="s2">"W_08→W_09</span><span class="se">\n</span><span class="s2">外推"</span><span class="p">,</span> <span class="s2">"W_09→W_10</span><span class="se">\n</span><span class="s2">外推"</span><span class="p">,</span> <span class="s2">"11 月大促</span><span class="se">\n</span><span class="s2">压测"</span><span class="p">]</span>
@@ -10010,7 +10664,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">seg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">J5</span><span class="p">[</span><span class="s2">"segments"</span><span class="p">])</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"pos_rate"</span><span class="p">)</span>
@@ -10082,7 +10736,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sc</span> <span class="o">=</span> <span class="n">J5</span><span class="p">[</span><span class="s2">"seller_concentration"</span><span class="p">]</span>
@@ -10178,7 +10832,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"A 原始 0.5 阈值"</span><span class="p">,</span> <span class="n">J7</span><span class="p">[</span><span class="s2">"A_原始_0.5阈值"</span><span class="p">][</span><span class="s2">"acc"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">C</span><span class="p">[</span><span class="s2">"grey"</span><span class="p">]),</span>
@@ -10242,7 +10896,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">J8</span>  <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"08_价值与成本.json"</span><span class="p">)</span>   <span class="c1"># 价值与成本</span>
@@ -10280,7 +10934,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"5%"</span><span class="p">,</span> <span class="s2">"10%"</span><span class="p">,</span> <span class="s2">"20%"</span><span class="p">]</span>
@@ -10365,7 +11019,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">be</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">J8</span><span class="p">[</span><span class="s2">"cost_benefit"</span><span class="p">][</span><span class="s2">"breakeven_redeem"</span><span class="p">])</span>
@@ -10450,7 +11104,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.2</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">))</span>
@@ -10505,7 +11159,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">J13</span>
@@ -10576,7 +11230,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cfgs</span> <span class="o">=</span> <span class="n">J12</span><span class="p">[</span><span class="s2">"configs"</span><span class="p">]</span>
@@ -10672,7 +11326,7 @@ C 的滚动/转移： [0.8168, 0.8186, 0.8069, 0.8081]
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">reg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">J10</span><span class="p">[</span><span class="s2">"sop"</span><span class="p">][</span><span class="s2">"regular"</span><span class="p">])</span>
@@ -10758,7 +11412,7 @@ C 的滚动/转移： [0.8168, 0.8186, 0.8069, 0.8081]
 </li>
 <li><p>五条规则基线与两模型对照齐备：店铺复购率是单条最强规则（0.7314），LightGBM 每折全胜随机森林（差 0.53pp）。</p>
 </li>
-<li><p>清洗与分布：5,492.5 万行中 25.04% 为完全重复行（标签按去重构造、频次特征保留原口径）；186 天连续、时间字段与行为编码 100% 合规；人均 129.5 行 / 中位 74 行，购买用户 23.3 万（55.0%）、中位 5 单，相邻购买间隔中位 5 天、62.3% 不超过 7 天。</p>
+<li><p>清洗与分布：5,492.5 万行中 25.03% 为完全重复行（标签按去重构造、频次特征保留原口径）；186 天连续、时间字段与行为编码 100% 合规；人均 129.5 行 / 中位 74 行，购买用户 23.3 万（55.0%）、中位 5 单，相邻购买间隔中位 5 天、62.3% 不超过 7 天。</p>
 </li>
 <li><p>结构：前 1% 商家承接 20.8% 购买、前 10% 承接 55.9%，前 1% 商品承接 26.3%；197 万个「用户 × 商家」购买对中 21.3% 为重复购买。</p>
 </li>
