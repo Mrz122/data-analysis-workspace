@@ -1,0 +1,141 @@
+{
+  "base_rate": 0.0372,
+  "rows": 1061707,
+  "segments": [
+    {
+      "seg": "重要价值",
+      "n": 88775,
+      "share": 0.0836,
+      "pos_rate": 0.15,
+      "lift": 4.029,
+      "positives": 13315,
+      "pos_share": 0.3369,
+      "avg_score": 0.1499,
+      "avg_R": 4.51,
+      "avg_F": 5.0,
+      "avg_M": 5.0,
+      "seg_top10_precision": 0.4822,
+      "seg_top10_lift": 12.955,
+      "seg_top10_lift_in_seg": 3.215,
+      "rule_top10_lift_in_seg": 2.508
+    },
+    {
+      "seg": "重要保持",
+      "n": 103145,
+      "share": 0.0972,
+      "pos_rate": 0.0577,
+      "lift": 1.551,
+      "positives": 5956,
+      "pos_share": 0.1507,
+      "avg_score": 0.0567,
+      "avg_R": 2.07,
+      "avg_F": 5.0,
+      "avg_M": 5.0,
+      "seg_top10_precision": 0.1947,
+      "seg_top10_lift": 5.23,
+      "seg_top10_lift_in_seg": 3.372,
+      "rule_top10_lift_in_seg": 2.022
+    },
+    {
+      "seg": "一般价值",
+      "n": 1570,
+      "share": 0.0015,
+      "pos_rate": 0.0694,
+      "lift": 1.865,
+      "positives": 109,
+      "pos_share": 0.0028,
+      "avg_score": 0.0694,
+      "avg_R": 4.52,
+      "avg_F": 5.0,
+      "avg_M": 3.0,
+      "seg_top10_precision": 0.1975,
+      "seg_top10_lift": 5.305,
+      "seg_top10_lift_in_seg": 2.844,
+      "rule_top10_lift_in_seg": 2.477
+    },
+    {
+      "seg": "一般保持",
+      "n": 2018,
+      "share": 0.0019,
+      "pos_rate": 0.0282,
+      "lift": 0.759,
+      "positives": 57,
+      "pos_share": 0.0014,
+      "avg_score": 0.0343,
+      "avg_R": 2.21,
+      "avg_F": 5.0,
+      "avg_M": 3.0,
+      "seg_top10_precision": 0.0594,
+      "seg_top10_lift": 1.596,
+      "seg_top10_lift_in_seg": 2.103,
+      "rule_top10_lift_in_seg": 1.577
+    },
+    {
+      "seg": "一般发展",
+      "n": 331860,
+      "share": 0.3126,
+      "pos_rate": 0.033,
+      "lift": 0.887,
+      "positives": 10951,
+      "pos_share": 0.2771,
+      "avg_score": 0.0326,
+      "avg_R": 4.48,
+      "avg_F": 3.0,
+      "avg_M": 3.0,
+      "seg_top10_precision": 0.1131,
+      "seg_top10_lift": 3.038,
+      "seg_top10_lift_in_seg": 3.427,
+      "rule_top10_lift_in_seg": 1.478
+    },
+    {
+      "seg": "一般挽留",
+      "n": 534339,
+      "share": 0.5033,
+      "pos_rate": 0.0171,
+      "lift": 0.459,
+      "positives": 9131,
+      "pos_share": 0.2311,
+      "avg_score": 0.0171,
+      "avg_R": 1.99,
+      "avg_F": 3.0,
+      "avg_M": 3.0,
+      "seg_top10_precision": 0.0695,
+      "seg_top10_lift": 1.868,
+      "seg_top10_lift_in_seg": 4.07,
+      "rule_top10_lift_in_seg": 1.183
+    }
+  ],
+  "allocation": {
+    "模型_全局Top10": {
+      "n": 106171,
+      "positives": 19078,
+      "precision": 0.1797,
+      "lift": 4.828,
+      "capture": 0.4828,
+      "per_1000_repurchase": 180
+    },
+    "规则_全局Top10": {
+      "n": 106171,
+      "positives": 14886,
+      "precision": 0.1402,
+      "lift": 3.767,
+      "capture": 0.3767,
+      "per_1000_repurchase": 140
+    },
+    "RFM优先_段内模型序": {
+      "n": 106171,
+      "positives": 16097,
+      "precision": 0.1516,
+      "lift": 4.073,
+      "capture": 0.4073,
+      "per_1000_repurchase": 152
+    }
+  },
+  "model_vs_rule_capture_gap": 0.1061,
+  "seller_concentration": {
+    "top100_candidate_share": 0.1889,
+    "top100_positive_share": 0.493,
+    "n_sellers": 4920
+  },
+  "auc": 0.8217
+}

@@ -1,0 +1,436 @@
+{
+  "main_W10": {
+    "rows": 1061707,
+    "pos_rate": 0.0372,
+    "n_features": 54,
+    "folds": 5,
+    "rounds_cap": 400,
+    "fold_auc": [
+      0.8212,
+      0.8161,
+      0.8266,
+      0.8195,
+      0.8257
+    ],
+    "best_iter_per_fold": [
+      343,
+      396,
+      396,
+      389,
+      400
+    ],
+    "oof_auc": 0.8217,
+    "oof_ks": 0.4847,
+    "topk": {
+      "1%": {
+        "k": 10617,
+        "precision": 0.4545,
+        "lift": 12.209,
+        "capture": 0.1221
+      },
+      "5%": {
+        "k": 53085,
+        "precision": 0.2522,
+        "lift": 6.777,
+        "capture": 0.3388
+      },
+      "10%": {
+        "k": 106171,
+        "precision": 0.1797,
+        "lift": 4.828,
+        "capture": 0.4828
+      },
+      "20%": {
+        "k": 212341,
+        "precision": 0.1219,
+        "lift": 3.274,
+        "capture": 0.6549
+      },
+      "30%": {
+        "k": 318512,
+        "precision": 0.0949,
+        "lift": 2.549,
+        "capture": 0.7647
+      },
+      "base_rate": 0.0372
+    },
+    "deciles": [
+      {
+        "decile": 1,
+        "n": 106171,
+        "pos_rate": 0.1797,
+        "lift": 4.828
+      },
+      {
+        "decile": 2,
+        "n": 106171,
+        "pos_rate": 0.0641,
+        "lift": 1.721
+      },
+      {
+        "decile": 3,
+        "n": 106171,
+        "pos_rate": 0.0409,
+        "lift": 1.098
+      },
+      {
+        "decile": 4,
+        "n": 106171,
+        "pos_rate": 0.0283,
+        "lift": 0.76
+      },
+      {
+        "decile": 5,
+        "n": 106171,
+        "pos_rate": 0.0202,
+        "lift": 0.543
+      },
+      {
+        "decile": 6,
+        "n": 106171,
+        "pos_rate": 0.0139,
+        "lift": 0.373
+      },
+      {
+        "decile": 7,
+        "n": 106171,
+        "pos_rate": 0.0105,
+        "lift": 0.283
+      },
+      {
+        "decile": 8,
+        "n": 106170,
+        "pos_rate": 0.0077,
+        "lift": 0.207
+      },
+      {
+        "decile": 9,
+        "n": 106170,
+        "pos_rate": 0.0044,
+        "lift": 0.119
+      },
+      {
+        "decile": 10,
+        "n": 106170,
+        "pos_rate": 0.0025,
+        "lift": 0.068
+      }
+    ],
+    "importance_top15": {
+      "s_repeat_pair_rate": 131331.3,
+      "p_buy_days": 103071.6,
+      "p_span": 87402.0,
+      "s_avg_buy_per_user": 53156.5,
+      "p_buy_cats": 37828.6,
+      "u_buys_last30": 36531.4,
+      "p_last_day": 34201.8,
+      "p_intent_nobuy": 25936.3,
+      "s_items": 25183.9,
+      "u_sellers_per_buy": 23042.9,
+      "p_browse_cnt": 22442.7,
+      "p_buy_items": 22001.9,
+      "p_first_day": 19601.1,
+      "u_last_day": 18489.0,
+      "s_buy_rows": 18178.5
+    }
+  },
+  "rolling": {
+    "W_08": {
+      "rows": 579734,
+      "pos_rate": 0.0314,
+      "fold_auc": [
+        0.827,
+        0.8202,
+        0.8167,
+        0.8302,
+        0.8257
+      ],
+      "oof_auc": 0.8239,
+      "oof_ks": 0.4899,
+      "topk": {
+        "1%": {
+          "k": 5797,
+          "precision": 0.4314,
+          "lift": 13.735,
+          "capture": 0.1373
+        },
+        "5%": {
+          "k": 28987,
+          "precision": 0.2222,
+          "lift": 7.073,
+          "capture": 0.3537
+        },
+        "10%": {
+          "k": 57973,
+          "precision": 0.1566,
+          "lift": 4.985,
+          "capture": 0.4985
+        },
+        "20%": {
+          "k": 115947,
+          "precision": 0.1047,
+          "lift": 3.333,
+          "capture": 0.6667
+        },
+        "30%": {
+          "k": 173920,
+          "precision": 0.0805,
+          "lift": 2.563,
+          "capture": 0.769
+        },
+        "base_rate": 0.0314
+      }
+    },
+    "W_09": {
+      "rows": 787007,
+      "pos_rate": 0.0336,
+      "fold_auc": [
+        0.8213,
+        0.8287,
+        0.8247,
+        0.8216,
+        0.821
+      ],
+      "oof_auc": 0.8235,
+      "oof_ks": 0.4922,
+      "topk": {
+        "1%": {
+          "k": 7870,
+          "precision": 0.4341,
+          "lift": 12.904,
+          "capture": 0.129
+        },
+        "5%": {
+          "k": 39350,
+          "precision": 0.2335,
+          "lift": 6.943,
+          "capture": 0.3472
+        },
+        "10%": {
+          "k": 78701,
+          "precision": 0.1659,
+          "lift": 4.933,
+          "capture": 0.4933
+        },
+        "20%": {
+          "k": 157401,
+          "precision": 0.1122,
+          "lift": 3.337,
+          "capture": 0.6674
+        },
+        "30%": {
+          "k": 236102,
+          "precision": 0.0864,
+          "lift": 2.568,
+          "capture": 0.7704
+        },
+        "base_rate": 0.0336
+      }
+    }
+  },
+  "transfer": {
+    "W_09->W_10": {
+      "auc": 0.8118,
+      "ks": 0.466,
+      "topk": {
+        "1%": {
+          "k": 10617,
+          "precision": 0.4469,
+          "lift": 12.007,
+          "capture": 0.1201
+        },
+        "5%": {
+          "k": 53085,
+          "precision": 0.2424,
+          "lift": 6.511,
+          "capture": 0.3256
+        },
+        "10%": {
+          "k": 106171,
+          "precision": 0.1741,
+          "lift": 4.677,
+          "capture": 0.4677
+        },
+        "20%": {
+          "k": 212341,
+          "precision": 0.1187,
+          "lift": 3.188,
+          "capture": 0.6375
+        },
+        "30%": {
+          "k": 318512,
+          "precision": 0.0927,
+          "lift": 2.491,
+          "capture": 0.7474
+        },
+        "base_rate": 0.0372
+      }
+    },
+    "W_08->W_09": {
+      "auc": 0.8134,
+      "ks": 0.4732,
+      "topk": {
+        "1%": {
+          "k": 7870,
+          "precision": 0.4244,
+          "lift": 12.617,
+          "capture": 0.1262
+        },
+        "5%": {
+          "k": 39350,
+          "precision": 0.2267,
+          "lift": 6.741,
+          "capture": 0.337
+        },
+        "10%": {
+          "k": 78701,
+          "precision": 0.1603,
+          "lift": 4.765,
+          "capture": 0.4765
+        },
+        "20%": {
+          "k": 157401,
+          "precision": 0.1089,
+          "lift": 3.236,
+          "capture": 0.6472
+        },
+        "30%": {
+          "k": 236102,
+          "precision": 0.0848,
+          "lift": 2.521,
+          "capture": 0.7562
+        },
+        "base_rate": 0.0336
+      }
+    }
+  },
+  "promo_1111": {
+    "rows": 1061707,
+    "pos_rate": 0.0347,
+    "auc_oof_score": 0.8026,
+    "ks": 0.4599,
+    "topk": {
+      "1%": {
+        "k": 10617,
+        "precision": 0.3625,
+        "lift": 10.453,
+        "capture": 0.1045
+      },
+      "5%": {
+        "k": 53085,
+        "precision": 0.2112,
+        "lift": 6.089,
+        "capture": 0.3044
+      },
+      "10%": {
+        "k": 106171,
+        "precision": 0.1569,
+        "lift": 4.523,
+        "capture": 0.4523
+      },
+      "20%": {
+        "k": 212341,
+        "precision": 0.1094,
+        "lift": 3.155,
+        "capture": 0.631
+      },
+      "30%": {
+        "k": 318512,
+        "precision": 0.0859,
+        "lift": 2.477,
+        "capture": 0.743
+      },
+      "base_rate": 0.0347
+    }
+  },
+  "ablation_fold1": {
+    "base_交易+商家+属性": {
+      "n_features": 43,
+      "auc": 0.8209,
+      "ks": 0.4828
+    },
+    "+意图侧": {
+      "n_features": 48,
+      "auc": 0.8214,
+      "ks": 0.4839
+    },
+    "+活跃度": {
+      "n_features": 49,
+      "auc": 0.8214,
+      "ks": 0.4825
+    },
+    "全量": {
+      "n_features": 54,
+      "auc": 0.8212,
+      "ks": 0.4861
+    }
+  },
+  "feature_groups": {
+    "G1_用户交易": [
+      "u_buy_cnt",
+      "u_buy_days",
+      "u_buy_items",
+      "u_buy_sellers",
+      "u_buy_cats",
+      "u_first_day",
+      "u_last_day",
+      "u_buy_span",
+      "u_last_buy_lag",
+      "u_buys_last7",
+      "u_buys_last30",
+      "u_last_active_lag",
+      "u_buy_per_active_day",
+      "u_buy_per_browse",
+      "u_sellers_per_buy"
+    ],
+    "G2_关系交易": [
+      "p_buy_cnt",
+      "p_buy_days",
+      "p_buy_items",
+      "p_buy_cats",
+      "p_buy_brands",
+      "p_first_day",
+      "p_last_day",
+      "p_n_weekend",
+      "p_span",
+      "p_last_lag",
+      "p_first_lag",
+      "p_weekend_share",
+      "p_avg_interval",
+      "p_buys_last7",
+      "p_buys_last30",
+      "p_share_user_buys",
+      "p_share_user_sellers",
+      "p_buy_per_browse",
+      "p_vs_s_avg"
+    ],
+    "G3_商家侧": [
+      "s_buy_rows",
+      "s_buy_users",
+      "s_items",
+      "s_cats",
+      "s_days",
+      "s_repeat_pair_rate",
+      "s_avg_buy_per_user"
+    ],
+    "G4_意图侧": [
+      "p_browse_cnt",
+      "p_cart_cnt",
+      "p_fav_cnt",
+      "p_intent_nobuy",
+      "p_conv",
+      "p_buy_per_browse"
+    ],
+    "G5_活跃度": [
+      "u_browse_cnt",
+      "u_cart_cnt",
+      "u_fav_cnt",
+      "u_active_days",
+      "u_buy_per_active_day",
+      "u_buy_per_browse",
+      "u_cart_per_browse",
+      "u_fav_per_browse",
+      "u_sellers_per_buy"
+    ]
+  }
+}

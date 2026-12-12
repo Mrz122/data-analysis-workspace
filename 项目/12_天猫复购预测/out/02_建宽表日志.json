@@ -1,0 +1,57 @@
+{
+  "buy_rows": 3005723,
+  "buy_time_range": [
+    511,
+    1111
+  ],
+  "windows": {
+    "W_08": {
+      "obs": [
+        501,
+        731
+      ],
+      "label": [
+        801,
+        831
+      ],
+      "rows": 579734,
+      "users": 126249,
+      "sellers": 4548,
+      "positives": 18210,
+      "pos_rate": 0.0314,
+      "n_features": 54
+    },
+    "W_09": {
+      "obs": [
+        501,
+        831
+      ],
+      "label": [
+        901,
+        930
+      ],
+      "rows": 787007,
+      "users": 144625,
+      "sellers": 4765,
+      "positives": 26472,
+      "pos_rate": 0.0336,
+      "n_features": 54
+    },
+    "W_10": {
+      "obs": [
+        501,
+        930
+      ],
+      "label": [
+        1001,
+        1031
+      ],
+      "rows": 1061707,
+      "users": 164678,
+      "sellers": 4920,
+      "positives": 39519,
+      "pos_rate": 0.0372,
+      "n_features": 54
+    }
+  }
+}
