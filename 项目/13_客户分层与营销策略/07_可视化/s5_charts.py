@@ -432,7 +432,7 @@ ax.set_xticks(x); ax.set_xticklabels(qq["quarter"], rotation=0, fontsize=8.8)
 ax.set_ylabel("GMV（万雷亚尔）", color=MUTED, fontsize=9.5)
 ax2.set_ylabel("季度内复购率（%）", color=TEAL, fontsize=9.5)
 ax.set_ylim(0, (qq["gmv"] / 1e4).max() * 1.18)
-ax2.set_ylim(0, 3.3)
+ax2.set_ylim(0, (qq["repeat_rate"] * 100).max() * 1.45)
 lx = len(qq) - 1
 rr = qq["repeat_rate"] * 100
 head(ax, f"季度复购率在 {rr.min():.1f}%~{rr.max():.1f}% 间波动，未见逐季抬升",
