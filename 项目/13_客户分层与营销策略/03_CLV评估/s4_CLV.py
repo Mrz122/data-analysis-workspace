@@ -102,7 +102,10 @@ GROSS = 0.30
 tr["p12"] = 1 - (1 - tr["repeat_6m"].groupby(tr["segment"]).transform("mean")) ** 2
 tr["n12"] = tr["n6_given_repeat"] if False else tr["segment"].map(
     segc.set_index("segment")["n6_given_repeat"]).fillna(0)
-tr["exp_orders_12m"] = tr["p12"] * tr["n12"] * 2
+# 12 个月期望复购订单数 = P(12 个月内复购) × 复购发生时的平均订单数
+# P(12 个月) 由两个独立 6 个月窗折算：1-(1-p6)^2；n6 为复购者 6 个月窗内订单数。
+# 不再额外乘 2：p12 已含 12 个月口径，再乘 2 会把频次重复年化。
+tr["exp_orders_12m"] = tr["p12"] * tr["n12"]
 tr["clv_12m"] = tr["aov"] * tr["exp_orders_12m"] * GROSS
 tr["clv_total"] = tr["monetary"] + tr["clv_12m"]
 
