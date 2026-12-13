@@ -25,6 +25,7 @@ pandas 兼容性说明（不影响语义）
 """
 import json
 import os
+import pathlib
 import sys
 import time
 
@@ -35,7 +36,7 @@ from sklearn.model_selection import KFold
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = 'D:/db/文档/数据分析/项目/06_移动客户画像与权益投放'
+ROOT = str(pathlib.Path(__file__).resolve().parents[1])   # 项目/06_移动客户画像与权益投放
 OUT = f'{ROOT}/09_TOP1复现/_输出'
 SEP = '=' * 78
 

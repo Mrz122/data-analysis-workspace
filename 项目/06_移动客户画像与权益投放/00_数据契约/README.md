@@ -106,7 +106,7 @@ C:/Python314/python.exe 02_check_data.py
 C:/Python314/python.exe 02_check_data.py --quiet     # 流水线用，只有失败才输出
 
 # 对账（需要 pymysql + 活的 MySQL 实例）
-C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe 03_check_consistency.py
+python 03_check_consistency.py
 ```
 
 产物在 `_输出/`：

@@ -6,13 +6,14 @@
   Q2 99.9%/0.1% 分位截断 + log1p 会改动多少行（判断特征工程是否"动了实值"）
   Q3 原版 df_data[:50000] / [50000:] 的假设在本机数据上是否成立
 """
+import pathlib
 import sys
 import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = 'D:/db/文档/数据分析/项目/06_移动客户画像与权益投放'
+ROOT = str(pathlib.Path(__file__).resolve().parents[1])   # 项目/06_移动客户画像与权益投放
 SEP = '=' * 72
 
 

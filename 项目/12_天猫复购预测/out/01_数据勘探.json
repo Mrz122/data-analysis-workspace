@@ -1,8 +1,8 @@
 {
   "source": {
-    "log": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\user_log_format1.csv",
-    "train": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\train_format1.csv",
-    "user_info": "D:\\db\\文档\\数据分析\\数据源\\天猫复购预测\\data_format1\\user_info_format1.csv"
+    "log": "数据源/天猫复购预测/data_format1/user_log_format1.csv",
+    "train": "数据源/天猫复购预测/data_format1/train_format1.csv",
+    "user_info": "数据源/天猫复购预测/data_format1/user_info_format1.csv"
   },
   "log": {
     "rows": 54925330,

@@ -58,6 +58,7 @@ env/
 node_modules/
 
 # ---------- 临时目录、日志与编辑器杂项 ----------
+.slidep/
 .workbuddy/
 .qoder/
 .loomy-*/

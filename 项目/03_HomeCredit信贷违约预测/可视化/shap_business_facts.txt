@@ -1,5 +1,5 @@
 # 业务事实核查（原始表自算，出处：application_train.csv）
-数据：D:\db\文档\数据分析\项目\90_其他分析项目\算法研究\03_复现_HomeCredit\data\application_train.csv
+数据：项目/90_其他分析项目/算法研究/03_复现_HomeCredit/data/application_train.csv
 总 307,511 行，整体违约率 8.0729%
 ============================================================================
 ## 一、无业/退休哨兵组（DAYS_EMPLOYED==365243）
