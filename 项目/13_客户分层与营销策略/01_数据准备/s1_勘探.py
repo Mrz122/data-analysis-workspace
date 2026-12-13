@@ -4,8 +4,11 @@ import os, json
 import pandas as pd
 import numpy as np
 
-RAW = r"D:\db\文档\数据分析\项目\01_跨境电商经营分析\06_可复现工程\data\raw"
-OUT = r"D:\db\文档\数据分析\项目\13_客户分层与营销策略\out"
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析",
+                   "06_可复现工程", "data", "raw")
+OUT = os.path.join(PROJ, "out")
 os.makedirs(OUT, exist_ok=True)
 
 T = {}

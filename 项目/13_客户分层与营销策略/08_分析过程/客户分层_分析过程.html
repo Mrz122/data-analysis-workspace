@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=992c9eef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a3b0e7a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,11 +7804,21 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E5%AE%A2%E6%88%B7%E5%88%86%E5%B1%82%E4%B8%8E%E8%90%A5%E9%94%80%E7%AD%96%E7%95%A5%EF%BC%88RFM-+-CLV%EF%BC%89%C2%B7-%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B">客户分层与营销策略（RFM + CLV）· 分析过程<a class="anchor-link" href="#%E5%AE%A2%E6%88%B7%E5%88%86%E5%B1%82%E4%B8%8E%E8%90%A5%E9%94%80%E7%AD%96%E7%95%A5%EF%BC%88RFM-+-CLV%EF%BC%89%C2%B7-%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B">¶</a></h1><p>本 notebook 是完整分析链路，每节按「为什么做 → 怎么做 → 结果是什么」展开，代码与输出保留在页面上，可逐格重跑。</p>
 <p>链路：数据勘探 → 清洗与宽表 → 描述统计 → RFM 八分群 → 时间切分校准 → CLV → 策略单位经济性 → 与指标文件对账。</p>
-<p>数据为电商平台 2017-01-01 至 2018-08-31 的成交订单，含订单、客户、明细、支付、评价五张表。</p>
+<blockquote>
+<p>路径说明：本 notebook 中所有路径均为仓库内相对路径，基准是 notebook 所在目录 <code>08_分析过程/</code>；原始数据位于同仓库 <code>01_跨境电商经营分析/06_可复现工程/data/raw/</code>，指标文件位于 <code>../out/</code>。</p>
+</blockquote>
+<h2 id="%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF">项目背景<a class="anchor-link" href="#%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF">¶</a></h2><p>某综合电商平台的客户运营长期以「全量均匀投放」为主：优惠券按人群包无差别发放，缺少分层依据，复购率停在低位。平台已积累十万级客户的交易数据，字段覆盖订单标识、客户标识、购买时间、金额、地域、品类、支付方式与评价，具备做客户分层的数据基础，但缺少三件事：</p>
+<ol>
+<li><strong>没有稳定的分层规则</strong>。运营口中的「高价值客户」缺乏统一口径，不同活动口径不一致，无法复盘。</li>
+<li><strong>无法判断该投谁</strong>。预算按渠道配置，而不是按客户价值配置，高价值客户与一次性客户拿到的资源接近。</li>
+<li><strong>策略只报发放量，不报回收</strong>。汇报口径是「发了多少券、拉回多少人」，没有算单客成本与盈亏平衡点。</li>
+</ol>
+<p>本次分析据此设三个目标：把客户结构讲清楚（RFM 八分群）；判断价值来源与可投入对象（CLV）；核算策略能否收回成本（单位经济性）。</p>
+<p>分析对象为平台 2017-01 至 2018-08 的成交订单，覆盖 96,114 单、93,009 名客户。原始数据无年龄与性别字段，人口属性维度的分层不在本次范围内。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24b5d26e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=786a5b91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7828,12 +7838,13 @@ a.anchor-link {
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 
-<span class="n">RAW</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"D:\db\文档\数据分析\项目\01_跨境电商经营分析\06_可复现工程\data\raw"</span>
-<span class="n">PROJ</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"D:\db\文档\数据分析\项目\13_客户分层与营销策略"</span>
+<span class="c1"># 全部使用仓库内相对路径，基准为 notebook 所在目录（08_分析过程）</span>
+<span class="n">PROJ</span> <span class="o">=</span> <span class="s2">".."</span>
+<span class="n">RAW</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">".."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">,</span> <span class="s2">"01_跨境电商经营分析"</span><span class="p">,</span> <span class="s2">"06_可复现工程"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="s2">"raw"</span><span class="p">)</span>
 <span class="n">OUT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">)</span>
 <span class="n">SNAP</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2018-09-01"</span><span class="p">)</span>
 <span class="n">WIN</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2017-01-01"</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2018-08-31 23:59:59"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"工作目录就绪:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">RAW</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"数据目录可用:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">RAW</span><span class="p">),</span> <span class="s2">"| 指标目录可用:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">OUT</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7846,14 +7857,14 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>工作目录就绪: True
+<pre>数据目录可用: True | 指标目录可用: True
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcc61492">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e72a4d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7863,7 +7874,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e4654215">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f568000">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7970,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8441cf1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=768caee4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8024,7 +8035,7 @@ Freq: M, Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=19938397">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1d528b84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8128,7 +8139,7 @@ Freq: M, Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c85e4e9d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c667ecc6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8171,7 +8182,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0da0e29a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9774b4d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8187,7 +8198,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46784807">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c2cc25e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8197,7 +8208,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=398428b3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2df81cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8284,7 +8295,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b89529c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aac17460">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8358,7 +8369,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f5b9bbb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29973e86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8434,7 +8445,7 @@ order_id 重复: 0
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.lines.Line2D at 0x1456759d9d0&gt;</pre>
+<pre>&lt;matplotlib.lines.Line2D at 0x1a6ffc8d880&gt;</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -8463,7 +8474,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eaa0cfb3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14e4934f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8606,7 +8617,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64e34481">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7eea1f60">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8617,7 +8628,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6aa5366">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5d72a23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8627,7 +8638,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36e08505">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fbbeba95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8773,7 +8784,7 @@ order_id 重复: 0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=def258a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=840334ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8818,7 +8829,7 @@ Recency 分位(天): {0.1: 43.0, 0.25: 116.0, 0.5: 220.0, 0.75: 347.0, 0.9: 465.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d29e17d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=01705935">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8913,7 +8924,7 @@ Recency 分位(天): {0.1: 43.0, 0.25: 116.0, 0.5: 220.0, 0.75: 347.0, 0.9: 465.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c130e7f7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b98a4f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8970,7 +8981,7 @@ Name: amount, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c03f2015">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c772946d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9037,7 +9048,7 @@ Name: amount, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25bd358c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75c95827">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9048,7 +9059,7 @@ Name: amount, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb612ddc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92ae1e86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,7 +9069,7 @@ Name: amount, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cfd4a619">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=85d059b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9106,7 +9117,7 @@ RFM 组合数: 25 （8 群只用到 R/F 高低 × M 高低 的组合）
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=516c6387">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ca2b547">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9158,7 +9169,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=912dad84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b823450b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9302,7 +9313,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ab2d4c6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf32e960">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9442,14 +9453,14 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.axis.YTick at 0x14566ce9970&gt;,
- &lt;matplotlib.axis.YTick at 0x14566cebda0&gt;,
- &lt;matplotlib.axis.YTick at 0x145af8502f0&gt;,
- &lt;matplotlib.axis.YTick at 0x145af853dd0&gt;,
- &lt;matplotlib.axis.YTick at 0x14566d34800&gt;,
- &lt;matplotlib.axis.YTick at 0x14566d35250&gt;,
- &lt;matplotlib.axis.YTick at 0x145af850da0&gt;,
- &lt;matplotlib.axis.YTick at 0x14566d35ca0&gt;]</pre>
+<pre>[&lt;matplotlib.axis.YTick at 0x1a68455ab10&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a683bec4a0&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a68455bc80&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a68e5cf740&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a6845601a0&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a684560b90&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a68e5cc560&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a684561640&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -9474,7 +9485,7 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.legend.Legend at 0x14566d36870&gt;</pre>
+<pre>&lt;matplotlib.legend.Legend at 0x1a683bd5e20&gt;</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -9492,7 +9503,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7457e0e2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5f54c1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9504,7 +9515,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b885f713">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bdebbbe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9514,7 +9525,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=079f6a07">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd7f8dd1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9560,7 +9571,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a737860">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1604675">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9595,7 +9606,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef3d6b28">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fff10137">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9644,28 +9655,28 @@ dec
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.lines.Line2D at 0x14564c01b20&gt;]</pre>
+<pre>[&lt;matplotlib.lines.Line2D at 0x1a685b3e240&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.lines.Line2D at 0x1456495d460&gt;</pre>
+<pre>&lt;matplotlib.lines.Line2D at 0x1a6ffda3200&gt;</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.axis.XTick at 0x14564bb7e90&gt;,
- &lt;matplotlib.axis.XTick at 0x14564bb7110&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c5f620&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c5ff80&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4c5c0&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4d010&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4da60&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4e480&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4eed0&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4dca0&gt;]</pre>
+<pre>[&lt;matplotlib.axis.XTick at 0x1a685bdb500&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a685bdad80&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a685b3f0b0&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a685b3fb00&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a00e0&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a0a40&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a1460&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a1e50&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a2840&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a6873a20c0&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -9694,7 +9705,7 @@ dec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5f4d2bd5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4dba8b9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9817,7 +9828,7 @@ dec
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=270401d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0cf6b5d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9829,7 +9840,7 @@ dec
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f3eb5f3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b337315">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9847,7 +9858,7 @@ dec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=551ddde6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf90cb07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9886,7 +9897,7 @@ dec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3abf43f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eea17c40">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9926,13 +9937,13 @@ Top10% 客户贡献 CLV 占比: 0.3687
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.lines.Line2D at 0x14566abbe90&gt;]</pre>
+<pre>[&lt;matplotlib.lines.Line2D at 0x1a6873ad5e0&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.lines.Line2D at 0x14566ab13d0&gt;]</pre>
+<pre>[&lt;matplotlib.lines.Line2D at 0x1a6873ac770&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -9961,7 +9972,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf93a4a0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca8bd8bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10082,7 +10093,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=416e9a05">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58a0b3cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10112,13 +10123,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>客单价中位（训练期）:</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> 104.09
+<pre>客单价中位（训练期）: 104.09
 </pre>
 </div>
 </div>
@@ -10196,7 +10201,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88f2144e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc65a60f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10227,8 +10232,8 @@ Top10% 客户贡献 CLV 占比: 0.3687
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.axis.XTick at 0x14566b18ce0&gt;,
- &lt;matplotlib.axis.XTick at 0x14564c4eb10&gt;]</pre>
+<pre>[&lt;matplotlib.axis.XTick at 0x1a68738b410&gt;,
+ &lt;matplotlib.axis.XTick at 0x1a686e50fb0&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -10240,8 +10245,8 @@ Top10% 客户贡献 CLV 占比: 0.3687
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>[&lt;matplotlib.axis.YTick at 0x14566b2d850&gt;,
- &lt;matplotlib.axis.YTick at 0x14566b2ca40&gt;]</pre>
+<pre>[&lt;matplotlib.axis.YTick at 0x1a68738acc0&gt;,
+ &lt;matplotlib.axis.YTick at 0x1a6844d8560&gt;]</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -10289,7 +10294,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20dd3d82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64a477b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10302,7 +10307,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d1a7af1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2bae0be0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10312,7 +10317,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=de3041cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca1afb41">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10343,7 +10348,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dc738d7a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb719cd2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10446,7 +10451,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6e02884">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e3a26b7f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10480,7 +10485,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[30]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.patches.Rectangle at 0x145a8d5a2d0&gt;</pre>
+<pre>&lt;matplotlib.patches.Rectangle at 0x1a684584650&gt;</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
@@ -10509,7 +10514,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca2dd90a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5fb95854">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10588,7 +10593,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d84f9e76">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ee70981">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10600,7 +10605,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76fbb2f1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=112720eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10610,7 +10615,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f2edfcf1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=782ed721">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10756,7 +10761,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=90a2368f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c6e6a82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10788,7 +10793,7 @@ Top10% 客户贡献 CLV 占比: 0.3687
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6699e5eb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1e6567d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
