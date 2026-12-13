@@ -9,7 +9,7 @@
 ```
 13_客户分层与营销策略/
 ├─ 01_数据准备/          s1_勘探.py、s2_清洗与宽表.py
-├─ 02_RFM分群/           s3_RFM.py
+├─ 02_RFM分群/           s3_RFM.py、s3b_分层聚类.py（方法对照）
 ├─ 03_CLV评估/           s4_CLV.py（时间切分 + 分层经验概率）
 ├─ 04_营销策略/          s6_策略测算.py
 ├─ 05_结果分析/          01_结果分析.md（主文档）
@@ -26,6 +26,7 @@
 python 01_数据准备\s1_勘探.py
 python 01_数据准备\s2_清洗与宽表.py
 python 02_RFM分群\s3_RFM.py
+python 02_RFM分群\s3b_分层聚类.py
 python 03_CLV评估\s4_CLV.py
 python 07_可视化\s5_charts.py
 python 04_营销策略\s6_策略测算.py
