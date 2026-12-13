@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "main_window": "W_10",
+    "rows": 1061707,
+    "n_features": 58,
+    "n_splits": 5,
+    "rounds_cap": 400,
+    "params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.03,
+      "num_leaves": 63,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.8,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "lambda_l2": 1.0,
+      "num_threads": 0,
+      "verbose": -1,
+      "seed": 42
+    },
+    "bootstrap_n": 2000,
+    "bootstrap_seed": 42,
+    "note": "消融五折复核；基准为交易+商家侧+人口属性，分别叠加意图侧、活跃度；ΔAUC 为相对基准的 OOF AUC 差，配对 bootstrap 同索引重抽样。"
+  },
+  "group_sizes": {
+    "G1_用户交易": 12,
+    "G2_关系交易": 18,
+    "G3_商家侧": 7,
+    "G4_意图侧": 10,
+    "G5_活跃度": 9,
+    "G6_人口属性": 2
+  },
+  "feature_groups": {
+    "G1_用户交易": [
+      "u_buy_cnt",
+      "u_buy_days",
+      "u_buy_items",
+      "u_buy_sellers",
+      "u_buy_cats",
+      "u_first_day",
+      "u_last_day",
+      "u_buy_span",
+      "u_last_buy_lag",
+      "u_buys_last7",
+      "u_buys_last30",
+      "u_sellers_per_buy"
+    ],
+    "G2_关系交易": [
+      "p_buy_cnt",
+      "p_buy_days",
+      "p_buy_items",
+      "p_buy_cats",
+      "p_buy_brands",
+      "p_first_day",
+      "p_last_day",
+      "p_n_weekend",
+      "p_span",
+      "p_last_lag",
+      "p_first_lag",
+      "p_weekend_share",
+      "p_avg_interval",
+      "p_buys_last7",
+      "p_buys_last30",
+      "p_share_user_buys",
+      "p_share_user_sellers",
+      "p_vs_s_avg"
+    ],
+    "G3_商家侧": [
+      "s_buy_rows",
+      "s_buy_users",
+      "s_items",
+      "s_cats",
+      "s_days",
+      "s_repeat_pair_rate",
+      "s_avg_buy_per_user"
+    ],
+    "G4_意图侧": [
+      "p_browse_cnt",
+      "p_cart_cnt",
+      "p_fav_cnt",
+      "p_browse_days",
+      "p_browse_max_day",
+      "p_browse_max_day_cap",
+      "p_browse_per_day",
+      "p_intent_nobuy",
+      "p_conv",
+      "p_buy_per_browse"
+    ],
+    "G5_活跃度": [
+      "u_browse_cnt",
+      "u_cart_cnt",
+      "u_fav_cnt",
+      "u_active_days",
+      "u_last_active_lag",
+      "u_buy_per_active_day",
+      "u_buy_per_browse",
+      "u_cart_per_browse",
+      "u_fav_per_browse"
+    ],
+    "G6_人口属性": [
+      "age_range",
+      "gender"
+    ]
+  },
+  "overlap_resolution": [
+    {
+      "feature": "p_buy_per_browse",
+      "assigned": "G4_意图侧",
+      "reason": "店内购买/浏览比是浏览到购买的转化强度指标，分子购买、分母浏览，与 G4 的 p_conv、p_intent_nobuy 同属意图转化族；G2 只保留纯交易累计量与时间跨度类。"
+    },
+    {
+      "feature": "u_buy_per_browse",
+      "assigned": "G5_活跃度",
+      "reason": "全站购买/浏览比是用户整体活跃行为的强度比率，与 G5 的 u_cart_per_browse、u_fav_per_browse 同属行为比率族；不计入 G1 的交易累计量。"
+    },
+    {
+      "feature": "u_buy_per_active_day",
+      "assigned": "G5_活跃度",
+      "reason": "活跃日购买频次以活跃天数为分母，刻画活跃行为密度，归 G5；G1 只保留购买绝对量与时间跨度。"
+    },
+    {
+      "feature": "u_sellers_per_buy",
+      "assigned": "G1_用户交易",
+      "reason": "每笔购买商家数的分子分母均为交易对象（商家数、购买次数），刻画交易广度/分散度，归 G1；不计入 G5 的浏览加购收藏活跃族。"
+    }
+  ],
+  "configs": {
+    "base": {
+      "groups": [
+        "G1_用户交易",
+        "G2_关系交易",
+        "G3_商家侧",
+        "G6_人口属性"
+      ],
+      "n_features": 39,
+      "fold_auc": [
+        0.8123,
+        0.8092,
+        0.8197,
+        0.8112,
+        0.8186
+      ],
+      "fold_auc_mean": 0.8142,
+      "fold_auc_var": 2.2e-05,
+      "best_iter_per_fold": [
+        397,
+        397,
+        384,
+        390,
+        369
+      ],
+      "oof_auc": 0.8141,
+      "oof_ks": 0.4718
+    },
+    "plus_意图侧": {
+      "groups": [
+        "G1_用户交易",
+        "G2_关系交易",
+        "G3_商家侧",
+        "G6_人口属性",
+        "G4_意图侧"
+      ],
+      "n_features": 49,
+      "fold_auc": [
+        0.8226,
+        0.8182,
+        0.8269,
+        0.8191,
+        0.8256
+      ],
+      "fold_auc_mean": 0.8225,
+      "fold_auc_var": 1.5e-05,
+      "best_iter_per_fold": [
+        397,
+        396,
+        396,
+        375,
+        395
+      ],
+      "oof_auc": 0.8224,
+      "oof_ks": 0.4862
+    },
+    "plus_活跃度": {
+      "groups": [
+        "G1_用户交易",
+        "G2_关系交易",
+        "G3_商家侧",
+        "G6_人口属性",
+        "G5_活跃度"
+      ],
+      "n_features": 48,
+      "fold_auc": [
+        0.8126,
+        0.8089,
+        0.8194,
+        0.8112,
+        0.8182
+      ],
+      "fold_auc_mean": 0.8141,
+      "fold_auc_var": 2.1e-05,
+      "best_iter_per_fold": [
+        400,
+        396,
+        363,
+        400,
+        377
+      ],
+      "oof_auc": 0.814,
+      "oof_ks": 0.4721
+    },
+    "全量": {
+      "groups": [
+        "G1_用户交易",
+        "G2_关系交易",
+        "G3_商家侧",
+        "G4_意图侧",
+        "G5_活跃度",
+        "G6_人口属性"
+      ],
+      "n_features": 58,
+      "fold_auc": [
+        0.823,
+        0.8192,
+        0.8286,
+        0.8206,
+        0.8271
+      ],
+      "fold_auc_mean": 0.8237,
+      "fold_auc_var": 1.6e-05,
+      "best_iter_per_fold": [
+        371,
+        397,
+        378,
+        375,
+        376
+      ],
+      "oof_auc": 0.8236,
+      "oof_ks": 0.489
+    }
+  },
+  "bootstrap_vs_base": {
+    "plus_意图侧": {
+      "bootstrap_n": 2000,
+      "delta_mean_pp": 0.8312,
+      "ci95_low_pp": 0.7598,
+      "ci95_high_pp": 0.9009,
+      "ci_excludes_zero": true
+    },
+    "plus_活跃度": {
+      "bootstrap_n": 2000,
+      "delta_mean_pp": -0.0134,
+      "ci95_low_pp": -0.0477,
+      "ci95_high_pp": 0.0211,
+      "ci_excludes_zero": false
+    },
+    "全量": {
+      "bootstrap_n": 2000,
+      "delta_mean_pp": 0.9513,
+      "ci95_low_pp": 0.8717,
+      "ci95_high_pp": 1.0269,
+      "ci_excludes_zero": true
+    }
+  },
+  "comparison_vs_fold1_original": {
+    "original_single_fold": {
+      "base_交易+商家+属性": {
+        "n_features": 43,
+        "auc": 0.8209,
+        "ks": 0.4828
+      },
+      "+意图侧": {
+        "n_features": 52,
+        "auc": 0.8234,
+        "ks": 0.4885
+      },
+      "+活跃度": {
+        "n_features": 49,
+        "auc": 0.8214,
+        "ks": 0.4825
+      },
+      "全量": {
+        "n_features": 58,
+        "auc": 0.8234,
+        "ks": 0.4893
+      }
+    },
+    "new_five_fold": {
+      "base": {
+        "fold_auc_mean": 0.8142,
+        "oof_auc": 0.8141
+      },
+      "plus_意图侧": {
+        "fold_auc_mean": 0.8225,
+        "oof_auc": 0.8224
+      },
+      "plus_活跃度": {
+        "fold_auc_mean": 0.8141,
+        "oof_auc": 0.814
+      },
+      "全量": {
+        "fold_auc_mean": 0.8237,
+        "oof_auc": 0.8236
+      }
+    }
+  }
+}
