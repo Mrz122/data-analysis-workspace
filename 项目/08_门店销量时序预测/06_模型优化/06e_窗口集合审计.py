@@ -408,12 +408,27 @@ p("- 特征与形状因子只取 ≤ 起点 T 的数据（`features.py` 的 `h =
 p("- 早停只用训练内最后 2 个起点做内验，评估窗只报成绩（04c / 06d 同一纪律）；")
 p("- 目标函数选型（regression / tweedie / poisson）由内验集 × 3 种子选，**不看评估窗**。")
 p()
-p("→ **未发现 look-ahead bias。** 唯一的口径瑕疵是 `oil` 特征取的是目标日**实际**油价，")
+p("→ 除 `oil` 外未发现 look-ahead bias。`oil` 特征现状取目标日**实际**油价，严格说属预测时不可得信息；")
 _oilp = OUT / "01_油价伪相关.csv"
 _rho_d = (float(pd.read_csv(_oilp, encoding="utf-8-sig").set_index("关系").loc["一阶差分", "ρ"])
           if _oilp.exists() else float("nan"))
-p(f"严格说属预测时不可得信息；但 01_EDA 已证其差分后 ρ = {_rho_d:.3f}、边际贡献极小，")
-p("属已知边界项，不影响本裁决。")
+p(f"01_EDA 差分后 ρ = {_rho_d:.3f}。该瑕疵的时点偏差已由 06j 并列三版量化：")
+_j6 = OUT / "06j_三块汇总.csv"
+if _j6.exists():
+    _j = pd.read_csv(_j6, encoding="utf-8-sig")
+    _ov = _j[_j["口径"] == "三块汇总"].iloc[0]
+    _c = _j[_j["块"] == "C"].iloc[0]
+    p(f"  - 默认窗 C：target {_c['target_WAPE']:.2%} / T−1 常量 {_c['t1_WAPE']:.2%} / "
+      f"当周均值 {_c['week_WAPE']:.2%}；目标日口径压低 WAPE "
+      f"{_c['ΔWAPE(target−t1)'] * 100:+.2f}pp（vs T−1）、"
+      f"{_c['ΔWAPE(target−week)'] * 100:+.2f}pp（vs 周均值）。")
+    p(f"  - 三块汇总：target {_ov['target_汇总WAPE']:.2%} / T−1 {_ov['t1_汇总WAPE']:.2%} / "
+      f"周均值 {_ov['week_汇总WAPE']:.2%}；乐观偏差 "
+      f"{_ov['ΔWAPE汇总(target−t1)'] * 100:+.2f}pp（vs T−1）、"
+      f"{_ov['ΔWAPE汇总(target−week)'] * 100:+.2f}pp（vs 周均值）。")
+else:
+    p("  - 06j_三块汇总.csv 未读到，量化数字见 06j 产物。")
+p("该瑕疵不改变本阶段特征组裁决（对照臂共用同一 oil 口径）；但头条 15.34% 的精度数字须带上 oil 口径前提。")
 p()
 p("### 6.3 必须修正 vs 可接受")
 p()
