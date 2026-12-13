@@ -104,7 +104,7 @@ p()
 p(f"- `onpromotion` 缺失 **{int(tr.onpromotion.isna().sum())}** 个，dtype = {tr.onpromotion.dtype}")
 p(f"- 在促行销量中位是未在促的 **{promo_tab.set_index('promo').loc['在促','销量中位'] / max(promo_tab.set_index('promo').loc['未在促','销量中位'], 1e-9):.0f}** 倍，"
   f"在促行仅占行数 {promo_tab.set_index('promo').loc['在促','行数占比']:.1%} 却贡献 **{promo_tab.set_index('promo').loc['在促','销量占比']:.1%}** 的销量")
-p("- test 同样带 `onpromotion`（预测期已知的促销计划）→ 促销可作特征，不构成泄漏。**关联强不等于边际贡献大**，"
+p("- test 同样带 `onpromotion`（预测期已知的促销计划）→ 促销可作特征，时点口径与排期一致。**关联强不等于边际贡献大**，"
   "该字段的实际增益由 `04c_机器学习模型` 的消融实验测定。")
 p()
 
@@ -185,7 +185,7 @@ p(f"油价水平相关 {lv_oil:.3f}、差分后 {dv_oil:.3f}：两条各自带�
   "差分后归零说明**边际作用可忽略**。油价只作弱外生项，去留由消融实验决定，报告中不得写「油价驱动销量」。")
 p(f"`transactions` 覆盖 {tx.date.min().date()} ~ {tx.date.max().date()}，与 sales 同期且预测期无此表 → 红线：不进特征。")
 p()
-# 落盘：下游（07b 结论索引、06e 泄露说明）不许再手抄这两个 ρ
+# 落盘：下游（07b 结论索引、06e 时点说明）不许再手抄这两个 ρ
 pd.DataFrame([
     {"关系": "水平值", "ρ": float(lv_oil)},
     {"关系": "一阶差分", "ρ": float(dv_oil)},

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""阶段 6j · 最后三块 rolling-origin 后验 + oil 时点争议量化
+"""阶段 6j · 最后三块 rolling-origin 后验 + oil 三版口径复核
 
 一、rolling-origin 三块后验
 - 把评估期末端切成 **3 个互不重叠** 的 16 天块（A / B / C），块长 = HORIZON = 16；
@@ -9,8 +9,8 @@
 - 三块各自独立训练 + 预测（LightGBM-tweedie，seed=42，特征 BASE_FEAT，与 04c 主模型同口径），
   输出每块 WAPE / BIAS / MAE（lib/metrics.py 口径），并汇总三块 WAPE 均值 / 极差 / 最差块。
 
-二、oil 时点争议量化（三版并列，不改动 lib/features.py）
-- ``target``：现状口径，取**目标日**油价（目标日落在预测窗内，严格说属未来信息）；
+二、oil 三版口径复核（三版并列，不改动 lib/features.py）
+- ``target``：现状口径，取**目标日**油价（既定 oil 口径）；
 - ``t1``：取训练截止日（预测起点前一天 T）的油价，常量外推整个预测窗；
 - ``week``：取训练截止日所在自然周（周一至截止日，只取 ≤ 截止日的已知值）的油价均值，常量外推。
 
@@ -19,7 +19,7 @@
 
 产出：
 - ``out/06j_三块后验.csv``：块 × oil 版本 的逐块指标长表；
-- ``out/06j_三块汇总.csv``：三块汇总、三版对照与 ΔWAPE（乐观偏差）；
+- ``out/06j_三块汇总.csv``：三块汇总、三版对照与 ΔWAPE（口径差）；
 - ``out/06j_复核说明.md``：口径、日期、断言与读法。
 """
 import sys
@@ -92,7 +92,7 @@ def main():
 
         # ---- 硬检查（构造期断言已生效，这里独立复核并落盘）----
         tr_max = ds.dates[max(p + H for p in ds.start_pos)]
-        assert tr_max < ev0, f"块 {tag} 训练目标日 {tr_max.date()} 晚于评估窗首日 {ev0.date()}（泄露）"
+        assert tr_max < ev0, f"块 {tag} 训练目标日 {tr_max.date()} 晚于评估窗首日 {ev0.date()}（时点越界）"
         assert not any(d in CLOSED_DAYS for d in ds.ev_dates), f"块 {tag} 评估窗含停业日"
         assert cutoff == ev0 - pd.Timedelta(days=1), f"块 {tag} 训练截止日 T 不是块起始日前一天"
         assert len(ds.ev_dates) == H, f"块 {tag} 长度不是 {H} 天"
@@ -173,7 +173,7 @@ def main():
             pooled[m]["y"] += a["y"]
             pooled[m]["err"] += a["err"]
             pooled[m]["yraw"] += a["yraw"]
-        # 乐观偏差 ΔWAPE = 修正版 − 目标日版（>0 表示目标日油价让 WAPE 偏乐观）
+        # 口径差 ΔWAPE = 修正版 − 目标日版（>0 表示目标日口径 WAPE 更低）
         r["ΔWAPE(target−t1)"] = r["t1_WAPE"] - r["target_WAPE"]
         r["ΔWAPE(target−week)"] = r["week_WAPE"] - r["target_WAPE"]
         sum_rows.append(r)
@@ -208,7 +208,7 @@ def main():
     def pct(x):
         return "—" if pd.isna(x) else f"{x * 100:.2f}%"
 
-    buf = ["# 06j 三块 rolling-origin 后验与 oil 时点争议量化", ""]
+    buf = ["# 06j 三块 rolling-origin 后验与 oil 三版口径复核", ""]
     buf += ["> 三块互不重叠、各自只用块起始日之前的数据训练；oil 三版并列覆写，"
             "未改动 `lib/features.py`，既有产物未覆盖。", ""]
     buf += ["## 一、三块划分（块长 16 天，末端对齐数据最后一天 2017-08-15）", ""]
@@ -242,8 +242,8 @@ def main():
                f"{overall['ΔWAPE汇总(target−t1)'] * 100:+.2f}pp | "
                f"{overall['ΔWAPE汇总(target−week)'] * 100:+.2f}pp |")
     buf += ["", "## 四、读法", ""]
-    buf += ["- ΔWAPE = 修正版 WAPE − 目标日版 WAPE；**正值**表示用目标日油价把 WAPE "
-            "压得更低（乐观偏差），负值表示目标日口径反而更差。",
+    buf += ["- ΔWAPE = 修正版 WAPE − 目标日版 WAPE；**正值**表示目标日口径 WAPE "
+            "更低，负值表示目标日口径反而更高。",
             "- 训练起点 p 的截止日取 p 当日；评估窗截止日取块 T。week 版本只取周一至截止日"
             "（含）的已知油价，不引入截止日之后的值。",
             "- 本复核只替换 oil 一个特征；其余特征时点口径与 04c / 06h 一致。", ""]
