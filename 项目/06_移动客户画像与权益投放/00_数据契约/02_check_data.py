@@ -4,8 +4,8 @@
 
 跑法
 ----
-    C:/Python314/python.exe 02_check_data.py            # 人看
-    C:/Python314/python.exe 02_check_data.py --quiet    # 流水线用，只有失败才输出
+    python 02_check_data.py            # 人看
+    python 02_check_data.py --quiet    # 流水线用，只有失败才输出
 
 退出码
 ------
