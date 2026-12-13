@@ -122,7 +122,9 @@ pt = od.groupby("pay_type").agg(orders=("order_id", "size"), amount=("amount", "
 R["pay_type"] = [{"type": i, "orders": int(r["orders"]),
                   "amount_median": round(float(r["amount"]), 2)} for i, r in pt.iterrows()]
 
-R["review_dist"] = {str(int(k)): int(v) for k, v in od["review_score"].round(0).value_counts().sort_index().items()}
+# 订单评分可能来自多条评价的均值（小数），按四舍五入归到整数档，与原始 1~5 分口径对齐
+rs = np.floor(od["review_score"].dropna() + 0.5).astype(int)
+R["review_dist"] = {str(k): int(v) for k, v in rs.value_counts().sort_index().items()}
 R["review_mean_order"] = float(round(od["review_score"].mean(), 3))
 
 # ---------- 月度节奏 ----------

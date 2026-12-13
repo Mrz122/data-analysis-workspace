@@ -33,6 +33,7 @@ def be_redeem(lift_abs, coupon, aov=None):
 one_high = cf[(cf["frequency"] == 1) & (cf["monetary"] >= cf["monetary"].quantile(0.5))]
 multi = cf[cf["frequency"] >= 2]
 low = cf[(cf["monetary"] < cf["monetary"].quantile(0.5)) & (cf["frequency"] == 1)]
+vip = cf[cf["frequency"] >= 3]
 
 # B 的基准复购率取时间切分四格中「多单客户」的加权实测值，与四格口径一致
 q = {(r["freq"], r["aov"]): r for r in J4["grid"]}
@@ -95,16 +96,36 @@ out = {
     "coupon_grid": coupon_grid,
     "zero_cost": zero,
     "free_shipping": ship,
-    "verdict": "以 20 元券拉二购：盈亏平衡核销率 1.3%~5.4%（按 A 群客单 178.57 计），"
-                "低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 10.7%，仍低于常规核销水平。"
-                "零成本触达不亏，但全量年化增量毛利仅占全盘毛利 0.2%~0.7%，属量级有限的补充手段，不宜作为主策略。",
-    "attribution_note": "盈亏平衡核销率已按各群实际客单计算：A 群 178.57、B 群 109.97、C 群 62.78，不再套用全样本中位 105.44；"
-                        "A/C 的基准复购率取四格实测（1.09% / 1.08%），B 取多单加权实测（4.16%）。",
+    "vip": {"threshold": 3, "customers": int(len(vip)),
+            "aov_median": round(float(vip["aov"].median()), 2),
+            "unit_gross": round(float(vip["aov"].median()) * GROSS, 2)},
+    "verdict": None,
+    "attribution_note": None,
     "rules": [
         "所有响应率为假设上限，须以 A/B 实测替换；未实测前不得对外声称增量",
         "毛利 30%、券面、核销率均为参数，可按财务口径替换后重算",
         "同一客户只进入一个策略组，避免重复触达",
     ],
 }
+
+# 结论文字由测算结果生成，避免手写数字与 JSON 漂移
+g20 = [c["breakeven_redeem"] for c in coupon_grid if c["seg"] == "A" and c["coupon"] == 20]
+g10 = max(c["breakeven_redeem"] for c in coupon_grid if c["seg"] == "A" and c["coupon"] == 10)
+allbe = [c["breakeven_redeem"] for c in coupon_grid]
+share_lo = min(z["share_of_gross_profit"] for z in zero)
+share_hi = max(z["share_of_gross_profit"] for z in zero)
+out["verdict"] = (
+    f"以 20 元券拉二购：盈亏平衡核销率 {min(g20):.1%}~{max(g20):.1%}（按 A 群客单 {AOV_OF['A']:.2f} 计），"
+    "低于 20%~35% 的常见核销区间，单位经济性不成立；"
+    f"10 元券在 +{max(c['assumed_lift'] for c in coupon_grid)*100:.0f}pp 提升假设下上限仅 {g10:.1%}，仍低于常规核销水平。"
+    f"券方案整体区间 {min(allbe):.2%}~{max(allbe):.2%}。"
+    f"零成本触达不亏，但全量年化增量毛利仅占全盘毛利 {share_lo:.1%}~{share_hi:.1%}，"
+    "属量级有限的补充手段，不宜作为主策略。"
+)
+out["attribution_note"] = (
+    f"盈亏平衡核销率已按各群实际客单计算：A 群 {AOV_OF['A']:.2f}、B 群 {AOV_OF['B']:.2f}、C 群 {AOV_OF['C']:.2f}，"
+    f"不再套用全样本中位 {AOV:.2f}；"
+    f"A/C 的基准复购率取四格实测（{baseA:.2%} / {baseC:.2%}），B 取多单加权实测（{baseB:.2%}）。"
+)
 json.dump(out, open(os.path.join(OUT, "05_策略.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1)[:2800])

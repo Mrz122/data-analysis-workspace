@@ -96,7 +96,7 @@ ax2.xaxis.set_visible(False)
 
 ig, io_ = int(mo["gmv"].idxmax()), int(mo["orders"].idxmax())
 if ig == io_:
-    ax.annotate(f"2017-11 双高：GMV {mo.loc[ig,'gmv']/1e4:.0f} 万、{mo.loc[ig,'orders']:,} 单",
+    ax.annotate(f"{mo.loc[ig,'month']} 双高：GMV {mo.loc[ig,'gmv']/1e4:.0f} 万、{mo.loc[ig,'orders']:,} 单",
                 xy=(ig, mo.loc[ig, "gmv"] / 1e4), xytext=(ig - 8.6, mo["gmv"].max() / 1e4 * 1.13),
                 fontsize=9, color=MAIN,
                 arrowprops=dict(arrowstyle="-", color=MAIN_L, lw=0.9,
@@ -272,7 +272,7 @@ ax.set_ylim(0, ab["customers"].max() * 1.08)
 ax2.set_ylim(0, ab["gmv_share"].max() * 100 * 1.35)
 big = ab[ab["band"] == "500+"].iloc[0]
 head(ax, f"客单价分布：{ab.loc[ab['customers'].idxmax(),'band']} 区间人数最多，500+ 贡献 {big['gmv_share']*100:.1f}% GMV",
-     f"500+ 仅 {int(big['customers']):,} 人，贡献 {big['gmv_share']*100:.1f}% GMV，单人产出最高")
+     f"500+ 仅 {int(big['customers']):,} 人（{big['customers']/ab['customers'].sum()*100:.1f}%），越往右单人产出越高")
 style(ax)
 save(fig, "07_客单价档.png")
 
@@ -384,7 +384,8 @@ for i in range(2):
                 ha="center", va="center", fontsize=8.2, color=c)
 ax.set_ylabel("购买频次", color=MUTED, fontsize=9.5)
 head(ax, "频率 × 客单：两个口径下，价值都由客单价主导",
-     "单次·高客单占混合口径 75.7%、增量口径 71.6%；多单客户合计 5.5% / 11.3%")
+     f"单次·高客单占混合口径 {p3.values[0,1]:.1f}%、增量口径 {p5.values[0,1]:.1f}%；"
+     f"多单客户合计 {p3.values[1,:].sum():.1f}% / {p5.values[1,:].sum():.1f}%")
 cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.055, pad=0.16, aspect=38)
 cb.set_label("6 个月复购率（%）", color=MUTED, fontsize=8.6)
 cb.ax.tick_params(labelsize=8, colors=MUTED, length=0)
