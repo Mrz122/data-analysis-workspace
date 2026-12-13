@@ -111,7 +111,9 @@ else:
                  arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.9,
                                  connectionstyle="arc3,rad=0.18"))
 ax.set_ylim(0, mo["gmv"].max() / 1e4 * 1.2)
-head(ax, "月度成交走势：2017-11 与 2018-01 双峰，客单价保持稳定",
+top2 = mo.sort_values("gmv", ascending=False).head(2)
+head(ax, f"月度成交：{top2.iloc[0]['month']} 达 {top2.iloc[0]['gmv']/1e4:.0f} 万，"
+         f"{top2.iloc[1]['month']} 次高 {top2.iloc[1]['gmv']/1e4:.0f} 万",
      "柱：月度 GMV（万雷亚尔）　线：月度订单数")
 style(ax)
 note(fig, BASE + "｜两端空档月份（2016-09~12、2018-09~10）已裁除")
@@ -168,8 +170,10 @@ ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
 ax.set_xlim(0, 78)
 ax.set_xlabel("占比（%）", color=MUTED, fontsize=9.5)
 four = sg[sg["segment"].isin(["重要价值", "重要保持", "一般价值", "一般保持"])]
+imp2 = sg[sg["segment"].isin(["重要挽留", "重要发展"])]
 head(ax, "八分群结构：客户占比与 GMV 占比的剪刀差",
-     f"「重要」两群 31.1% 客户贡献 62.0% GMV；4 个价值/保持群仅 {four['share'].sum()*100:.1f}% 客户、{four['gmv_share'].sum()*100:.1f}% GMV")
+     f"「重要挽留 + 重要发展」{imp2['share'].sum()*100:.1f}% 客户贡献 {imp2['gmv_share'].sum()*100:.1f}% GMV；"
+     f"4 个价值/保持群仅 {four['share'].sum()*100:.1f}% 客户、{four['gmv_share'].sum()*100:.1f}% GMV")
 fig.legend(loc="upper right", bbox_to_anchor=(0.995, 1.005), ncol=2, frameon=False,
            fontsize=9, handletextpad=0.5, columnspacing=1.4)
 style(ax, grid="x", left=False)
@@ -316,8 +320,9 @@ ax.set_xticks(dec["decile"])
 ax.set_xlabel("RFM 合成分数十分位（10 = 最高）", color=MUTED, fontsize=9.5)
 ax.set_ylabel("实际 6 个月复购率（%）", color=MUTED, fontsize=9.5)
 ax.set_ylim(0, dec["actual"].max() * 100 * 1.22)
+d10 = float(dec.loc[dec["decile"] == 10, "actual"].iloc[0]) * 100
 head(ax, f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅最高档显著高于基线",
-     "十分位按 RFM 合成分数升序；第 10 档复购率约为基线的 1.9 倍")
+     f"十分位按 RFM 合成分数升序；第 10 档复购率约为基线的 {d10 / base:.1f} 倍")
 style(ax)
 save(fig, "09_十分位校准.png")
 
@@ -399,9 +404,10 @@ for y, v in enumerate(ela["inc_clv_per_1pp"]):
     ax.text(v + max(ela["inc_clv_per_1pp"]) * 0.012, y, f"{v:,.0f}",
             va="center", fontsize=8.8, color=INK)
 ax.set_xlim(0, max(ela["inc_clv_per_1pp"]) * 1.18)
-ax.set_xlabel("复购率每提升 1 个百分点带来的增量 CLV（元）", color=MUTED, fontsize=9.5)
-head(ax, "边际回报最高的是「重要挽留」：1.5 万人 × 客单 227",
-     "增量 CLV = 群内人数 × 1% × 复购者订单数 × 客单中位 × 30% 毛利")
+ax.set_xlabel("6 个月复购率每提升 1 个百分点带来的 12 个月增量 CLV（元）", color=MUTED, fontsize=9.5)
+top_ela = ela.iloc[-1]
+head(ax, f"边际回报最高的是「{top_ela['segment']}」：{top_ela['customers']/1e4:.1f} 万人 × 客单 {top_ela['aov']:.0f}",
+     "增量 CLV = 群内人数 × Δp12 × 复购者订单数 × 客单中位 × 30% 毛利，Δp12 = 2(1-p6)×1pp")
 style(ax, grid="x")
 note(fig, "弹性为现状结构下的边际值，未扣触达与券成本；实际投放需按渠道成本折算")
 save(fig, "13_复购弹性.png")
@@ -427,7 +433,8 @@ ax2.set_ylabel("季度内复购率（%）", color=TEAL, fontsize=9.5)
 ax.set_ylim(0, (qq["gmv"] / 1e4).max() * 1.18)
 ax2.set_ylim(0, 3.3)
 lx = len(qq) - 1
-head(ax, "季度复购率在 1.0%~2.2% 间波动，未见逐季抬升",
+rr = qq["repeat_rate"] * 100
+head(ax, f"季度复购率在 {rr.min():.1f}%~{rr.max():.1f}% 间波动，未见逐季抬升",
      "柱：季度 GMV　线：季度内复购率（同一客户该季 ≥2 单）")
 note(fig, "2018Q3 仅含 7—8 月，GMV 与复购率同时偏低，与完整季度不可直接比较")
 style(ax)

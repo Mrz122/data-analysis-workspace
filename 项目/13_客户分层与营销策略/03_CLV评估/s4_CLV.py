@@ -14,15 +14,12 @@ from sklearn.metrics import roc_auc_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
-RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析",
-                   "06_可复现工程", "data", "raw")
 DATA = os.path.join(PROJ, "data")
 OUT = os.path.join(PROJ, "out")
 SNAP = pd.Timestamp("2018-03-01")
 OBS_END = pd.Timestamp("2018-09-01")
 
 od = pd.read_parquet(os.path.join(DATA, "orders_fact.parquet"))
-cf = pd.read_parquet(os.path.join(DATA, "customers_rfm.parquet"))
 
 train = od[od["order_purchase_timestamp"] < SNAP]
 obs = od[(od["order_purchase_timestamp"] >= SNAP) & (od["order_purchase_timestamp"] < OBS_END)]
@@ -180,26 +177,34 @@ out["clv_by_segment"] = [{"segment": i, "customers": int(r["customers"]),
                           "p12_ci": [round(pci[i][0], 4), round(pci[i][1], 4)]}
                          for i, r in segs.sort_values("clv12_mean", ascending=False).iterrows()]
 
-# 弹性：群内复购率每提升 1 个百分点带来的增量 CLV
+# 弹性：群内 6 个月复购率每提升 1 个百分点，按 12 个月口径折算的增量 CLV
+# p12 = 1-(1-p6)^2，故 Δp12 = 2(1-p6)Δp6，不能直接用 Δp6，否则与 CLV 的 12 个月口径不一致
 ela = []
 for name, g2 in tr.groupby("segment"):
-    inc = len(g2) * 0.01 * float(g2["n12"].mean()) * float(g2["aov"].median()) * GROSS
+    p6 = float(g2["repeat_6m"].mean())
+    d_p12 = 2 * (1 - p6) * 0.01
+    inc = len(g2) * d_p12 * float(g2["n12"].mean()) * float(g2["aov"].median()) * GROSS
     ela.append({"segment": name, "customers": int(len(g2)),
                 "aov": round(float(g2["aov"].median()), 2),
+                "p6": round(p6, 4),
+                "d_p12_per_1pp": round(d_p12, 4),
                 "inc_clv_per_1pp": round(inc, 2)})
 out["elasticity"] = sorted(ela, key=lambda x: -x["inc_clv_per_1pp"])
+out["elasticity_basis"] = "12 个月口径：Δp12 = 2(1-p6)×1pp，再乘复购者订单数与客单毛利"
 
 # 上限情景：单次客户复购率提升到多单客户水平（含选择偏差，仅作量级参考，不代表干预效果）
 single = tr[tr["frequency"] == 1]
 multi = tr[tr["frequency"] >= 2]
 p_single, p_multi = float(single["repeat_6m"].mean()), float(multi["repeat_6m"].mean())
-inc_scn = (len(single) * (p_multi - p_single) * float(single["n12"].mean())
+dp12 = (1 - (1 - p_multi) ** 2) - (1 - (1 - p_single) ** 2)
+inc_scn = (len(single) * dp12 * float(single["n12"].mean())
            * float(single["aov"].median()) * GROSS)
 out["scenario_single_to_multi"] = {
     "note": "把单次客户复购率直接替换为多单客户水平，未剔除选择偏差，仅作量级上限参考",
     "single_customers": int(len(single)),
     "p6_single": round(p_single, 4),
     "p6_multi": round(p_multi, 4),
+    "dp12": round(dp12, 4),
     "inc_clv": round(float(inc_scn), 2),
     "base_clv12_total": round(float(tr["clv_12m"].sum()), 2),
     "ratio_to_base": round(float(inc_scn / tr["clv_12m"].sum()), 4),

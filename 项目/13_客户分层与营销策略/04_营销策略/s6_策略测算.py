@@ -12,8 +12,6 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
-RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析",
-                   "06_可复现工程", "data", "raw")
 DATA = os.path.join(PROJ, "data")
 OUT = os.path.join(PROJ, "out")
 
@@ -41,14 +39,17 @@ q = {(r["freq"], r["aov"]): r for r in J4["grid"]}
 m_lo, m_hi = q[("多单", "低客单")], q[("多单", "高客单")]
 baseB = (m_lo["customers"] * m_lo["repeat_6m"] + m_hi["customers"] * m_hi["repeat_6m"]) / (
     m_lo["customers"] + m_hi["customers"])
+# A / C 同样取四格中对应格子的实测复购率，不再回落到全样本均值
+baseA = q[("单次", "高客单")]["repeat_6m"]
+baseC = q[("单次", "低客单")]["repeat_6m"]
 
 seg_rows = [
     {"id": "A", "name": "高客单单次客户", "n": int(len(one_high)),
-     "base_rate": round(BASE_P6, 4), "aov_median": round(float(one_high["aov"].median()), 2)},
+     "base_rate": round(float(baseA), 4), "aov_median": round(float(one_high["aov"].median()), 2)},
     {"id": "B", "name": "多单客户", "n": int(len(multi)),
      "base_rate": round(float(baseB), 4), "aov_median": round(float(multi["aov"].median()), 2)},
     {"id": "C", "name": "低客单单次客户", "n": int(len(low)),
-     "base_rate": round(BASE_P6, 4), "aov_median": round(float(low["aov"].median()), 2)},
+     "base_rate": round(float(baseC), 4), "aov_median": round(float(low["aov"].median()), 2)},
 ]
 
 # 券方案：不同券面 × 假设提升，给出盈亏平衡核销率（按各群实际客单）
@@ -97,7 +98,8 @@ out = {
     "verdict": "以 20 元券拉二购：盈亏平衡核销率 1.3%~5.4%（按 A 群客单 178.57 计），"
                 "低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 10.7%，仍低于常规核销水平。"
                 "零成本触达不亏，但全量年化增量毛利仅占全盘毛利 0.2%~0.7%，属量级有限的补充手段，不宜作为主策略。",
-    "attribution_note": "盈亏平衡核销率已按各群实际客单计算；A 群 178.57、B 群 133.45、C 群 62.78，不再套用全样本中位 105.44。",
+    "attribution_note": "盈亏平衡核销率已按各群实际客单计算：A 群 178.57、B 群 109.97、C 群 62.78，不再套用全样本中位 105.44；"
+                        "A/C 的基准复购率取四格实测（1.09% / 1.08%），B 取多单加权实测（4.16%）。",
     "rules": [
         "所有响应率为假设上限，须以 A/B 实测替换；未实测前不得对外声称增量",
         "毛利 30%、券面、核销率均为参数，可按财务口径替换后重算",

@@ -271,59 +271,77 @@
    "segment": "重要挽留",
    "customers": 15066,
    "aov": 226.71,
-   "inc_clv_per_1pp": 11046.09
+   "p6": 0.0102,
+   "d_p12_per_1pp": 0.0198,
+   "inc_clv_per_1pp": 21866.36
   },
   {
    "segment": "一般挽留",
    "customers": 31692,
    "aov": 74.05,
-   "inc_clv_per_1pp": 7434.64
+   "p6": 0.0101,
+   "d_p12_per_1pp": 0.0198,
+   "inc_clv_per_1pp": 14718.67
   },
   {
    "segment": "重要发展",
    "customers": 2165,
    "aov": 217.74,
-   "inc_clv_per_1pp": 1450.99
+   "p6": 0.0176,
+   "d_p12_per_1pp": 0.0196,
+   "inc_clv_per_1pp": 2851.05
   },
   {
    "segment": "一般发展",
    "customers": 4682,
    "aov": 70.41,
-   "inc_clv_per_1pp": 1045.35
+   "p6": 0.015,
+   "d_p12_per_1pp": 0.0197,
+   "inc_clv_per_1pp": 2059.44
   },
   {
    "segment": "重要保持",
    "customers": 963,
    "aov": 133.45,
-   "inc_clv_per_1pp": 492.73
+   "p6": 0.0374,
+   "d_p12_per_1pp": 0.0193,
+   "inc_clv_per_1pp": 948.63
   },
   {
    "segment": "重要价值",
    "customers": 212,
    "aov": 131.31,
-   "inc_clv_per_1pp": 106.73
+   "p6": 0.0849,
+   "d_p12_per_1pp": 0.0183,
+   "inc_clv_per_1pp": 195.33
   },
   {
    "segment": "一般保持",
    "customers": 373,
    "aov": 54.62,
-   "inc_clv_per_1pp": 61.11
+   "p6": 0.0322,
+   "d_p12_per_1pp": 0.0194,
+   "inc_clv_per_1pp": 118.3
   },
   {
    "segment": "一般价值",
    "customers": 64,
    "aov": 54.38,
-   "inc_clv_per_1pp": 10.44
+   "p6": 0.0156,
+   "d_p12_per_1pp": 0.0197,
+   "inc_clv_per_1pp": 20.55
   }
  ],
+ "elasticity_basis": "12 个月口径：Δp12 = 2(1-p6)×1pp，再乘复购者订单数与客单毛利",
  "scenario_single_to_multi": {
   "note": "把单次客户复购率直接替换为多单客户水平，未剔除选择偏差，仅作量级上限参考",
   "single_customers": 53605,
   "p6_single": 0.0109,
   "p6_multi": 0.0416,
-  "inc_clv": 54384.46,
+  "dp12": 0.0598,
+  "inc_clv": 105917.05,
   "base_clv12_total": 65234.74,
-  "ratio_to_base": 0.8337
+  "ratio_to_base": 1.6236
  },
  "grid": [
   {
