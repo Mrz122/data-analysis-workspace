@@ -55,7 +55,7 @@
 
 ```bash
 # 前置：本机 MySQL 5.7（root/123456，脚本里可改）
-PY="C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe"
+PY="python"
 $PY 02_load_mysql.py      # 约 123s，建库 + 装 155 万行
 $PY 04_run_reports.py     # 约 30s，跑 10 张报表（实测 30.0s，失败 0 条）
 $PY bench_fetch.py        # 约 10s，MySQL vs pandas 取数效率五组实测

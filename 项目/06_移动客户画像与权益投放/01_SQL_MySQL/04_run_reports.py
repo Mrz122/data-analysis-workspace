@@ -5,7 +5,7 @@
 为什么要单独一个执行器：报表 SQL 是要交给业务方挂调度的，必须能脱离 Python 独立跑；
 这个脚本只是把结果抓下来做留档与核对，不参与计算。
 
-运行：C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe 04_run_reports.py
+运行：python 04_run_reports.py
 产出：../07_报告/output/sql/R01_xxx.csv ... R10_xxx.csv + 执行日志
 """
 import os

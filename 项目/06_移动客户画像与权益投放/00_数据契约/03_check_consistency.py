@@ -18,7 +18,7 @@
 
 跑法
 ----
-    C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe 03_check_consistency.py
+    python 03_check_consistency.py
 
 退出码：0 = 全部对齐；1 = 有 L1/L2/L3/L4 不对齐
 """

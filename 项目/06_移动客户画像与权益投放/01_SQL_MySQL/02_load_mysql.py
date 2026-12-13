@@ -3,7 +3,7 @@
 02_load_mysql.py — 把 CSV 宽表拆成星型模型并装入 MySQL 5.7
 
 职责边界：只做「建库 + 装数」，不做分析。分析全在 03_reports_mysql.sql。
-运行：C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe 02_load_mysql.py
+运行：python 02_load_mysql.py
 
 设计要点
   1. 宽表 → 星型：7 个 APP 次数与 6 个线下场景标记原本是并列列，转成长表

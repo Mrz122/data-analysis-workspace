@@ -13,7 +13,7 @@ import pathlib
 import numpy as np
 import pandas as pd
 
-BASE = pathlib.Path(r"D:\db\文档\数据分析\data")
+BASE = pathlib.Path(__file__).resolve().parents[3] / "数据源"   # 仓库根/数据源（数据集不入库，仅本地存在）
 OUT = pathlib.Path(__file__).resolve().parent / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 

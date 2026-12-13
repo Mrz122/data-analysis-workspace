@@ -12,13 +12,19 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lib"))
-from paths import LOG_CSV, TRAIN_CSV, USER_CSV, OUT  # noqa: E402
+from paths import LOG_CSV, TRAIN_CSV, USER_CSV, OUT, ROOT  # noqa: E402
 
 CHUNK = 3_000_000
 
 
+def rel_path(p):
+    """记录数据源时统一写成仓库内相对路径，不落本机绝对路径。"""
+    return os.path.relpath(p, ROOT).replace("\\", "/")
+
+
 def main():
-    res = {"source": {"log": LOG_CSV, "train": TRAIN_CSV, "user_info": USER_CSV}}
+    res = {"source": {"log": rel_path(LOG_CSV), "train": rel_path(TRAIN_CSV),
+                      "user_info": rel_path(USER_CSV)}}
 
     n_rows = 0
     act_cnt = np.zeros(4, dtype=np.int64)

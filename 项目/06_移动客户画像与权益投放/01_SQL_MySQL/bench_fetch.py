@@ -15,7 +15,7 @@ bench_fetch.py — 测「取数效率」：同一张报表的两条路径计时�
     ③ ARPU 下界：>= 1（装载时 arpu<1 → NULL，避免 DECIMAL 溢出）
 
 跑法：
-  C:/Users/feng/.workbuddy/binaries/python/envs/default/Scripts/python.exe bench_fetch.py
+  python bench_fetch.py
 """
 import os
 import statistics

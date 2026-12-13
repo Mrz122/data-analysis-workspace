@@ -4,8 +4,10 @@
 所有脚本只从这里取路径，避免各处硬编码。
 """
 import os
+from pathlib import Path
 
-ROOT = r"D:\db\文档\数据分析"
+# 以本文件为基准定位仓库根：项目/12_天猫复购预测/lib/paths.py → 上溯三层
+ROOT = str(Path(__file__).resolve().parents[3])
 PROJ = os.path.join(ROOT, "项目", "12_天猫复购预测")
 SRC = os.path.join(ROOT, "数据源", "天猫复购预测", "data_format1")
 

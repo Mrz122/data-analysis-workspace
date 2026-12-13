@@ -12,7 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SRC = HERE / "train" / "train_mobile24.csv"
 
 AMOUNT = ["用户近6个月平均消费值（元）", "用户账单当月总费用（元）"]
-RAW = pathlib.Path("D:/db/文档/数据分析/项目/06_移动客户画像与权益投放/00_数据")
+RAW = HERE.parents[1] / "00_数据"    # 项目/06_移动客户画像与权益投放/00_数据
 
 
 def main():

@@ -11,8 +11,8 @@ import requests
 
 BASE = "https://automl-studio.app.workbuddy.host"
 SHARE = "QUV4ZX3EPN"
-CSV = pathlib.Path(r"D:/db/文档/数据分析/项目/06_移动客户画像与权益投放/00_数据/mobile_fujian_train.csv")
-ART = pathlib.Path(r"D:/db/文档/数据分析/项目/06_移动客户画像与权益投放/_v17_verify")
+CSV = pathlib.Path(__file__).resolve().parent / "00_数据" / "mobile_fujian_train.csv"
+ART = pathlib.Path(__file__).resolve().parent / "_v17_verify"
 ART.mkdir(parents=True, exist_ok=True)
 
 target = sys.argv[1] if len(sys.argv) > 1 else None
