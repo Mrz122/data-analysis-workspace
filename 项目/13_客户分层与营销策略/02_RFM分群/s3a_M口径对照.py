@@ -84,7 +84,7 @@ def seg_stat(col):
     return t, res
 
 tA, sA = seg_stat("M_A")
-_, sB = seg_stat("M_B")
+tB, sB = seg_stat("M_B")
 
 out["thresholds"] = {
     "A_customer_quantile": {"q33": round(float(a1), 2), "q66": round(float(a2), 2)},
@@ -95,25 +95,26 @@ out["m_band_B"] = band_stat("M_B")
 out["segments_A"] = sA
 out["segments_B"] = sB
 
-def key_metrics(df, segs):
-    d = {x["segment"]: x for x in segs}
+def key_metrics(t):
+    """按客户明细直接汇总，避免「先舍入到 2 位再相加」产生 1bp 误差"""
+    g = t.groupby("seg")["monetary"].agg(["size", "sum"])
+    n, total = len(t), float(t["monetary"].sum())
     # 注意：名称含「重要」的共四个群（价值/保持/发展/挽留），不是两个
-    imp = [x for x in segs if x["segment"].startswith("重要")]
+    imp = [k for k in SEG if k.startswith("重要")]
+    four = ["重要价值", "重要保持", "一般价值", "一般保持"]
     return {
-        "important_retain_customer_share": d["重要挽留"]["share"],
-        "important_retain_gmv_share": d["重要挽留"]["gmv_share"],
-        "important_all_customer_share": round(sum(x["share"] for x in imp), 4),
-        "important_all_gmv_share": round(sum(x["gmv_share"] for x in imp), 4),
-        "high_value_4_customer_share": round(sum(x["share"] for x in segs
-                                                  if x["segment"] in ["重要价值", "重要保持", "一般价值", "一般保持"]), 4),
-        "high_value_4_gmv_share": round(sum(x["gmv_share"] for x in segs
-                                             if x["segment"] in ["重要价值", "重要保持", "一般价值", "一般保持"]), 4),
+        "important_retain_customer_share": round(float(g.loc["重要挽留", "size"]) / n, 4),
+        "important_retain_gmv_share": round(float(g.loc["重要挽留", "sum"]) / total, 4),
+        "important_all_customer_share": round(float(g.loc[imp, "size"].sum()) / n, 4),
+        "important_all_gmv_share": round(float(g.loc[imp, "sum"].sum()) / total, 4),
+        "high_value_4_customer_share": round(float(g.loc[four, "size"].sum()) / n, 4),
+        "high_value_4_gmv_share": round(float(g.loc[four, "sum"].sum()) / total, 4),
     }
 
-out["key_metrics"] = {"A": key_metrics(tA, sA), "B": key_metrics(cf.assign(seg=cf.apply(lambda r: assign(r, "M_B"), axis=1)), sB)}
+out["key_metrics"] = {"A": key_metrics(tA), "B": key_metrics(tB)}
 
 # ---------- 迁移：两套口径下客户是否换群 ----------
-t = cf.assign(segA=tA["seg"], segB=cf.apply(lambda r: assign(r, "M_B"), axis=1))
+t = cf.assign(segA=tA["seg"], segB=tB["seg"])
 out["agreement"] = {
     "same_segment_rate": round(float((t["segA"] == t["segB"]).mean()), 4),
     "m_band_same_rate": round(float((t["M_A"] == t["M_B"]).mean()), 4),

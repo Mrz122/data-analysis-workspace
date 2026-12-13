@@ -200,7 +200,7 @@ ax.set_xlabel("训练期该群客户占比（%）", color=MUTED, fontsize=9.5)
 ax.set_ylabel("观察期 6 个月复购率（%）", color=MUTED, fontsize=9.5)
 ax.set_ylim(0, sc["repeat_6m"].max() * 100 * 1.12)
 vp = float(sc.loc[sc["segment"] == "重要价值", "repeat_6m"].iloc[0]) * 100
-head(ax, f"分群校准：占比越大复购率越低，重要价值群 {vp:.1f}%",
+head(ax, f"分群校准：高占比群复购率偏低，重要价值群 {vp:.1f}%",
      "气泡面积 = 该群训练期客单价；虚线为整体复购率基线")
 style(ax, grid="both", bottom=True)
 note(fig, "观察窗 2018-03~2018-08，训练窗 2017-01~2018-02；复购率 = 观察期内有成交的客户占比")
@@ -321,7 +321,7 @@ ax.set_xlabel("RFM 合成分数十分位（10 = 最高）", color=MUTED, fontsiz
 ax.set_ylabel("实际 6 个月复购率（%）", color=MUTED, fontsize=9.5)
 ax.set_ylim(0, dec["actual"].max() * 100 * 1.22)
 d10 = float(dec.loc[dec["decile"] == 10, "actual"].iloc[0]) * 100
-head(ax, f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅最高档显著高于基线",
+head(ax, f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅第 10 档明显高于基线",
      f"十分位按 RFM 合成分数升序；第 10 档复购率约为基线的 {d10 / base:.1f} 倍")
 style(ax)
 save(fig, "09_十分位校准.png")

@@ -200,9 +200,9 @@
    "important_retain_customer_share": 0.2912,
    "important_retain_gmv_share": 0.581,
    "important_all_customer_share": 0.3333,
-   "important_all_gmv_share": 0.6715,
-   "high_value_4_customer_share": 0.0299,
-   "high_value_4_gmv_share": 0.0564
+   "important_all_gmv_share": 0.6716,
+   "high_value_4_customer_share": 0.03,
+   "high_value_4_gmv_share": 0.0565
   },
   "B": {
    "important_retain_customer_share": 0.0695,
@@ -210,7 +210,7 @@
    "important_all_customer_share": 0.0818,
    "important_all_gmv_share": 0.3334,
    "high_value_4_customer_share": 0.03,
-   "high_value_4_gmv_share": 0.0564
+   "high_value_4_gmv_share": 0.0565
   }
  },
  "agreement": {
