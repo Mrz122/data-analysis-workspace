@@ -1,6 +1,6 @@
 # Top-K 名单宽度 × 单目标客成本：投放搭配的最优曲线
 
-> 数据：**独立测试批 49,958 行**（`00_数据/mobile_fujian_test.csv`，`10_模型评估/_输出/te_pred_single.npy`）
+> 数据：**独立测试批 49,958 行**（`00_数据/mobile_fujian_test.csv`，`08_特征工程/_输出/te_pred_final.npy`，18 特征主种子单模）
 > 参照：训练批 5 折 OOF 49,976 行（`oof.npy`）——交叉验证，非样本内
 > 成本：人均触达 3 元；单目标客成本 = 3 ÷ 该宽度命中率
 > 脚本：`25_topk_cost_curve.py`　产物：`07_报告/output/19_topk_curve.png` / `19_topk_curve.csv` / `19_topk_tables.json`

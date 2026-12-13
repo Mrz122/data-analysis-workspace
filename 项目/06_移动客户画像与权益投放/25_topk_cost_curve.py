@@ -1,8 +1,8 @@
 """Top-K 名单宽度 × 单目标客成本曲线：用独立测试批找投放搭配的最优点。
 
 口径（以真实测试为准）：
-- 主口径：独立测试批 49,958 行，`10_模型评估/_输出/te_pred_single.npy`
-  （24 特征单模，未参与特征构造/筛选/调参/选种子）
+- 主口径：独立测试批 49,958 行，`08_特征工程/_输出/te_pred_final.npy`
+  （18 特征主种子单模，未参与特征构造/筛选/调参/选种子）
 - 参照：训练批 5 折 OOF 49,976 行，`10_模型评估/_输出/oof.npy`（交叉验证，非样本内）
 - 成本：人均触达 3 元；单目标客成本 = 3 ÷ 该宽度命中率；随机投放 = 3 ÷ 基准率
 
@@ -41,7 +41,7 @@ def _labels(path: Path) -> np.ndarray:
 def load_test() -> tuple[np.ndarray, np.ndarray]:
     """主口径：独立测试批，模型从未见过。"""
     label = _labels(ROOT / "00_数据" / "mobile_fujian_test.csv")
-    pred = np.load(ROOT / "10_模型评估" / "_输出" / "te_pred_single.npy")
+    pred = np.load(ROOT / "08_特征工程" / "_输出" / "te_pred_final.npy")
     assert len(pred) == len(label), (len(pred), len(label))
     return pred, label
 
@@ -236,7 +236,9 @@ def main() -> int:
     ref_curve = curve(ref[0], ref[1], grid) if ref is not None else None
 
     info = tables(curve_df, scores, labels)
-    info["source"] = "test_batch_24f_single"
+    info["source"] = "test_batch_18f_single_seed20261029"
+    if ref is not None:
+        info["reference"] = {"source": "train_oof_18f", **tables(ref_curve, ref[0], ref[1])}
     path = plot(curve_df, band, ref_curve, info)
 
     curve_df.to_csv(OUT / "19_topk_curve.csv", index=False, encoding="utf-8-sig")
