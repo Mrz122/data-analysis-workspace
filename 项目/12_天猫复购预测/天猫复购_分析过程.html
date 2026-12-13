@@ -1636,8 +1636,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 /* stylelint-disable selector-max-class, selector-max-compound-selectors */
 
 /**
-* TODO: come up with non css-hack solution for showing the busy icon on top
-*  of the close icon
 * CSS for complex behavior of close icon of tabs in the main area tabbar
 */
 .lm-DockPanel-tabBar
@@ -7807,7 +7805,7 @@ a.anchor-link {
 <p><strong>主口径</strong>｜W_10：观察窗 05-01 ~ 09-30，标签窗 10-01 ~ 10-31，候选 1,061,707 对，正例率 3.72%。</p>
 <p><strong>结论</strong>｜LightGBM（58 维、五折 GroupKFold）OOF <strong>AUC 0.8234 / KS 0.4883</strong>；Top10% 触达捕获 <strong>48.71%</strong> 的正例，提升 <strong>4.87 倍</strong>；较最强单条规则（商家复购率，AUC 0.7314）高 <strong>9.20 个百分点</strong>；同预算下模型定向每千次触达带来 <strong>181</strong> 人复购，高于分群优先（152）与规则排序（140）。</p>
 <blockquote>
-<p>运行说明：本 notebook 复算全部图表，但<strong>不重跑训练</strong>——模型训练需 20~30 分钟（命令见 <code>README.md</code> 第五节），此处直接读取 <code>out/</code> 下的中间产物与 parquet 宽表，保证每次运行结果与文档数字一致。</p>
+<p>运行说明：本 notebook 基于 <code>out/</code> 下中间产物与 parquet 宽表复算全部图表（训练命令见 <code>README.md</code> 第五节），运行结果与文档数字一致。</p>
 </blockquote>
 </div>
 </div>
@@ -10370,7 +10368,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>另设随机森林对照臂：同折、同特征、同标签，<strong>LightGBM 五折全胜</strong>（平均高 0.53pp，54 维口径下测得，58 维未重跑该对照臂）；早停版相对固定 400 轮再高 0.05pp——说明精度上限取决于特征与口径，而非调参。</p>
+<p>另设随机森林对照臂：同折、同特征、同标签，<strong>LightGBM 五折全胜</strong>（平均高 0.53pp，54 维口径对照臂）；早停版相对固定 400 轮再高 0.05pp——说明精度上限取决于特征与口径，而非调参。</p>
 </div>
 </div>
 </div>
@@ -10425,11 +10423,11 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="6%E3%80%80%E7%89%B9%E5%BE%81%E7%AD%9B%E9%80%89%EF%BC%9A%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0-+-%E7%89%B9%E5%BE%81%E9%87%8D%E8%A6%81%E6%80%A7%E4%B8%A4%E8%BD%AE">6　特征筛选：相关系数 + 特征重要性两轮<a class="anchor-link" href="#6%E3%80%80%E7%89%B9%E5%BE%81%E7%AD%9B%E9%80%89%EF%BC%9A%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0-+-%E7%89%B9%E5%BE%81%E9%87%8D%E8%A6%81%E6%80%A7%E4%B8%A4%E8%BD%AE">¶</a></h2><p>「用相关系数与特征重要性两轮剔除无效特征」在本数据上落地为两个可验证的步骤：</p>
 <ol>
-<li><strong>相关性筛除</strong>（54 维口径的旧实验）：|r| &gt; 0.95 的 9 维冗余字段剔除，54 → 45 维，AUC 0.8215 → 0.8206，掉 0.09pp，判为可接受。</li>
+<li><strong>相关性筛除</strong>（54 维口径对照臂，取自 <code>out/06_复刻实验.json</code>）：|r| &gt; 0.95 的 9 维冗余字段剔除，54 → 45 维，AUC 0.8215 → 0.8206，掉 0.09pp，判为可接受。</li>
 <li><strong>重要性筛除</strong>：再按增益占比 &lt; 0.3% 剔 9 维，45 → 36 维，AUC 0.8206 → 0.8201，再掉 0.05pp，触及 0.05pp 容忍线，<strong>判定不可用并退回 45 维</strong>。</li>
 </ol>
 <p>正面结论是「54 维可压缩至 45 维，代价 0.09pp」，反面结论同样重要：<strong>继续压缩会损失精度，冗余特征并非全部无用</strong>——这条负结果在评审中比「将特征压缩至 36 维」更具说服力。</p>
-<p>第 6 节的两步筛除都在 54 维基准上完成。58 维口径下的分组增益单折对照显示：意图类特征组是唯一有实质增量的部分（AUC +0.25 个百分点、KS +0.57 个百分点），全站活跃度只加 0.05 个百分点，且与意图组叠加后 AUC 不再上升。这解释了为什么按重要性阈值删特征会掉分——单条增益低不等于成组无用，可剔的是共线冗余，不是「重要性不达标」的整组字段。</p>
+<p>第 6 节的两步筛除都在 54 维基准上完成。58 维口径的五折消融 + 配对 bootstrap（<code>out/17_消融五折.json</code>）显示：意图侧是唯一有实质增量的单特征组（OOF AUC 0.8141→0.8224，ΔAUC +0.83pp，95% CI +0.76~+0.90pp，不含 0）；活跃度侧 ΔAUC −0.01pp（CI −0.05~+0.02pp，含 0），增量不显著；全量 58 维 OOF 0.8236，ΔAUC +0.95pp（CI +0.87~+1.03pp）。这解释了为什么按重要性阈值删特征会掉分——单条增益低不等于成组无用，可剔的是共线冗余，不是「重要性不达标」的整组字段。</p>
 <p>下面的重要性图改用 58 维主模型（<code>out/04_模型评估.json</code> 的 <code>main_W10.importance_top15</code>），占比按前 15 名内部归一。</p>
 </div>
 </div>
@@ -10535,7 +10533,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7%E3%80%80%E8%BF%87%E6%8B%9F%E5%90%88%E6%8E%A7%E5%88%B6%EF%BC%9A%E6%B7%B1%E5%BA%A6%E3%80%81%E6%8A%BD%E6%A0%B7%E3%80%81%E6%97%A9%E5%81%9C%E4%B8%89%E4%BB%B6%E5%A5%97">7　过拟合控制：深度、抽样、早停三件套<a class="anchor-link" href="#7%E3%80%80%E8%BF%87%E6%8B%9F%E5%90%88%E6%8E%A7%E5%88%B6%EF%BC%9A%E6%B7%B1%E5%BA%A6%E3%80%81%E6%8A%BD%E6%A0%B7%E3%80%81%E6%97%A9%E5%81%9C%E4%B8%89%E4%BB%B6%E5%A5%97">¶</a></h2><p>树深 16、叶节点最少 100 样本、行抽样 0.8，配合 50 轮早停：五折最优迭代落在 <strong>446 ~ 795 轮</strong>，跨度接近两倍——说明不同折对复杂度需求差异很大，固定轮数会浪费训练成本。但早停只带来 0.05pp 提升，<strong>过拟合在本任务上不是主要矛盾</strong>——调参的边际收益远低于补特征与补口径。</p>
+<h2 id="7%E3%80%80%E8%BF%87%E6%8B%9F%E5%90%88%E6%8E%A7%E5%88%B6%EF%BC%9A%E6%B7%B1%E5%BA%A6%E3%80%81%E6%8A%BD%E6%A0%B7%E3%80%81%E6%97%A9%E5%81%9C%E4%B8%89%E4%BB%B6%E5%A5%97">7　过拟合控制：深度、抽样、早停三件套<a class="anchor-link" href="#7%E3%80%80%E8%BF%87%E6%8B%9F%E5%90%88%E6%8E%A7%E5%88%B6%EF%BC%9A%E6%B7%B1%E5%BA%A6%E3%80%81%E6%8A%BD%E6%A0%B7%E3%80%81%E6%97%A9%E5%81%9C%E4%B8%89%E4%BB%B6%E5%A5%97">¶</a></h2><p>随机森林深度 16、叶节点最少 100 样本；LightGBM 行/列抽样 0.8、早停 50 轮：五折最优迭代落在 <strong>446 ~ 795 轮</strong>，跨度接近两倍——说明不同折对复杂度需求差异很大，固定轮数会浪费训练成本。但早停只带来 0.05pp 提升，<strong>过拟合在本任务上不是主要矛盾</strong>——调参的边际收益远低于补特征与补口径。</p>
 </div>
 </div>
 </div>
@@ -11881,7 +11879,7 @@ C 的滚动/转移： [0.8168, 0.8186, 0.8069, 0.8081]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_bufix" data-mime-type="text/markdown">
-<p>结论：54 维这批数据的天花板为 <strong>0.822</strong>，并非调参不足；补入 4 维犹豫强度后升至 0.8234（第 5 章），仍未走出 0.82 窄带，说明瓶颈在可用字段而非调参。format2 压缩包里只有两张用户-商家对标签表、没有行为长表，序列特征在这批数据上取不到；若需达到 0.83 以上，只能更换数据。</p>
+<p>结论：形态口径（59→79→80 维）上限约 <strong>0.822</strong>，瓶颈在可用字段而非调参；58 维主口径补入 4 维犹豫强度后为 0.8234（第 5 章）。format2 压缩包仅含用户-商家对标签表、无行为长表，序列特征无字段来源；0.83 以上需补充行为长表数据。</p>
 </div>
 </div>
 </div>
@@ -12000,11 +11998,11 @@ C 的滚动/转移： [0.8168, 0.8186, 0.8069, 0.8081]
 <li>缺货、下架、竞品促销、站外流量等外生因素全不可见，模型只能解释「站内行为可见部分」。</li>
 <li>触达效果是<strong>离线测算</strong>，没有 A/B、没有线上部署，「每千次 181 人复购」是排序期望而非实测增量。</li>
 <li>大促期 AUC 掉 1.91pp、每千次少 23.0 人；SOP 为「先定覆盖目标 → 反推触达量 → 月末先验偏移」，不要固定 Top-K。</li>
-<li>特征侧已做饱和验证（59→79→80 维，主窗 ±0.05pp、跨窗 −0.4~−0.7pp），54 维口径下 0.822 为该数据上限，58 维（补犹豫强度）为 0.8234；format2 仅有标签对、无行为长表，序列特征无法获取。</li>
+<li>特征侧已做饱和验证（59→79→80 维，主窗 ±0.05pp、跨窗 −0.4~−0.7pp），形态口径下 0.822 为上限，58 维（补犹豫强度）为 0.8234；format2 仅含标签对、无行为长表，序列特征无字段来源。</li>
 <li>无曝光/触达日志，不做 uplift，不声称增量收益。</li>
 <li>准确率 91% 在本数据不可复现（全判负即为 96.28%），对外统一使用 AUC / KS / Top-K 三项指标。</li>
 </ul>
-<p><strong>复现</strong>：<code>01_EDA数据探索/s1_数据勘探.py</code>、<code>s1b_描述统计.py</code> → <code>03_特征工程/s2_建宽表.py</code>（三窗宽表，单窗约 6~8 分钟）→ <code>04_模型构建/s3_基线.py</code>、<code>s4_建模.py</code>（20~30 分钟，含滚动窗与消融）→ 下游评估 <code>s8</code>/<code>s9</code>/<code>s10</code>/<code>s11</code>/<code>s14</code>/<code>s15</code> 与分层 <code>s5</code> → <code>09_可视化/s6_图表.py</code>；可选支线 <code>s2b_补强特征.py</code> + <code>s12_补强建模.py</code>（约 20 分钟）。本 notebook 只读取上述产物，不重跑训练。</p>
+<p><strong>复现</strong>：<code>01_EDA数据探索/s1_数据勘探.py</code>、<code>s1b_描述统计.py</code> → <code>03_特征工程/s2_建宽表.py</code>（三窗宽表，单窗约 6~8 分钟）→ <code>04_模型构建/s3_基线.py</code>、<code>s4_建模.py</code>（20~30 分钟，含滚动窗与消融）→ 下游评估 <code>s8</code>/<code>s9</code>/<code>s10</code>/<code>s11</code>/<code>s14</code>/<code>s15</code> 与分层 <code>s5</code> → <code>09_可视化/s6_图表.py</code>；可选支线 <code>s2b_补强特征.py</code> + <code>s12_补强建模.py</code>（约 20 分钟）。本 notebook 基于上述产物复算图表。</p>
 </div>
 </div>
 </div>
