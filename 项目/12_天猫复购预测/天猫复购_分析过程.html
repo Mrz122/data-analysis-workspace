@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>天猫复购_分析过程</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -1636,6 +1636,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 /* stylelint-disable selector-max-class, selector-max-compound-selectors */
 
 /**
+* TODO: come up with non css-hack solution for showing the busy icon on top
+*  of the close icon
 * CSS for complex behavior of close icon of tabs in the main area tabbar
 */
 .lm-DockPanel-tabBar
@@ -11200,7 +11202,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="11%E3%80%80%E5%87%86%E7%A1%AE%E7%8E%87%E7%9A%84%E5%8F%A3%E5%BE%84%E7%BA%AA%E5%BE%8B%EF%BC%9A91%25-%E4%B8%BA%E4%BD%95%E4%B8%8D%E5%8F%AF%E7%9B%B4%E6%8E%A5%E6%B2%BF%E7%94%A8">11　准确率的口径纪律：91% 为何不可直接沿用<a class="anchor-link" href="#11%E3%80%80%E5%87%86%E7%A1%AE%E7%8E%87%E7%9A%84%E5%8F%A3%E5%BE%84%E7%BA%AA%E5%BE%8B%EF%BC%9A91%25-%E4%B8%BA%E4%BD%95%E4%B8%8D%E5%8F%AF%E7%9B%B4%E6%8E%A5%E6%B2%BF%E7%94%A8">¶</a></h2><p>公开材料中常见「复购预测准确率 91%」。在该数据上，任何准确率均需附带基准，否则不具意义：</p>
+<h2 id="11%E3%80%80%E5%87%86%E7%A1%AE%E7%8E%87%E7%9A%84%E5%8F%A3%E5%BE%84%E7%BA%AA%E5%BE%8B%EF%BC%9A%E4%B8%BA%E4%BD%95%E4%B8%8D%E4%BB%A5%E5%87%86%E7%A1%AE%E7%8E%87%E4%B8%BA%E4%B8%BB%E6%8C%87%E6%A0%87">11　准确率的口径纪律：为何不以准确率为主指标<a class="anchor-link" href="#11%E3%80%80%E5%87%86%E7%A1%AE%E7%8E%87%E7%9A%84%E5%8F%A3%E5%BE%84%E7%BA%AA%E5%BE%8B%EF%BC%9A%E4%B8%BA%E4%BD%95%E4%B8%8D%E4%BB%A5%E5%87%86%E7%A1%AE%E7%8E%87%E4%B8%BA%E4%B8%BB%E6%8C%87%E6%A0%87">¶</a></h2><p>以准确率为单一指标会误判：任何准确率均需附带基准分布与判定阈值，否则不具意义：</p>
 <table>
 <thead>
 <tr>
@@ -11287,7 +11289,7 @@ a.anchor-link {
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>· 原始分布下全判负即 96.28%：任何以准确率为主指标的说法都必须给出基准，否则无法判断优劣
 · 业务判读口径（10% 触达）准确率 89.90%，低于全判负基线，说明准确率不能承担评价职责，应以 AUC/KS/Top-K 为准
-· 参考实现「准确率 91%」在本数据上不可复现，也不宜照抄：该数字依赖样本分布与阈值，与本数据的 3.72% 正例率不可比
+· 以准确率为单一指标会误判：该指标依赖样本分布与判定阈值，与本数据的 3.72% 正例率不可比
 · 本项目的正式指标为 AUC 0.8234 / KS 0.4883 / Top10% 提升 4.87 倍
 </pre>
 </div>
@@ -12000,7 +12002,7 @@ C 的滚动/转移： [0.8168, 0.8186, 0.8069, 0.8081]
 <li>大促期 AUC 掉 1.91pp、每千次少 23.0 人；SOP 为「先定覆盖目标 → 反推触达量 → 月末先验偏移」，不要固定 Top-K。</li>
 <li>特征侧已做饱和验证（59→79→80 维，主窗 ±0.05pp、跨窗 −0.4~−0.7pp），形态口径下 0.822 为上限，58 维（补犹豫强度）为 0.8234；format2 仅含标签对、无行为长表，序列特征无字段来源。</li>
 <li>无曝光/触达日志，不做 uplift，不声称增量收益。</li>
-<li>准确率 91% 在本数据不可复现（全判负即为 96.28%），对外统一使用 AUC / KS / Top-K 三项指标。</li>
+<li>准确率不作主指标：本数据全判负即为 96.28%，对外统一使用 AUC / KS / Top-K 三项指标。</li>
 </ul>
 <p><strong>复现</strong>：<code>01_EDA数据探索/s1_数据勘探.py</code>、<code>s1b_描述统计.py</code> → <code>03_特征工程/s2_建宽表.py</code>（三窗宽表，单窗约 6~8 分钟）→ <code>04_模型构建/s3_基线.py</code>、<code>s4_建模.py</code>（20~30 分钟，含滚动窗与消融）→ 下游评估 <code>s8</code>/<code>s9</code>/<code>s10</code>/<code>s11</code>/<code>s14</code>/<code>s15</code> 与分层 <code>s5</code> → <code>09_可视化/s6_图表.py</code>；可选支线 <code>s2b_补强特征.py</code> + <code>s12_补强建模.py</code>（约 20 分钟）。本 notebook 基于上述产物复算图表。</p>
 </div>
