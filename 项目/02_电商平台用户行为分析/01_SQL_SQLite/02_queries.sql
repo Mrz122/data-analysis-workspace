@@ -89,3 +89,13 @@ SELECT Gender, "Subscription Status" AS subscription,
 FROM shopping_clean
 GROUP BY Gender, subscription
 ORDER BY customers DESC;
+
+-- Q10: 渠道 x 新老客交叉转化 (Wilson 95% 区间由 03_run_sql.py 在 Python 层按公式计算落盘)
+SELECT source,
+       new_user,
+       COUNT(*) AS sessions,
+       SUM(confirmation_page) AS converted,
+       ROUND(AVG(confirmation_page) * 100, 4) AS conv_rate_pct
+FROM sessions_clean
+GROUP BY source, new_user
+ORDER BY source, new_user;
