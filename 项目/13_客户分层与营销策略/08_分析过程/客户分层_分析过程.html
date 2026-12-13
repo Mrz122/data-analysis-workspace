@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title></title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>客户分层_分析过程</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -1636,6 +1636,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 /* stylelint-disable selector-max-class, selector-max-compound-selectors */
 
 /**
+* TODO: come up with non css-hack solution for showing the busy icon on top
+*  of the close icon
 * CSS for complex behavior of close icon of tabs in the main area tabbar
 */
 .lm-DockPanel-tabBar
@@ -7801,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E5%AE%A2%E6%88%B7%E5%88%86%E5%B1%82%E4%B8%8E%E8%90%A5%E9%94%80%E7%AD%96%E7%95%A5%EF%BC%88RFM-+-CLV%EF%BC%89%C2%B7-%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B">客户分层与营销策略（RFM + CLV）· 分析过程<a class="anchor-link" href="#%E5%AE%A2%E6%88%B7%E5%88%86%E5%B1%82%E4%B8%8E%E8%90%A5%E9%94%80%E7%AD%96%E7%95%A5%EF%BC%88RFM-+-CLV%EF%BC%89%C2%B7-%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B">¶</a></h1><p>本 notebook 是完整分析链路，各节按「动机 → 方法 → 结果」展开，代码与输出完整保留，可逐单元重新执行。</p>
-<p>链路：数据勘探 → 清洗与宽表 → 描述统计 → RFM 八分群 → 时间切分校准 → CLV → 策略单位经济性 → 与指标文件的一致性核验。与参考项目的口径差异、地域与品类描述移至文末附录。</p>
+<p>链路：数据勘探 → 清洗与宽表 → 描述统计 → RFM 八分群 → 时间切分校准 → CLV → 策略单位经济性 → 结论与边界。地域与品类描述移至文末附录。</p>
 <blockquote>
 <p>路径说明：本 notebook 中所有路径均为仓库内相对路径，基准是 notebook 所在目录 <code>08_分析过程/</code>；原始数据位于同仓库 <code>01_跨境电商经营分析/06_可复现工程/data/raw/</code>，指标文件位于 <code>../out/</code>。</p>
 </blockquote>
@@ -8971,7 +8973,7 @@ Recency 分位(天): {0.1: 43.0, 0.25: 116.0, 0.5: 220.0, 0.75: 347.0, 0.9: 465.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%9B%9B%E3%80%81RFM-%E5%88%86%E7%BE%A4">四、RFM 分群<a class="anchor-link" href="#%E5%9B%9B%E3%80%81RFM-%E5%88%86%E7%BE%A4">¶</a></h2><p>评分规则采用三分档：R 按 1 个月 / 1–3 个月 / 3 个月以上切分（30 天、90 天），F 用单数阈值（3 单、2 单），M 用三分位。R 与 F 用业务阈值而非纯分位数，因为"一个月未购"和"曾购买两次"本身有业务含义；M 用分位数是因为金额不存在天然的语义分界。参考项目的数据窗约 6 个月，本数据窗 20 个月，因此把 3 个月以上整体并入 1 分档，保持三档结构。</p>
+<h2 id="%E5%9B%9B%E3%80%81RFM-%E5%88%86%E7%BE%A4">四、RFM 分群<a class="anchor-link" href="#%E5%9B%9B%E3%80%81RFM-%E5%88%86%E7%BE%A4">¶</a></h2><p>评分规则采用三分档：R 按 1 个月 / 1–3 个月 / 3 个月以上切分（30 天、90 天），F 用单数阈值（3 单、2 单），M 用三分位。R 与 F 用业务阈值而非纯分位数，因为"一个月未购"和"曾购买两次"本身有业务含义；M 用分位数是因为金额不存在天然的语义分界。本数据窗 20 个月，因此把 3 个月以上整体并入 1 分档，保持三档结构。</p>
 </div>
 </div>
 </div>
@@ -9292,7 +9294,7 @@ Name: count, dtype: int64
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="M-%E9%98%88%E5%80%BC%E7%9A%84%E4%BE%9D%E6%8D%AE%EF%BC%9A%E7%BB%93%E8%AE%BA%E4%B8%8D%E9%9A%8F%E5%88%87%E5%88%86%E6%96%B9%E5%BC%8F%E6%94%B9%E5%8F%98%EF%BC%88%E4%B8%A4%E5%A5%97%E5%8F%A3%E5%BE%84%E5%90%8C%E7%BE%A4%E7%8E%87-74.85%25%EF%BC%89">M 阈值的依据：结论不随切分方式改变（两套口径同群率 74.85%）<a class="anchor-link" href="#M-%E9%98%88%E5%80%BC%E7%9A%84%E4%BE%9D%E6%8D%AE%EF%BC%9A%E7%BB%93%E8%AE%BA%E4%B8%8D%E9%9A%8F%E5%88%87%E5%88%86%E6%96%B9%E5%BC%8F%E6%94%B9%E5%8F%98%EF%BC%88%E4%B8%A4%E5%A5%97%E5%8F%A3%E5%BE%84%E5%90%8C%E7%BE%A4%E7%8E%87-74.85%25%EF%BC%89">¶</a></h3><p>三个维度没有采用同一种切分方式，因为语义不同：R 用 30 / 90 天，因为"一个月未购"有业务含义；F 用 1 / 2 / ≥3 单，因为频次是计数且 97% 客户为 1 单，等频切会把同样"仅有一次购买"的客户拆分至两个档位；M 用 1/3、2/3 分位，因为金额不存在业务意义上的自然分界且强右偏。</p>
-<p>分制取 1~3 分而非 1~5 分，一是与参考项目的三层评分一致，八象限映射才成立；二是 27 组落到八群后每群仍有足够样本。业界经验通常按客户量级选分制（约 3 万以下 1~3 分、20 万以上 1~5 分），本数据 9.3 万处于中间，1~4 分同样可行，这里的选择是两个约束共同作用的结果，不是唯一正解。</p>
+<p>分制取 1~3 分而非 1~5 分，一是三层评分与八象限的映射需要保持一一对应；二是 27 组落到八群后每群仍有足够样本。业界经验通常按客户量级选分制（约 3 万以下 1~3 分、20 万以上 1~5 分），本数据 9.3 万处于中间，1~4 分同样可行，这里的选择是两个约束共同作用的结果，不是唯一正解。</p>
 <p>下面换一种 M 切分方式——按累计 GMV 等额，每档贡献约 1/3 销售额——检验结论是否依赖切分方式。</p>
 </div>
 </div>
@@ -10838,127 +10840,13 @@ Top10%｜增量口径 0.4080｜混合口径 0.3686
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=485add93">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%85%AB%E3%80%81%E4%B8%8E%E6%8C%87%E6%A0%87%E6%96%87%E4%BB%B6%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E6%A0%B8%E9%AA%8C">八、与指标文件的一致性核验<a class="anchor-link" href="#%E5%85%AB%E3%80%81%E4%B8%8E%E6%8C%87%E6%A0%87%E6%96%87%E4%BB%B6%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E6%A0%B8%E9%AA%8C">¶</a></h2><p>分析过程中的关键数字与 <code>out/*.json</code> 必须一致，否则文档与代码会出现两套口径。下面逐项比对。</p>
-<p>比对采用 1e-3 相对容差；CLV 一项另加 0.02 绝对容差——复购者均单数在 <code>s4_CLV.py</code> 输出时保留三位小数，本 notebook 复算时沿用同一精度，个别客户因此出现分级舍入，合计差异在 0.5% 以内。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=42be81de">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">J2</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">"02_清洗日志.json"</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">J3</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">"03_RFM.json"</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">J4</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">"04_CLV.json"</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">J7</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span> <span class="s2">"07_CLV敏感性.json"</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-
-<span class="n">four</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"重要价值"</span><span class="p">,</span> <span class="s2">"重要保持"</span><span class="p">,</span> <span class="s2">"一般价值"</span><span class="p">,</span> <span class="s2">"一般保持"</span><span class="p">]</span>
-<span class="n">seg_now</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"segment"</span><span class="p">)[</span><span class="s2">"monetary"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="n">grid_now</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="s2">"混合占比%"</span><span class="p">]</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
-
-<span class="n">checks</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"订单数"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">clean</span><span class="p">),</span> <span class="n">J2</span><span class="p">[</span><span class="s2">"orders_final"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"客户数"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cf</span><span class="p">),</span> <span class="n">J2</span><span class="p">[</span><span class="s2">"customers"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"GMV"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cf</span><span class="p">[</span><span class="s2">"monetary"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">J2</span><span class="p">[</span><span class="s2">"gmv"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"复购客户数"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">cf</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">J2</span><span class="p">[</span><span class="s2">"repeat_customers"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"客单价中位"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cf</span><span class="p">[</span><span class="s2">"aov"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">J3</span><span class="p">[</span><span class="s2">"totals"</span><span class="p">][</span><span class="s2">"aov_median"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"RFM AUC"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">auc</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"auc_rfm_vs_repeat6m"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"6 个月复购率"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="p">[</span><span class="s2">"repeat_6m"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"split"</span><span class="p">][</span><span class="s2">"repeat_6m_rate"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"CLV6m 均值"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="p">[</span><span class="s2">"clv_6m"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">J7</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">][</span><span class="s2">"clv_6m_mean"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"CLV 累计均值"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tr</span><span class="p">[</span><span class="s2">"clv_total"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">J7</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">][</span><span class="s2">"clv_total_mean"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"Top10% 占比"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">srt</span><span class="p">[</span><span class="s2">"clv_total"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span><span class="o">*</span><span class="mf">.1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">tr</span><span class="p">[</span><span class="s2">"clv_total"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">4</span><span class="p">),</span>
-     <span class="n">J4</span><span class="p">[</span><span class="s2">"clv"</span><span class="p">][</span><span class="s2">"top10_share"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"R 单独 AUC"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">_auc</span><span class="p">(</span><span class="n">tr</span><span class="p">[</span><span class="s2">"repeat_6m"</span><span class="p">],</span> <span class="o">-</span><span class="n">tr</span><span class="p">[</span><span class="s2">"recency_days"</span><span class="p">])),</span> <span class="mi">4</span><span class="p">),</span>
-     <span class="n">J4</span><span class="p">[</span><span class="s2">"baseline_auc"</span><span class="p">][</span><span class="s2">"recency_only"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"增量 Top10%"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">srt6</span><span class="p">[</span><span class="s2">"clv_6m"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span><span class="o">*</span><span class="mf">.1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">/</span><span class="n">tr</span><span class="p">[</span><span class="s2">"clv_6m"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">4</span><span class="p">),</span>
-     <span class="n">J7</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">][</span><span class="s2">"top10_share"</span><span class="p">]),</span>
-    <span class="p">(</span><span class="s2">"重要挽留增量占比"</span><span class="p">,</span>
-     <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">byseg</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"重要挽留"</span><span class="p">,</span> <span class="s2">"增量合计"</span><span class="p">]</span> <span class="o">/</span> <span class="n">byseg</span><span class="p">[</span><span class="s2">"增量合计"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span>
-     <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">([</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">J7</span><span class="p">[</span><span class="s2">"clv_by_segment"</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"segment"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"重要挽留"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"clv6m_share"</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">)),</span>
-<span class="p">]</span>
-<span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">checks</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"指标"</span><span class="p">,</span> <span class="s2">"notebook"</span><span class="p">,</span> <span class="s2">"out_json"</span><span class="p">])</span>
-<span class="n">res</span><span class="p">[</span><span class="s2">"一致"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"notebook"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">res</span><span class="p">[</span><span class="s2">"out_json"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>       指标     notebook     out_json   一致
-      订单数 9.611400e+04 9.611400e+04 True
-      客户数 9.300900e+04 9.300900e+04 True
-      GMV 1.504972e+07 1.504972e+07 True
-    复购客户数 2.787000e+03 2.787000e+03 True
-    客单价中位 1.054400e+02 1.054400e+02 True
-  RFM AUC 5.625000e-01 5.625000e-01 True
-  6 个月复购率 1.180000e-02 1.180000e-02 True
- CLV6m 均值 6.000000e-01 6.000000e-01 True
- CLV 累计均值 1.597600e+02 1.597600e+02 True
-Top10% 占比 3.686000e-01 3.687000e-01 True
- R 单独 AUC 5.708000e-01 5.708000e-01 True
-增量 Top10% 4.080000e-01 4.080000e-01 True
- 重要挽留增量占比 4.848000e+01 4.848000e+01 True
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0ff19cbf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"全部一致:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"一致"</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"四群 CLV 占比（notebook / json）:"</span><span class="p">,</span>
-      <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">grid_now</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"单次"</span><span class="p">,</span><span class="s2">"高客单"</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span>
-      <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">([</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">J4</span><span class="p">[</span><span class="s2">"grid"</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"freq"</span><span class="p">]</span><span class="o">==</span><span class="s2">"单次"</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"aov"</span><span class="p">]</span><span class="o">==</span><span class="s2">"高客单"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"clv_share"</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>全部一致: True
-四群 CLV 占比（notebook / json）: 75.73 75.72
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=940da688">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%B9%9D%E3%80%81%E7%BB%93%E8%AE%BA%E4%B8%8E%E5%B1%80%E9%99%90">九、结论与局限<a class="anchor-link" href="#%E4%B9%9D%E3%80%81%E7%BB%93%E8%AE%BA%E4%B8%8E%E5%B1%80%E9%99%90">¶</a></h2><p><strong>结论</strong></p>
+<h2 id="%E5%85%AB%E3%80%81%E7%BB%93%E8%AE%BA%E4%B8%8E%E5%B1%80%E9%99%90">八、结论与局限<a class="anchor-link" href="#%E5%85%AB%E3%80%81%E7%BB%93%E8%AE%BA%E4%B8%8E%E5%B1%80%E9%99%90">¶</a></h2><p><strong>结论</strong></p>
 <ol>
 <li>客户结构极端长尾：97.0% 仅有一次购买；「重要挽留 + 重要发展」以三成客户贡献约六成 GMV。</li>
 <li>存量贡献由客单价主导，增量空间在复购。对外只用增量口径：未来 6 个月期望增量毛利合计 32,879.95 元、人均 0.60 元，单次高客单客户占增量 CLV 的 71.4%；6 个月复购率每提升 1pp，「重要挽留」群增量毛利约 1.1 万元，上限情景全盘约 5.4 万元（165%）。混合口径（人均 159.76 元）含历史 GMV，只作上界参考，不作为价值结论的对外口径。</li>
@@ -10983,158 +10871,13 @@ Top10% 占比 3.686000e-01 3.687000e-01 True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9ed27df">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E9%99%84%E5%BD%95A%E3%80%81%E4%B8%8E%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE%E7%9A%84%E5%8F%A3%E5%BE%84%E5%B7%AE%E5%BC%82">附录A、与参考项目的口径差异<a class="anchor-link" href="#%E9%99%84%E5%BD%95A%E3%80%81%E4%B8%8E%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE%E7%9A%84%E5%8F%A3%E5%BE%84%E5%B7%AE%E5%BC%82">¶</a></h2><p>参考项目给出的结论是「重要保持 28.02%」「一般保持 + 一般挽留 24.26%」。本项目用同一套评分方法得到 2.03% 与 62.07%，方向相反。差异来自数据分布，可通过漏斗直观呈现：</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16cbaf92">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">NEAR</span> <span class="o">=</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"recency_days"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">30</span>
-<span class="n">F2</span> <span class="o">=</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2</span>
-<span class="n">M3</span> <span class="o">=</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"monetary"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"monetary"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
-
-<span class="n">funnel</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"全样本"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cf</span><span class="p">)),</span>
-    <span class="p">(</span><span class="s2">"有过复购（F&gt;=2）"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">F2</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span>
-    <span class="p">(</span><span class="s2">"且超过 30 天未购买"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">F2</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">NEAR</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span>
-    <span class="p">(</span><span class="s2">"且金额&gt;=2/3 分位"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">F2</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">NEAR</span> <span class="o">&amp;</span> <span class="n">M3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span>
-<span class="p">]</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s2">"条件"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"客户数"</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span> <span class="s2">"占比"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">cf</span><span class="p">)</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">funnel</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[41]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>条件</th>
-<th>客户数</th>
-<th>占比</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>全样本</td>
-<td>93009</td>
-<td>100.00%</td>
-</tr>
-<tr>
-<th>1</th>
-<td>有过复购（F&gt;=2）</td>
-<td>2787</td>
-<td>3.00%</td>
-</tr>
-<tr>
-<th>2</th>
-<td>且超过 30 天未购买</td>
-<td>2587</td>
-<td>2.78%</td>
-</tr>
-<tr>
-<th>3</th>
-<td>且金额&gt;=2/3 分位</td>
-<td>1890</td>
-<td>2.03%</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29afc3e0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">keep</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cf</span><span class="o">.</span><span class="n">segment</span> <span class="o">==</span> <span class="s2">"重要保持"</span><span class="p">,</span> <span class="s2">"customer_unique_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">cf</span><span class="p">)</span>
-<span class="n">risk</span> <span class="o">=</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"segment"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"一般保持"</span><span class="p">,</span> <span class="s2">"一般挽留"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"重要保持: </span><span class="si">{:.2%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">keep</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"一般保持 + 一般挽留: </span><span class="si">{:.2%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">risk</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"R&lt;=30 天客户占比: </span><span class="si">{:.2%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">NEAR</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"R&gt;90 天客户占比: </span><span class="si">{:.2%}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">((</span><span class="n">cf</span><span class="p">[</span><span class="s2">"recency_days"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>重要保持: 2.03%
-一般保持 + 一般挽留: 62.07%
-R&lt;=30 天客户占比: 6.78%
-R&gt;90 天客户占比: 80.44%
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4c8aee1">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>「重要保持」的身份是"多单 + 已流失 + 高额"，首层筛选即将规模限定在 3.0%——本数据 97.0% 的客户仅发生过一次购买。参考项目的数据复购客户占比显著更高，F 的高分档能覆盖三成客户，因此同样的方法可得到 28.02%。</p>
-<p>「一般保持 + 一般挽留」在本项目达到 62.07%，原因在 R 的分档：本数据窗长 20 个月，80.44% 的客户超过 90 天未购买，全部落入 R 的低分档，两个"一般"群规模因此显著扩大。</p>
-<p>结论：这两个比例属于数据特征，不由阈值决定。保留实测值，不以参数调整拟合参考数值。</p>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75841015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E9%99%84%E5%BD%95B%E3%80%81%E5%9C%B0%E5%9F%9F%E4%B8%8E%E5%93%81%E7%B1%BB%EF%BC%88%E6%8F%8F%E8%BF%B0%E6%80%A7%E8%83%8C%E6%99%AF%EF%BC%89">附录B、地域与品类（描述性背景）<a class="anchor-link" href="#%E9%99%84%E5%BD%95B%E3%80%81%E5%9C%B0%E5%9F%9F%E4%B8%8E%E5%93%81%E7%B1%BB%EF%BC%88%E6%8F%8F%E8%BF%B0%E6%80%A7%E8%83%8C%E6%99%AF%EF%BC%89">¶</a></h2><p>地域与品类同分层主线弱相关，作为背景参考置于附录：SP 州占 37.70% GMV、第一大品类 <code>beleza_saude</code> 占 9.27%，集中度与品类结构可能互相解释，未做因果识别。</p>
+<h2 id="%E9%99%84%E5%BD%95A%E3%80%81%E5%9C%B0%E5%9F%9F%E4%B8%8E%E5%93%81%E7%B1%BB%EF%BC%88%E6%8F%8F%E8%BF%B0%E6%80%A7%E8%83%8C%E6%99%AF%EF%BC%89">附录A、地域与品类（描述性背景）<a class="anchor-link" href="#%E9%99%84%E5%BD%95A%E3%80%81%E5%9C%B0%E5%9F%9F%E4%B8%8E%E5%93%81%E7%B1%BB%EF%BC%88%E6%8F%8F%E8%BF%B0%E6%80%A7%E8%83%8C%E6%99%AF%EF%BC%89">¶</a></h2><p>地域与品类同分层主线弱相关，作为背景参考置于附录：SP 州占 37.70% GMV、第一大品类 <code>beleza_saude</code> 占 9.27%，集中度与品类结构可能互相解释，未做因果识别。</p>
 </div>
 </div>
 </div>
