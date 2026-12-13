@@ -12,6 +12,21 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
+
+def wilson(k, n, z=1.96):
+    """二项比例的 Wilson 置信区间（小样本群比正态近似稳）"""
+    if n == 0:
+        return 0.0, 0.0
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return max(0.0, (c - r) / d), min(1.0, (c + r) / d)
+
+
+def ci95(s):
+    return 1.96 * float(s.std(ddof=1)) / np.sqrt(len(s)) if len(s) > 1 else 0.0
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 DATA = os.path.join(PROJ, "data")
@@ -81,9 +96,11 @@ rows = []
 for name, g2 in tr.groupby("segment"):
     p = float(g2["repeat_6m"].mean())
     n = float(g2["obs_orders"][g2["obs_orders"] > 0].mean()) if (g2["obs_orders"] > 0).any() else 0.0
+    lo, hi = wilson(int(g2["repeat_6m"].sum()), len(g2))
     rows.append({"segment": name, "customers": int(len(g2)),
                  "share": round(len(g2) / len(tr), 4),
-                 "repeat_6m": round(p, 4), "n6_given_repeat": round(n, 3),
+                 "repeat_6m": round(p, 4), "repeat_6m_ci": [round(lo, 4), round(hi, 4)],
+                 "n6_given_repeat": round(n, 3),
                  "aov_train": round(float(g2["aov"].median()), 2)})
 segc = pd.DataFrame(rows).sort_values("repeat_6m", ascending=False)
 out["segment_calibration"] = segc.to_dict("records")
@@ -121,18 +138,6 @@ tr["clv_total"] = tr["monetary"] + tr["clv_12m"]
 tr["p12_linear"] = np.minimum(1.0, p6_seg * 2)
 clv12_linear = tr["aov"] * tr["p12_linear"] * tr["n12"] * GROSS
 
-def ci95(s):
-    return 1.96 * float(s.std(ddof=1)) / np.sqrt(len(s)) if len(s) > 1 else 0.0
-
-def wilson(k, n, z=1.96):
-    if n == 0:
-        return 0.0, 0.0
-    p = k / n
-    d = 1 + z * z / n
-    c = p + z * z / (2 * n)
-    r = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return max(0.0, (c - r) / d), min(1.0, (c + r) / d)
-
 srt12 = tr.sort_values("clv_12m", ascending=False)
 out["clv"] = {
     "gross_margin": GROSS,
@@ -162,9 +167,11 @@ segs["clv_share"] = segs["clv_sum"] / segs["clv_sum"].sum()
 segs["clv12_share"] = segs["clv12_sum"] / segs["clv12_sum"].sum()
 segs["clv_ci"] = tr.groupby("segment")["clv_total"].apply(ci95)
 pci = {}
+p6ci = {}
 for name, g2 in tr.groupby("segment"):
     k = int(g2["repeat_6m"].sum())
     lo, hi = wilson(k, len(g2))
+    p6ci[name] = (lo, hi)
     # 置信区间随 p12 的定义同步变换，避免把 p6 的区间与 p12 的点估计并列
     pci[name] = (1 - (1 - lo) ** 2, 1 - (1 - hi) ** 2)
 out["clv_by_segment"] = [{"segment": i, "customers": int(r["customers"]),
@@ -173,6 +180,9 @@ out["clv_by_segment"] = [{"segment": i, "customers": int(r["customers"]),
                           "clv12_mean": round(float(r["clv12_mean"]), 2),
                           "clv_share": round(float(r["clv_share"]), 4),
                           "clv12_share": round(float(r["clv12_share"]), 4),
+                          "p6": round(float([x for x in out["segment_calibration"]
+                                             if x["segment"] == i][0]["repeat_6m"]), 4),
+                          "p6_ci": [round(p6ci[i][0], 4), round(p6ci[i][1], 4)],
                           "p12": round(float(r["p12"]), 4),
                           "p12_ci": [round(pci[i][0], 4), round(pci[i][1], 4)]}
                          for i, r in segs.sort_values("clv12_mean", ascending=False).iterrows()]
@@ -204,6 +214,8 @@ out["scenario_single_to_multi"] = {
     "single_customers": int(len(single)),
     "p6_single": round(p_single, 4),
     "p6_multi": round(p_multi, 4),
+    "p12_single": round(1 - (1 - p_single) ** 2, 4),
+    "p12_multi": round(1 - (1 - p_multi) ** 2, 4),
     "dp12": round(dp12, 4),
     "inc_clv": round(float(inc_scn), 2),
     "base_clv12_total": round(float(tr["clv_12m"].sum()), 2),

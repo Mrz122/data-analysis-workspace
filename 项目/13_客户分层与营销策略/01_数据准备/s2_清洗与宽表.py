@@ -57,6 +57,7 @@ o = o[in_win].copy()
 
 status_keep = ["delivered"]
 log["status_dropped"] = o.loc[~o["order_status"].isin(status_keep), "order_status"].value_counts().to_dict()
+log["status_dropped_total"] = int(sum(log["status_dropped"].values()))
 o = o[o["order_status"].isin(status_keep)].copy()
 log["orders_after_filter"] = int(len(o))
 

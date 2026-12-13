@@ -55,6 +55,40 @@
    "1": "<75.16"
   }
  },
+ "r_bands": [
+  {
+   "score": 3,
+   "customers": 6303,
+   "share": 0.0678,
+   "gmv_share": 0.066
+  },
+  {
+   "score": 2,
+   "customers": 11888,
+   "share": 0.1278,
+   "gmv_share": 0.1324
+  },
+  {
+   "score": 1,
+   "customers": 74818,
+   "share": 0.8044,
+   "gmv_share": 0.8016
+  }
+ ],
+ "r1_split": [
+  {
+   "band": "91~365 天",
+   "customers": 54129,
+   "share": 0.582,
+   "gmv_share": 0.5851
+  },
+  {
+   "band": ">365 天",
+   "customers": 20689,
+   "share": 0.2224,
+   "gmv_share": 0.2165
+  }
+ ],
  "segments": [
   {
    "segment": "一般挽留",
@@ -518,5 +552,27 @@
   "orders": 96114,
   "repeat_rate": 0.03,
   "aov_median": 105.44
- }
+ },
+ "funnel": [
+  {
+   "step": "全样本",
+   "customers": 93009,
+   "share": 1.0
+  },
+  {
+   "step": "有过复购（F≥2）",
+   "customers": 2787,
+   "share": 0.03
+  },
+  {
+   "step": "且超过 30 天未购买",
+   "customers": 2587,
+   "share": 0.0278
+  },
+  {
+   "step": "且金额 ≥ 2/3 分位",
+   "customers": 1890,
+   "share": 0.0203
+  }
+ ]
 }
