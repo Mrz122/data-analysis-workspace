@@ -220,6 +220,24 @@ if rob is not None:
         f"{win}/{len(rob)} 窗口更优，平均 {rob['WAPE 差'].mean() * 100:+.3f}pp",
         "06c_稳健性检验.py §一", "06c_滚动窗口稳健性.csv", "实测·条件")
 
+j6 = csv("06j_三块汇总.csv")
+if j6 is not None:
+    _ov = j6[j6["口径"] == "三块汇总"].iloc[0]
+    _c = j6[j6["块"] == "C"].iloc[0]
+    add("优化", "最后三块 rolling-origin 后验：现状口径三块 WAPE 均值、极差与最差块",
+        f"A {j6.loc[j6['块']=='A','target_WAPE'].iloc[0]:.2%} / "
+        f"B {j6.loc[j6['块']=='B','target_WAPE'].iloc[0]:.2%} / "
+        f"C {_c['target_WAPE']:.2%}；均值 {_ov['三块WAPE均值_target']:.2%}、"
+        f"极差 {_ov['三块WAPE极差_target'] * 100:.2f}pp、最差块 {_ov['最差块']}",
+        "06j_三块后验与油口径复核.py §一", "06j_三块后验.csv", "实测·条件")
+    add("优化", "oil 时点争议量化：目标日油价的乐观偏差集中在默认窗 C，三块汇总口径很小",
+        f"C：target {_c['target_WAPE']:.2%} / T−1 {_c['t1_WAPE']:.2%} / 周均值 {_c['week_WAPE']:.2%}；"
+        f"ΔWAPE（target−T−1）C {_c['ΔWAPE(target−t1)'] * 100:+.2f}pp、"
+        f"汇总 {_ov['ΔWAPE汇总(target−t1)'] * 100:+.2f}pp；"
+        f"ΔWAPE（target−周均值）C {_c['ΔWAPE(target−week)'] * 100:+.2f}pp、"
+        f"汇总 {_ov['ΔWAPE汇总(target−week)'] * 100:+.2f}pp",
+        "06j_三块后验与油口径复核.py §二", "06j_三块汇总.csv", "实测·条件")
+
 # ------------------------------------------------------- 周内异质性（负结论）
 cw = csv("03b_周末跨窗口诊断.csv")
 _upl = csv("03b_周末倍率分位.csv")
@@ -275,7 +293,7 @@ if d6e is not None:
         f"06e 全量复算 {len(_dC)} 窗：原 {len(_dA)} 窗 t p = {_pA:.4f}；"
         f"补算 {len(_dB)} 窗 {int((_dB < 0).sum())}/{len(_dB)} 胜、平均 {_dB.mean() * 100:+.3f}pp、"
         f"t p = {_pB:.4f}；全 {len(_dC)} 窗 {int((_dC < 0).sum())}/{len(_dC)} 胜、"
-        f"t p = {_pC:.4f}。且未发现数据泄露：逐窗断言「训练集目标日最大 < 评估窗首日」全部通过",
+        f"t p = {_pC:.4f}。除 oil 目标日取值这一已知瑕疵外未发现其他泄露：逐窗断言「训练集目标日最大 < 评估窗首日」全部通过（oil 偏差量化见 06j）",
         "06e_窗口集合审计.py §一 / §二", "06e_窗口集合审计.csv", "实测·条件")
 
 # ---------------------------------------------------------------- 区间
