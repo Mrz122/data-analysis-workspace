@@ -52,17 +52,18 @@ despine(ax)
 fig.legend(loc="upper left", bbox_to_anchor=(0.08, 0.92), frameon=False, fontsize=9)
 save(fig, "01_月度成交.png")
 
-# 02 R/F/M 三档分布
+# 02 R/F/M 三档分布（全样本，取 s3 输出）
+cr = pd.read_parquet(os.path.join(DATA, "customers_rfm.parquet"))[["R_s", "F_s", "M_s"]]
 fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.4))
 for ax, key, title in zip(axes, ["R_s", "F_s", "M_s"], ["R 最近购买（3 最优）", "F 购买频次（3 最优）", "M 累计金额（3 最优）"]):
-    vc = cf[key].value_counts().sort_index()
+    vc = cr[key].value_counts().sort_index()
     ax.bar([str(i) for i in vc.index], vc.values, color=[C["light"], C["alt"], C["main"]][:len(vc)], width=0.6)
     for x, y in zip([str(i) for i in vc.index], vc.values):
         ax.text(x, y, f"{y:,}", ha="center", va="bottom", fontsize=8.5, color=C["ink"])
     ax.set_title(title, fontsize=11)
     despine(ax)
     ax.set_ylim(0, vc.max() * 1.18)
-fig.suptitle("三分档分布：F 高度集中（97% 仅 1 单），R 与 M 才有区分度", fontsize=12.5, y=1.04)
+fig.suptitle("三分档分布（全样本 93,009 人）：F 高度集中，R 整体偏旧，M 按分位均衡", fontsize=12.5, y=1.04)
 save(fig, "02_RFM分布.png")
 
 # 03 八分群：客户占比 vs GMV 占比
@@ -91,7 +92,8 @@ for _, r in sc.iterrows():
     ax.annotate(r["segment"], (r["share"] * 100, r["repeat_6m"] * 100),
                 xytext=(4, 5), textcoords="offset points", fontsize=8.5, color=C["ink"])
 ax.set_xlabel("客户占比（%）"); ax.set_ylabel("观察期 6 个月复购率（%）")
-ax.set_title("分群校准：占比越大复购率越低，重要价值群复购率仍只有 5.7%")
+vp = float(sc.loc[sc["segment"] == "重要价值", "repeat_6m"].iloc[0]) * 100
+ax.set_title(f"分群校准：占比越大复购率越低，重要价值群复购率 {vp:.1f}%")
 despine(ax, "both")
 save(fig, "04_分群校准.png")
 

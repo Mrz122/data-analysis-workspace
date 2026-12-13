@@ -27,8 +27,9 @@ R["aov_median"] = float(round(cf["aov"].median(), 2))
 R["review_mean"] = float(round(cf["review_mean"].mean(), 3))
 
 # ---------- RFM 三分档（3/2/1，3 为最优） ----------
+# R 切点按参考项目口径：1 个月 / 1–3 个月 / 3–6 个月；超过 6 个月并入 1 分档
 def score3_r(x):
-    return 3 if x <= 180 else (2 if x <= 365 else 1)
+    return 3 if x <= 30 else (2 if x <= 90 else 1)
 
 def score3_f(x):
     return 3 if x >= 3 else (2 if x == 2 else 1)
@@ -43,7 +44,7 @@ cf["F_s"] = cf["frequency"].map(score3_f)
 cf["M_s"] = cf["monetary"].map(score3_m)
 cf["RFM"] = cf["R_s"].astype(str) + cf["F_s"].astype(str) + cf["M_s"].astype(str)
 R["thresholds"] = {
-    "R": {"3": "≤180 天", "2": "181~365 天", "1": ">365 天"},
+    "R": {"3": "≤30 天（1 个月内）", "2": "31~90 天（1~3 个月）", "1": ">90 天（3 个月以上）"},
     "F": {"3": "≥3 单", "2": "2 单", "1": "1 单"},
     "M": {"3": f"≥{m_q66:.2f}", "2": f"{m_q33:.2f}~{m_q66:.2f}", "1": f"<{m_q33:.2f}"},
 }
