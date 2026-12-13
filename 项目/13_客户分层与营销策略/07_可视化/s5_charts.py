@@ -70,8 +70,9 @@ def save(fig, name):
     print("saved", name)
 
 
-J2 = load("02_清洗日志.json"); J3 = load("03_RFM.json"); J4 = load("04_CLV.json")
-cf = pd.read_parquet(os.path.join(DATA, "customers_clv.parquet"))
+J2 = load("02_清洗日志.json"); J3 = load("03_RFM.json")
+J4 = load("04_CLV.json"); J7 = load("07_CLV敏感性.json")
+cf = pd.read_parquet(os.path.join(DATA, "customers_clv6m.parquet"))
 BASE = (f"数据：Olist 巴西电商 2017-01~2018-08，仅 delivered 订单｜"
         f"{J2['orders_final']:,} 单 / {J2['customers']:,} 人")
 
@@ -329,15 +330,15 @@ save(fig, "09_十分位校准.png")
 # ---------- 10 CLV 洛伦兹（双口径） ----------
 sT = np.sort(cf["clv_total"].to_numpy())[::-1]
 cumT = np.cumsum(sT) / sT.sum() * 100
-s12 = np.sort(cf["clv_12m"].to_numpy())[::-1]
-cum12 = np.cumsum(s12) / s12.sum() * 100
+s6 = np.sort(cf["clv_6m"].to_numpy())[::-1]
+cum6 = np.cumsum(s6) / s6.sum() * 100
 xs = np.arange(1, len(sT) + 1) / len(sT) * 100
 fig, ax = plt.subplots(figsize=(8.4, 4.4))
 ax.plot([0, 100], [0, 100], color="#C9D2DE", ls=(0, (5, 3)), lw=1.1, label="完全均等")
 ax.plot(xs, cumT, color=GREY, lw=1.7, ls=(0, (4, 2)), label="混合口径（历史 GMV + 增量毛利）")
-ax.plot(xs, cum12, color=MAIN, lw=2.3, label="未来增量 CLV", zorder=3)
-ax.fill_between(xs, cum12, xs, color=MAIN, alpha=0.07, zorder=1)
-t10 = J4["clv"]["top10_share_clv12"] * 100
+ax.plot(xs, cum6, color=MAIN, lw=2.3, label="未来增量 CLV", zorder=3)
+ax.fill_between(xs, cum6, xs, color=MAIN, alpha=0.07, zorder=1)
+t10 = J7["baseline"]["top10_share"] * 100
 t10T = J4["clv"]["top10_share"] * 100
 ax.axvline(10, color=AMBER, ls=":", lw=1.4, zorder=2)
 ax.scatter([10], [t10], s=46, color=AMBER, zorder=5)
@@ -356,16 +357,16 @@ head(ax, f"未来增量 CLV 的集中度更高：Top10% 贡献 {t10:.1f}%",
      "混合口径的大部分由历史金额决定，不宜单独解读为生命周期价值")
 ax.legend(frameon=False, fontsize=8.6, loc="lower right")
 style(ax, grid="both")
-note(fig, "混合口径 = 历史 GMV（未乘毛利）+ 12 个月期望增量毛利；增量口径 = 仅后者")
+note(fig, "混合口径 = 历史 GMV（未乘毛利）+ 未来 6 个月期望增量毛利；增量口径 = 仅后者")
 save(fig, "10_CLV集中度.png")
 
 # ---------- 11 频率 × 客单四格 ----------
-gr = pd.DataFrame(J4["grid"])
+gr = pd.DataFrame(J7["grid"])
 rows, cols_ = ["单次", "多单"], ["低客单", "高客单"]
 piv = gr.pivot(index="freq", columns="aov", values="repeat_6m").reindex(rows)[cols_] * 100
 p2 = gr.pivot(index="freq", columns="aov", values="clv_mean").reindex(rows)[cols_]
 p3 = gr.pivot(index="freq", columns="aov", values="clv_share").reindex(rows)[cols_] * 100
-p5 = gr.pivot(index="freq", columns="aov", values="clv12_share").reindex(rows)[cols_] * 100
+p5 = gr.pivot(index="freq", columns="aov", values="clv6m_share").reindex(rows)[cols_] * 100
 p4 = gr.pivot(index="freq", columns="aov", values="customers").reindex(rows)[cols_]
 fig, ax = plt.subplots(figsize=(8.6, 4.2))
 cm = LinearSegmentedColormap.from_list("b", ["#F2F6FB", "#B8CFE6", MAIN])
@@ -397,18 +398,18 @@ note(fig, "横向为客单价二分，纵向为购买频次；客单价按训练
 save(fig, "11_频率客单四格.png")
 
 # ---------- 13 复购弹性 ----------
-ela = pd.DataFrame(J4["elasticity"]).sort_values("inc_clv_per_1pp")
+ela = pd.DataFrame(J7["elasticity_6m"]).sort_values("inc_clv_per_1pp_6m")
 fig, ax = plt.subplots(figsize=(9.2, 4.4))
 cols_e = [MAIN if s.startswith("重要") else MAIN_L for s in ela["segment"]]
-ax.barh(ela["segment"], ela["inc_clv_per_1pp"], color=cols_e, height=0.6, zorder=2)
-for y, v in enumerate(ela["inc_clv_per_1pp"]):
-    ax.text(v + max(ela["inc_clv_per_1pp"]) * 0.012, y, f"{v:,.0f}",
+ax.barh(ela["segment"], ela["inc_clv_per_1pp_6m"], color=cols_e, height=0.6, zorder=2)
+for y, v in enumerate(ela["inc_clv_per_1pp_6m"]):
+    ax.text(v + max(ela["inc_clv_per_1pp_6m"]) * 0.012, y, f"{v:,.0f}",
             va="center", fontsize=8.8, color=INK)
-ax.set_xlim(0, max(ela["inc_clv_per_1pp"]) * 1.18)
-ax.set_xlabel("6 个月复购率每提升 1 个百分点带来的 12 个月增量 CLV（元）", color=MUTED, fontsize=9.5)
+ax.set_xlim(0, max(ela["inc_clv_per_1pp_6m"]) * 1.18)
+ax.set_xlabel("6 个月复购率每提升 1 个百分点带来的 6 个月增量毛利（元）", color=MUTED, fontsize=9.5)
 top_ela = ela.iloc[-1]
 head(ax, f"边际回报最高的是「{top_ela['segment']}」：{top_ela['customers']/1e4:.1f} 万人 × 客单 {top_ela['aov']:.0f}",
-     "增量 CLV = 群内人数 × Δp12 × 复购者订单数 × 客单中位 × 30% 毛利，Δp12 = 2(1-p6)×1pp")
+     "增量毛利 = 群内人数 × 1pp × 复购者订单数 × 客单中位 × 30% 毛利（6 个月口径）")
 style(ax, grid="x")
 note(fig, "弹性为现状结构下的边际值，未扣触达与券成本；实际投放需按渠道成本折算")
 save(fig, "13_复购弹性.png")

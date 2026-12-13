@@ -1,0 +1,323 @@
+{
+ "scheme": "B",
+ "scheme_reason": [
+  "订单数据最晚 2018-08-29，快照 2018-03-01 之后只有 6 个月事后观察窗；",
+  "12 个月事后窗需把快照前移至 2017-07-01，训练窗压缩到 6 个月（13,567 人），会改变 RFM 阈值与既有 55,217 人校准样本，重建口径不可比；",
+  "故保留 n6，CLV 定义为未来 6 个月期望毛利（clv_6m），概率与订单数同窗，不再做 12 个月概率折算。"
+ ],
+ "definition": "clv_6m = AOV × p6(分群) × n6|repeat(分群) × 毛利率；混合口径 = 历史 GMV（未乘毛利）+ clv_6m",
+ "baseline": {
+  "customers": 55217,
+  "clv_6m_total": 32879.95,
+  "clv_6m_mean": 0.6,
+  "clv_total_total": 8821644.0,
+  "clv_total_mean": 159.76,
+  "top10_share": 0.408,
+  "top1_share": 0.1043,
+  "archived_clv_12m_total": 65234.74,
+  "archived_clv_12m_mean": 1.18,
+  "archived_note": "旧值为 12 个月概率 × 6 个月订单数的错配口径，仅作历史对照，不再对外引用"
+ },
+ "discount_lifecycle": [
+  {
+   "discount_annual": 0.05,
+   "lifecycle_months": 12,
+   "periods_6m": 2,
+   "annuity_factor": 1.9283,
+   "clv_total": 63401.79,
+   "clv_mean": 1.15,
+   "top10_share": 0.408,
+   "top1_share": 0.1043
+  },
+  {
+   "discount_annual": 0.05,
+   "lifecycle_months": 24,
+   "periods_6m": 4,
+   "annuity_factor": 3.7647,
+   "clv_total": 123784.45,
+   "clv_mean": 2.24,
+   "top10_share": 0.408,
+   "top1_share": 0.1043
+  },
+  {
+   "discount_annual": 0.1,
+   "lifecycle_months": 12,
+   "periods_6m": 2,
+   "annuity_factor": 1.8626,
+   "clv_total": 61240.67,
+   "clv_mean": 1.11,
+   "top10_share": 0.408,
+   "top1_share": 0.1043
+  },
+  {
+   "discount_annual": 0.1,
+   "lifecycle_months": 24,
+   "periods_6m": 4,
+   "annuity_factor": 3.5558,
+   "clv_total": 116914.02,
+   "clv_mean": 2.12,
+   "top10_share": 0.408,
+   "top1_share": 0.1043
+  }
+ ],
+ "stability": {
+  "top10_overlap": {
+   "d5_L12__d5_L24": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   },
+   "d5_L12__d10_L12": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   },
+   "d5_L12__d10_L24": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   },
+   "d5_L24__d10_L12": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   },
+   "d5_L24__d10_L24": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   },
+   "d10_L12__d10_L24": {
+    "jaccard": 1.0,
+    "intersection": 5521,
+    "union": 5521
+   }
+  },
+  "spearman": {
+   "d5_L12__d5_L24": 1.0,
+   "d5_L12__d10_L12": 1.0,
+   "d5_L12__d10_L24": 1.0,
+   "d5_L24__d10_L12": 1.0,
+   "d5_L24__d10_L24": 1.0,
+   "d10_L12__d10_L24": 1.0
+  },
+  "note": "折现率与生命周期因子对全体客户同比例缩放，不改变个体间相对次序；故四组 Top10% 名单完全重合、Spearman 相关为 1.0。排序稳定性结论不适用于分群级留存率差异外推（本数据无此曲线）。"
+ },
+ "elasticity_6m": [
+  {
+   "segment": "重要挽留",
+   "customers": 15066,
+   "aov": 226.71,
+   "p6": 0.0102,
+   "inc_clv_per_1pp_6m": 11046.09
+  },
+  {
+   "segment": "一般挽留",
+   "customers": 31692,
+   "aov": 74.05,
+   "p6": 0.0101,
+   "inc_clv_per_1pp_6m": 7434.64
+  },
+  {
+   "segment": "重要发展",
+   "customers": 2165,
+   "aov": 217.74,
+   "p6": 0.0176,
+   "inc_clv_per_1pp_6m": 1450.99
+  },
+  {
+   "segment": "一般发展",
+   "customers": 4682,
+   "aov": 70.41,
+   "p6": 0.015,
+   "inc_clv_per_1pp_6m": 1045.35
+  },
+  {
+   "segment": "重要保持",
+   "customers": 963,
+   "aov": 133.45,
+   "p6": 0.0374,
+   "inc_clv_per_1pp_6m": 492.73
+  },
+  {
+   "segment": "重要价值",
+   "customers": 212,
+   "aov": 131.31,
+   "p6": 0.0849,
+   "inc_clv_per_1pp_6m": 106.73
+  },
+  {
+   "segment": "一般保持",
+   "customers": 373,
+   "aov": 54.62,
+   "p6": 0.0322,
+   "inc_clv_per_1pp_6m": 61.11
+  },
+  {
+   "segment": "一般价值",
+   "customers": 64,
+   "aov": 54.38,
+   "p6": 0.0156,
+   "inc_clv_per_1pp_6m": 10.44
+  }
+ ],
+ "scenario_single_to_multi": {
+  "note": "把单次客户复购率直接替换为多单客户水平，未剔除选择偏差，仅作量级参考",
+  "single_customers": 53605,
+  "p6_single": 0.0109,
+  "p6_multi": 0.0416,
+  "dp6": 0.0307,
+  "inc_clv_6m": 54384.46,
+  "base_clv6m_total": 32879.95,
+  "ratio_to_base": 1.654
+ },
+ "elasticity_basis": "6 个月口径：p6 每提升 1pp，增量毛利 = 群人数 × 1pp × n6 × 客单中位 × 30% 毛利",
+ "clv_by_segment": [
+  {
+   "segment": "重要价值",
+   "customers": 212,
+   "clv_mean": 364.9,
+   "clv6m_mean": 5.46,
+   "clv_share": 0.0088,
+   "clv6m_share": 0.0352,
+   "p6": 0.0849,
+   "n6": 1.278
+  },
+  {
+   "segment": "重要保持",
+   "customers": 963,
+   "clv_mean": 369.39,
+   "clv6m_mean": 2.5,
+   "clv_share": 0.0403,
+   "clv6m_share": 0.0733,
+   "p6": 0.0374,
+   "n6": 1.278
+  },
+  {
+   "segment": "重要发展",
+   "customers": 2165,
+   "clv_mean": 298.94,
+   "clv6m_mean": 1.61,
+   "clv_share": 0.0734,
+   "clv6m_share": 0.1058,
+   "p6": 0.0176,
+   "n6": 1.026
+  },
+  {
+   "segment": "重要挽留",
+   "customers": 15066,
+   "clv_mean": 321.1,
+   "clv6m_mean": 1.06,
+   "clv_share": 0.5484,
+   "clv6m_share": 0.4848,
+   "p6": 0.0102,
+   "n6": 1.078
+  },
+  {
+   "segment": "一般保持",
+   "customers": 373,
+   "clv_mean": 107.59,
+   "clv6m_mean": 0.51,
+   "clv_share": 0.0045,
+   "clv6m_share": 0.0058,
+   "p6": 0.0322,
+   "n6": 1.0
+  },
+  {
+   "segment": "一般发展",
+   "customers": 4682,
+   "clv_mean": 77.58,
+   "clv6m_mean": 0.37,
+   "clv_share": 0.0412,
+   "clv6m_share": 0.0521,
+   "p6": 0.015,
+   "n6": 1.057
+  },
+  {
+   "segment": "一般价值",
+   "customers": 64,
+   "clv_mean": 110.71,
+   "clv6m_mean": 0.25,
+   "clv_share": 0.0008,
+   "clv6m_share": 0.0005,
+   "p6": 0.0156,
+   "n6": 1.0
+  },
+  {
+   "segment": "一般挽留",
+   "customers": 31692,
+   "clv_mean": 78.67,
+   "clv6m_mean": 0.25,
+   "clv_share": 0.2826,
+   "clv6m_share": 0.2425,
+   "p6": 0.0101,
+   "n6": 1.056
+  }
+ ],
+ "grid": [
+  {
+   "freq": "单次",
+   "aov": "低客单",
+   "customers": 26826,
+   "clv_mean": 61.9,
+   "clv6m_mean": 0.21,
+   "repeat_6m": 0.0108,
+   "clv_share": 0.1882,
+   "clv6m_share": 0.1711
+  },
+  {
+   "freq": "单次",
+   "aov": "高客单",
+   "customers": 26779,
+   "clv_mean": 249.47,
+   "clv6m_mean": 0.88,
+   "repeat_6m": 0.0109,
+   "clv_share": 0.7573,
+   "clv6m_share": 0.7141
+  },
+  {
+   "freq": "多单",
+   "aov": "低客单",
+   "customers": 782,
+   "clv_mean": 143.2,
+   "clv6m_mean": 0.95,
+   "repeat_6m": 0.0358,
+   "clv_share": 0.0127,
+   "clv6m_share": 0.0226
+  },
+  {
+   "freq": "多单",
+   "aov": "高客单",
+   "customers": 830,
+   "clv_mean": 443.75,
+   "clv6m_mean": 3.65,
+   "repeat_6m": 0.047,
+   "clv_share": 0.0418,
+   "clv6m_share": 0.0922
+  }
+ ],
+ "aov_median_train": 104.09,
+ "sensitivity_gm": [
+  {
+   "gm": 0.2,
+   "clv6m_mean": 0.4,
+   "clv6m_total": 21919.97
+  },
+  {
+   "gm": 0.3,
+   "clv6m_mean": 0.6,
+   "clv6m_total": 32879.95
+  },
+  {
+   "gm": 0.4,
+   "clv6m_mean": 0.79,
+   "clv6m_total": 43839.94
+  }
+ ],
+ "assumptions": [
+  "毛利率 30% 为外部参数，可按财务口径替换后重算；",
+  "生命周期外推假设各 6 个月期复购行为稳态重复，未引入留存衰减曲线，仅作敏感性量级；",
+  "p6 与 n6 由同一观察窗估计后回代，属样本内校准，不是样本外验证；",
+  "CLV 为分群级外推，不含个体级预测，个体级应用需另行建模。"
+ ]
+}
