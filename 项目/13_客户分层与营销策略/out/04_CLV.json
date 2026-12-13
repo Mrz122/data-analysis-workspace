@@ -80,6 +80,12 @@
   }
  ],
  "auc_rfm_vs_repeat6m": 0.5625,
+ "baseline_auc": {
+  "rfm_score": 0.5625,
+  "monetary_only": 0.5152,
+  "frequency_only": 0.5378,
+  "recency_only": 0.5708
+ },
  "decile_calibration": [
   {
    "decile": 1,
@@ -136,102 +142,229 @@
   "gross_margin": 0.3,
   "clv_12m_mean": 1.18,
   "clv_12m_total": 65234.74,
+  "clv_12m_linear_total": 65759.91,
   "clv_total_mean": 160.35,
   "clv_total_total": 8853998.79,
+  "clv_total_definition": "历史 GMV（未乘毛利）+ 12 个月期望增量毛利；集中度以增量口径 top10_share_clv12 为准",
   "exp_orders_12m_mean": 0.0252,
+  "top10_share_clv12": 0.4066,
+  "top1_share_clv12": 0.1034,
   "top10_share": 0.3687,
   "top1_share": 0.0896
  },
  "clv_by_segment": [
   {
-   "segment": "重要保持",
-   "customers": 963,
-   "clv_mean": 371.8,
-   "p12": 0.0734,
-   "clv_share": 0.0404
-  },
-  {
    "segment": "重要价值",
    "customers": 212,
    "clv_mean": 369.9,
+   "clv_mean_ci": 34.09,
+   "clv12_mean": 10.46,
+   "clv_share": 0.0089,
+   "clv12_share": 0.034,
    "p12": 0.1626,
-   "clv_share": 0.0089
+   "p12_ci": [
+    0.1058,
+    0.2435
+   ]
   },
   {
-   "segment": "重要挽留",
-   "customers": 15066,
-   "clv_mean": 322.15,
-   "p12": 0.0203,
-   "clv_share": 0.5482
+   "segment": "重要保持",
+   "customers": 963,
+   "clv_mean": 371.8,
+   "clv_mean_ci": 17.43,
+   "clv12_mean": 4.91,
+   "clv_share": 0.0404,
+   "clv12_share": 0.0725,
+   "p12": 0.0734,
+   "p12_ci": [
+    0.0535,
+    0.1
+   ]
   },
   {
    "segment": "重要发展",
    "customers": 2165,
    "clv_mean": 300.52,
+   "clv_mean_ci": 9.43,
+   "clv12_mean": 3.18,
+   "clv_share": 0.0735,
+   "clv12_share": 0.1057,
    "p12": 0.0348,
-   "clv_share": 0.0735
+   "p12_ci": [
+    0.0255,
+    0.0474
+   ]
   },
   {
-   "segment": "一般价值",
-   "customers": 64,
-   "clv_mean": 110.96,
-   "p12": 0.031,
-   "clv_share": 0.0008
+   "segment": "重要挽留",
+   "customers": 15066,
+   "clv_mean": 322.15,
+   "clv_mean_ci": 4.21,
+   "clv12_mean": 2.11,
+   "clv_share": 0.5482,
+   "clv12_share": 0.4862,
+   "p12": 0.0203,
+   "p12_ci": [
+    0.0174,
+    0.0238
+   ]
   },
   {
    "segment": "一般保持",
    "customers": 373,
    "clv_mean": 108.08,
+   "clv_mean_ci": 2.73,
+   "clv12_mean": 1.0,
+   "clv_share": 0.0046,
+   "clv12_share": 0.0057,
    "p12": 0.0633,
-   "clv_share": 0.0046
-  },
-  {
-   "segment": "一般挽留",
-   "customers": 31692,
-   "clv_mean": 78.92,
-   "p12": 0.0202,
-   "clv_share": 0.2825
+   "p12_ci": [
+    0.0367,
+    0.1077
+   ]
   },
   {
    "segment": "一般发展",
    "customers": 4682,
    "clv_mean": 77.94,
+   "clv_mean_ci": 1.02,
+   "clv12_mean": 0.73,
+   "clv_share": 0.0412,
+   "clv12_share": 0.0522,
    "p12": 0.0297,
-   "clv_share": 0.0412
+   "p12_ci": [
+    0.0236,
+    0.0373
+   ]
+  },
+  {
+   "segment": "一般价值",
+   "customers": 64,
+   "clv_mean": 110.96,
+   "clv_mean_ci": 7.21,
+   "clv12_mean": 0.5,
+   "clv_share": 0.0008,
+   "clv12_share": 0.0005,
+   "p12": 0.031,
+   "p12_ci": [
+    0.0055,
+    0.1597
+   ]
+  },
+  {
+   "segment": "一般挽留",
+   "customers": 31692,
+   "clv_mean": 78.92,
+   "clv_mean_ci": 0.38,
+   "clv12_mean": 0.5,
+   "clv_share": 0.2825,
+   "clv12_share": 0.2432,
+   "p12": 0.0202,
+   "p12_ci": [
+    0.0181,
+    0.0225
+   ]
   }
  ],
+ "elasticity": [
+  {
+   "segment": "重要挽留",
+   "customers": 15066,
+   "aov": 226.71,
+   "inc_clv_per_1pp": 11046.09
+  },
+  {
+   "segment": "一般挽留",
+   "customers": 31692,
+   "aov": 74.05,
+   "inc_clv_per_1pp": 7434.64
+  },
+  {
+   "segment": "重要发展",
+   "customers": 2165,
+   "aov": 217.74,
+   "inc_clv_per_1pp": 1450.99
+  },
+  {
+   "segment": "一般发展",
+   "customers": 4682,
+   "aov": 70.41,
+   "inc_clv_per_1pp": 1045.35
+  },
+  {
+   "segment": "重要保持",
+   "customers": 963,
+   "aov": 133.45,
+   "inc_clv_per_1pp": 492.73
+  },
+  {
+   "segment": "重要价值",
+   "customers": 212,
+   "aov": 131.31,
+   "inc_clv_per_1pp": 106.73
+  },
+  {
+   "segment": "一般保持",
+   "customers": 373,
+   "aov": 54.62,
+   "inc_clv_per_1pp": 61.11
+  },
+  {
+   "segment": "一般价值",
+   "customers": 64,
+   "aov": 54.38,
+   "inc_clv_per_1pp": 10.44
+  }
+ ],
+ "scenario_single_to_multi": {
+  "note": "把单次客户复购率直接替换为多单客户水平，未剔除选择偏差，仅作量级上限参考",
+  "single_customers": 53605,
+  "p6_single": 0.0109,
+  "p6_multi": 0.0416,
+  "inc_clv": 54384.46,
+  "base_clv12_total": 65234.74,
+  "ratio_to_base": 0.8337
+ },
  "grid": [
   {
    "freq": "单次",
    "aov": "低客单",
    "customers": 26826,
    "clv_mean": 62.11,
+   "clv12_mean": 0.42,
    "repeat_6m": 0.0108,
-   "clv_share": 0.1882
+   "clv_share": 0.1882,
+   "clv12_share": 0.1715
   },
   {
    "freq": "单次",
    "aov": "高客单",
    "customers": 26779,
    "clv_mean": 250.34,
+   "clv12_mean": 1.74,
    "repeat_6m": 0.0109,
-   "clv_share": 0.7572
+   "clv_share": 0.7572,
+   "clv12_share": 0.7157
   },
   {
    "freq": "多单",
    "aov": "低客单",
    "customers": 782,
    "clv_mean": 144.11,
+   "clv12_mean": 1.86,
    "repeat_6m": 0.0358,
-   "clv_share": 0.0127
+   "clv_share": 0.0127,
+   "clv12_share": 0.0223
   },
   {
    "freq": "多单",
    "aov": "高客单",
    "customers": 830,
    "clv_mean": 447.21,
+   "clv12_mean": 7.11,
    "repeat_6m": 0.047,
-   "clv_share": 0.0419
+   "clv_share": 0.0419,
+   "clv12_share": 0.0905
   }
  ],
  "aov_median_train": 104.09,

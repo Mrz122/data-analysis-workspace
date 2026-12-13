@@ -321,33 +321,37 @@ head(ax, f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅最高档�
 style(ax)
 save(fig, "09_十分位校准.png")
 
-# ---------- 10 CLV 洛伦兹 ----------
-srt = np.sort(cf["clv_total"].to_numpy())[::-1]
-cum = np.cumsum(srt) / srt.sum() * 100
-xs = np.arange(1, len(srt) + 1) / len(srt) * 100
-fig, ax = plt.subplots(figsize=(8.2, 4.2))
+# ---------- 10 CLV 洛伦兹（双口径） ----------
+sT = np.sort(cf["clv_total"].to_numpy())[::-1]
+cumT = np.cumsum(sT) / sT.sum() * 100
+s12 = np.sort(cf["clv_12m"].to_numpy())[::-1]
+cum12 = np.cumsum(s12) / s12.sum() * 100
+xs = np.arange(1, len(sT) + 1) / len(sT) * 100
+fig, ax = plt.subplots(figsize=(8.4, 4.4))
 ax.plot([0, 100], [0, 100], color="#C9D2DE", ls=(0, (5, 3)), lw=1.1, label="完全均等")
-ax.plot(xs, cum, color=MAIN, lw=2.3, label="CLV 累计占比", zorder=3)
-ax.fill_between(xs, cum, xs, color=MAIN, alpha=0.07, zorder=1)
-t10 = J4["clv"]["top10_share"] * 100
+ax.plot(xs, cumT, color=GREY, lw=1.7, ls=(0, (4, 2)), label="混合口径（历史 GMV + 增量毛利）")
+ax.plot(xs, cum12, color=MAIN, lw=2.3, label="未来增量 CLV", zorder=3)
+ax.fill_between(xs, cum12, xs, color=MAIN, alpha=0.07, zorder=1)
+t10 = J4["clv"]["top10_share_clv12"] * 100
+t10T = J4["clv"]["top10_share"] * 100
 ax.axvline(10, color=AMBER, ls=":", lw=1.4, zorder=2)
-ax.scatter([10], [t10], s=46, color=AMBER, zorder=4)
-ax.annotate(f"Top10% 贡献 {t10:.1f}%", xy=(10, t10), xytext=(16, t10 - 12),
+ax.scatter([10], [t10], s=46, color=AMBER, zorder=5)
+ax.annotate(f"增量口径 Top10% 贡献 {t10:.1f}%", xy=(10, t10), xytext=(20, t10 - 11),
             fontsize=9, color="#B07A1E",
             arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.9,
                             connectionstyle="arc3,rad=0.25"))
-t1 = J4["clv"]["top1_share"] * 100
-ax.annotate(f"Top1% 贡献 {t1:.1f}%", xy=(1, t1), xytext=(5.5, 2.0),
-            fontsize=9, color=MAIN,
-            arrowprops=dict(arrowstyle="-", color=MAIN_L, lw=0.9,
-                            connectionstyle="arc3,rad=-0.3"))
+ax.annotate(f"混合口径 {t10T:.1f}%", xy=(10, t10T), xytext=(26, t10T + 7),
+            fontsize=8.8, color=MUTED,
+            arrowprops=dict(arrowstyle="-", color=GREY, lw=0.9,
+                            connectionstyle="arc3,rad=-0.2"))
 ax.set_xlim(0, 100); ax.set_ylim(0, 102)
 ax.set_xlabel("客户累计占比（%，按 CLV 降序）", color=MUTED, fontsize=9.5)
 ax.set_ylabel("CLV 累计占比（%）", color=MUTED, fontsize=9.5)
-head(ax, "CLV 集中度：前 10% 客户贡献 36.9%，前 1% 贡献 9.0%",
-     "曲线 = 实际分布，对角线 = 完全均等；曲线越弯，集中度越高")
-ax.legend(frameon=False, fontsize=9, loc="lower right")
+head(ax, f"未来增量 CLV 的集中度更高：Top10% 贡献 {t10:.1f}%",
+     "混合口径的大部分由历史金额决定，不宜单独解读为生命周期价值")
+ax.legend(frameon=False, fontsize=8.6, loc="lower right")
 style(ax, grid="both")
+note(fig, "混合口径 = 历史 GMV（未乘毛利）+ 12 个月期望增量毛利；增量口径 = 仅后者")
 save(fig, "10_CLV集中度.png")
 
 # ---------- 11 频率 × 客单四格 ----------
@@ -356,8 +360,9 @@ rows, cols_ = ["单次", "多单"], ["低客单", "高客单"]
 piv = gr.pivot(index="freq", columns="aov", values="repeat_6m").reindex(rows)[cols_] * 100
 p2 = gr.pivot(index="freq", columns="aov", values="clv_mean").reindex(rows)[cols_]
 p3 = gr.pivot(index="freq", columns="aov", values="clv_share").reindex(rows)[cols_] * 100
+p5 = gr.pivot(index="freq", columns="aov", values="clv12_share").reindex(rows)[cols_] * 100
 p4 = gr.pivot(index="freq", columns="aov", values="customers").reindex(rows)[cols_]
-fig, ax = plt.subplots(figsize=(8.2, 4.0))
+fig, ax = plt.subplots(figsize=(8.6, 4.2))
 cm = LinearSegmentedColormap.from_list("b", ["#F2F6FB", "#B8CFE6", MAIN])
 im = ax.imshow(piv.values, cmap=cm, aspect="auto", vmin=0, vmax=piv.values.max() * 1.15)
 ax.set_xticks(range(2)); ax.set_xticklabels(cols_, fontsize=10.5, color=INK)
@@ -366,13 +371,15 @@ for i in range(2):
     for j in range(2):
         v = piv.values[i, j]
         c = "white" if v > piv.values.max() * 0.55 else INK
-        ax.text(j, i - 0.09, f"复购率 {v:.1f}%", ha="center", va="center",
+        ax.text(j, i - 0.20, f"复购率 {v:.1f}%", ha="center", va="center",
                 fontsize=11, color=c, fontweight="bold")
-        ax.text(j, i + 0.17, f"CLV 均值 {p2.values[i,j]:.0f}｜占比 {p3.values[i,j]:.1f}%｜{int(p4.values[i,j]):,} 人",
+        ax.text(j, i + 0.02, f"CLV 均值 {p2.values[i,j]:.0f}｜{int(p4.values[i,j]):,} 人",
                 ha="center", va="center", fontsize=8.4, color=c)
+        ax.text(j, i + 0.22, f"占比  混合 {p3.values[i,j]:.1f}%｜增量 {p5.values[i,j]:.1f}%",
+                ha="center", va="center", fontsize=8.2, color=c)
 ax.set_ylabel("购买频次", color=MUTED, fontsize=9.5)
-head(ax, "频率 × 客单：价值主要来自客单价，而非频次",
-     "单次·高客单客户贡献约四分之三 CLV，多单客户合计不足 6%")
+head(ax, "频率 × 客单：两个口径下，价值都由客单价主导",
+     "单次·高客单占混合口径 75.7%、增量口径 71.6%；多单客户合计 5.5% / 11.3%")
 cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.055, pad=0.16, aspect=38)
 cb.set_label("6 个月复购率（%）", color=MUTED, fontsize=8.6)
 cb.ax.tick_params(labelsize=8, colors=MUTED, length=0)
@@ -380,8 +387,24 @@ cb.outline.set_visible(False)
 ax.tick_params(length=0)
 for s in ax.spines.values():
     s.set_visible(False)
-note(fig, "网格含义：横向为客单价二分，纵向为购买频次；客单价按训练期客单中位划分")
+note(fig, "横向为客单价二分，纵向为购买频次；客单价按训练期客单中位划分")
 save(fig, "11_频率客单四格.png")
+
+# ---------- 13 复购弹性 ----------
+ela = pd.DataFrame(J4["elasticity"]).sort_values("inc_clv_per_1pp")
+fig, ax = plt.subplots(figsize=(9.2, 4.4))
+cols_e = [MAIN if s.startswith("重要") else MAIN_L for s in ela["segment"]]
+ax.barh(ela["segment"], ela["inc_clv_per_1pp"], color=cols_e, height=0.6, zorder=2)
+for y, v in enumerate(ela["inc_clv_per_1pp"]):
+    ax.text(v + max(ela["inc_clv_per_1pp"]) * 0.012, y, f"{v:,.0f}",
+            va="center", fontsize=8.8, color=INK)
+ax.set_xlim(0, max(ela["inc_clv_per_1pp"]) * 1.18)
+ax.set_xlabel("复购率每提升 1 个百分点带来的增量 CLV（元）", color=MUTED, fontsize=9.5)
+head(ax, "边际回报最高的是「重要挽留」：1.5 万人 × 客单 227",
+     "增量 CLV = 群内人数 × 1% × 复购者订单数 × 客单中位 × 30% 毛利")
+style(ax, grid="x")
+note(fig, "弹性为现状结构下的边际值，未扣触达与券成本；实际投放需按渠道成本折算")
+save(fig, "13_复购弹性.png")
 
 # ---------- 12 季度复购 ----------
 qq = pd.DataFrame(J3["quarter_repeat"])
