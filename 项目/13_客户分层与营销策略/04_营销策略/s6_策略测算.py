@@ -25,10 +25,12 @@ AOV = float(cf["aov"].median())
 GROSS = 0.30
 BASE_P6 = J4["split"]["repeat_6m_rate"]
 UNIT_GROSS = AOV * GROSS
+GMV_ALL = float(cf["monetary"].sum())
+N_ALL = int(len(cf))
 
-def be_redeem(lift_abs, coupon):
-    """盈亏平衡核销率"""
-    return (lift_abs * UNIT_GROSS) / coupon
+def be_redeem(lift_abs, coupon, aov=None):
+    """盈亏平衡核销率：用该群实际客单，而非全样本中位"""
+    return (lift_abs * (aov or AOV) * GROSS) / coupon
 
 one_high = cf[(cf["frequency"] == 1) & (cf["monetary"] >= cf["monetary"].quantile(0.5))]
 multi = cf[cf["frequency"] >= 2]
@@ -49,23 +51,31 @@ seg_rows = [
      "base_rate": round(BASE_P6, 4), "aov_median": round(float(low["aov"].median()), 2)},
 ]
 
-# 券方案：不同券面 × 假设提升，给出盈亏平衡核销率
+# 券方案：不同券面 × 假设提升，给出盈亏平衡核销率（按各群实际客单）
+AOV_OF = {"A": float(one_high["aov"].median()),
+          "B": float(multi["aov"].median()),
+          "C": float(low["aov"].median())}
 coupon_grid = []
 for cid, coupon in [("A", 20), ("A", 10), ("B", 8), ("C", 12)]:
     for lift in [0.005, 0.01, 0.02]:
+        aov_g = AOV_OF[cid]
         coupon_grid.append({"seg": cid, "coupon": coupon, "assumed_lift": lift,
+                            "aov_used": round(aov_g, 2),
                             "inc_persons_per_1k": round(lift * 1000, 1),
-                            "inc_gross_per_1k": round(lift * 1000 * UNIT_GROSS, 1),
-                            "breakeven_redeem": round(float(be_redeem(lift, coupon)), 4)})
+                            "inc_gross_per_1k": round(lift * 1000 * aov_g * GROSS, 1),
+                            "breakeven_redeem": round(float(be_redeem(lift, coupon, aov_g)), 4)})
 
 # 零成本方案：站内推荐位/站内信/品类扩展，成本记 0，只算增量毛利
 zero = []
 for lift in [0.003, 0.005, 0.01]:
+    inc_all = lift * N_ALL * UNIT_GROSS
     zero.append({"channel": "站内推荐位 + 品类扩展（无券）", "assumed_lift": lift,
                  "inc_persons_per_1k": round(lift * 1000, 1),
                  "inc_gross_per_1k": round(lift * 1000 * UNIT_GROSS, 1),
                  "cost_per_1k": 0.0,
-                 "net_per_1k": round(lift * 1000 * UNIT_GROSS, 1)})
+                 "net_per_1k": round(lift * 1000 * UNIT_GROSS, 1),
+                 "annual_inc_gross_all": round(inc_all, 0),
+                 "share_of_gross_profit": round(inc_all / (GMV_ALL * GROSS), 4)})
 
 # 免邮方案：成本随成交产生，按每单 15 雷亚尔、触达 1000 次、增量成交 lift 计算
 ship = []
@@ -84,9 +94,10 @@ out = {
     "coupon_grid": coupon_grid,
     "zero_cost": zero,
     "free_shipping": ship,
-    "verdict": "以 20 元券拉二购：盈亏平衡核销率仅 0.8%~1.6%，远低于 20%~35% 的常见核销区间，"
-                "单位经济性不成立；10 元券在 +2pp 提升假设下上限 6.3%，仍不可行。"
-                "可行方向是零成本触达（推荐位、站内信、品类扩展）与低面额免邮门槛。",
+    "verdict": "以 20 元券拉二购：盈亏平衡核销率 1.3%~5.4%（按 A 群客单 178.57 计），"
+                "低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 10.7%，仍低于常规核销水平。"
+                "零成本触达不亏，但全量年化增量毛利仅占全盘毛利 0.2%~0.7%，属量级有限的补充手段，不宜作为主策略。",
+    "attribution_note": "盈亏平衡核销率已按各群实际客单计算；A 群 178.57、B 群 133.45、C 群 62.78，不再套用全样本中位 105.44。",
     "rules": [
         "所有响应率为假设上限，须以 A/B 实测替换；未实测前不得对外声称增量",
         "毛利 30%、券面、核销率均为参数，可按财务口径替换后重算",

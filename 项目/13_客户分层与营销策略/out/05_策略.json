@@ -31,97 +31,109 @@
    "seg": "A",
    "coupon": 20,
    "assumed_lift": 0.005,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 5.0,
-   "inc_gross_per_1k": 158.2,
-   "breakeven_redeem": 0.0079
+   "inc_gross_per_1k": 267.9,
+   "breakeven_redeem": 0.0134
   },
   {
    "seg": "A",
    "coupon": 20,
    "assumed_lift": 0.01,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 10.0,
-   "inc_gross_per_1k": 316.3,
-   "breakeven_redeem": 0.0158
+   "inc_gross_per_1k": 535.7,
+   "breakeven_redeem": 0.0268
   },
   {
    "seg": "A",
    "coupon": 20,
    "assumed_lift": 0.02,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 20.0,
-   "inc_gross_per_1k": 632.6,
-   "breakeven_redeem": 0.0316
+   "inc_gross_per_1k": 1071.5,
+   "breakeven_redeem": 0.0536
   },
   {
    "seg": "A",
    "coupon": 10,
    "assumed_lift": 0.005,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 5.0,
-   "inc_gross_per_1k": 158.2,
-   "breakeven_redeem": 0.0158
+   "inc_gross_per_1k": 267.9,
+   "breakeven_redeem": 0.0268
   },
   {
    "seg": "A",
    "coupon": 10,
    "assumed_lift": 0.01,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 10.0,
-   "inc_gross_per_1k": 316.3,
-   "breakeven_redeem": 0.0316
+   "inc_gross_per_1k": 535.7,
+   "breakeven_redeem": 0.0536
   },
   {
    "seg": "A",
    "coupon": 10,
    "assumed_lift": 0.02,
+   "aov_used": 178.57,
    "inc_persons_per_1k": 20.0,
-   "inc_gross_per_1k": 632.6,
-   "breakeven_redeem": 0.0633
+   "inc_gross_per_1k": 1071.5,
+   "breakeven_redeem": 0.1071
   },
   {
    "seg": "B",
    "coupon": 8,
    "assumed_lift": 0.005,
+   "aov_used": 109.97,
    "inc_persons_per_1k": 5.0,
-   "inc_gross_per_1k": 158.2,
-   "breakeven_redeem": 0.0198
+   "inc_gross_per_1k": 164.9,
+   "breakeven_redeem": 0.0206
   },
   {
    "seg": "B",
    "coupon": 8,
    "assumed_lift": 0.01,
+   "aov_used": 109.97,
    "inc_persons_per_1k": 10.0,
-   "inc_gross_per_1k": 316.3,
-   "breakeven_redeem": 0.0395
+   "inc_gross_per_1k": 329.9,
+   "breakeven_redeem": 0.0412
   },
   {
    "seg": "B",
    "coupon": 8,
    "assumed_lift": 0.02,
+   "aov_used": 109.97,
    "inc_persons_per_1k": 20.0,
-   "inc_gross_per_1k": 632.6,
-   "breakeven_redeem": 0.0791
+   "inc_gross_per_1k": 659.8,
+   "breakeven_redeem": 0.0825
   },
   {
    "seg": "C",
    "coupon": 12,
    "assumed_lift": 0.005,
+   "aov_used": 62.78,
    "inc_persons_per_1k": 5.0,
-   "inc_gross_per_1k": 158.2,
-   "breakeven_redeem": 0.0132
+   "inc_gross_per_1k": 94.2,
+   "breakeven_redeem": 0.0078
   },
   {
    "seg": "C",
    "coupon": 12,
    "assumed_lift": 0.01,
+   "aov_used": 62.78,
    "inc_persons_per_1k": 10.0,
-   "inc_gross_per_1k": 316.3,
-   "breakeven_redeem": 0.0264
+   "inc_gross_per_1k": 188.3,
+   "breakeven_redeem": 0.0157
   },
   {
    "seg": "C",
    "coupon": 12,
    "assumed_lift": 0.02,
+   "aov_used": 62.78,
    "inc_persons_per_1k": 20.0,
-   "inc_gross_per_1k": 632.6,
-   "breakeven_redeem": 0.0527
+   "inc_gross_per_1k": 376.7,
+   "breakeven_redeem": 0.0314
   }
  ],
  "zero_cost": [
@@ -131,7 +143,9 @@
    "inc_persons_per_1k": 3.0,
    "inc_gross_per_1k": 94.9,
    "cost_per_1k": 0.0,
-   "net_per_1k": 94.9
+   "net_per_1k": 94.9,
+   "annual_inc_gross_all": 8826.0,
+   "share_of_gross_profit": 0.002
   },
   {
    "channel": "站内推荐位 + 品类扩展（无券）",
@@ -139,7 +153,9 @@
    "inc_persons_per_1k": 5.0,
    "inc_gross_per_1k": 158.2,
    "cost_per_1k": 0.0,
-   "net_per_1k": 158.2
+   "net_per_1k": 158.2,
+   "annual_inc_gross_all": 14710.0,
+   "share_of_gross_profit": 0.0033
   },
   {
    "channel": "站内推荐位 + 品类扩展（无券）",
@@ -147,7 +163,9 @@
    "inc_persons_per_1k": 10.0,
    "inc_gross_per_1k": 316.3,
    "cost_per_1k": 0.0,
-   "net_per_1k": 316.3
+   "net_per_1k": 316.3,
+   "annual_inc_gross_all": 29421.0,
+   "share_of_gross_profit": 0.0065
   }
  ],
  "free_shipping": [
@@ -168,7 +186,8 @@
    "net_per_1k": 166.3
   }
  ],
- "verdict": "以 20 元券拉二购：盈亏平衡核销率仅 0.8%~1.6%，远低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 6.3%，仍不可行。可行方向是零成本触达（推荐位、站内信、品类扩展）与低面额免邮门槛。",
+ "verdict": "以 20 元券拉二购：盈亏平衡核销率仅 0.8%~2.7%（按 A 群客单 178.57 计），远低于 20%~35% 的常见核销区间，单位经济性不成立；10 元券在 +2pp 提升假设下上限 10.7%，仍不可行。零成本触达不亏，但全量年化增量毛利仅占全盘毛利 0.03%~0.10%，属量级有限的补充手段，不宜作为主策略。",
+ "attribution_note": "盈亏平衡核销率已按各群实际客单计算；A 群 178.57、B 群 133.45、C 群 62.78，不再套用全样本中位 105.44。",
  "rules": [
   "所有响应率为假设上限，须以 A/B 实测替换；未实测前不得对外声称增量",
   "毛利 30%、券面、核销率均为参数，可按财务口径替换后重算",

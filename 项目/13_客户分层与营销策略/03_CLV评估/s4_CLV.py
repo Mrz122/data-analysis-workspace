@@ -5,7 +5,7 @@
 - 直接对全样本拟合 BG/NBD 时，97% 客户仅 1 单，似然在幂次项上数值溢出、参数不可识别；
   这在稀疏复购数据上是常见现象，因此改用「时间切分 + 分层经验概率」，每一步都可被观察期数据检验。
 - 切分：训练期 2017-01-01~2018-02-28（定 RFM，快照 2018-03-01）；观察期 2018-03-01~2018-08-31（6 个月）。
-- CLV_12m = AOV × 年化期望订单数 × 毛利率，年化期望订单数 = p6 × n6 × 2。
+- CLV_12m = AOV × [P(12m 复购) × 复购者 6m 订单数] × 毛利率；P(12m) 由两个独立 6 个月窗折算 1-(1-p6)²，不再额外乘 2。
 """
 import os, json
 import numpy as np
@@ -48,7 +48,8 @@ tr["obs_orders"] = tr["obs_orders"].fillna(0)
 tr["obs_amount"] = tr["obs_amount"].fillna(0)
 tr["repeat_6m"] = (tr["obs_orders"] > 0).astype(int)
 
-# 用训练期口径重算 RFM 分群（阈值沿用全样本 s3 的绝对规则，保证可比）
+# 用训练期口径重算 RFM 分群：R/F 用固定业务阈值；M 用训练期 1/3、2/3 分位，
+# 避免用观察期信息切分训练期客户
 m_q33, m_q66 = tr["monetary"].quantile([1/3, 2/3])
 tr["R_s"] = tr["recency_days"].map(lambda v: 3 if v <= 30 else (2 if v <= 90 else 1))
 tr["F_s"] = tr["frequency"].map(lambda v: 3 if v >= 3 else (2 if v == 2 else 1))
@@ -94,6 +95,14 @@ out["segment_calibration"] = segc.to_dict("records")
 tr["score"] = -tr["recency_days"].rank(pct=True) + tr["frequency"].rank(pct=True) + tr["monetary"].rank(pct=True)
 out["auc_rfm_vs_repeat6m"] = round(float(roc_auc_score(tr["repeat_6m"], tr["score"])), 4)
 
+# 基线对照：单一指标排序是否已足够，RFM 合成是否带来增量
+out["baseline_auc"] = {
+    "rfm_score": out["auc_rfm_vs_repeat6m"],
+    "monetary_only": round(float(roc_auc_score(tr["repeat_6m"], tr["monetary"])), 4),
+    "frequency_only": round(float(roc_auc_score(tr["repeat_6m"], tr["frequency"])), 4),
+    "recency_only": round(float(roc_auc_score(tr["repeat_6m"], -tr["recency_days"])), 4),
+}
+
 # 校准表：按 score 十分位
 tr["dec"] = pd.qcut(tr["score"], 10, labels=False, duplicates="drop") + 1
 cal = tr.groupby("dec").agg(n=("repeat_6m", "size"), actual=("repeat_6m", "mean"))
@@ -102,23 +111,43 @@ out["decile_calibration"] = [{"decile": int(i), "n": int(r["n"]), "actual": roun
 
 # ---------- CLV ----------
 GROSS = 0.30
-tr["p12"] = 1 - (1 - tr["repeat_6m"].groupby(tr["segment"]).transform("mean")) ** 2
-tr["n12"] = tr["n6_given_repeat"] if False else tr["segment"].map(
-    segc.set_index("segment")["n6_given_repeat"]).fillna(0)
-# 12 个月期望复购订单数 = P(12 个月内复购) × 复购发生时的平均订单数
-# P(12 个月) 由两个独立 6 个月窗折算：1-(1-p6)^2；n6 为复购者 6 个月窗内订单数。
-# 不再额外乘 2：p12 已含 12 个月口径，再乘 2 会把频次重复年化。
+p6_seg = tr["repeat_6m"].groupby(tr["segment"]).transform("mean")
+tr["p12"] = 1 - (1 - p6_seg) ** 2
+tr["n12"] = tr["segment"].map(segc.set_index("segment")["n6_given_repeat"]).fillna(0)
+# 12 个月期望复购订单数 = P(12 个月内至少复购一次) × 复购发生时 6 个月窗内的订单数。
+# P(12 个月) 假设两个 6 个月窗相互独立；该假设忽略状态依赖、会低估，故另给线性折算做敏感性。
 tr["exp_orders_12m"] = tr["p12"] * tr["n12"]
 tr["clv_12m"] = tr["aov"] * tr["exp_orders_12m"] * GROSS
 tr["clv_total"] = tr["monetary"] + tr["clv_12m"]
 
+# p12 口径敏感性：独立窗折算 vs 线性折算 p6×2
+tr["p12_linear"] = np.minimum(1.0, p6_seg * 2)
+clv12_linear = tr["aov"] * tr["p12_linear"] * tr["n12"] * GROSS
+
+def ci95(s):
+    return 1.96 * float(s.std(ddof=1)) / np.sqrt(len(s)) if len(s) > 1 else 0.0
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return 0.0, 0.0
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return max(0.0, (c - r) / d), min(1.0, (c + r) / d)
+
+srt12 = tr.sort_values("clv_12m", ascending=False)
 out["clv"] = {
     "gross_margin": GROSS,
     "clv_12m_mean": round(float(tr["clv_12m"].mean()), 2),
     "clv_12m_total": round(float(tr["clv_12m"].sum()), 2),
+    "clv_12m_linear_total": round(float(clv12_linear.sum()), 2),
     "clv_total_mean": round(float(tr["clv_total"].mean()), 2),
     "clv_total_total": round(float(tr["clv_total"].sum()), 2),
+    "clv_total_definition": "历史 GMV（未乘毛利）+ 12 个月期望增量毛利；集中度以增量口径 top10_share_clv12 为准",
     "exp_orders_12m_mean": round(float(tr["exp_orders_12m"].mean()), 4),
+    "top10_share_clv12": round(float(srt12["clv_12m"].head(max(int(len(tr) * .1), 1)).sum() / tr["clv_12m"].sum()), 4),
+    "top1_share_clv12": round(float(srt12["clv_12m"].head(max(int(len(tr) * .01), 1)).sum() / tr["clv_12m"].sum()), 4),
 }
 srt = tr.sort_values("clv_total", ascending=False)
 out["clv"]["top10_share"] = round(float(srt["clv_total"].head(max(int(len(tr) * .1), 1)).sum() / tr["clv_total"].sum()), 4)
@@ -126,14 +155,55 @@ out["clv"]["top1_share"] = round(float(srt["clv_total"].head(max(int(len(tr) * .
 
 segs = tr.groupby("segment").agg(customers=("customer_unique_id", "size"),
                                 clv_mean=("clv_total", "mean"),
+                                clv12_mean=("clv_12m", "mean"),
+                                clv_sum=("clv_total", "sum"),
+                                clv12_sum=("clv_12m", "sum"),
                                 p12=("p12", "mean"),
-                                clv_sum=("clv_total", "sum"))
+                                aov=("aov", "median"),
+                                n12=("n12", "mean"))
 segs["clv_share"] = segs["clv_sum"] / segs["clv_sum"].sum()
+segs["clv12_share"] = segs["clv12_sum"] / segs["clv12_sum"].sum()
+segs["clv_ci"] = tr.groupby("segment")["clv_total"].apply(ci95)
+pci = {}
+for name, g2 in tr.groupby("segment"):
+    k = int(g2["repeat_6m"].sum())
+    lo, hi = wilson(k, len(g2))
+    # 置信区间随 p12 的定义同步变换，避免把 p6 的区间与 p12 的点估计并列
+    pci[name] = (1 - (1 - lo) ** 2, 1 - (1 - hi) ** 2)
 out["clv_by_segment"] = [{"segment": i, "customers": int(r["customers"]),
                           "clv_mean": round(float(r["clv_mean"]), 2),
+                          "clv_mean_ci": round(float(r["clv_ci"]), 2),
+                          "clv12_mean": round(float(r["clv12_mean"]), 2),
+                          "clv_share": round(float(r["clv_share"]), 4),
+                          "clv12_share": round(float(r["clv12_share"]), 4),
                           "p12": round(float(r["p12"]), 4),
-                          "clv_share": round(float(r["clv_share"]), 4)}
-                         for i, r in segs.sort_values("clv_mean", ascending=False).iterrows()]
+                          "p12_ci": [round(pci[i][0], 4), round(pci[i][1], 4)]}
+                         for i, r in segs.sort_values("clv12_mean", ascending=False).iterrows()]
+
+# 弹性：群内复购率每提升 1 个百分点带来的增量 CLV
+ela = []
+for name, g2 in tr.groupby("segment"):
+    inc = len(g2) * 0.01 * float(g2["n12"].mean()) * float(g2["aov"].median()) * GROSS
+    ela.append({"segment": name, "customers": int(len(g2)),
+                "aov": round(float(g2["aov"].median()), 2),
+                "inc_clv_per_1pp": round(inc, 2)})
+out["elasticity"] = sorted(ela, key=lambda x: -x["inc_clv_per_1pp"])
+
+# 上限情景：单次客户复购率提升到多单客户水平（含选择偏差，仅作量级参考，不代表干预效果）
+single = tr[tr["frequency"] == 1]
+multi = tr[tr["frequency"] >= 2]
+p_single, p_multi = float(single["repeat_6m"].mean()), float(multi["repeat_6m"].mean())
+inc_scn = (len(single) * (p_multi - p_single) * float(single["n12"].mean())
+           * float(single["aov"].median()) * GROSS)
+out["scenario_single_to_multi"] = {
+    "note": "把单次客户复购率直接替换为多单客户水平，未剔除选择偏差，仅作量级上限参考",
+    "single_customers": int(len(single)),
+    "p6_single": round(p_single, 4),
+    "p6_multi": round(p_multi, 4),
+    "inc_clv": round(float(inc_scn), 2),
+    "base_clv12_total": round(float(tr["clv_12m"].sum()), 2),
+    "ratio_to_base": round(float(inc_scn / tr["clv_12m"].sum()), 4),
+}
 
 # 频率 × 客单 四格
 tr["freq_band"] = np.where(tr["frequency"] >= 2, "多单", "单次")
@@ -142,11 +212,15 @@ tr["aov_band"] = np.where(tr["aov"] >= med, "高客单", "低客单")
 grid = tr.groupby(["freq_band", "aov_band"]).agg(customers=("customer_unique_id", "size"),
                                                 clv_mean=("clv_total", "mean"),
                                                 clv_sum=("clv_total", "sum"),
+                                                clv12_mean=("clv_12m", "mean"),
+                                                clv12_sum=("clv_12m", "sum"),
                                                 rep=("repeat_6m", "mean"))
 out["grid"] = [{"freq": i[0], "aov": i[1], "customers": int(r["customers"]),
                 "clv_mean": round(float(r["clv_mean"]), 2),
+                "clv12_mean": round(float(r["clv12_mean"]), 2),
                 "repeat_6m": round(float(r["rep"]), 4),
-                "clv_share": round(float(r["clv_sum"] / tr["clv_total"].sum()), 4)}
+                "clv_share": round(float(r["clv_sum"] / tr["clv_total"].sum()), 4),
+                "clv12_share": round(float(r["clv12_sum"] / tr["clv_12m"].sum()), 4)}
                for i, r in grid.iterrows()]
 out["aov_median_train"] = round(float(med), 2)
 
