@@ -66,3 +66,8 @@ desktop.ini
 **/*.xlsx
 **/*.xls
 知识库/文献/
+# ---------- 历史遗留小体积数据集（2026-12-13 追加：只留代码与结果，数据留本地） ----------
+tools/_labtest/
+tools/dsh-smart-charts/examples/*.csv
+知识库/AI数据分析师_胜任路径/jd_corpus_54.csv
+知识库/JD统计/岗位JD*
