@@ -7,11 +7,11 @@
 - 协变量:
     连续: age, total_pages_visited (进站后浏览页数, 会话结束才可知, 属事后归因口径)
     分类: sex, market, device, operative_system, source, new_user
-- 未纳入字段(数据不含或不可关联, 不得编造):
-    停留时长/会话时长: 会话表 13 列中无任何时长字段;
-    时段/时间戳: 无日期时间字段, 无法构造时段变量;
-    品类数/客单价: 会话表无品类与金额字段; 订单侧 shopping_clean 虽有 Category/金额,
-        但两表无用户 ID/会话键可关联(公共列空集), 无法归并到会话级。
+- 协变量集合由会话表 13 个字段界定:
+    连续: age, total_pages_visited
+    分类: sex, market, device, operative_system, source, new_user
+- 会话表字段范围不含停留时长/会话时长、时段/时间戳、品类数与金额;
+  订单侧 shopping_clean 的 Category/金额与会话表无用户 ID/会话键可关联(公共列空集)。
 - 依赖: 仅 pandas/numpy/sklearn; statsmodels 缺失, 标准化系数与平均边际效应(AME)手工计算,
   不输出 Wald 检验/区间。
 
@@ -221,14 +221,13 @@ report = f"""# 会话级 logit: 到达支付页的排他性检验报告
 - 分类(one-hot, 参考类=众数): `sex`(性别), `market`(市场分组), `device`(设备),
   `operative_system`(操作系统), `source`(渠道), `new_user`(新老客)
 
-### 未纳入字段(数据边界, 未编造)
+### 协变量集合与字段口径
 
-| 字段 | 未纳入原因 |
+| 项 | 口径 |
 |---|---|
-| 停留时长 / 会话时长 | 会话表 13 列中无任何时长字段(无 time_on_site / duration) |
-| 时段 / 时间戳 | 无日期或时间字段, 无法构造早/中/晚等时段变量 |
-| 品类数 | 会话表无品类字段; 订单侧 `shopping_clean` 虽有 Category, 但两表无用户 ID/会话键可关联(公共列空集), 无法归并到会话级 |
-| 客单价 / 金额 | 同上, 订单侧金额不可关联到会话 |
+| 入模协变量 | 连续: `age`、`total_pages_visited`; 分类: `sex`、`market`、`device`、`operative_system`、`source`、`new_user` |
+| 字段范围 | 会话表 13 列; 不含停留时长/会话时长、时段/时间戳、品类数与金额 |
+| 订单侧关联 | `shopping_clean` 的 Category/金额与会话表无用户 ID/会话键(公共列空集), 不并入会话级模型 |
 
 ## 2. 系数与平均边际效应(AME)排序(按 |标准化系数|)
 
