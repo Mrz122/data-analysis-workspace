@@ -129,6 +129,16 @@ out["method_note"] = (
     "两套口径下若「高额客户贡献主要 GMV」的结论一致，说明结论不依赖切分方式。"
 )
 
+# 反例：按金额极值三等分的「等距切」，高档几乎无人（文档第五节引用）
+ew = np.linspace(float(s.min()), float(s.max()), 4)
+ew[-1] = np.nextafter(ew[-1], np.inf)  # 避免浮点边界把最大值排除在外
+cf["M_EW"] = pd.cut(cf["monetary"], bins=ew, labels=[1, 2, 3], include_lowest=True).astype(int)
+out["m_equal_width"] = {
+    "cuts": [round(float(ew[1]), 2), round(float(ew[2]), 2)],
+    "customers_m3": int((cf["M_EW"] == 3).sum()),
+    "share_m3": round(float((cf["M_EW"] == 3).mean()), 6),
+}
+
 # 复购客户在金额等额切点上的分布（文档第六节「复购不等于高额」的依据）
 rep = cf[cf["F_s"] >= 2]
 out["repeat_band"] = {

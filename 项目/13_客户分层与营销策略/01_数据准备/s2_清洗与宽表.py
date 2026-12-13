@@ -15,10 +15,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析",
                    "06_可复现工程", "data", "raw")
-HERE = os.path.dirname(os.path.abspath(__file__))
-PROJ = os.path.dirname(HERE)
-RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析",
-                   "06_可复现工程", "data", "raw")
 OUT = os.path.join(PROJ, "out")
 DATA = os.path.join(PROJ, "data")
 os.makedirs(DATA, exist_ok=True)
