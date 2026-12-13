@@ -116,7 +116,7 @@ head(ax, f"月度成交：{top2.iloc[0]['month']} 达 {top2.iloc[0]['gmv']/1e4:.
          f"{top2.iloc[1]['month']} 次高 {top2.iloc[1]['gmv']/1e4:.0f} 万",
      "柱：月度 GMV（万雷亚尔）　线：月度订单数")
 style(ax)
-note(fig, BASE + "｜两端空档月份（2016-09~12、2018-09~10）已裁除")
+note(fig, BASE + "｜两端数据稀疏月份（2016-09~12、2018-09~10）已剔除")
 save(fig, "01_月度成交.png")
 
 # ---------- 02 R/F/M 三档分布 ----------
