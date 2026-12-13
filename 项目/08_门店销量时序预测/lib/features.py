@@ -6,7 +6,7 @@
 2. 训练起点与评估起点严格不相交
 3. 内验只用训练起点的最后 2 个，禁用评估窗调参
 4. transactions 与 sales 同期，不是特征
-5. 周内异质性特征组（W 组）只做「水平 × 形状」的解耦，不引入任何未来信息
+5. 周内异质性特征组（W 组）只做「水平 × 形状」的解耦，特征时点按 T 截断
 """
 from pathlib import Path
 import sys
@@ -110,11 +110,11 @@ class Dataset:
         _hf = self.hday["is_holiday"].reindex(self.dates).fillna(0.0)
         self.hol_near2 = (_hf.shift(-2).fillna(0.0) + _hf.shift(2).fillna(0.0))
 
-        # 泄露护栏内置：主训练路径不再依赖外部审计脚本兜底（S-05）
+        # 时点护栏内置：主训练路径不再依赖外部审计脚本兜底（S-05）
         tr_max = self.dates[max(p + H for p in self.start_pos)]
         assert tr_max < self.ev_dates[0], (
             f'训练目标日最大 {tr_max.date()} 晚于评估窗首日 '
-            f'{self.ev_dates[0].date()} —— 存在泄露')
+            f'{self.ev_dates[0].date()} —— 时点越界')
         assert not any(d in CLOSED_DAYS for d in self.ev_dates), (
             '评估窗含停业日 —— 请先检查 02_数据预处理 的 CLOSED_DAYS')
 
