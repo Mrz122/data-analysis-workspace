@@ -97,12 +97,13 @@ out["segments_B"] = sB
 
 def key_metrics(df, segs):
     d = {x["segment"]: x for x in segs}
+    # 注意：名称含「重要」的共四个群（价值/保持/发展/挽留），不是两个
     imp = [x for x in segs if x["segment"].startswith("重要")]
     return {
         "important_retain_customer_share": d["重要挽留"]["share"],
         "important_retain_gmv_share": d["重要挽留"]["gmv_share"],
-        "important_two_customer_share": round(sum(x["share"] for x in imp), 4),
-        "important_two_gmv_share": round(sum(x["gmv_share"] for x in imp), 4),
+        "important_all_customer_share": round(sum(x["share"] for x in imp), 4),
+        "important_all_gmv_share": round(sum(x["gmv_share"] for x in imp), 4),
         "high_value_4_customer_share": round(sum(x["share"] for x in segs
                                                   if x["segment"] in ["重要价值", "重要保持", "一般价值", "一般保持"]), 4),
         "high_value_4_gmv_share": round(sum(x["gmv_share"] for x in segs

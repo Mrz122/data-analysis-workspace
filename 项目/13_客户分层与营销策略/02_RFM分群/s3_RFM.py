@@ -17,8 +17,9 @@ od = pd.read_parquet(os.path.join(DATA, "orders_fact.parquet"))
 R = {}
 
 R["n_customers"] = int(len(cf))
-R["f_dist"] = cf["frequency"].value_counts().sort_index().head(6).to_dict()
-R["f_dist"] = {str(k): int(v) for k, v in R["f_dist"].items()}
+# 频次分布全量落盘，避免截断后"≥3 单 / ≥5 单"人数被少数长尾客户影响
+R["f_dist"] = {str(int(k)): int(v) for k, v in cf["frequency"].value_counts().sort_index().items()}
+R["f_dist_ge"] = {"3": int((cf["frequency"] >= 3).sum()), "5": int((cf["frequency"] >= 5).sum())}
 R["items_dist"] = {"1": int((cf["items"] <= 1).sum()), "2": int((cf["items"] == 2).sum()),
                    "3-5": int(cf["items"].between(3, 5).sum()), "6+": int((cf["items"] >= 6).sum())}
 R["r_dist"] = {q: float(round(cf["recency_days"].quantile(q), 0)) for q in [0.1, 0.25, 0.5, 0.75, 0.9]}
@@ -27,7 +28,7 @@ R["aov_median"] = float(round(cf["aov"].median(), 2))
 R["review_mean"] = float(round(cf["review_mean"].mean(), 3))
 
 # ---------- RFM 三分档（3/2/1，3 为最优） ----------
-# R 切点按参考项目口径：1 个月 / 1–3 个月 / 3–6 个月；超过 6 个月并入 1 分档
+# R 切点：1 个月内 / 1–3 个月 / 3 个月以上（超过 90 天整体并入 1 分档）
 def score3_r(x):
     return 3 if x <= 30 else (2 if x <= 90 else 1)
 
@@ -143,7 +144,7 @@ R["totals"] = {"customers": int(len(cf)), "gmv": round(float(gmv), 2),
 
 json.dump(R, open(os.path.join(OUT, "03_RFM.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 cf.to_parquet(os.path.join(DATA, "customers_rfm.parquet"), index=False)
-print(json.dumps({k: R[k] for k in ["n_customers", "f_dist", "thresholds", "segments", "segment_empty", "totals"]},
+print(json.dumps({k: R[k] for k in ["n_customers", "f_dist", "f_dist_ge", "thresholds", "segments", "segment_empty", "totals"]},
                  ensure_ascii=False, indent=1)[:3000])
 print("state_top5", R["state_top10"][:5])
 print("quarter", R["quarter_repeat"])
