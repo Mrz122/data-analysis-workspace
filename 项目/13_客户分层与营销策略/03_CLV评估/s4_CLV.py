@@ -50,7 +50,7 @@ tr["repeat_6m"] = (tr["obs_orders"] > 0).astype(int)
 
 # 用训练期口径重算 RFM 分群（阈值沿用全样本 s3 的绝对规则，保证可比）
 m_q33, m_q66 = tr["monetary"].quantile([1/3, 2/3])
-tr["R_s"] = tr["recency_days"].map(lambda v: 3 if v <= 180 else (2 if v <= 365 else 1))
+tr["R_s"] = tr["recency_days"].map(lambda v: 3 if v <= 30 else (2 if v <= 90 else 1))
 tr["F_s"] = tr["frequency"].map(lambda v: 3 if v >= 3 else (2 if v == 2 else 1))
 tr["M_s"] = tr["monetary"].map(lambda v: 3 if v >= m_q66 else (2 if v >= m_q33 else 1))
 

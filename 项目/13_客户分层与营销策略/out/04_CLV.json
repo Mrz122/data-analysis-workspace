@@ -16,67 +16,67 @@
  "segment_calibration": [
   {
    "segment": "重要价值",
-   "customers": 820,
-   "share": 0.0149,
-   "repeat_6m": 0.0573,
-   "n6_given_repeat": 1.319,
-   "aov_train": 136.88
-  },
-  {
-   "segment": "一般价值",
-   "customers": 281,
-   "share": 0.0051,
-   "repeat_6m": 0.0356,
-   "n6_given_repeat": 1.0,
-   "aov_train": 55.82
+   "customers": 212,
+   "share": 0.0038,
+   "repeat_6m": 0.0849,
+   "n6_given_repeat": 1.278,
+   "aov_train": 131.31
   },
   {
    "segment": "重要保持",
-   "customers": 355,
-   "share": 0.0064,
-   "repeat_6m": 0.0197,
-   "n6_given_repeat": 1.0,
-   "aov_train": 125.94
+   "customers": 963,
+   "share": 0.0174,
+   "repeat_6m": 0.0374,
+   "n6_given_repeat": 1.278,
+   "aov_train": 133.45
   },
   {
    "segment": "一般保持",
-   "customers": 156,
-   "share": 0.0028,
-   "repeat_6m": 0.0192,
+   "customers": 373,
+   "share": 0.0068,
+   "repeat_6m": 0.0322,
    "n6_given_repeat": 1.0,
-   "aov_train": 51.12
+   "aov_train": 54.62
   },
   {
    "segment": "重要发展",
-   "customers": 10830,
-   "share": 0.1961,
-   "repeat_6m": 0.012,
-   "n6_given_repeat": 1.062,
-   "aov_train": 222.38
+   "customers": 2165,
+   "share": 0.0392,
+   "repeat_6m": 0.0176,
+   "n6_given_repeat": 1.026,
+   "aov_train": 217.74
+  },
+  {
+   "segment": "一般价值",
+   "customers": 64,
+   "share": 0.0012,
+   "repeat_6m": 0.0156,
+   "n6_given_repeat": 1.0,
+   "aov_train": 54.38
   },
   {
    "segment": "一般发展",
-   "customers": 22263,
-   "share": 0.4032,
-   "repeat_6m": 0.012,
-   "n6_given_repeat": 1.052,
-   "aov_train": 73.34
+   "customers": 4682,
+   "share": 0.0848,
+   "repeat_6m": 0.015,
+   "n6_given_repeat": 1.057,
+   "aov_train": 70.41
   },
   {
    "segment": "重要挽留",
-   "customers": 6401,
-   "share": 0.1159,
-   "repeat_6m": 0.0097,
-   "n6_given_repeat": 1.081,
-   "aov_train": 229.92
+   "customers": 15066,
+   "share": 0.2729,
+   "repeat_6m": 0.0102,
+   "n6_given_repeat": 1.078,
+   "aov_train": 226.71
   },
   {
    "segment": "一般挽留",
-   "customers": 14111,
-   "share": 0.2556,
-   "repeat_6m": 0.0087,
-   "n6_given_repeat": 1.065,
-   "aov_train": 74.16
+   "customers": 31692,
+   "share": 0.574,
+   "repeat_6m": 0.0101,
+   "n6_given_repeat": 1.056,
+   "aov_train": 74.05
   }
  ],
  "auc_rfm_vs_repeat6m": 0.5625,
@@ -134,70 +134,70 @@
  ],
  "clv": {
   "gross_margin": 0.3,
-  "clv_12m_mean": 1.19,
-  "clv_12m_total": 65514.89,
+  "clv_12m_mean": 1.18,
+  "clv_12m_total": 65234.74,
   "clv_total_mean": 160.35,
-  "clv_total_total": 8854278.94,
+  "clv_total_total": 8853998.79,
   "exp_orders_12m_mean": 0.0252,
   "top10_share": 0.3687,
-  "top1_share": 0.0897
+  "top1_share": 0.0896
  },
  "clv_by_segment": [
   {
-   "segment": "重要价值",
-   "customers": 820,
-   "clv_mean": 382.49,
-   "p12": 0.1113,
-   "clv_share": 0.0354
+   "segment": "重要保持",
+   "customers": 963,
+   "clv_mean": 371.8,
+   "p12": 0.0734,
+   "clv_share": 0.0404
   },
   {
-   "segment": "重要保持",
-   "customers": 355,
-   "clv_mean": 346.29,
-   "p12": 0.039,
-   "clv_share": 0.0139
+   "segment": "重要价值",
+   "customers": 212,
+   "clv_mean": 369.9,
+   "p12": 0.1626,
+   "clv_share": 0.0089
   },
   {
    "segment": "重要挽留",
-   "customers": 6401,
-   "clv_mean": 325.01,
-   "p12": 0.0193,
-   "clv_share": 0.235
+   "customers": 15066,
+   "clv_mean": 322.15,
+   "p12": 0.0203,
+   "clv_share": 0.5482
   },
   {
    "segment": "重要发展",
-   "customers": 10830,
-   "clv_mean": 316.15,
-   "p12": 0.0239,
-   "clv_share": 0.3867
+   "customers": 2165,
+   "clv_mean": 300.52,
+   "p12": 0.0348,
+   "clv_share": 0.0735
   },
   {
    "segment": "一般价值",
-   "customers": 281,
-   "clv_mean": 111.39,
-   "p12": 0.0699,
-   "clv_share": 0.0035
+   "customers": 64,
+   "clv_mean": 110.96,
+   "p12": 0.031,
+   "clv_share": 0.0008
   },
   {
    "segment": "一般保持",
-   "customers": 156,
-   "clv_mean": 103.33,
-   "p12": 0.0381,
-   "clv_share": 0.0018
-  },
-  {
-   "segment": "一般发展",
-   "customers": 22263,
-   "clv_mean": 78.83,
-   "p12": 0.0239,
-   "clv_share": 0.1982
+   "customers": 373,
+   "clv_mean": 108.08,
+   "p12": 0.0633,
+   "clv_share": 0.0046
   },
   {
    "segment": "一般挽留",
-   "customers": 14111,
-   "clv_mean": 78.73,
-   "p12": 0.0174,
-   "clv_share": 0.1255
+   "customers": 31692,
+   "clv_mean": 78.92,
+   "p12": 0.0202,
+   "clv_share": 0.2825
+  },
+  {
+   "segment": "一般发展",
+   "customers": 4682,
+   "clv_mean": 77.94,
+   "p12": 0.0297,
+   "clv_share": 0.0412
   }
  ],
  "grid": [
@@ -213,7 +213,7 @@
    "freq": "单次",
    "aov": "高客单",
    "customers": 26779,
-   "clv_mean": 250.35,
+   "clv_mean": 250.34,
    "repeat_6m": 0.0109,
    "clv_share": 0.7572
   },
@@ -221,7 +221,7 @@
    "freq": "多单",
    "aov": "低客单",
    "customers": 782,
-   "clv_mean": 144.07,
+   "clv_mean": 144.11,
    "repeat_6m": 0.0358,
    "clv_share": 0.0127
   },
@@ -229,7 +229,7 @@
    "freq": "多单",
    "aov": "高客单",
    "customers": 830,
-   "clv_mean": 447.39,
+   "clv_mean": 447.21,
    "repeat_6m": 0.047,
    "clv_share": 0.0419
   }
@@ -239,17 +239,17 @@
   {
    "gm": 0.2,
    "clv12_mean": 0.79,
-   "clv12_total": 43676.59
+   "clv12_total": 43489.83
   },
   {
    "gm": 0.3,
-   "clv12_mean": 1.19,
-   "clv12_total": 65514.89
+   "clv12_mean": 1.18,
+   "clv12_total": 65234.74
   },
   {
    "gm": 0.4,
    "clv12_mean": 1.58,
-   "clv12_total": 87353.19
+   "clv12_total": 86979.65
   }
  ]
 }
