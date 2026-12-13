@@ -134,70 +134,70 @@
  ],
  "clv": {
   "gross_margin": 0.3,
-  "clv_12m_mean": 2.37,
-  "clv_12m_total": 131029.78,
-  "clv_total_mean": 161.54,
-  "clv_total_total": 8919793.83,
-  "exp_orders_12m_mean": 0.0503,
-  "top10_share": 0.3689,
+  "clv_12m_mean": 1.19,
+  "clv_12m_total": 65514.89,
+  "clv_total_mean": 160.35,
+  "clv_total_total": 8854278.94,
+  "exp_orders_12m_mean": 0.0252,
+  "top10_share": 0.3687,
   "top1_share": 0.0897
  },
  "clv_by_segment": [
   {
    "segment": "重要价值",
    "customers": 820,
-   "clv_mean": 390.26,
+   "clv_mean": 382.49,
    "p12": 0.1113,
-   "clv_share": 0.0359
+   "clv_share": 0.0354
   },
   {
    "segment": "重要保持",
    "customers": 355,
-   "clv_mean": 348.25,
+   "clv_mean": 346.29,
    "p12": 0.039,
    "clv_share": 0.0139
   },
   {
    "segment": "重要挽留",
    "customers": 6401,
-   "clv_mean": 327.03,
+   "clv_mean": 325.01,
    "p12": 0.0193,
-   "clv_share": 0.2347
+   "clv_share": 0.235
   },
   {
    "segment": "重要发展",
    "customers": 10830,
-   "clv_mean": 318.53,
+   "clv_mean": 316.15,
    "p12": 0.0239,
    "clv_share": 0.3867
   },
   {
    "segment": "一般价值",
    "customers": 281,
-   "clv_mean": 112.53,
+   "clv_mean": 111.39,
    "p12": 0.0699,
    "clv_share": 0.0035
   },
   {
    "segment": "一般保持",
    "customers": 156,
-   "clv_mean": 103.9,
+   "clv_mean": 103.33,
    "p12": 0.0381,
    "clv_share": 0.0018
   },
   {
    "segment": "一般发展",
    "customers": 22263,
-   "clv_mean": 79.42,
+   "clv_mean": 78.83,
    "p12": 0.0239,
    "clv_share": 0.1982
   },
   {
    "segment": "一般挽留",
    "customers": 14111,
-   "clv_mean": 79.17,
+   "clv_mean": 78.73,
    "p12": 0.0174,
-   "clv_share": 0.1252
+   "clv_share": 0.1255
   }
  ],
  "grid": [
@@ -205,51 +205,51 @@
    "freq": "单次",
    "aov": "低客单",
    "customers": 26826,
-   "clv_mean": 62.53,
+   "clv_mean": 62.11,
    "repeat_6m": 0.0108,
-   "clv_share": 0.1881
+   "clv_share": 0.1882
   },
   {
    "freq": "单次",
    "aov": "高客单",
    "customers": 26779,
-   "clv_mean": 252.1,
+   "clv_mean": 250.35,
    "repeat_6m": 0.0109,
-   "clv_share": 0.7568
+   "clv_share": 0.7572
   },
   {
    "freq": "多单",
    "aov": "低客单",
    "customers": 782,
-   "clv_mean": 145.89,
+   "clv_mean": 144.07,
    "repeat_6m": 0.0358,
-   "clv_share": 0.0128
+   "clv_share": 0.0127
   },
   {
    "freq": "多单",
    "aov": "高客单",
    "customers": 830,
-   "clv_mean": 454.68,
+   "clv_mean": 447.39,
    "repeat_6m": 0.047,
-   "clv_share": 0.0423
+   "clv_share": 0.0419
   }
  ],
  "aov_median_train": 104.09,
  "sensitivity": [
   {
    "gm": 0.2,
-   "clv12_mean": 1.58,
-   "clv12_total": 87353.19
+   "clv12_mean": 0.79,
+   "clv12_total": 43676.59
   },
   {
    "gm": 0.3,
-   "clv12_mean": 2.37,
-   "clv12_total": 131029.78
+   "clv12_mean": 1.19,
+   "clv12_total": 65514.89
   },
   {
    "gm": 0.4,
-   "clv12_mean": 3.16,
-   "clv12_total": 174706.37
+   "clv12_mean": 1.58,
+   "clv12_total": 87353.19
   }
  ]
 }
