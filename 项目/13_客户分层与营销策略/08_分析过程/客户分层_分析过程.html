@@ -9814,14 +9814,14 @@ dec
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="%E5%85%AD%E3%80%81CLV-%E8%AF%84%E4%BC%B0">六、CLV 评估<a class="anchor-link" href="#%E5%85%AD%E3%80%81CLV-%E8%AF%84%E4%BC%B0">¶</a></h2><h3 id="%E6%96%B9%E6%B3%95%E9%80%89%E6%8B%A9">方法选择<a class="anchor-link" href="#%E6%96%B9%E6%B3%95%E9%80%89%E6%8B%A9">¶</a></h3><p>标准做法是 BG/NBD + Gamma-Gamma。本数据下该模型不适用：97% 客户仅 1 单，似然函数幂次项在大参数下溢出、参数不可识别；改用<strong>时间切分 + 分层经验概率</strong>。订单数据最晚为 2018-08-29，快照之后只有 6 个月事后窗，不具备更长窗口的估计条件，故 CLV 定义为<strong>未来 6 个月期望毛利</strong>，概率与订单数同窗对齐：</p>
-<p>$$\text{CLV}_{6m} = \hat{p}_{6m}(s)\times \hat{n}_{6m|repeat}(s)\times \text{AOV}\times \text{毛利率}$$</p>
+<p><strong>CLV<sub>6m</sub> = p̂<sub>6m</sub>(s) × n̂<sub>6m | repeat</sub>(s) × AOV × 毛利率</strong></p>
 <ul>
-<li>(\hat{p}_{6m}(s))：该分群在 6 个月观察窗内的实测复购率；</li>
-<li>(\hat{n}_{6m|repeat})：该分群复购者在同一 6 个月窗内的平均订单数；</li>
+<li>p̂<sub>6m</sub>(s)：该分群在 6 个月观察窗内的实测复购率；</li>
+<li>n̂<sub>6m | repeat</sub>(s)：该分群复购者在同一 6 个月窗内的平均订单数；</li>
 <li>AOV：客户个体客单价（累计金额 ÷ 单数）；</li>
 <li>毛利率取 0.30。</li>
 </ul>
-<p>旧归档口径曾用跨窗折算概率 (1-(1-p_6)^2) 去乘 6 个月窗订单数，概率窗与订单窗错配；本次修订按 6 个月同窗重算，旧值仅作历史对照（见 <code>out/07_CLV敏感性.json</code> baseline）。</p>
+<p>旧归档口径曾用跨窗折算概率 1 − (1 − p<sub>6</sub>)<sup>2</sup> 去乘 6 个月窗订单数，概率窗与订单窗错配；本次修订按 6 个月同窗重算，旧值仅作历史对照（见 <code>out/07_CLV敏感性.json</code> baseline）。</p>
 <p><strong>两套口径须分别解读</strong>：增量口径只含未来 6 个月期望毛利（合计约 3.29 万）；混合口径再加历史 GMV（合计约 882 万）。历史部分是增量的 267 倍，所以混合口径的排序基本由历史金额决定，仅可解释为"历史贡献 + 少量未来价值"。下文凡涉及客户价值排序，以增量口径为准。</p>
 </div>
 </div>
