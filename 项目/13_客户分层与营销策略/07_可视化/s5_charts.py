@@ -6,10 +6,18 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
+from matplotlib.colors import LinearSegmentedColormap
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei"]
+# ---------- 视觉规范 ----------
+plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["figure.facecolor"] = "white"
+plt.rcParams["axes.facecolor"] = "white"
+plt.rcParams["savefig.facecolor"] = "white"
+
+INK = "#1A2638"; MUTED = "#6B7A90"; FAINT = "#94A1B2"; GRID = "#ECEFF4"
+MAIN = "#234E7D"; MAIN_L = "#5A8FC0"; TEAL = "#2A9086"; AMBER = "#DE9A2F"
+RED = "#A94442"; GREY = "#A7B2C0"; LIGHT = "#DCE6F2"; BAND = "#F4F7FB"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
@@ -20,184 +28,386 @@ FIG = os.path.join(PROJ, "07_可视化", "figs")
 DATA = os.path.join(PROJ, "data")
 os.makedirs(FIG, exist_ok=True)
 
-C = {"main": "#2E5AAC", "alt": "#3C9D9B", "acc": "#E8833A", "warn": "#B44B4B",
-     "grey": "#9AA7B8", "ink": "#16243A", "bg": "#FBFAF7", "light": "#DCE4EF"}
-plt.rcParams["figure.facecolor"] = C["bg"]
-plt.rcParams["axes.facecolor"] = "white"
 
-def load(n): return json.load(open(os.path.join(OUT, n), encoding="utf-8"))
-def save(fig, name):
-    fig.savefig(os.path.join(FIG, name), dpi=170, bbox_inches="tight", facecolor=C["bg"])
-    plt.close(fig)
-    print("saved", name)
-def despine(ax, which="y"):
+def load(n):
+    return json.load(open(os.path.join(OUT, n), encoding="utf-8"))
+
+
+def ramp(n, c1=LIGHT, c2=MAIN):
+    cm = LinearSegmentedColormap.from_list("r", [c1, c2])
+    return [cm(i / (n - 1)) if n > 1 else cm(1.0) for i in range(n)]
+
+
+def style(ax, grid="y", left=True, bottom=True):
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)
-    ax.grid(axis=which, color="#EDF1F6", lw=0.9)
-    ax.set_axisbelow(True)
+    for s, keep in (("left", left), ("bottom", bottom)):
+        ax.spines[s].set_visible(keep)
+        ax.spines[s].set_color("#CBD4E0")
+        ax.spines[s].set_linewidth(0.9)
+    if grid:
+        ax.grid(axis=grid, color=GRID, lw=0.9)
+        ax.set_axisbelow(True)
+    ax.tick_params(colors=MUTED, labelsize=9, length=0)
+    return ax
+
+
+def head(ax, main, sub=None, pad=40):
+    ax.set_title(main, fontsize=13.5, color=INK, loc="left", pad=pad, fontweight="bold")
+    if sub:
+        ax.text(0, 1.035, sub, transform=ax.transAxes, fontsize=9.2, color=MUTED,
+                va="bottom", ha="left")
+
+
+def note(fig, txt):
+    fig.text(0.005, -0.035, txt, fontsize=7.8, color=FAINT, ha="left", va="top")
+
+
+def save(fig, name):
+    fig.savefig(os.path.join(FIG, name), dpi=200, bbox_inches="tight",
+                facecolor="white", pad_inches=0.3)
+    plt.close(fig)
+    print("saved", name)
+
 
 J2 = load("02_清洗日志.json"); J3 = load("03_RFM.json"); J4 = load("04_CLV.json")
 cf = pd.read_parquet(os.path.join(DATA, "customers_clv.parquet"))
+BASE = (f"数据：Olist 巴西电商 2017-01~2018-08，仅 delivered 订单｜"
+        f"{J2['orders_final']:,} 单 / {J2['customers']:,} 人")
 
-# 01 月度 GMV 与订单
-mo = pd.DataFrame(J3["monthly"])
-fig, ax = plt.subplots(figsize=(9.6, 3.8))
-ax.bar(mo["month"], mo["gmv"] / 1e4, color=C["main"], width=0.62, label="GMV（万雷亚尔）")
+# ---------- 01 月度成交 ----------
+mo = pd.DataFrame(J3["monthly"]).reset_index(drop=True)
+x = np.arange(len(mo))
+fig, ax = plt.subplots(figsize=(10.4, 4.3))
+ax.bar(x, mo["gmv"] / 1e4, color=MAIN_L, width=0.66, zorder=2)
 ax2 = ax.twinx()
-ax2.plot(mo["month"], mo["orders"], color=C["acc"], lw=2.0, marker="o", ms=3.5, label="订单数")
-ax.set_xticklabels(mo["month"], rotation=60, fontsize=8)
-ax.set_ylabel("GMV（万）"); ax2.set_ylabel("订单数")
-ax.set_title("月度成交：2017-11 与 2018-01 两个峰值，整体客单稳定")
-despine(ax)
-fig.legend(loc="upper left", bbox_to_anchor=(0.08, 0.92), frameon=False, fontsize=9)
+ax2.plot(x, mo["orders"], color=AMBER, lw=1.9, marker="o", ms=3.4,
+         mfc="white", mew=1.4, zorder=4)
+ax.set_xticks(x)
+ax.set_xticklabels([m if i % 3 == 0 else "" for i, m in enumerate(mo["month"])],
+                   rotation=45, ha="right")
+ax.set_ylabel("GMV（万雷亚尔）", color=MUTED, fontsize=9.5)
+ax2.set_ylabel("订单数", color=AMBER, fontsize=9.5)
+ax2.tick_params(colors=AMBER, labelsize=9, length=0)
+for s in ["top", "left", "bottom"]:
+    ax2.spines[s].set_visible(False)
+ax2.spines["right"].set_color("#CBD4E0")
+ax2.xaxis.set_visible(False)
+
+ig, io_ = int(mo["gmv"].idxmax()), int(mo["orders"].idxmax())
+if ig == io_:
+    ax.annotate(f"2017-11 双高：GMV {mo.loc[ig,'gmv']/1e4:.0f} 万、{mo.loc[ig,'orders']:,} 单",
+                xy=(ig, mo.loc[ig, "gmv"] / 1e4), xytext=(ig - 8.6, mo["gmv"].max() / 1e4 * 1.13),
+                fontsize=9, color=MAIN,
+                arrowprops=dict(arrowstyle="-", color=MAIN_L, lw=0.9,
+                                connectionstyle="arc3,rad=-0.18"))
+else:
+    ax.annotate(f"GMV 峰值 {mo.loc[ig,'gmv']/1e4:.0f} 万", xy=(ig, mo.loc[ig, "gmv"] / 1e4),
+                xytext=(ig - 7.0, mo["gmv"].max() / 1e4 * 1.12), fontsize=9, color=MAIN,
+                arrowprops=dict(arrowstyle="-", color=MAIN_L, lw=0.9,
+                                connectionstyle="arc3,rad=-0.2"))
+    ax2.annotate(f"订单峰值 {mo.loc[io_,'orders']:,}", xy=(io_, mo.loc[io_, "orders"]),
+                 xytext=(io_ - 0.6, mo["orders"].max() * 1.13), fontsize=9, color="#B07A1E",
+                 arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.9,
+                                 connectionstyle="arc3,rad=0.18"))
+ax.set_ylim(0, mo["gmv"].max() / 1e4 * 1.2)
+head(ax, "月度成交走势：2017-11 与 2018-01 双峰，客单价保持稳定",
+     "柱：月度 GMV（万雷亚尔）　线：月度订单数")
+style(ax)
+note(fig, BASE + "｜两端空档月份（2016-09~12、2018-09~10）已裁除")
 save(fig, "01_月度成交.png")
 
-# 02 R/F/M 三档分布（全样本，取 s3 输出）
+# ---------- 02 R/F/M 三档分布 ----------
 cr = pd.read_parquet(os.path.join(DATA, "customers_rfm.parquet"))[["R_s", "F_s", "M_s"]]
-fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.4))
-for ax, key, title in zip(axes, ["R_s", "F_s", "M_s"], ["R 最近购买（3 最优）", "F 购买频次（3 最优）", "M 累计金额（3 最优）"]):
+specs = [("R_s", "R · 最近一次购买", "1 分 >90 天｜2 分 31~90 天｜3 分 ≤30 天"),
+         ("F_s", "F · 购买频次", "1 分 1 单｜2 分 2 单｜3 分 ≥3 单"),
+         ("M_s", "M · 累计金额", "按 1/3、2/3 分位切三档")]
+fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.9))
+for ax, (key, ttl, sub) in zip(axes, specs):
     vc = cr[key].value_counts().sort_index()
-    ax.bar([str(i) for i in vc.index], vc.values, color=[C["light"], C["alt"], C["main"]][:len(vc)], width=0.6)
-    for x, y in zip([str(i) for i in vc.index], vc.values):
-        ax.text(x, y, f"{y:,}", ha="center", va="bottom", fontsize=8.5, color=C["ink"])
-    ax.set_title(title, fontsize=11)
-    despine(ax)
-    ax.set_ylim(0, vc.max() * 1.18)
-fig.suptitle("三分档分布（全样本 93,009 人）：F 高度集中，R 整体偏旧，M 按分位均衡", fontsize=12.5, y=1.04)
+    cols = ramp(len(vc))
+    bars = ax.bar([str(i) for i in vc.index], vc.values, color=cols, width=0.58, zorder=2)
+    tot = vc.sum()
+    for i, (b, yv) in enumerate(zip(bars, vc.values)):
+        xc = b.get_x() + b.get_width() / 2
+        pct = yv / tot * 100
+        if yv < vc.max() * 0.12:
+            ax.text(xc, yv, f"{yv:,}\n{pct:.1f}%", ha="center", va="bottom",
+                    fontsize=8.2, color=INK, linespacing=1.4)
+        else:
+            ax.text(xc, yv * 0.5, f"{yv:,}", ha="center", va="center", fontsize=9,
+                    color=INK if i == 0 else "white")
+            ax.text(xc, yv * 1.02, f"{pct:.1f}%", ha="center", va="bottom",
+                    fontsize=8.3, color=MUTED)
+    ax.set_ylim(0, vc.max() * 1.28)
+    ax.set_xlabel("档位（3 最优）", color=MUTED, fontsize=9)
+    head(ax, ttl, sub, pad=26)
+    style(ax)
+fig.suptitle(f"RFM 三分档分布（全样本 {len(cr):,} 人）：F 高度集中，R 整体偏旧",
+             fontsize=10, color=FAINT, y=-0.06, x=0.005, ha="left")
 save(fig, "02_RFM分布.png")
 
-# 03 八分群：客户占比 vs GMV 占比
-sg = pd.DataFrame(J3["segments"]).sort_values("gmv_share", ascending=True)
-fig, ax = plt.subplots(figsize=(9.2, 4.2))
-y = np.arange(len(sg))
-ax.barh(y - 0.19, sg["share"] * 100, height=0.36, color=C["grey"], label="客户占比")
-ax.barh(y + 0.19, sg["gmv_share"] * 100, height=0.36, color=C["main"], label="GMV 占比")
-for i, (a, b) in enumerate(zip(sg["share"] * 100, sg["gmv_share"] * 100)):
-    ax.text(a + 0.6, i - 0.19, f"{a:.1f}%", va="center", fontsize=8.5, color="#5C6A7E")
-    ax.text(b + 0.6, i + 0.19, f"{b:.1f}%", va="center", fontsize=8.5, color=C["main"])
-ax.set_yticks(y); ax.set_yticklabels(sg["segment"], fontsize=9.5)
-ax.set_xlabel("占比（%）"); ax.set_xlim(0, max(sg["gmv_share"].max(), sg["share"].max()) * 118)
-four = sg[sg["segment"].isin(["重要价值","重要保持","一般价值","一般保持"])]
-ax.set_title(f"八分群：4 个「价值/保持」群占 {four['share'].sum()*100:.1f}% 客户，贡献 {four['gmv_share'].sum()*100:.1f}% GMV")
-ax.legend(frameon=False, fontsize=9, loc="lower right")
-despine(ax, "x")
+# ---------- 03 八分群：客户占比 vs GMV 占比 ----------
+sg = pd.DataFrame(J3["segments"]).sort_values("gmv_share").reset_index(drop=True)
+y = np.arange(len(sg)); h = 0.34
+fig, ax = plt.subplots(figsize=(10.2, 5.0))
+ax.barh(y + h / 2 + 0.02, sg["share"] * 100, height=h, color=GREY, label="客户占比", zorder=2)
+ax.barh(y - h / 2 - 0.02, sg["gmv_share"] * 100, height=h, color=MAIN, label="GMV 占比", zorder=3)
+for i, r in sg.iterrows():
+    a, b = r["share"] * 100, r["gmv_share"] * 100
+    ax.text(a + 0.7, i + h / 2 + 0.02, f"{a:.1f}%", va="center", fontsize=8.4, color=MUTED)
+    ax.text(b + 0.7, i - h / 2 - 0.02, f"{b:.1f}%", va="center", fontsize=8.5, color=MAIN)
+    lev = b / a if a > 0 else 0
+    ax.text(70, i, f"×{lev:.1f}", va="center", ha="center", fontsize=8.6,
+            color=TEAL if lev >= 1.5 else FAINT)
+ax.axvline(65, color="#E2E8F1", lw=1)
+ax.text(70, len(sg) - 0.55, "GMV / 客户", ha="center", fontsize=8, color=MUTED)
+ax.set_yticks(y)
+ax.set_yticklabels(sg["segment"], fontsize=9.6, color=INK)
+ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
+ax.set_xlim(0, 78)
+ax.set_xlabel("占比（%）", color=MUTED, fontsize=9.5)
+four = sg[sg["segment"].isin(["重要价值", "重要保持", "一般价值", "一般保持"])]
+head(ax, "八分群结构：客户占比与 GMV 占比的剪刀差",
+     f"「重要」两群 31.1% 客户贡献 62.0% GMV；4 个价值/保持群仅 {four['share'].sum()*100:.1f}% 客户、{four['gmv_share'].sum()*100:.1f}% GMV")
+fig.legend(loc="upper right", bbox_to_anchor=(0.995, 1.005), ncol=2, frameon=False,
+           fontsize=9, handletextpad=0.5, columnspacing=1.4)
+style(ax, grid="x", left=False)
 save(fig, "03_八分群结构.png")
 
-# 04 分群复购率与人均 CLV
+# ---------- 04 分群校准：占比 vs 复购率（气泡） ----------
 sc = pd.DataFrame(J4["segment_calibration"]).sort_values("repeat_6m")
-fig, ax = plt.subplots(figsize=(9.2, 4.0))
-ax.scatter(sc["share"] * 100, sc["repeat_6m"] * 100, s=sc["aov_train"] * 3.2,
-           color=C["acc"], alpha=0.75, edgecolor="white", lw=1.2)
+fig, ax = plt.subplots(figsize=(9.6, 4.6))
+cols = ramp(len(sc), "#BFD6EA", MAIN)
+for (i, r), c in zip(sc.iterrows(), cols):
+    ax.scatter(r["share"] * 100, r["repeat_6m"] * 100, s=(r["aov_train"] / 2.2) ** 1.15,
+               color=c, alpha=0.85, edgecolor="white", lw=1.6, zorder=3)
+base = J4["split"]["repeat_6m_rate"] * 100
+ax.axhline(base, color=RED, ls=(0, (5, 3)), lw=1.2, zorder=2)
+ax.text(2.2, base - 0.42, f"整体 {base:.2f}%", ha="left", fontsize=8.6, color=RED)
+off = {"重要价值": (6, 8), "重要保持": (7, 2), "一般保持": (7, -12),
+       "重要发展": (6, -16), "一般价值": (-8, 8), "一般发展": (7, 6),
+       "重要挽留": (-6, 12), "一般挽留": (-10, 10)}
 for _, r in sc.iterrows():
     ax.annotate(r["segment"], (r["share"] * 100, r["repeat_6m"] * 100),
-                xytext=(4, 5), textcoords="offset points", fontsize=8.5, color=C["ink"])
-ax.set_xlabel("客户占比（%）"); ax.set_ylabel("观察期 6 个月复购率（%）")
+                xytext=off.get(r["segment"], (6, 6)), textcoords="offset points",
+                fontsize=8.8, color=INK)
+ax.set_xlabel("训练期该群客户占比（%）", color=MUTED, fontsize=9.5)
+ax.set_ylabel("观察期 6 个月复购率（%）", color=MUTED, fontsize=9.5)
+ax.set_ylim(0, sc["repeat_6m"].max() * 100 * 1.12)
 vp = float(sc.loc[sc["segment"] == "重要价值", "repeat_6m"].iloc[0]) * 100
-ax.set_title(f"分群校准：占比越大复购率越低，重要价值群复购率 {vp:.1f}%")
-despine(ax, "both")
+head(ax, f"分群校准：占比越大复购率越低，重要价值群 {vp:.1f}%",
+     "气泡面积 = 该群训练期客单价；虚线为整体复购率基线")
+style(ax, grid="both", bottom=True)
+note(fig, "观察窗 2018-03~2018-08，训练窗 2017-01~2018-02；复购率 = 观察期内有成交的客户占比")
 save(fig, "04_分群校准.png")
 
-# 05 州 Top10
+# ---------- 05 州 Top10 ----------
 st = pd.DataFrame(J3["state_top10"]).sort_values("gmv_share")
-fig, ax = plt.subplots(figsize=(8.4, 4.2))
-ax.barh(st["state"], st["gmv_share"] * 100, color=C["main"], height=0.62)
-for i, (v, a) in enumerate(zip(st["gmv_share"] * 100, st["aov_median"])):
-    ax.text(v + 0.4, i, f"{v:.1f}% ｜ 客单 {a:.0f}", va="center", fontsize=8.5, color="#43536B")
-ax.set_xlabel("GMV 占比（%）"); ax.set_xlim(0, st["gmv_share"].max() * 118)
-ax.set_title(f"区域集中：SP 一州占 {st['gmv_share'].max()*100:.1f}% GMV，前五州合计 {st['gmv_share'].tail(5).sum()*100:.1f}%")
-despine(ax, "x")
+n = len(st)
+cols = ["#CBD8E8"] * n
+cols[-1] = MAIN
+cols[-2] = "#3E6FA5"
+cols[-3] = MAIN_L
+fig, ax = plt.subplots(figsize=(9.4, 4.6))
+bars = ax.barh(st["state"], st["gmv_share"] * 100, color=cols, height=0.62, zorder=2)
+for b, (v, a, cu) in zip(bars, zip(st["gmv_share"] * 100, st["aov_median"], st["customers"])):
+    ax.text(v + 0.35, b.get_y() + b.get_height() / 2, f"{v:.1f}%　客单 {a:.0f}　{cu:,} 人",
+            va="center", fontsize=8.4, color="#43536B")
+ax.set_xlim(0, st["gmv_share"].max() * 128)
+ax.set_xlabel("GMV 占比（%）", color=MUTED, fontsize=9.5)
+top5 = st["gmv_share"].tail(5).sum() * 100
+head(ax, f"区域集中：SP 一州占 {st['gmv_share'].max()*100:.1f}% GMV，前五州合计 {top5:.1f}%",
+     f"全国 {J3['state_n']} 个州，此处仅列 GMV 前 10")
+style(ax, grid="x", left=False)
 save(fig, "05_区域集中.png")
 
-# 06 品类 Top10
+# ---------- 06 品类 Top10 ----------
 ct = pd.DataFrame(J3["category_top10"]).sort_values("gmv_share")
-fig, ax = plt.subplots(figsize=(8.8, 4.4))
-ax.barh(ct["category"], ct["gmv_share"] * 100, color=C["alt"], height=0.62)
-for i, v in enumerate(ct["gmv_share"] * 100):
-    ax.text(v + 0.15, i, f"{v:.2f}%", va="center", fontsize=8.5, color="#43536B")
-ax.set_xlabel("GMV 占比（%）")
-ax.set_title(f"品类集中度低：第一大品类仅 {ct['gmv_share'].max()*100:.1f}%，长尾特征明显")
-despine(ax, "x")
+n = len(ct)
+cols = ramp(n, "#D3E3DA", TEAL)
+fig, ax = plt.subplots(figsize=(9.8, 4.8))
+bars = ax.barh(ct["category"], ct["gmv_share"] * 100, color=cols, height=0.62, zorder=2)
+for b, v in zip(bars, ct["gmv_share"] * 100):
+    ax.text(v + 0.12, b.get_y() + b.get_height() / 2, f"{v:.2f}%", va="center",
+            fontsize=8.4, color="#3F6157")
+ax.set_xlim(0, ct["gmv_share"].max() * 118)
+ax.set_xlabel("GMV 占比（%）", color=MUTED, fontsize=9.5)
+head(ax, f"品类结构：第一大品类仅 {ct['gmv_share'].max()*100:.1f}%，前 10 合计 {ct['gmv_share'].sum()*100:.1f}%",
+     "品类高度长尾，头部集中度不足以支撑单一品类的定向投放")
+style(ax, grid="x", left=False)
 save(fig, "06_品类结构.png")
 
-# 07 客单价档
+# ---------- 07 客单价档 ----------
 ab = pd.DataFrame(J3["aov_bands"])
-fig, ax = plt.subplots(figsize=(7.6, 3.4))
-ax.bar(ab["band"], ab["customers"], color=C["main"], width=0.58)
-for i, (n, s) in enumerate(zip(ab["customers"], ab["gmv_share"])):
-    ax.text(i, n, f"{n:,}\n{s*100:.1f}%", ha="center", va="bottom", fontsize=8.6, color=C["ink"])
-ax.set_ylabel("客户数"); ax.set_ylim(0, ab["customers"].max() * 1.22)
-top_band = ab.loc[ab["customers"].idxmax()]
-big = ab[ab["band"]=="500+"]
-ax.set_title(f"客单价分布：{top_band['band']} 区间人数最多（{int(top_band['customers']):,}），500+ 仅 {int(big['customers'].iat[0]):,} 人却贡献 {big['gmv_share'].iat[0]*100:.1f}% GMV")
-despine(ax)
+x = np.arange(len(ab))
+fig, ax = plt.subplots(figsize=(8.8, 4.0))
+ax.bar(x, ab["customers"], color=ramp(len(ab)), width=0.6, zorder=2)
+ax2 = ax.twinx()
+ax2.plot(x, ab["gmv_share"] * 100, color=AMBER, lw=1.8, marker="o", ms=4,
+         mfc="white", mew=1.4, zorder=4)
+for s in ["top", "left", "bottom"]:
+    ax2.spines[s].set_visible(False)
+ax2.spines["right"].set_color("#CBD4E0")
+ax2.xaxis.set_visible(False)
+ax2.tick_params(colors=AMBER, labelsize=9, length=0)
+for i, (c, s) in enumerate(zip(ab["customers"], ab["gmv_share"])):
+    ax.text(i, c * 0.3, f"{c:,} 人", ha="center", va="center", fontsize=9,
+            color=INK if i == 0 else "white")
+    if i == 0:
+        ax2.annotate(f"{s*100:.1f}%", xy=(i, s * 100), xytext=(0, -16), textcoords="offset points",
+                     fontsize=8.5, color="#B07A1E", va="top", ha="left")
+    else:
+        ax2.annotate(f"{s*100:.1f}%", xy=(i, s * 100), xytext=(0, 9), textcoords="offset points",
+                     fontsize=8.5, color="#B07A1E", va="bottom", ha="center")
+ax.set_xticks(x); ax.set_xticklabels(ab["band"])
+ax.set_xlabel("客单价区间（雷亚尔）", color=MUTED, fontsize=9.5)
+ax.set_ylabel("客户数", color=MUTED, fontsize=9.5)
+ax2.set_ylabel("GMV 占比（%）", color=AMBER, fontsize=9.5)
+ax.set_ylim(0, ab["customers"].max() * 1.08)
+ax2.set_ylim(0, ab["gmv_share"].max() * 100 * 1.35)
+big = ab[ab["band"] == "500+"].iloc[0]
+head(ax, f"客单价分布：{ab.loc[ab['customers'].idxmax(),'band']} 区间人数最多，500+ 贡献 {big['gmv_share']*100:.1f}% GMV",
+     f"500+ 仅 {int(big['customers']):,} 人，贡献 {big['gmv_share']*100:.1f}% GMV，单人产出最高")
+style(ax)
 save(fig, "07_客单价档.png")
 
-# 08 评价分布
+# ---------- 08 评价分布（帕累托） ----------
 rd = J3["review_dist"]
-fig, ax = plt.subplots(figsize=(7.0, 3.2))
-bars = ax.bar(list(rd.keys()), list(rd.values()), color=[C["warn"]] + [C["grey"]] * 2 + [C["alt"], C["main"]], width=0.58)
-for b, v in zip(bars, rd.values()):
-    ax.text(b.get_x() + b.get_width() / 2, v, f"{v:,}", ha="center", va="bottom", fontsize=8.6)
-ax.set_xlabel("评分"); ax.set_ylabel("订单数")
-share45 = (rd.get("4",0)+rd.get("5",0))/sum(rd.values())
-ax.set_title(f"口碑结构：4~5 分占 {share45*100:.1f}%，均分 {J3['review_mean_order']:.2f}")
-despine(ax)
+ks = ["1", "2", "3", "4", "5"]
+vals = [rd[k] for k in ks]
+cum = np.cumsum(vals) / sum(vals) * 100
+cols = [RED, "#C97F72", GREY, "#7FA8CE", MAIN]
+fig, ax = plt.subplots(figsize=(8.2, 4.0))
+bars = ax.bar(np.arange(5), vals, color=cols, width=0.58, zorder=2)
+for i, (b, v) in enumerate(zip(bars, vals)):
+    ax.text(b.get_x() + b.get_width() / 2, v * 0.72, f"{v:,}", ha="center", va="center",
+            fontsize=8.8, color=INK if i == 1 else "white")
+ax2 = ax.twinx()
+ax2.plot(np.arange(5), cum, color=AMBER, lw=1.7, marker="o", ms=3.6, mfc="white", mew=1.3)
+for s in ["top", "left", "bottom"]:
+    ax2.spines[s].set_visible(False)
+ax2.spines["right"].set_color("#CBD4E0")
+ax2.xaxis.set_visible(False)
+ax2.tick_params(colors=AMBER, labelsize=9, length=0)
+ax2.set_ylim(0, 128); ax2.set_ylabel("累计占比（%）", color=AMBER, fontsize=9.5)
+share45 = (rd["4"] + rd["5"]) / sum(vals)
+head(ax, f"口碑结构：4~5 分占 {share45*100:.1f}%，平均 {J3['review_mean_order']:.2f} 分",
+     "柱：评分订单数　线：累计占比")
+ax.set_xticks(np.arange(5)); ax.set_xticklabels([f"{k} 分" for k in ks])
+ax.set_ylabel("订单数", color=MUTED, fontsize=9.5)
+ax.set_ylim(0, max(vals) * 1.16)
+style(ax)
 save(fig, "08_评价分布.png")
 
-# 09 十分位校准
+# ---------- 09 十分位校准 ----------
 dec = pd.DataFrame(J4["decile_calibration"])
-fig, ax = plt.subplots(figsize=(8.2, 3.6))
-ax.plot(dec["decile"], dec["actual"] * 100, marker="o", color=C["main"], lw=2.0)
-ax.axhline(J4["split"]["repeat_6m_rate"] * 100, color=C["warn"], ls="--", lw=1.2,
-           label=f"整体 {J4['split']['repeat_6m_rate']*100:.2f}%")
+cols = [MAIN if d == 10 else MAIN_L if d >= 8 else "#C9D5E4" for d in dec["decile"]]
+fig, ax = plt.subplots(figsize=(9.2, 4.1))
+ax.bar(dec["decile"], dec["actual"] * 100, color=cols, width=0.62, zorder=2)
+base = J4["split"]["repeat_6m_rate"] * 100
+ax.axhline(base, color=RED, ls=(0, (5, 3)), lw=1.2, zorder=3)
+ax.text(0.6, base + 0.07, f"整体 {base:.2f}%", fontsize=8.6, color=RED)
+for d, v in zip(dec["decile"], dec["actual"] * 100):
+    ax.text(d, v + 0.06, f"{v:.2f}", ha="center", fontsize=7.9,
+            color=MAIN if d == 10 else FAINT,
+            fontweight="bold" if d == 10 else "normal")
 ax.set_xticks(dec["decile"])
-ax.set_xlabel("RFM 合成分数十分位（10 = 最高）"); ax.set_ylabel("实际 6 个月复购率（%）")
-ax.set_title(f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅最高档明显高于基线")
-ax.legend(frameon=False, fontsize=9)
-despine(ax, "both")
+ax.set_xlabel("RFM 合成分数十分位（10 = 最高）", color=MUTED, fontsize=9.5)
+ax.set_ylabel("实际 6 个月复购率（%）", color=MUTED, fontsize=9.5)
+ax.set_ylim(0, dec["actual"].max() * 100 * 1.22)
+head(ax, f"排序力有限：AUC {J4['auc_rfm_vs_repeat6m']:.3f}，仅最高档显著高于基线",
+     "十分位按 RFM 合成分数升序；第 10 档复购率约为基线的 1.9 倍")
+style(ax)
 save(fig, "09_十分位校准.png")
 
-# 10 CLV 洛伦兹
+# ---------- 10 CLV 洛伦兹 ----------
 srt = np.sort(cf["clv_total"].to_numpy())[::-1]
-cum = np.cumsum(srt) / srt.sum()
+cum = np.cumsum(srt) / srt.sum() * 100
 xs = np.arange(1, len(srt) + 1) / len(srt) * 100
-fig, ax = plt.subplots(figsize=(7.4, 3.8))
-ax.plot(xs, cum * 100, color=C["main"], lw=2.2, label="CLV 累计占比")
-ax.plot([0, 100], [0, 100], color=C["grey"], ls="--", lw=1.1, label="完全均等")
-ax.axvline(10, color=C["acc"], ls=":", lw=1.3)
-ax.text(11, 20, f"Top10% 贡献 {J4['clv']['top10_share']*100:.1f}%", fontsize=9, color=C["acc"])
-ax.set_xlabel("客户累计占比（%，按 CLV 降序）"); ax.set_ylabel("CLV 累计占比（%）")
-ax.set_title("CLV 集中度：前 10% 客户贡献 36.9%，长尾极长")
+fig, ax = plt.subplots(figsize=(8.2, 4.2))
+ax.plot([0, 100], [0, 100], color="#C9D2DE", ls=(0, (5, 3)), lw=1.1, label="完全均等")
+ax.plot(xs, cum, color=MAIN, lw=2.3, label="CLV 累计占比", zorder=3)
+ax.fill_between(xs, cum, xs, color=MAIN, alpha=0.07, zorder=1)
+t10 = J4["clv"]["top10_share"] * 100
+ax.axvline(10, color=AMBER, ls=":", lw=1.4, zorder=2)
+ax.scatter([10], [t10], s=46, color=AMBER, zorder=4)
+ax.annotate(f"Top10% 贡献 {t10:.1f}%", xy=(10, t10), xytext=(16, t10 - 12),
+            fontsize=9, color="#B07A1E",
+            arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.9,
+                            connectionstyle="arc3,rad=0.25"))
+t1 = J4["clv"]["top1_share"] * 100
+ax.annotate(f"Top1% 贡献 {t1:.1f}%", xy=(1, t1), xytext=(5.5, 2.0),
+            fontsize=9, color=MAIN,
+            arrowprops=dict(arrowstyle="-", color=MAIN_L, lw=0.9,
+                            connectionstyle="arc3,rad=-0.3"))
+ax.set_xlim(0, 100); ax.set_ylim(0, 102)
+ax.set_xlabel("客户累计占比（%，按 CLV 降序）", color=MUTED, fontsize=9.5)
+ax.set_ylabel("CLV 累计占比（%）", color=MUTED, fontsize=9.5)
+head(ax, "CLV 集中度：前 10% 客户贡献 36.9%，前 1% 贡献 9.0%",
+     "曲线 = 实际分布，对角线 = 完全均等；曲线越弯，集中度越高")
 ax.legend(frameon=False, fontsize=9, loc="lower right")
-despine(ax, "both")
+style(ax, grid="both")
 save(fig, "10_CLV集中度.png")
 
-# 11 频率×客单热力
+# ---------- 11 频率 × 客单四格 ----------
 gr = pd.DataFrame(J4["grid"])
-piv = gr.pivot(index="freq", columns="aov", values="repeat_6m") * 100
-piv2 = gr.pivot(index="freq", columns="aov", values="clv_mean")
-fig, ax = plt.subplots(figsize=(6.6, 3.2))
-im = ax.imshow(piv.values, cmap="Blues", aspect="auto")
-ax.set_xticks(range(piv.shape[1])); ax.set_xticklabels(piv.columns)
-ax.set_yticks(range(piv.shape[0])); ax.set_yticklabels(piv.index)
-for i in range(piv.shape[0]):
-    for j in range(piv.shape[1]):
-        ax.text(j, i, f"{piv.values[i,j]:.1f}%\nCLV {piv2.values[i,j]:.0f}",
-                ha="center", va="center", fontsize=9,
-                color="white" if piv.values[i, j] > piv.values.max() * 0.6 else C["ink"])
-ax.set_title("频率 × 客单：多单客户复购率 3.6%~4.7%，单次客户仅 1.1%")
-fig.colorbar(im, ax=ax, label="6 个月复购率（%）")
+rows, cols_ = ["单次", "多单"], ["低客单", "高客单"]
+piv = gr.pivot(index="freq", columns="aov", values="repeat_6m").reindex(rows)[cols_] * 100
+p2 = gr.pivot(index="freq", columns="aov", values="clv_mean").reindex(rows)[cols_]
+p3 = gr.pivot(index="freq", columns="aov", values="clv_share").reindex(rows)[cols_] * 100
+p4 = gr.pivot(index="freq", columns="aov", values="customers").reindex(rows)[cols_]
+fig, ax = plt.subplots(figsize=(8.2, 4.0))
+cm = LinearSegmentedColormap.from_list("b", ["#F2F6FB", "#B8CFE6", MAIN])
+im = ax.imshow(piv.values, cmap=cm, aspect="auto", vmin=0, vmax=piv.values.max() * 1.15)
+ax.set_xticks(range(2)); ax.set_xticklabels(cols_, fontsize=10.5, color=INK)
+ax.set_yticks(range(2)); ax.set_yticklabels(rows, fontsize=10.5, color=INK)
+for i in range(2):
+    for j in range(2):
+        v = piv.values[i, j]
+        c = "white" if v > piv.values.max() * 0.55 else INK
+        ax.text(j, i - 0.09, f"复购率 {v:.1f}%", ha="center", va="center",
+                fontsize=11, color=c, fontweight="bold")
+        ax.text(j, i + 0.17, f"CLV 均值 {p2.values[i,j]:.0f}｜占比 {p3.values[i,j]:.1f}%｜{int(p4.values[i,j]):,} 人",
+                ha="center", va="center", fontsize=8.4, color=c)
+ax.set_ylabel("购买频次", color=MUTED, fontsize=9.5)
+head(ax, "频率 × 客单：价值主要来自客单价，而非频次",
+     "单次·高客单客户贡献约四分之三 CLV，多单客户合计不足 6%")
+cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.055, pad=0.16, aspect=38)
+cb.set_label("6 个月复购率（%）", color=MUTED, fontsize=8.6)
+cb.ax.tick_params(labelsize=8, colors=MUTED, length=0)
+cb.outline.set_visible(False)
+ax.tick_params(length=0)
+for s in ax.spines.values():
+    s.set_visible(False)
+note(fig, "网格含义：横向为客单价二分，纵向为购买频次；客单价按训练期客单中位划分")
 save(fig, "11_频率客单四格.png")
 
-# 12 季度复购率
+# ---------- 12 季度复购 ----------
 qq = pd.DataFrame(J3["quarter_repeat"])
-fig, ax = plt.subplots(figsize=(8.6, 3.4))
-ax.plot(qq["quarter"], qq["repeat_rate"] * 100, marker="o", color=C["alt"], lw=2.0, label="季度内复购率")
-ax.bar(qq["quarter"], qq["gmv"] / 1e4, color=C["light"], width=0.55, label="GMV（万）")
-ax.set_ylabel("复购率（%）")
-ax.set_title("季度复购率在 1.0%~2.2% 间波动，未见逐季抬升")
-ax.legend(frameon=False, fontsize=9, loc="upper left")
-despine(ax, "both")
+x = np.arange(len(qq))
+fig, ax = plt.subplots(figsize=(9.4, 4.1))
+ax.bar(x, qq["gmv"] / 1e4, color="#DCE6F2", width=0.58, zorder=2)
+ax2 = ax.twinx()
+ax2.plot(x, qq["repeat_rate"] * 100, color=TEAL, lw=2.0, marker="o", ms=4.2,
+         mfc="white", mew=1.5, zorder=4)
+for s in ["top", "left", "bottom"]:
+    ax2.spines[s].set_visible(False)
+ax2.spines["right"].set_color("#CBD4E0")
+ax2.xaxis.set_visible(False)
+ax2.tick_params(colors=TEAL, labelsize=9, length=0)
+for i, v in enumerate(qq["repeat_rate"] * 100):
+    ax2.text(i, v + 0.09, f"{v:.2f}%", ha="center", fontsize=8.2, color=TEAL)
+ax.set_xticks(x); ax.set_xticklabels(qq["quarter"], rotation=0, fontsize=8.8)
+ax.set_ylabel("GMV（万雷亚尔）", color=MUTED, fontsize=9.5)
+ax2.set_ylabel("季度内复购率（%）", color=TEAL, fontsize=9.5)
+ax.set_ylim(0, (qq["gmv"] / 1e4).max() * 1.18)
+ax2.set_ylim(0, 3.3)
+lx = len(qq) - 1
+head(ax, "季度复购率在 1.0%~2.2% 间波动，未见逐季抬升",
+     "柱：季度 GMV　线：季度内复购率（同一客户该季 ≥2 单）")
+note(fig, "2018Q3 仅含 7—8 月，GMV 与复购率同时偏低，与完整季度不可直接比较")
+style(ax)
 save(fig, "12_季度复购.png")
 
 print("ALL DONE")
