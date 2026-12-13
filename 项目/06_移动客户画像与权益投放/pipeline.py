@@ -9,7 +9,7 @@
       这边是跨域行为推断 + 客群分层 + 权益配给，不建模信用分。
 
 七段，每段末尾打印「判定 → 改写了下一步什么」。
-运行：C:/Python314/python.exe pipeline.py    约 100 秒
+运行：python pipeline.py    约 100 秒
 """
 import json
 import os
