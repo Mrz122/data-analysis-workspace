@@ -129,6 +129,16 @@ out["method_note"] = (
     "两套口径下若「高额客户贡献主要 GMV」的结论一致，说明结论不依赖切分方式。"
 )
 
+# 复购客户在金额等额切点上的分布（文档第六节「复购不等于高额」的依据）
+rep = cf[cf["F_s"] >= 2]
+out["repeat_band"] = {
+    "customers": int(len(rep)),
+    "above_cut2": int((rep["monetary"] >= b2).sum()),
+    "above_cut2_share": round(float((rep["monetary"] >= b2).mean()), 4),
+    "below_cut2": int((rep["monetary"] < b2).sum()),
+    "min_monetary": round(float(rep["monetary"].min()), 2),
+}
+
 json.dump(out, open(os.path.join(OUT, "06_M口径对照.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 

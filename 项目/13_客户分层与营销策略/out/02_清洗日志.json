@@ -15,6 +15,7 @@
   "created": 5,
   "approved": 2
  },
+ "status_dropped_total": 2881,
  "orders_after_filter": 96211,
  "payment_value_le0_rows": 9,
  "amount_missing_after_fill": 0,
