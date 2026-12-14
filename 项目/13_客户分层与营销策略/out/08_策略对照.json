@@ -46,8 +46,8 @@
    "GP = 1000 × lift × AOV × 毛利率",
    "券成本 = 券面 × 1000 × (lift + α × p_base)",
    "净收益 = GP − 券成本",
-   "旧 BE 核销率 r_old* = lift × AOV × 毛利率 / 券面（无泄漏）",
-   "新 BE 核销率 r_new* = lift × AOV × 毛利率 / [券面 × (1 + α × p_base / lift)]",
+   "发放口径 BE 核销率 r* = lift × AOV × 毛利率 / 券面（α 不改分界）",
+   "泄漏调整后可承受券面比 = r* / (1 + α × p_base / lift)，量纲非核销率",
    "BE 券面 c* = GP / [1000 × (lift + α × p_base)]"
   ]
  },
@@ -64,8 +64,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 578.0,
    "net_per_1k": 386.3,
-   "old_breakeven_redeem": 0.0482,
-   "new_breakeven_redeem": 0.03,
+   "breakeven_redeem_issue": 0.0482,
+   "leakage_face_ratio": 0.03,
    "breakeven_coupon_face": 33.37
   },
   {
@@ -80,8 +80,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 938.0,
    "net_per_1k": 990.6,
-   "old_breakeven_redeem": 0.0964,
-   "new_breakeven_redeem": 0.074,
+   "breakeven_redeem_issue": 0.0964,
+   "leakage_face_ratio": 0.074,
    "breakeven_coupon_face": 41.12
   },
   {
@@ -96,8 +96,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 1298.0,
    "net_per_1k": 1594.8,
-   "old_breakeven_redeem": 0.1446,
-   "new_breakeven_redeem": 0.1203,
+   "breakeven_redeem_issue": 0.1446,
+   "leakage_face_ratio": 0.1203,
    "breakeven_coupon_face": 44.57
   },
   {
@@ -112,8 +112,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 289.0,
    "net_per_1k": 675.3,
-   "old_breakeven_redeem": 0.0964,
-   "new_breakeven_redeem": 0.0601,
+   "breakeven_redeem_issue": 0.0964,
+   "leakage_face_ratio": 0.0601,
    "breakeven_coupon_face": 33.37
   },
   {
@@ -128,8 +128,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 469.0,
    "net_per_1k": 1459.6,
-   "old_breakeven_redeem": 0.1929,
-   "new_breakeven_redeem": 0.148,
+   "breakeven_redeem_issue": 0.1929,
+   "leakage_face_ratio": 0.148,
    "breakeven_coupon_face": 41.12
   },
   {
@@ -144,8 +144,8 @@
    "leakage_redemptions_per_1k": 10.9,
    "cost_per_1k": 649.0,
    "net_per_1k": 2243.8,
-   "old_breakeven_redeem": 0.2893,
-   "new_breakeven_redeem": 0.2407,
+   "breakeven_redeem_issue": 0.2893,
+   "leakage_face_ratio": 0.2407,
    "breakeven_coupon_face": 44.57
   },
   {
@@ -160,8 +160,8 @@
    "leakage_redemptions_per_1k": 41.6,
    "cost_per_1k": 455.6,
    "net_per_1k": 50.8,
-   "old_breakeven_redeem": 0.0633,
-   "new_breakeven_redeem": 0.0171,
+   "breakeven_redeem_issue": 0.0633,
+   "leakage_face_ratio": 0.0171,
    "breakeven_coupon_face": 8.89
   },
   {
@@ -176,8 +176,8 @@
    "leakage_redemptions_per_1k": 41.6,
    "cost_per_1k": 578.4,
    "net_per_1k": 434.4,
-   "old_breakeven_redeem": 0.1266,
-   "new_breakeven_redeem": 0.0538,
+   "breakeven_redeem_issue": 0.1266,
+   "leakage_face_ratio": 0.0538,
    "breakeven_coupon_face": 14.01
   },
   {
@@ -192,8 +192,8 @@
    "leakage_redemptions_per_1k": 41.6,
    "cost_per_1k": 701.2,
    "net_per_1k": 818.0,
-   "old_breakeven_redeem": 0.1899,
-   "new_breakeven_redeem": 0.0998,
+   "breakeven_redeem_issue": 0.1899,
+   "leakage_face_ratio": 0.0998,
    "breakeven_coupon_face": 17.33
   },
   {
@@ -208,8 +208,8 @@
    "leakage_redemptions_per_1k": 10.8,
    "cost_per_1k": 279.6,
    "net_per_1k": -44.2,
-   "old_breakeven_redeem": 0.0196,
-   "new_breakeven_redeem": 0.0105,
+   "breakeven_redeem_issue": 0.0196,
+   "leakage_face_ratio": 0.0105,
    "breakeven_coupon_face": 10.1
   },
   {
@@ -224,8 +224,8 @@
    "leakage_redemptions_per_1k": 10.8,
    "cost_per_1k": 429.6,
    "net_per_1k": 41.2,
-   "old_breakeven_redeem": 0.0392,
-   "new_breakeven_redeem": 0.0274,
+   "breakeven_redeem_issue": 0.0392,
+   "leakage_face_ratio": 0.0274,
    "breakeven_coupon_face": 13.15
   },
   {
@@ -240,11 +240,268 @@
    "leakage_redemptions_per_1k": 10.8,
    "cost_per_1k": 579.6,
    "net_per_1k": 126.7,
-   "old_breakeven_redeem": 0.0589,
-   "new_breakeven_redeem": 0.0457,
+   "breakeven_redeem_issue": 0.0589,
+   "leakage_face_ratio": 0.0457,
    "breakeven_coupon_face": 14.62
   }
  ],
+ "redemption_sweep": [
+  {
+   "redeem_rate_issue": 0.02,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": 1528.6
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 1728.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": 852.8
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": 230.8
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.03,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": 1328.6
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 1628.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": 772.8
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": 110.8
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.05,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": 928.6
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 1428.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": 612.8
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -129.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.07,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": 528.6
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 1228.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": 452.8
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -369.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.1,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -71.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 928.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": 212.8
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -729.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.15,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -1071.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": 428.6
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": -187.2
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -1329.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.2,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -2071.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": -71.4
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": -587.2
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -1929.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.25,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -3071.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": -571.4
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": -987.2
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -2529.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.3,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -4071.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": -1071.4
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": -1387.2
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -3129.2
+    }
+   ]
+  },
+  {
+   "redeem_rate_issue": 0.35,
+   "cells": [
+    {
+     "seg": "A",
+     "coupon": 20,
+     "net_per_1k": -5071.4
+    },
+    {
+     "seg": "A",
+     "coupon": 10,
+     "net_per_1k": -1571.4
+    },
+    {
+     "seg": "B",
+     "coupon": 8,
+     "net_per_1k": -1787.2
+    },
+    {
+     "seg": "C",
+     "coupon": 12,
+     "net_per_1k": -3729.2
+    }
+   ]
+  }
+ ],
+ "external_reference": {
+  "issue_basis": "发放口径（每张券对全部触达人群发放）常见 1%~15%，7% 为中位水位",
+  "claim_basis": "20%~35% 属用户主动领取或会员兑换口径，与直接发券分母不同",
+  "note": "外部区间只作量级参照，判断以本项目的发放口径核销率扫描为准"
+ },
  "coupon_grid_alpha05": [
   {
    "seg": "A",
@@ -258,8 +515,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 469.0,
    "net_per_1k": 495.3,
-   "old_breakeven_redeem": 0.0482,
-   "new_breakeven_redeem": 0.037,
+   "breakeven_redeem_issue": 0.0482,
+   "leakage_face_ratio": 0.037,
    "breakeven_coupon_face": 41.12
   },
   {
@@ -274,8 +531,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 829.0,
    "net_per_1k": 1099.6,
-   "old_breakeven_redeem": 0.0964,
-   "new_breakeven_redeem": 0.0837,
+   "breakeven_redeem_issue": 0.0964,
+   "leakage_face_ratio": 0.0837,
    "breakeven_coupon_face": 46.53
   },
   {
@@ -290,8 +547,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 1189.0,
    "net_per_1k": 1703.8,
-   "old_breakeven_redeem": 0.1446,
-   "new_breakeven_redeem": 0.1314,
+   "breakeven_redeem_issue": 0.1446,
+   "leakage_face_ratio": 0.1314,
    "breakeven_coupon_face": 48.66
   },
   {
@@ -306,8 +563,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 234.5,
    "net_per_1k": 729.8,
-   "old_breakeven_redeem": 0.0964,
-   "new_breakeven_redeem": 0.074,
+   "breakeven_redeem_issue": 0.0964,
+   "leakage_face_ratio": 0.074,
    "breakeven_coupon_face": 41.12
   },
   {
@@ -322,8 +579,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 414.5,
    "net_per_1k": 1514.1,
-   "old_breakeven_redeem": 0.1929,
-   "new_breakeven_redeem": 0.1675,
+   "breakeven_redeem_issue": 0.1929,
+   "leakage_face_ratio": 0.1675,
    "breakeven_coupon_face": 46.53
   },
   {
@@ -338,8 +595,8 @@
    "leakage_redemptions_per_1k": 5.5,
    "cost_per_1k": 594.5,
    "net_per_1k": 2298.3,
-   "old_breakeven_redeem": 0.2893,
-   "new_breakeven_redeem": 0.2628,
+   "breakeven_redeem_issue": 0.2893,
+   "leakage_face_ratio": 0.2628,
    "breakeven_coupon_face": 48.66
   },
   {
@@ -354,8 +611,8 @@
    "leakage_redemptions_per_1k": 20.8,
    "cost_per_1k": 289.2,
    "net_per_1k": 217.2,
-   "old_breakeven_redeem": 0.0633,
-   "new_breakeven_redeem": 0.0269,
+   "breakeven_redeem_issue": 0.0633,
+   "leakage_face_ratio": 0.0269,
    "breakeven_coupon_face": 14.01
   },
   {
@@ -370,8 +627,8 @@
    "leakage_redemptions_per_1k": 20.8,
    "cost_per_1k": 412.0,
    "net_per_1k": 600.8,
-   "old_breakeven_redeem": 0.1266,
-   "new_breakeven_redeem": 0.0755,
+   "breakeven_redeem_issue": 0.1266,
+   "leakage_face_ratio": 0.0755,
    "breakeven_coupon_face": 19.67
   },
   {
@@ -386,8 +643,8 @@
    "leakage_redemptions_per_1k": 20.8,
    "cost_per_1k": 534.8,
    "net_per_1k": 984.4,
-   "old_breakeven_redeem": 0.1899,
-   "new_breakeven_redeem": 0.1308,
+   "breakeven_redeem_issue": 0.1899,
+   "leakage_face_ratio": 0.1308,
    "breakeven_coupon_face": 22.73
   },
   {
@@ -402,8 +659,8 @@
    "leakage_redemptions_per_1k": 5.4,
    "cost_per_1k": 214.8,
    "net_per_1k": 20.6,
-   "old_breakeven_redeem": 0.0196,
-   "new_breakeven_redeem": 0.0137,
+   "breakeven_redeem_issue": 0.0196,
+   "leakage_face_ratio": 0.0137,
    "breakeven_coupon_face": 13.15
   },
   {
@@ -418,8 +675,8 @@
    "leakage_redemptions_per_1k": 5.4,
    "cost_per_1k": 364.8,
    "net_per_1k": 106.1,
-   "old_breakeven_redeem": 0.0392,
-   "new_breakeven_redeem": 0.0323,
+   "breakeven_redeem_issue": 0.0392,
+   "leakage_face_ratio": 0.0323,
    "breakeven_coupon_face": 15.49
   },
   {
@@ -434,8 +691,8 @@
    "leakage_redemptions_per_1k": 5.4,
    "cost_per_1k": 514.8,
    "net_per_1k": 191.5,
-   "old_breakeven_redeem": 0.0589,
-   "new_breakeven_redeem": 0.0514,
+   "breakeven_redeem_issue": 0.0589,
+   "leakage_face_ratio": 0.0514,
    "breakeven_coupon_face": 16.46
   }
  ],
@@ -549,7 +806,7 @@
    "breakeven_redeem": 0.0314
   }
  ],
- "verdict": "纳入基线核销泄漏后，代理中位水平下券档盈亏平衡核销率 2.74%~14.80%（旧无泄漏口径 0.78%~10.71%），仍低于 20%~35% 的常见核销区间；4/4 个券档在代理中位水平下每千次触达净收益为正。泄漏项进一步压低了可承受的核销率，券补贴不可行的方向不变；具体边界须以 A/B 实测 uplift 替换代理值后重算。",
+ "verdict": "代理中位水平下，各券档发放口径盈亏平衡核销率 3.92%~19.29%：A 群 20 元券 9.64%、A 群 10 元券 19.29%、B 群 8 元券 12.66%、C 群 12 元券 3.92%。核销率低于该值即每千次触达净收益为正；最脆弱的 C 群 12 元券超过 3.92% 即转负，最宽裕的 A 群 10 元券需 19.29% 才打平。按 5% 核销率测算 3/4 档为正、按 10% 测算 2/4 档为正，即券方案能否成立取决于实际核销率，不存在统一的「可行／不可行」结论。外部对照须标口径：发放口径常见 1%~15%（7% 为中位水位），20%~35% 属用户主动领取或会员兑换口径，与直接发券不同分母，不可直接比较。具体边界仍须以 A/B 实测 uplift 替换代理值后重算。",
  "rules": [
   "所有 uplift 为历史代理值，须以 A/B 实测替换；未实测前不得对外声称增量",
   "毛利 30%、券面、核销率、α 均为参数，可按财务口径替换后重算",

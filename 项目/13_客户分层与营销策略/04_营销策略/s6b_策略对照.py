@@ -23,10 +23,11 @@
   α 为基线复购者的核销倾向，基准取 1.0（最保守），敏感性取 0.5；
 - 券成本 C = 券面 × 1000 × (lift + α × p_base)；
 - 净收益 = GP − C；
-- 旧口径盈亏平衡核销率 r_old* = lift × AOV × 毛利率 / 券面（无泄漏项）；
-- 新口径泄漏调整后盈亏平衡核销率 r_new* = lift × AOV × 毛利率 /
-  [券面 × (1 + α × p_base / lift)]；
-- 新口径盈亏平衡券面 c* = lift × AOV × 毛利率 / (lift + α × p_base)。
+- 发放口径盈亏平衡核销率 r* = lift × AOV × 毛利率 / 券面。券成本随核销率线性变化，
+  而增量毛利只由 lift 决定，故 α 只改变「给定核销率下的净收益」，不改变盈亏分界；
+- 泄漏调整后可承受券面比 = r* / (1 + α × p_base / lift)：这是成本乘子下的比值，
+  量纲不是核销率，仅作对照，不得与行业核销率直接比较；
+- 盈亏平衡券面 c* = lift × AOV × 毛利率 / (lift + α × p_base)。
 """
 import json
 from pathlib import Path
@@ -106,8 +107,8 @@ def be_row(seg, coupon, level, factor, alpha):
             "inc_gross_per_1k": round(gp, 1),
             "leakage_redemptions_per_1k": round(leak_red, 1),
             "cost_per_1k": round(cost, 1), "net_per_1k": round(net, 1),
-            "old_breakeven_redeem": round(float(r_old), 4),
-            "new_breakeven_redeem": round(float(r_new), 4),
+            "breakeven_redeem_issue": round(float(r_old), 4),
+            "leakage_face_ratio": round(float(r_new), 4),
             "breakeven_coupon_face": round(float(c_star), 2)}
 
 
@@ -123,19 +124,41 @@ for seg in segments:
 old5 = json.load(open(OUT / "05_策略.json", encoding="utf-8"))
 old_grid = old5["coupon_grid"]
 
-# 结论：基准 α=1.0、代理中位水平下，各券档新口径 BE 与常见核销区间对照
+# 结论：发放口径盈亏平衡核销率 + 核销率扫描（券成本随核销率线性变化，α 不改分界）
 mid_rows = [r for r in rows if r["proxy_level"] == "mid"]
-new_be_range = (min(r["new_breakeven_redeem"] for r in mid_rows),
-                max(r["new_breakeven_redeem"] for r in mid_rows))
-old_be_range = (min(c["breakeven_redeem"] for c in old_grid),
-                max(c["breakeven_redeem"] for c in old_grid))
-net_positive = [r for r in mid_rows if r["net_per_1k"] > 0]
+be_range = (min(r["breakeven_redeem_issue"] for r in mid_rows),
+            max(r["breakeven_redeem_issue"] for r in mid_rows))
+worst = min(mid_rows, key=lambda x: x["breakeven_redeem_issue"])
+best = max(mid_rows, key=lambda x: x["breakeven_redeem_issue"])
+
+# 核销率扫描：给定发放口径核销率，算各券档每千次触达净收益
+SWEEP_RATES = [0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35]
+sweep = []
+for rate in SWEEP_RATES:
+    cells = []
+    for seg in segments:
+        for cid, coupon in COUPONS:
+            if cid != seg["id"]:
+                continue
+            lift = seg["proxy"]
+            gp = 1000 * lift * seg["aov_median"] * GROSS
+            cells.append({"seg": seg["id"], "coupon": coupon,
+                          "net_per_1k": round(gp - 1000 * coupon * rate, 1)})
+    sweep.append({"redeem_rate_issue": rate, "cells": cells})
+
+pos_at_5 = sum(1 for c in sweep[2]["cells"] if c["net_per_1k"] > 0)
+pos_at_10 = sum(1 for c in sweep[4]["cells"] if c["net_per_1k"] > 0)
 
 verdict = (
-    f"纳入基线核销泄漏后，代理中位水平下券档盈亏平衡核销率 "
-    f"{new_be_range[0]:.2%}~{new_be_range[1]:.2%}（旧无泄漏口径 {old_be_range[0]:.2%}~{old_be_range[1]:.2%}），"
-    f"仍低于 20%~35% 的常见核销区间；{len(net_positive)}/{len(mid_rows)} 个券档在代理中位水平下每千次触达净收益为正。"
-    "泄漏项进一步压低了可承受的核销率，券补贴不可行的方向不变；具体边界须以 A/B 实测 uplift 替换代理值后重算。"
+    f"代理中位水平下，各券档发放口径盈亏平衡核销率 {be_range[0]:.2%}~{be_range[1]:.2%}："
+    + "、".join(f"{r['seg']} 群 {r['coupon']} 元券 {r['breakeven_redeem_issue']:.2%}" for r in mid_rows)
+    + f"。核销率低于该值即每千次触达净收益为正；最脆弱的 {worst['seg']} 群 {worst['coupon']} 元券超过 "
+    f"{worst['breakeven_redeem_issue']:.2%} 即转负，最宽裕的 {best['seg']} 群 {best['coupon']} 元券需 "
+    f"{best['breakeven_redeem_issue']:.2%} 才打平。"
+    f"按 5% 核销率测算 {pos_at_5}/{len(mid_rows)} 档为正、按 10% 测算 {pos_at_10}/{len(mid_rows)} 档为正，"
+    "即券方案能否成立取决于实际核销率，不存在统一的「可行／不可行」结论。"
+    "外部对照须标口径：发放口径常见 1%~15%（7% 为中位水位），20%~35% 属用户主动领取或会员兑换口径，"
+    "与直接发券不同分母，不可直接比较。具体边界仍须以 A/B 实测 uplift 替换代理值后重算。"
 )
 
 out = {
@@ -157,12 +180,18 @@ out = {
             "GP = 1000 × lift × AOV × 毛利率",
             "券成本 = 券面 × 1000 × (lift + α × p_base)",
             "净收益 = GP − 券成本",
-            "旧 BE 核销率 r_old* = lift × AOV × 毛利率 / 券面（无泄漏）",
-            "新 BE 核销率 r_new* = lift × AOV × 毛利率 / [券面 × (1 + α × p_base / lift)]",
+            "发放口径 BE 核销率 r* = lift × AOV × 毛利率 / 券面（α 不改分界）",
+            "泄漏调整后可承受券面比 = r* / (1 + α × p_base / lift)，量纲非核销率",
             "BE 券面 c* = GP / [1000 × (lift + α × p_base)]",
         ],
     },
     "coupon_grid_main": rows,
+    "redemption_sweep": sweep,
+    "external_reference": {
+        "issue_basis": "发放口径（每张券对全部触达人群发放）常见 1%~15%，7% 为中位水位",
+        "claim_basis": "20%~35% 属用户主动领取或会员兑换口径，与直接发券分母不同",
+        "note": "外部区间只作量级参照，判断以本项目的发放口径核销率扫描为准",
+    },
     "coupon_grid_alpha05": rows_sens,
     "archived_old_grid": old_grid,
     "verdict": verdict,
