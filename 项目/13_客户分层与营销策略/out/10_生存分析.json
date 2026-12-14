@@ -1,0 +1,582 @@
+{
+ "sample": {
+  "customers": 93009,
+  "events": 2551,
+  "event_rate": 0.0274,
+  "censored": 90458,
+  "median_follow_up_days": 216.6,
+  "max_follow_up_days": 603.5,
+  "horizons_days": {
+   "6m": 180,
+   "12m": 365,
+   "18m": 540
+  },
+  "event_definition": "首单之后、购买时间严格更晚的下一笔 delivered 订单；同一时间戳拆单不计复购",
+  "censoring": "管理删失于快照日 2018-09-01"
+ },
+ "groups": {
+  "region": [
+   {
+    "group": "Sudeste",
+    "customers": 63768,
+    "events": 1806,
+    "repurchase_6m_pct": 2.6,
+    "repurchase_12m_pct": 3.7,
+    "repurchase_18m_pct": 4.46
+   },
+   {
+    "group": "Sul",
+    "customers": 13320,
+    "events": 368,
+    "repurchase_6m_pct": 2.38,
+    "repurchase_12m_pct": 3.62,
+    "repurchase_18m_pct": 4.27
+   },
+   {
+    "group": "Nordeste",
+    "customers": 8763,
+    "events": 184,
+    "repurchase_6m_pct": 1.9,
+    "repurchase_12m_pct": 2.64,
+    "repurchase_18m_pct": 3.01
+   },
+   {
+    "group": "Centro-Oeste",
+    "customers": 5425,
+    "events": 147,
+    "repurchase_6m_pct": 2.57,
+    "repurchase_12m_pct": 3.53,
+    "repurchase_18m_pct": 3.62
+   },
+   {
+    "group": "Norte",
+    "customers": 1733,
+    "events": 46,
+    "repurchase_6m_pct": 2.29,
+    "repurchase_12m_pct": 3.23,
+    "repurchase_18m_pct": 3.7
+   }
+  ],
+  "state_grp": [
+   {
+    "group": "SP",
+    "customers": 39029,
+    "events": 1105,
+    "repurchase_6m_pct": 2.67,
+    "repurchase_12m_pct": 3.79,
+    "repurchase_18m_pct": 4.38
+   },
+   {
+    "group": "RJ",
+    "customers": 11863,
+    "events": 360,
+    "repurchase_6m_pct": 2.62,
+    "repurchase_12m_pct": 3.82,
+    "repurchase_18m_pct": 4.98
+   },
+   {
+    "group": "MG",
+    "customers": 10954,
+    "events": 288,
+    "repurchase_6m_pct": 2.35,
+    "repurchase_12m_pct": 3.31,
+    "repurchase_18m_pct": 4.11
+   },
+   {
+    "group": "Outros",
+    "customers": 8878,
+    "events": 194,
+    "repurchase_6m_pct": 1.97,
+    "repurchase_12m_pct": 2.69,
+    "repurchase_18m_pct": 3.14
+   },
+   {
+    "group": "RS",
+    "customers": 5148,
+    "events": 147,
+    "repurchase_6m_pct": 2.42,
+    "repurchase_12m_pct": 3.71,
+    "repurchase_18m_pct": 4.51
+   },
+   {
+    "group": "PR",
+    "customers": 4744,
+    "events": 133,
+    "repurchase_6m_pct": 2.48,
+    "repurchase_12m_pct": 3.76,
+    "repurchase_18m_pct": 4.36
+   },
+   {
+    "group": "SC",
+    "customers": 3428,
+    "events": 88,
+    "repurchase_6m_pct": 2.2,
+    "repurchase_12m_pct": 3.3,
+    "repurchase_18m_pct": 3.79
+   },
+   {
+    "group": "BA",
+    "customers": 3149,
+    "events": 79,
+    "repurchase_6m_pct": 2.29,
+    "repurchase_12m_pct": 3.24,
+    "repurchase_18m_pct": 3.24
+   },
+   {
+    "group": "DF",
+    "customers": 2007,
+    "events": 54,
+    "repurchase_6m_pct": 2.48,
+    "repurchase_12m_pct": 3.55,
+    "repurchase_18m_pct": 3.82
+   },
+   {
+    "group": "ES",
+    "customers": 1922,
+    "events": 53,
+    "repurchase_6m_pct": 2.55,
+    "repurchase_12m_pct": 3.32,
+    "repurchase_18m_pct": 4.38
+   },
+   {
+    "group": "GO",
+    "customers": 1887,
+    "events": 50,
+    "repurchase_6m_pct": 2.56,
+    "repurchase_12m_pct": 3.55,
+    "repurchase_18m_pct": 3.55
+   }
+  ],
+  "aov_band": [
+   {
+    "group": "100~200",
+    "customers": 30003,
+    "events": 804,
+    "repurchase_6m_pct": 2.39,
+    "repurchase_12m_pct": 3.53,
+    "repurchase_18m_pct": 4.11
+   },
+   {
+    "group": "<100",
+    "customers": 44237,
+    "events": 1248,
+    "repurchase_6m_pct": 2.56,
+    "repurchase_12m_pct": 3.67,
+    "repurchase_18m_pct": 4.31
+   },
+   {
+    "group": "≥200",
+    "customers": 18769,
+    "events": 499,
+    "repurchase_6m_pct": 2.48,
+    "repurchase_12m_pct": 3.35,
+    "repurchase_18m_pct": 4.21
+   }
+  ],
+  "freight_band": [
+   {
+    "group": "10%~20%",
+    "customers": 34012,
+    "events": 943,
+    "repurchase_6m_pct": 2.51,
+    "repurchase_12m_pct": 3.61,
+    "repurchase_18m_pct": 4.21
+   },
+   {
+    "group": "20%~30%",
+    "customers": 22392,
+    "events": 585,
+    "repurchase_6m_pct": 2.41,
+    "repurchase_12m_pct": 3.42,
+    "repurchase_18m_pct": 3.81
+   },
+   {
+    "group": "<10%",
+    "customers": 17511,
+    "events": 432,
+    "repurchase_6m_pct": 2.2,
+    "repurchase_12m_pct": 3.15,
+    "repurchase_18m_pct": 4.09
+   },
+   {
+    "group": "≥30%",
+    "customers": 19094,
+    "events": 591,
+    "repurchase_6m_pct": 2.83,
+    "repurchase_12m_pct": 4.03,
+    "repurchase_18m_pct": 4.86
+   }
+  ],
+  "review_band": [
+   {
+    "group": "1~2 分",
+    "customers": 11833,
+    "events": 291,
+    "repurchase_6m_pct": 2.31,
+    "repurchase_12m_pct": 3.2,
+    "repurchase_18m_pct": 3.45
+   },
+   {
+    "group": "3 分",
+    "customers": 7668,
+    "events": 215,
+    "repurchase_6m_pct": 2.71,
+    "repurchase_12m_pct": 3.4,
+    "repurchase_18m_pct": 3.84
+   },
+   {
+    "group": "4~5 分",
+    "customers": 72898,
+    "events": 2026,
+    "repurchase_6m_pct": 2.5,
+    "repurchase_12m_pct": 3.64,
+    "repurchase_18m_pct": 4.4
+   },
+   {
+    "group": "无评价",
+    "customers": 610,
+    "events": 19,
+    "repurchase_6m_pct": 2.8,
+    "repurchase_12m_pct": 3.61,
+    "repurchase_18m_pct": 3.61
+   }
+  ],
+  "cat_grp": [
+   {
+    "group": "Outros",
+    "customers": 41876,
+    "events": 998,
+    "repurchase_6m_pct": 2.13,
+    "repurchase_12m_pct": 3.13,
+    "repurchase_18m_pct": 3.66
+   },
+   {
+    "group": "beleza_saude",
+    "customers": 8341,
+    "events": 204,
+    "repurchase_6m_pct": 2.43,
+    "repurchase_12m_pct": 3.37,
+    "repurchase_18m_pct": 3.7
+   },
+   {
+    "group": "cama_mesa_banho",
+    "customers": 8783,
+    "events": 363,
+    "repurchase_6m_pct": 3.77,
+    "repurchase_12m_pct": 4.94,
+    "repurchase_18m_pct": 5.93
+   },
+   {
+    "group": "esporte_lazer",
+    "customers": 7174,
+    "events": 249,
+    "repurchase_6m_pct": 3.25,
+    "repurchase_12m_pct": 4.38,
+    "repurchase_18m_pct": 4.83
+   },
+   {
+    "group": "informatica_acessorios",
+    "customers": 6261,
+    "events": 162,
+    "repurchase_6m_pct": 2.26,
+    "repurchase_12m_pct": 3.46,
+    "repurchase_18m_pct": 4.37
+   },
+   {
+    "group": "moveis_decoracao",
+    "customers": 5853,
+    "events": 238,
+    "repurchase_6m_pct": 3.55,
+    "repurchase_12m_pct": 5.14,
+    "repurchase_18m_pct": 5.83
+   },
+   {
+    "group": "relogios_presentes",
+    "customers": 5291,
+    "events": 104,
+    "repurchase_6m_pct": 1.76,
+    "repurchase_12m_pct": 2.79,
+    "repurchase_18m_pct": 4.57
+   },
+   {
+    "group": "telefonia",
+    "customers": 3974,
+    "events": 94,
+    "repurchase_6m_pct": 2.04,
+    "repurchase_12m_pct": 2.93,
+    "repurchase_18m_pct": 3.72
+   },
+   {
+    "group": "utilidades_domesticas",
+    "customers": 5456,
+    "events": 139,
+    "repurchase_6m_pct": 2.41,
+    "repurchase_12m_pct": 3.48,
+    "repurchase_18m_pct": 4.27
+   }
+  ]
+ },
+ "logrank_p": {
+  "region": 0.0,
+  "state_grp": 0.0,
+  "aov_band": 0.0,
+  "freight_band": 0.0,
+  "review_band": 0.0,
+  "cat_grp": 0.0
+ },
+ "logrank_p_display": {
+  "region": "<0.0001",
+  "state_grp": "<0.0001",
+  "aov_band": "<0.0001",
+  "freight_band": "<0.0001",
+  "review_band": "<0.0001",
+  "cat_grp": "<0.0001"
+ },
+ "km_overall": {
+  "repurchase_6m_pct": 2.49,
+  "repurchase_12m_pct": 3.56,
+  "repurchase_18m_pct": 4.23
+ },
+ "naive_180d_cohort": {
+  "definition": "首单购买日 <= 2018-02-28（满 180 天随访），首单后 180 天内是否复购",
+  "n": 55217,
+  "repeat_180d": 1548,
+  "rate_pct": 2.8
+ },
+ "cox": {
+  "n": 92391,
+  "events": 2532,
+  "concordance_index": 0.5768,
+  "log_likelihood_ratio_p": 1.7020559058558412e-25,
+  "reference": {
+   "state": "SP",
+   "category": "cama_mesa_banho"
+  },
+  "scales": {
+   "log2_aov": "每翻倍",
+   "freight_share_10pp": "每 +10 个百分点",
+   "delivery_days_10": "每 +10 天",
+   "review_score": "每 +1 分",
+   "late": "0/1"
+  },
+  "terms": [
+   {
+    "term": "log2_aov",
+    "label": "首单金额（log2，每翻倍）",
+    "coef": 0.0229,
+    "hr": 1.023,
+    "ci_low": 0.973,
+    "ci_high": 1.076,
+    "p": 0.3716946784394196
+   },
+   {
+    "term": "freight_share_10pp",
+    "label": "运费占比（每 +10pp）",
+    "coef": 0.0895,
+    "hr": 1.094,
+    "ci_low": 1.045,
+    "ci_high": 1.144,
+    "p": 0.00011033954637054032
+   },
+   {
+    "term": "delivery_days_10",
+    "label": "交付时长（每 +10 天）",
+    "coef": -0.0335,
+    "hr": 0.967,
+    "ci_low": 0.909,
+    "ci_high": 1.029,
+    "p": 0.2936954470116635
+   },
+   {
+    "term": "late",
+    "label": "首单延迟交付（是 vs 否）",
+    "coef": -0.0094,
+    "hr": 0.991,
+    "ci_low": 0.809,
+    "ci_high": 1.212,
+    "p": 0.9273454030619763
+   },
+   {
+    "term": "review_score",
+    "label": "首单评价（每 +1 分）",
+    "coef": 0.0387,
+    "hr": 1.039,
+    "ci_low": 1.005,
+    "ci_high": 1.076,
+    "p": 0.026435376402818553
+   },
+   {
+    "term": "state_BA",
+    "label": "州：BA vs SP",
+    "coef": -0.1456,
+    "hr": 0.864,
+    "ci_low": 0.681,
+    "ci_high": 1.098,
+    "p": 0.23258154324601066
+   },
+   {
+    "term": "state_DF",
+    "label": "州：DF vs SP",
+    "coef": -0.0465,
+    "hr": 0.955,
+    "ci_low": 0.725,
+    "ci_high": 1.257,
+    "p": 0.7409704575545163
+   },
+   {
+    "term": "state_ES",
+    "label": "州：ES vs SP",
+    "coef": -0.0537,
+    "hr": 0.948,
+    "ci_low": 0.717,
+    "ci_high": 1.252,
+    "p": 0.7060318043576392
+   },
+   {
+    "term": "state_GO",
+    "label": "州：GO vs SP",
+    "coef": -0.0958,
+    "hr": 0.909,
+    "ci_low": 0.682,
+    "ci_high": 1.211,
+    "p": 0.5133789649102083
+   },
+   {
+    "term": "state_MG",
+    "label": "州：MG vs SP",
+    "coef": -0.1231,
+    "hr": 0.884,
+    "ci_low": 0.774,
+    "ci_high": 1.01,
+    "p": 0.07004000743084418
+   },
+   {
+    "term": "state_Outros",
+    "label": "州：Outros vs SP",
+    "coef": -0.3327,
+    "hr": 0.717,
+    "ci_low": 0.601,
+    "ci_high": 0.855,
+    "p": 0.00021667291411013085
+   },
+   {
+    "term": "state_PR",
+    "label": "州：PR vs SP",
+    "coef": -0.0482,
+    "hr": 0.953,
+    "ci_low": 0.794,
+    "ci_high": 1.144,
+    "p": 0.604526898819066
+   },
+   {
+    "term": "state_RJ",
+    "label": "州：RJ vs SP",
+    "coef": 0.0253,
+    "hr": 1.026,
+    "ci_low": 0.905,
+    "ci_high": 1.162,
+    "p": 0.6913352560705232
+   },
+   {
+    "term": "state_RS",
+    "label": "州：RS vs SP",
+    "coef": -0.0584,
+    "hr": 0.943,
+    "ci_low": 0.79,
+    "ci_high": 1.127,
+    "p": 0.519184615844414
+   },
+   {
+    "term": "state_SC",
+    "label": "州：SC vs SP",
+    "coef": -0.1509,
+    "hr": 0.86,
+    "ci_low": 0.689,
+    "ci_high": 1.074,
+    "p": 0.18298179513682666
+   },
+   {
+    "term": "cat_Outros",
+    "label": "品类：Outros vs cama_mesa_banho",
+    "coef": -0.5636,
+    "hr": 0.569,
+    "ci_low": 0.504,
+    "ci_high": 0.643,
+    "p": 9.486644973768152e-20
+   },
+   {
+    "term": "cat_beleza_saude",
+    "label": "品类：beleza_saude vs cama_mesa_banho",
+    "coef": -0.4689,
+    "hr": 0.626,
+    "ci_low": 0.526,
+    "ci_high": 0.744,
+    "p": 1.2188464290661804e-07
+   },
+   {
+    "term": "cat_esporte_lazer",
+    "label": "品类：esporte_lazer vs cama_mesa_banho",
+    "coef": -0.1856,
+    "hr": 0.831,
+    "ci_low": 0.706,
+    "ci_high": 0.977,
+    "p": 0.025046453579745432
+   },
+   {
+    "term": "cat_informatica_acessorios",
+    "label": "品类：informatica_acessorios vs cama_mesa_banho",
+    "coef": -0.4463,
+    "hr": 0.64,
+    "ci_low": 0.531,
+    "ci_high": 0.771,
+    "p": 2.5203560196324815e-06
+   },
+   {
+    "term": "cat_moveis_decoracao",
+    "label": "品类：moveis_decoracao vs cama_mesa_banho",
+    "coef": -0.0649,
+    "hr": 0.937,
+    "ci_low": 0.795,
+    "ci_high": 1.105,
+    "p": 0.44046773247580295
+   },
+   {
+    "term": "cat_relogios_presentes",
+    "label": "品类：relogios_presentes vs cama_mesa_banho",
+    "coef": -0.5991,
+    "hr": 0.549,
+    "ci_low": 0.441,
+    "ci_high": 0.685,
+    "p": 9.545878794480027e-08
+   },
+   {
+    "term": "cat_telefonia",
+    "label": "品类：telefonia vs cama_mesa_banho",
+    "coef": -0.6447,
+    "hr": 0.525,
+    "ci_low": 0.416,
+    "ci_high": 0.662,
+    "p": 5.1704342678085e-08
+   },
+   {
+    "term": "cat_utilidades_domesticas",
+    "label": "品类：utilidades_domesticas vs cama_mesa_banho",
+    "coef": -0.497,
+    "hr": 0.608,
+    "ci_low": 0.499,
+    "ci_high": 0.741,
+    "p": 8.21358621119313e-07
+   }
+  ]
+ },
+ "first_order_top_categories": [
+  "cama_mesa_banho",
+  "beleza_saude",
+  "esporte_lazer",
+  "informatica_acessorios",
+  "moveis_decoracao",
+  "utilidades_domesticas",
+  "relogios_presentes",
+  "telefonia"
+ ]
+}

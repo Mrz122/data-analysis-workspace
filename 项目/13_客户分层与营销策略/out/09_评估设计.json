@@ -1,0 +1,193 @@
+{
+ "design": {
+  "type": "随机对照（RCT）：按 customer_unique_id 随机 1:1 分为处理组与对照组",
+  "control": "同群随机 holdout：除不发券外，其余触达（站内信/推荐位）与处理组一致",
+  "primary_metric": "6 个月复购率（与 CLV_6m 口径同窗，处理组与对照组的绝对差 = uplift）",
+  "secondary_metrics": [
+   "6 个月复购订单数",
+   "复购客单价",
+   "每千次触达净收益（GP − 券成本）"
+  ],
+  "guardrails": [
+   "券核销率超过盈亏平衡值即停",
+   "退款/取消率、差评率不劣化",
+   "同一客户只进入一个策略组"
+  ],
+  "readout_window_months": 6,
+  "interim_look": "第 3 个月只做一次中期查看，不以中期结果提前终止（避免 peeking 放大假阳性）"
+ },
+ "stats": {
+  "alpha": 0.05,
+  "power": 0.8,
+  "allocation": "1:1",
+  "z_alpha_two_sided": 1.96,
+  "z_beta": 0.842,
+  "formula": "n_per_arm = (z_alpha * sqrt(2*pbar*(1-pbar)) + z_beta * sqrt(p1*(1-p1)+p2*(1-p2)))^2 / (p2-p1)^2",
+  "mde_method": "给定每臂样本量二分求解 n_per_arm(p, p+delta) <= n_arm 的最小 delta，按 80% power"
+ },
+ "segments": [
+  {
+   "seg": "A",
+   "name": "高客单单次客户",
+   "n": 44100,
+   "base_rate": 0.0109,
+   "aov_median": 178.57,
+   "uplift_proxy": 0.036,
+   "coupons": [
+    10,
+    20
+   ],
+   "breakeven_redeem_issue": {
+    "20": 0.0964,
+    "10": 0.1929
+   },
+   "mde_pp_at_full_segment": 0.29,
+   "tests": [
+    {
+     "lift_label": "0.5pp",
+     "lift": 0.005,
+     "n_per_arm": 8301,
+     "total_customers": 16602,
+     "share_of_segment": 0.3765,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "1.0pp",
+     "lift": 0.01,
+     "n_per_arm": 2456,
+     "total_customers": 4912,
+     "share_of_segment": 0.1114,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "2.0pp",
+     "lift": 0.02,
+     "n_per_arm": 802,
+     "total_customers": 1604,
+     "share_of_segment": 0.0364,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "proxy 3.60pp",
+     "lift": 0.036,
+     "n_per_arm": 339,
+     "total_customers": 678,
+     "share_of_segment": 0.0154,
+     "feasible_without_leftover": true
+    }
+   ]
+  },
+  {
+   "seg": "B",
+   "name": "多单客户",
+   "n": 2787,
+   "base_rate": 0.0416,
+   "aov_median": 109.97,
+   "uplift_proxy": 0.0307,
+   "coupons": [
+    8
+   ],
+   "breakeven_redeem_issue": {
+    "8": 0.1266
+   },
+   "mde_pp_at_full_segment": 2.39,
+   "tests": [
+    {
+     "lift_label": "0.5pp",
+     "lift": 0.005,
+     "n_per_arm": 26469,
+     "total_customers": 52938,
+     "share_of_segment": 18.9946,
+     "feasible_without_leftover": false
+    },
+    {
+     "lift_label": "1.0pp",
+     "lift": 0.01,
+     "n_per_arm": 6974,
+     "total_customers": 13948,
+     "share_of_segment": 5.0047,
+     "feasible_without_leftover": false
+    },
+    {
+     "lift_label": "2.0pp",
+     "lift": 0.02,
+     "n_per_arm": 1920,
+     "total_customers": 3840,
+     "share_of_segment": 1.3778,
+     "feasible_without_leftover": false
+    },
+    {
+     "lift_label": "proxy 3.07pp",
+     "lift": 0.0307,
+     "n_per_arm": 894,
+     "total_customers": 1788,
+     "share_of_segment": 0.6416,
+     "feasible_without_leftover": true
+    }
+   ]
+  },
+  {
+   "seg": "C",
+   "name": "低客单单次客户",
+   "n": 46122,
+   "base_rate": 0.0108,
+   "aov_median": 62.78,
+   "uplift_proxy": 0.025,
+   "coupons": [
+    12
+   ],
+   "breakeven_redeem_issue": {
+    "12": 0.0392
+   },
+   "mde_pp_at_full_segment": 0.29,
+   "tests": [
+    {
+     "lift_label": "0.5pp",
+     "lift": 0.005,
+     "n_per_arm": 8239,
+     "total_customers": 16478,
+     "share_of_segment": 0.3573,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "1.0pp",
+     "lift": 0.01,
+     "n_per_arm": 2440,
+     "total_customers": 4880,
+     "share_of_segment": 0.1058,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "2.0pp",
+     "lift": 0.02,
+     "n_per_arm": 799,
+     "total_customers": 1598,
+     "share_of_segment": 0.0346,
+     "feasible_without_leftover": true
+    },
+    {
+     "lift_label": "proxy 2.50pp",
+     "lift": 0.025,
+     "n_per_arm": 571,
+     "total_customers": 1142,
+     "share_of_segment": 0.0248,
+     "feasible_without_leftover": true
+    }
+   ]
+  }
+ ],
+ "decision_rules": [
+  "放量条件：6 个月复购率差 uplift_hat 的 95% CI 下界 > 0，且 uplift_hat * AOV * 毛利率 > 券面 * 实测核销率（等价于实测核销率 < 实测 uplift 对应的盈亏平衡核销率）",
+  "停损条件：观测核销率 > 按实测 uplift 重算的盈亏平衡核销率；或 6 个月后 CI 上界 <= 0（无增量）",
+  "弃权条件：样本量不足（见 tests 中 feasible_without_leftover=false 的档）不得下结论，不得用短期指标代替 6 个月复购率",
+  "不采用前后对比：无对照组的前后对比会把大促/季节/自然增长计入策略效果（见 01_结果分析 第九节）"
+ ],
+ "notes": [
+  "样本量按双侧 alpha=0.05、power=0.80、1:1 分组、两独立比例 z 检验近似公式计算；小样本档（B 群）需以实际方差复核",
+  "base_rate 为训练窗实测 6 个月复购率（out/08_策略对照.json），uplift 为多单与单次客户复购率差的历史代理，非因果增量",
+  "代理 uplift 含选择偏差、方向偏乐观；实测后须用本设计的 uplift_hat 替换代理值，重算盈亏平衡核销率",
+  "券方案若要上线，先投 tests 中 feasible 且 share_of_segment 最小的可测档，例如 A 群 1pp 档需要两臂合计 4,912 人（每组 2,456 人，合计占 A 群 11.1%）",
+  "B 群（2,787 人）在 80% power 下最小可检测提升约 2.39pp，1pp / 2pp 档均跑不出来；只能测 proxy 档（3.07pp，需 1,788 人，占 64.2%），否则改用更长观察窗或不做 B 群实验"
+ ],
+ "formula_inputs": "out/08_策略对照.json: uplift_proxy.segments + coupon_grid_main(mid)"
+}

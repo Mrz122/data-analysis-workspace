@@ -1,0 +1,1164 @@
+{
+ "sample": {
+  "target": "首单后 180 天内复购（0/1，严格晚于首单购买时间）",
+  "cohort": "首单购买日 <= 2018-02-28（满 180 天随访），且有交付时长（缺失 2 单剔除）",
+  "n": 55215,
+  "events": 1548,
+  "rate_pct": 2.8,
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)，报告 out-of-fold 指标",
+  "cat_cols": [
+   "cat_grp",
+   "state_grp",
+   "pay_type",
+   "purchase_quarter"
+  ],
+  "buy_num": [
+   "log2_amount",
+   "freight_share_10pp",
+   "item_cnt_c",
+   "n_products_c",
+   "installments_c",
+   "promised_days"
+  ],
+  "post_num": [
+   "delivery_days_10",
+   "late",
+   "review_imp",
+   "has_review"
+  ],
+  "categorical_collapse": "品类取首单量 Top8 + Outros；州取 Top10 + Outros；季度按首单购买季度",
+  "missing_handling": "评价缺失用训练集中位数填补并保留 has_review 指示；其余数值无缺失",
+  "reference_groups_logit": {
+   "category": "cama_mesa_banho",
+   "state": "SP",
+   "pay_type": "credit_card",
+   "purchase_quarter": "2017Q1"
+  }
+ },
+ "repeat_by_category": [
+  {
+   "category": "cama_mesa_banho",
+   "n": 5405,
+   "repeat": 243,
+   "repeat_pct": 4.5
+  },
+  {
+   "category": "moveis_decoracao",
+   "n": 3670,
+   "repeat": 143,
+   "repeat_pct": 3.9
+  },
+  {
+   "category": "esporte_lazer",
+   "n": 4482,
+   "repeat": 160,
+   "repeat_pct": 3.57
+  },
+  {
+   "category": "informatica_acessorios",
+   "n": 3746,
+   "repeat": 108,
+   "repeat_pct": 2.88
+  },
+  {
+   "category": "beleza_saude",
+   "n": 4313,
+   "repeat": 123,
+   "repeat_pct": 2.85
+  },
+  {
+   "category": "utilidades_domesticas",
+   "n": 2893,
+   "repeat": 71,
+   "repeat_pct": 2.45
+  },
+  {
+   "category": "Outros",
+   "n": 25489,
+   "repeat": 591,
+   "repeat_pct": 2.32
+  },
+  {
+   "category": "brinquedos",
+   "n": 2606,
+   "repeat": 55,
+   "repeat_pct": 2.11
+  },
+  {
+   "category": "relogios_presentes",
+   "n": 2611,
+   "repeat": 54,
+   "repeat_pct": 2.07
+  }
+ ],
+ "high_repeat_categories": [
+  "cama_mesa_banho",
+  "moveis_decoracao",
+  "esporte_lazer",
+  "informatica_acessorios",
+  "beleza_saude"
+ ],
+ "repeat_by_basket": [
+  {
+   "basket": "单品·1件",
+   "n": 49754,
+   "repeat": 1332,
+   "repeat_pct": 2.68
+  },
+  {
+   "basket": "单品·多件",
+   "n": 3679,
+   "repeat": 118,
+   "repeat_pct": 3.21
+  },
+  {
+   "basket": "多品·多件",
+   "n": 1782,
+   "repeat": 98,
+   "repeat_pct": 5.5
+  }
+ ],
+ "repeat_by_installments": [
+  {
+   "band": "1 期",
+   "n": 26424,
+   "repeat_pct": 2.6,
+   "median_amount": 78.8
+  },
+  {
+   "band": "2 期",
+   "n": 6737,
+   "repeat_pct": 2.52,
+   "median_amount": 106.9
+  },
+  {
+   "band": "3 期",
+   "n": 5945,
+   "repeat_pct": 2.66,
+   "median_amount": 106.8
+  },
+  {
+   "band": "4~6 期",
+   "n": 9203,
+   "repeat_pct": 2.96,
+   "median_amount": 123.7
+  },
+  {
+   "band": "7+ 期",
+   "n": 6906,
+   "repeat_pct": 3.76,
+   "median_amount": 199.7
+  }
+ ],
+ "repeat_by_month": [
+  {
+   "month": "2017-01",
+   "n": 717,
+   "repeat_pct": 3.91
+  },
+  {
+   "month": "2017-02",
+   "n": 1624,
+   "repeat_pct": 2.34
+  },
+  {
+   "month": "2017-03",
+   "n": 2497,
+   "repeat_pct": 2.72
+  },
+  {
+   "month": "2017-04",
+   "n": 2251,
+   "repeat_pct": 2.49
+  },
+  {
+   "month": "2017-05",
+   "n": 3446,
+   "repeat_pct": 3.25
+  },
+  {
+   "month": "2017-06",
+   "n": 3031,
+   "repeat_pct": 3.4
+  },
+  {
+   "month": "2017-07",
+   "n": 3751,
+   "repeat_pct": 2.91
+  },
+  {
+   "month": "2017-08",
+   "n": 4057,
+   "repeat_pct": 3.28
+  },
+  {
+   "month": "2017-09",
+   "n": 4004,
+   "repeat_pct": 3.22
+  },
+  {
+   "month": "2017-10",
+   "n": 4324,
+   "repeat_pct": 2.45
+  },
+  {
+   "month": "2017-11",
+   "n": 7052,
+   "repeat_pct": 2.51
+  },
+  {
+   "month": "2017-12",
+   "n": 5334,
+   "repeat_pct": 2.16
+  },
+  {
+   "month": "2018-01",
+   "n": 6842,
+   "repeat_pct": 2.46
+  },
+  {
+   "month": "2018-02",
+   "n": 6285,
+   "repeat_pct": 3.28
+  }
+ ],
+ "repeat_by_late_review": [
+  {
+   "review_band": "1~2 分",
+   "late": 0,
+   "n": 4757,
+   "repeat_pct": 2.73
+  },
+  {
+   "review_band": "1~2 分",
+   "late": 1,
+   "n": 2424,
+   "repeat_pct": 2.43
+  },
+  {
+   "review_band": "3 分",
+   "late": 0,
+   "n": 4341,
+   "repeat_pct": 3.09
+  },
+  {
+   "review_band": "3 分",
+   "late": 1,
+   "n": 470,
+   "repeat_pct": 4.04
+  },
+  {
+   "review_band": "4~5 分",
+   "late": 0,
+   "n": 41544,
+   "repeat_pct": 2.81
+  },
+  {
+   "review_band": "4~5 分",
+   "late": 1,
+   "n": 1270,
+   "repeat_pct": 2.2
+  },
+  {
+   "review_band": "无评价",
+   "late": 0,
+   "n": 317,
+   "repeat_pct": 2.52
+  },
+  {
+   "review_band": "无评价",
+   "late": 1,
+   "n": 92,
+   "repeat_pct": 1.09
+  }
+ ],
+ "model_comparison": [
+  {
+   "name": "L_amount_only",
+   "label": "仅金额（逻辑回归）",
+   "model": "logit",
+   "features": [
+    "log2_amount"
+   ],
+   "auc": 0.5152,
+   "ap": 0.0301,
+   "lift_top10": 1.05,
+   "capture_top10_pct": 10.5
+  },
+  {
+   "name": "L_buy",
+   "label": "购前特征（逻辑回归）",
+   "model": "logit",
+   "features": [
+    "cat_grp",
+    "state_grp",
+    "pay_type",
+    "purchase_quarter",
+    "log2_amount",
+    "freight_share_10pp",
+    "item_cnt_c",
+    "n_products_c",
+    "installments_c",
+    "promised_days"
+   ],
+   "auc": 0.5999,
+   "ap": 0.043,
+   "lift_top10": 1.72,
+   "capture_top10_pct": 17.2
+  },
+  {
+   "name": "L_buy_post",
+   "label": "购前+购后体验（逻辑回归）",
+   "model": "logit",
+   "features": [
+    "cat_grp",
+    "state_grp",
+    "pay_type",
+    "purchase_quarter",
+    "log2_amount",
+    "freight_share_10pp",
+    "item_cnt_c",
+    "n_products_c",
+    "installments_c",
+    "promised_days",
+    "delivery_days_10",
+    "late",
+    "review_imp",
+    "has_review"
+   ],
+   "auc": 0.5995,
+   "ap": 0.0423,
+   "lift_top10": 1.77,
+   "capture_top10_pct": 17.7
+  },
+  {
+   "name": "GBDT_buy",
+   "label": "购前特征（GBDT）",
+   "model": "gbdt",
+   "features": [
+    "cat_grp",
+    "state_grp",
+    "pay_type",
+    "purchase_quarter",
+    "log2_amount",
+    "freight_share_10pp",
+    "item_cnt_c",
+    "n_products_c",
+    "installments_c",
+    "promised_days"
+   ],
+   "auc": 0.5925,
+   "ap": 0.0414,
+   "lift_top10": 1.69,
+   "capture_top10_pct": 16.9
+  },
+  {
+   "name": "GBDT_buy_post",
+   "label": "购前+购后体验（GBDT）",
+   "model": "gbdt",
+   "features": [
+    "cat_grp",
+    "state_grp",
+    "pay_type",
+    "purchase_quarter",
+    "log2_amount",
+    "freight_share_10pp",
+    "item_cnt_c",
+    "n_products_c",
+    "installments_c",
+    "promised_days",
+    "delivery_days_10",
+    "late",
+    "review_imp",
+    "has_review"
+   ],
+   "auc": 0.5897,
+   "ap": 0.0413,
+   "lift_top10": 1.61,
+   "capture_top10_pct": 16.1
+  }
+ ],
+ "deciles_L_buy": [
+  {
+   "decile": 1,
+   "n": 5522,
+   "repeats": 266,
+   "repeat_pct": 4.82,
+   "lift": 1.72,
+   "capture_pct": 17.2
+  },
+  {
+   "decile": 2,
+   "n": 5521,
+   "repeats": 215,
+   "repeat_pct": 3.89,
+   "lift": 1.39,
+   "capture_pct": 13.9
+  },
+  {
+   "decile": 3,
+   "n": 5522,
+   "repeats": 176,
+   "repeat_pct": 3.19,
+   "lift": 1.14,
+   "capture_pct": 11.4
+  },
+  {
+   "decile": 4,
+   "n": 5521,
+   "repeats": 202,
+   "repeat_pct": 3.66,
+   "lift": 1.31,
+   "capture_pct": 13.0
+  },
+  {
+   "decile": 5,
+   "n": 5522,
+   "repeats": 141,
+   "repeat_pct": 2.55,
+   "lift": 0.91,
+   "capture_pct": 9.1
+  },
+  {
+   "decile": 6,
+   "n": 5521,
+   "repeats": 123,
+   "repeat_pct": 2.23,
+   "lift": 0.79,
+   "capture_pct": 7.9
+  },
+  {
+   "decile": 7,
+   "n": 5521,
+   "repeats": 124,
+   "repeat_pct": 2.25,
+   "lift": 0.8,
+   "capture_pct": 8.0
+  },
+  {
+   "decile": 8,
+   "n": 5522,
+   "repeats": 104,
+   "repeat_pct": 1.88,
+   "lift": 0.67,
+   "capture_pct": 6.7
+  },
+  {
+   "decile": 9,
+   "n": 5521,
+   "repeats": 108,
+   "repeat_pct": 1.96,
+   "lift": 0.7,
+   "capture_pct": 7.0
+  },
+  {
+   "decile": 10,
+   "n": 5522,
+   "repeats": 89,
+   "repeat_pct": 1.61,
+   "lift": 0.57,
+   "capture_pct": 5.7
+  }
+ ],
+ "permutation_importance": {
+  "method": "GBDT（购前+购后特征）在 5 折首折 holdout 上的 AUC 置换重要性（n_repeats=10, random_state=42）",
+  "holdout_auc": 0.5822,
+  "features": [
+   {
+    "feature": "cat_grp",
+    "label": "品类",
+    "importance": 0.0324,
+    "std": 0.013
+   },
+   {
+    "feature": "installments_c",
+    "label": "分期数",
+    "importance": 0.0279,
+    "std": 0.0061
+   },
+   {
+    "feature": "log2_amount",
+    "label": "金额(log2)",
+    "importance": 0.0105,
+    "std": 0.0076
+   },
+   {
+    "feature": "purchase_quarter",
+    "label": "首单季度",
+    "importance": 0.0047,
+    "std": 0.0026
+   },
+   {
+    "feature": "n_products_c",
+    "label": "不同商品数",
+    "importance": 0.0047,
+    "std": 0.0022
+   },
+   {
+    "feature": "delivery_days_10",
+    "label": "交付时长(+10 天)",
+    "importance": 0.0046,
+    "std": 0.004
+   },
+   {
+    "feature": "pay_type",
+    "label": "支付方式",
+    "importance": 0.0019,
+    "std": 0.0007
+   },
+   {
+    "feature": "state_grp",
+    "label": "州",
+    "importance": 0.0017,
+    "std": 0.0014
+   },
+   {
+    "feature": "late",
+    "label": "延迟交付",
+    "importance": 0.0,
+    "std": 0.0
+   },
+   {
+    "feature": "has_review",
+    "label": "有评价",
+    "importance": 0.0,
+    "std": 0.0
+   },
+   {
+    "feature": "review_imp",
+    "label": "评价分(缺失中位数)",
+    "importance": -0.0012,
+    "std": 0.0006
+   },
+   {
+    "feature": "item_cnt_c",
+    "label": "商品件数",
+    "importance": -0.0014,
+    "std": 0.0027
+   },
+   {
+    "feature": "freight_share_10pp",
+    "label": "运费占比(+10pp)",
+    "importance": -0.0023,
+    "std": 0.0041
+   },
+   {
+    "feature": "promised_days",
+    "label": "承诺时效",
+    "importance": -0.0025,
+    "std": 0.004
+   }
+  ]
+ },
+ "logit_full": {
+  "n": 55215,
+  "events": 1548,
+  "outcome": "首单后 180 天内复购（0/1）",
+  "numeric_controls": "购前：log2_amount, freight_share_10pp, item_cnt_c, n_products_c, installments_c, promised_days；购后：delivery_days_10, late, review_imp, has_review",
+  "fixed_effects": "品类(top8+Outros) + 州(top10+Outros) + 支付方式 + 首单季度；参照组见 reference_groups_logit",
+  "converged": true,
+  "pseudo_r2": 0.0191,
+  "in_sample_auc": 0.6179,
+  "terms": [
+   {
+    "term": "log2_amount",
+    "label": "首单金额（log2，每翻倍）",
+    "coef": -0.1648,
+    "or": 0.848,
+    "or_ci_low": 0.779,
+    "or_ci_high": 0.923,
+    "p": 0.00013268916463921607
+   },
+   {
+    "term": "freight_share_10pp",
+    "label": "运费占比（每 +10pp）",
+    "coef": 0.0182,
+    "or": 1.018,
+    "or_ci_low": 0.949,
+    "or_ci_high": 1.092,
+    "p": 0.6105357987658213
+   },
+   {
+    "term": "item_cnt_c",
+    "label": "商品件数（截尾 10）",
+    "coef": 0.1701,
+    "or": 1.185,
+    "or_ci_low": 1.069,
+    "or_ci_high": 1.314,
+    "p": 0.0011995730655967323
+   },
+   {
+    "term": "n_products_c",
+    "label": "不同商品数（截尾 10）",
+    "coef": 0.3363,
+    "or": 1.4,
+    "or_ci_low": 1.169,
+    "or_ci_high": 1.677,
+    "p": 0.000258247216024316
+   },
+   {
+    "term": "installments_c",
+    "label": "分期数（截尾 12）",
+    "coef": 0.0855,
+    "or": 1.089,
+    "or_ci_low": 1.066,
+    "or_ci_high": 1.113,
+    "p": 6.931246790741804e-15
+   },
+   {
+    "term": "promised_days",
+    "label": "承诺时效（每 +1 天）",
+    "coef": 0.0135,
+    "or": 1.014,
+    "or_ci_low": 1.005,
+    "or_ci_high": 1.022,
+    "p": 0.0011154822766761146
+   },
+   {
+    "term": "delivery_days_10",
+    "label": "交付时长（每 +10 天）",
+    "coef": -0.1216,
+    "or": 0.886,
+    "or_ci_low": 0.808,
+    "or_ci_high": 0.971,
+    "p": 0.009687834499295576
+   },
+   {
+    "term": "late",
+    "label": "延迟交付（是 vs 否）",
+    "coef": 0.2668,
+    "or": 1.306,
+    "or_ci_low": 0.987,
+    "or_ci_high": 1.727,
+    "p": 0.06171304867951914
+   },
+   {
+    "term": "review_imp",
+    "label": "首单评价（每 +1 分，缺失取中位数）",
+    "coef": 0.0315,
+    "or": 1.032,
+    "or_ci_low": 0.988,
+    "or_ci_high": 1.078,
+    "p": 0.15786456573066776
+   },
+   {
+    "term": "has_review",
+    "label": "有评价（是 vs 否）",
+    "coef": 0.3343,
+    "or": 1.397,
+    "or_ci_low": 0.716,
+    "or_ci_high": 2.726,
+    "p": 0.326907596629201
+   },
+   {
+    "term": "cat_grp_Outros",
+    "label": "品类：Outros vs cama_mesa_banho",
+    "coef": -0.5955,
+    "or": 0.551,
+    "or_ci_low": 0.472,
+    "or_ci_high": 0.644,
+    "p": 7.527811596071687e-14
+   },
+   {
+    "term": "cat_grp_beleza_saude",
+    "label": "品类：beleza_saude vs cama_mesa_banho",
+    "coef": -0.3826,
+    "or": 0.682,
+    "or_ci_low": 0.546,
+    "or_ci_high": 0.853,
+    "p": 0.0007886346218841435
+   },
+   {
+    "term": "cat_grp_brinquedos",
+    "label": "品类：brinquedos vs cama_mesa_banho",
+    "coef": -0.6536,
+    "or": 0.52,
+    "or_ci_low": 0.386,
+    "or_ci_high": 0.701,
+    "p": 1.8304768556101728e-05
+   },
+   {
+    "term": "cat_grp_esporte_lazer",
+    "label": "品类：esporte_lazer vs cama_mesa_banho",
+    "coef": -0.1074,
+    "or": 0.898,
+    "or_ci_low": 0.73,
+    "or_ci_high": 1.105,
+    "p": 0.3095568507474781
+   },
+   {
+    "term": "cat_grp_informatica_acessorios",
+    "label": "品类：informatica_acessorios vs cama_mesa_banho",
+    "coef": -0.3573,
+    "or": 0.7,
+    "or_ci_low": 0.554,
+    "or_ci_high": 0.884,
+    "p": 0.002784898997999421
+   },
+   {
+    "term": "cat_grp_moveis_decoracao",
+    "label": "品类：moveis_decoracao vs cama_mesa_banho",
+    "coef": -0.1412,
+    "or": 0.868,
+    "or_ci_low": 0.701,
+    "or_ci_high": 1.076,
+    "p": 0.1962690282848929
+   },
+   {
+    "term": "cat_grp_relogios_presentes",
+    "label": "品类：relogios_presentes vs cama_mesa_banho",
+    "coef": -0.6394,
+    "or": 0.528,
+    "or_ci_low": 0.39,
+    "or_ci_high": 0.713,
+    "p": 3.264695524631803e-05
+   },
+   {
+    "term": "cat_grp_utilidades_domesticas",
+    "label": "品类：utilidades_domesticas vs cama_mesa_banho",
+    "coef": -0.6206,
+    "or": 0.538,
+    "or_ci_low": 0.41,
+    "or_ci_high": 0.706,
+    "p": 7.6217196557411725e-06
+   },
+   {
+    "term": "state_grp_BA",
+    "label": "州：BA vs SP",
+    "coef": -0.2162,
+    "or": 0.806,
+    "or_ci_low": 0.587,
+    "or_ci_high": 1.106,
+    "p": 0.18070959552877397
+   },
+   {
+    "term": "state_grp_DF",
+    "label": "州：DF vs SP",
+    "coef": -0.0977,
+    "or": 0.907,
+    "or_ci_low": 0.626,
+    "or_ci_high": 1.314,
+    "p": 0.6054489466059247
+   },
+   {
+    "term": "state_grp_ES",
+    "label": "州：ES vs SP",
+    "coef": -0.0062,
+    "or": 0.994,
+    "or_ci_low": 0.702,
+    "or_ci_high": 1.406,
+    "p": 0.9721038733825921
+   },
+   {
+    "term": "state_grp_GO",
+    "label": "州：GO vs SP",
+    "coef": -0.1603,
+    "or": 0.852,
+    "or_ci_low": 0.586,
+    "or_ci_high": 1.237,
+    "p": 0.399935726572744
+   },
+   {
+    "term": "state_grp_MG",
+    "label": "州：MG vs SP",
+    "coef": -0.1464,
+    "or": 0.864,
+    "or_ci_low": 0.726,
+    "or_ci_high": 1.028,
+    "p": 0.09960791436094928
+   },
+   {
+    "term": "state_grp_Outros",
+    "label": "州：Outros vs SP",
+    "coef": -0.2612,
+    "or": 0.77,
+    "or_ci_low": 0.611,
+    "or_ci_high": 0.971,
+    "p": 0.026968514900560934
+   },
+   {
+    "term": "state_grp_PR",
+    "label": "州：PR vs SP",
+    "coef": -0.1214,
+    "or": 0.886,
+    "or_ci_low": 0.694,
+    "or_ci_high": 1.131,
+    "p": 0.33031188398678746
+   },
+   {
+    "term": "state_grp_RJ",
+    "label": "州：RJ vs SP",
+    "coef": -0.0222,
+    "or": 0.978,
+    "or_ci_low": 0.829,
+    "or_ci_high": 1.153,
+    "p": 0.7916674341279277
+   },
+   {
+    "term": "state_grp_RS",
+    "label": "州：RS vs SP",
+    "coef": -0.1151,
+    "or": 0.891,
+    "or_ci_low": 0.705,
+    "or_ci_high": 1.127,
+    "p": 0.3356741563114174
+   },
+   {
+    "term": "state_grp_SC",
+    "label": "州：SC vs SP",
+    "coef": -0.344,
+    "or": 0.709,
+    "or_ci_low": 0.52,
+    "or_ci_high": 0.966,
+    "p": 0.029313870214507518
+   },
+   {
+    "term": "pay_type_boleto",
+    "label": "支付方式：boleto vs credit_card",
+    "coef": 0.2652,
+    "or": 1.304,
+    "or_ci_low": 1.135,
+    "or_ci_high": 1.498,
+    "p": 0.00017973445250552873
+   },
+   {
+    "term": "pay_type_debit_card",
+    "label": "支付方式：debit_card vs credit_card",
+    "coef": -0.0165,
+    "or": 0.984,
+    "or_ci_low": 0.564,
+    "or_ci_high": 1.717,
+    "p": 0.9537927522410833
+   },
+   {
+    "term": "pay_type_voucher",
+    "label": "支付方式：voucher vs credit_card",
+    "coef": 0.5043,
+    "or": 1.656,
+    "or_ci_low": 1.21,
+    "or_ci_high": 2.266,
+    "p": 0.0016367729289876003
+   },
+   {
+    "term": "purchase_quarter_2017Q2",
+    "label": "首单季度：2017Q2 vs 2017Q1",
+    "coef": 0.1811,
+    "or": 1.199,
+    "or_ci_low": 0.966,
+    "or_ci_high": 1.486,
+    "p": 0.09924479422409538
+   },
+   {
+    "term": "purchase_quarter_2017Q3",
+    "label": "首单季度：2017Q3 vs 2017Q1",
+    "coef": 0.1893,
+    "or": 1.208,
+    "or_ci_low": 0.98,
+    "or_ci_high": 1.49,
+    "p": 0.07615858906535786
+   },
+   {
+    "term": "purchase_quarter_2017Q4",
+    "label": "首单季度：2017Q4 vs 2017Q1",
+    "coef": -0.0529,
+    "or": 0.948,
+    "or_ci_low": 0.772,
+    "or_ci_high": 1.165,
+    "p": 0.6141532955576589
+   },
+   {
+    "term": "purchase_quarter_2018Q1",
+    "label": "首单季度：2018Q1 vs 2017Q1",
+    "coef": 0.1481,
+    "or": 1.16,
+    "or_ci_low": 0.943,
+    "or_ci_high": 1.426,
+    "p": 0.16012529979869006
+   }
+  ]
+ },
+ "logit_buy_only": {
+  "numeric_controls": "购前 6 项 + 同一组固定效应（不含购后体验）",
+  "converged": true,
+  "pseudo_r2": 0.0183,
+  "in_sample_auc": 0.6162,
+  "key_terms": [
+   {
+    "term": "log2_amount",
+    "label": "首单金额（log2，每翻倍）",
+    "coef": -0.177,
+    "or": 0.838,
+    "or_ci_low": 0.77,
+    "or_ci_high": 0.912,
+    "p": 3.923525106253726e-05
+   },
+   {
+    "term": "freight_share_10pp",
+    "label": "运费占比（每 +10pp）",
+    "coef": 0.0093,
+    "or": 1.009,
+    "or_ci_low": 0.941,
+    "or_ci_high": 1.083,
+    "p": 0.7935801655115603
+   },
+   {
+    "term": "item_cnt_c",
+    "label": "商品件数（截尾 10）",
+    "coef": 0.1707,
+    "or": 1.186,
+    "or_ci_low": 1.071,
+    "or_ci_high": 1.314,
+    "p": 0.001074183131627313
+   },
+   {
+    "term": "n_products_c",
+    "label": "不同商品数（截尾 10）",
+    "coef": 0.3364,
+    "or": 1.4,
+    "or_ci_low": 1.17,
+    "or_ci_high": 1.675,
+    "p": 0.0002415838867535491
+   },
+   {
+    "term": "installments_c",
+    "label": "分期数（截尾 12）",
+    "coef": 0.0853,
+    "or": 1.089,
+    "or_ci_low": 1.066,
+    "or_ci_high": 1.113,
+    "p": 8.066518957060686e-15
+   },
+   {
+    "term": "promised_days",
+    "label": "承诺时效（每 +1 天）",
+    "coef": 0.0097,
+    "or": 1.01,
+    "or_ci_low": 1.002,
+    "or_ci_high": 1.018,
+    "p": 0.01407704293898141
+   }
+  ]
+ },
+ "category_transition": {
+  "events": 2551,
+  "matched_second_orders": 2551,
+  "known_category_pairs": 2493,
+  "excluded_missing_category": 58,
+  "same_category_pct": 44.93,
+  "expected_same_pct_if_independent": 6.34,
+  "baseline_granularity": "原始品类粒度（63 类）：Σ_c p1(c)·p2(c)，与同品类判定同粒度",
+  "top8_first_categories": [
+   "cama_mesa_banho",
+   "beleza_saude",
+   "esporte_lazer",
+   "informatica_acessorios",
+   "moveis_decoracao",
+   "utilidades_domesticas",
+   "relogios_presentes",
+   "telefonia"
+  ],
+  "by_first_category": [
+   {
+    "category": "Outros",
+    "n": 960,
+    "same_pct": 33.5
+   },
+   {
+    "category": "cama_mesa_banho",
+    "n": 358,
+    "same_pct": 55.3
+   },
+   {
+    "category": "esporte_lazer",
+    "n": 247,
+    "same_pct": 55.5
+   },
+   {
+    "category": "moveis_decoracao",
+    "n": 236,
+    "same_pct": 41.5
+   },
+   {
+    "category": "beleza_saude",
+    "n": 200,
+    "same_pct": 59.0
+   },
+   {
+    "category": "informatica_acessorios",
+    "n": 160,
+    "same_pct": 64.4
+   },
+   {
+    "category": "utilidades_domesticas",
+    "n": 137,
+    "same_pct": 37.2
+   },
+   {
+    "category": "relogios_presentes",
+    "n": 102,
+    "same_pct": 52.0
+   },
+   {
+    "category": "telefonia",
+    "n": 93,
+    "same_pct": 43.0
+   }
+  ],
+  "top_pairs": [
+   {
+    "from": "Outros",
+    "to": "Outros",
+    "n": 599
+   },
+   {
+    "from": "cama_mesa_banho",
+    "to": "cama_mesa_banho",
+    "n": 198
+   },
+   {
+    "from": "esporte_lazer",
+    "to": "esporte_lazer",
+    "n": 137
+   },
+   {
+    "from": "beleza_saude",
+    "to": "beleza_saude",
+    "n": 118
+   },
+   {
+    "from": "informatica_acessorios",
+    "to": "informatica_acessorios",
+    "n": 103
+   },
+   {
+    "from": "moveis_decoracao",
+    "to": "moveis_decoracao",
+    "n": 98
+   },
+   {
+    "from": "cama_mesa_banho",
+    "to": "Outros",
+    "n": 74
+   },
+   {
+    "from": "Outros",
+    "to": "cama_mesa_banho",
+    "n": 71
+   },
+   {
+    "from": "Outros",
+    "to": "moveis_decoracao",
+    "n": 64
+   },
+   {
+    "from": "moveis_decoracao",
+    "to": "Outros",
+    "n": 57
+   },
+   {
+    "from": "esporte_lazer",
+    "to": "Outros",
+    "n": 55
+   },
+   {
+    "from": "relogios_presentes",
+    "to": "relogios_presentes",
+    "n": 53
+   }
+  ]
+ },
+ "late_heterogeneity": [
+  {
+   "stratum": "全样本",
+   "n": 55215,
+   "ontime_n": 50959,
+   "ontime_repeat_pct": 2.83,
+   "late_n": 4256,
+   "late_repeat_pct": 2.51,
+   "diff_pp": -0.31
+  },
+  {
+   "stratum": "高复购品类（cama_mesa_banho、moveis_decoracao、esporte_lazer、informatica_acessorios、beleza_saude）",
+   "n": 21616,
+   "ontime_n": 19890,
+   "ontime_repeat_pct": 3.62,
+   "late_n": 1726,
+   "late_repeat_pct": 3.3,
+   "diff_pp": -0.32
+  },
+  {
+   "stratum": "其他品类",
+   "n": 33599,
+   "ontime_n": 31069,
+   "ontime_repeat_pct": 2.32,
+   "late_n": 2530,
+   "late_repeat_pct": 1.98,
+   "diff_pp": -0.34
+  },
+  {
+   "stratum": "多品订单（≥2 个不同商品）",
+   "n": 1782,
+   "ontime_n": 1686,
+   "ontime_repeat_pct": 5.63,
+   "late_n": 96,
+   "late_repeat_pct": 3.12,
+   "diff_pp": -2.51
+  },
+  {
+   "stratum": "单品订单",
+   "n": 53433,
+   "ontime_n": 49273,
+   "ontime_repeat_pct": 2.73,
+   "late_n": 4160,
+   "late_repeat_pct": 2.5,
+   "diff_pp": -0.23
+  },
+  {
+   "stratum": "较高客单价（≥中位数 103.5）",
+   "n": 27665,
+   "ontime_n": 25298,
+   "ontime_repeat_pct": 2.71,
+   "late_n": 2367,
+   "late_repeat_pct": 2.2,
+   "diff_pp": -0.51
+  },
+  {
+   "stratum": "较低客单价（<中位数）",
+   "n": 27550,
+   "ontime_n": 25661,
+   "ontime_repeat_pct": 2.95,
+   "late_n": 1889,
+   "late_repeat_pct": 2.91,
+   "diff_pp": -0.03
+  }
+ ],
+ "late_interaction_tests": {
+  "method": "Logit：复购 ~ late + flag + late×flag + 数值控制变量 + 州/支付/季度固定效应；高复购品类分层不放品类哑变量，多品分层不放不同商品数（避免与 flag 共线）",
+  "tests": [
+   {
+    "interaction": "late × 高复购品类",
+    "or": 1.068,
+    "or_ci_low": 0.716,
+    "or_ci_high": 1.593,
+    "p": 0.7468748877251368,
+    "converged": true
+   },
+   {
+    "interaction": "late × 多品订单",
+    "or": 0.55,
+    "or_ci_low": 0.167,
+    "or_ci_high": 1.811,
+    "p": 0.3251749715841842,
+    "converged": true
+   },
+   {
+    "interaction": "late × 较高客单价",
+    "or": 0.856,
+    "or_ci_low": 0.574,
+    "or_ci_high": 1.277,
+    "p": 0.44714719030003125,
+    "converged": true
+   }
+  ]
+ }
+}
