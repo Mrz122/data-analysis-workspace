@@ -1,0 +1,537 @@
+{
+ "fulfillment": {
+  "orders": 96106,
+  "orders_input": 96114,
+  "orders_dropped_missing_time": 8,
+  "sample_note": "清洗后 delivered 订单 96114 单中剔除缺交付天数或承诺时间的 8 单，履约分析样本 96106 单",
+  "orders_with_review": 95465,
+  "delivery_days": {
+   "mean": 12.54,
+   "median": 10.21,
+   "p90": 23.06,
+   "p99": 46.01
+  },
+  "late_rate_pct": 8.13,
+  "by_late": [
+   {
+    "late": 0,
+    "orders": 88294,
+    "review_mean": 4.295,
+    "low_review_pct": 9.16,
+    "high_review_pct": 82.79
+   },
+   {
+    "late": 1,
+    "orders": 7812,
+    "review_mean": 2.567,
+    "low_review_pct": 53.97,
+    "high_review_pct": 34.57
+   }
+  ],
+  "delivery_buckets": [
+   {
+    "bucket": "≤3 天",
+    "orders": 4751,
+    "late_rate_pct": 0.38,
+    "review_mean": 4.483,
+    "low_review_pct": 6.64
+   },
+   {
+    "bucket": "4~7 天",
+    "orders": 21262,
+    "late_rate_pct": 0.99,
+    "review_mean": 4.404,
+    "low_review_pct": 7.63
+   },
+   {
+    "bucket": "8~14 天",
+    "orders": 40076,
+    "late_rate_pct": 1.3,
+    "review_mean": 4.313,
+    "low_review_pct": 8.9
+   },
+   {
+    "bucket": "15~21 天",
+    "orders": 17630,
+    "late_rate_pct": 4.83,
+    "review_mean": 4.14,
+    "low_review_pct": 11.58
+   },
+   {
+    "bucket": ">21 天",
+    "orders": 12387,
+    "late_rate_pct": 50.16,
+    "review_mean": 3.117,
+    "low_review_pct": 38.25
+   }
+  ],
+  "by_freight_band": [
+   {
+    "band": "<10%",
+    "orders": 17995,
+    "review_mean": 4.209,
+    "low_review_pct": 12.26,
+    "late_rate_pct": 8.36
+   },
+   {
+    "band": "10%~20%",
+    "orders": 35176,
+    "review_mean": 4.167,
+    "low_review_pct": 12.39,
+    "late_rate_pct": 7.84
+   },
+   {
+    "band": "20%~30%",
+    "orders": 23150,
+    "review_mean": 4.139,
+    "low_review_pct": 13.13,
+    "late_rate_pct": 8.15
+   },
+   {
+    "band": "≥30%",
+    "orders": 19785,
+    "review_mean": 4.113,
+    "low_review_pct": 13.38,
+    "late_rate_pct": 8.41
+   }
+  ],
+  "by_region": [
+   {
+    "region": "Centro-Oeste",
+    "orders": 5600,
+    "late_rate_pct": 8.0,
+    "delivery_days_median": 13.3,
+    "review_mean": 4.129,
+    "low_review_pct": 13.03
+   },
+   {
+    "region": "Nordeste",
+    "orders": 9000,
+    "late_rate_pct": 14.37,
+    "delivery_days_median": 17.3,
+    "review_mean": 3.968,
+    "low_review_pct": 16.76
+   },
+   {
+    "region": "Norte",
+    "orders": 1788,
+    "late_rate_pct": 9.84,
+    "delivery_days_median": 20.2,
+    "review_mean": 4.027,
+    "low_review_pct": 15.25
+   },
+   {
+    "region": "Sudeste",
+    "orders": 65966,
+    "late_rate_pct": 7.46,
+    "delivery_days_median": 8.7,
+    "review_mean": 4.181,
+    "low_review_pct": 12.31
+   },
+   {
+    "region": "Sul",
+    "orders": 13752,
+    "late_rate_pct": 7.08,
+    "delivery_days_median": 12.1,
+    "review_mean": 4.193,
+    "low_review_pct": 11.78
+   }
+  ]
+ },
+ "ols_review": {
+  "n": 94145,
+  "clusters": 91153,
+  "r2": 0.1768,
+  "outcome": "review_score（1~5 连续）",
+  "covariates": "region + category(top10+其他) + pay_type 固定效应",
+  "se_method": "按 customer_unique_id 聚类稳健标准误",
+  "key_terms": [
+   {
+    "term": "late",
+    "label": "延迟交付（是 vs 否）",
+    "coef": -1.1906,
+    "se": 0.0262,
+    "p": 0.0,
+    "ci_low": -1.2418,
+    "ci_high": -1.1393
+   },
+   {
+    "term": "delivery_days_10",
+    "label": "交付时长（每 +10 天）",
+    "coef": -0.2698,
+    "se": 0.0102,
+    "p": 8.237512453553734e-154,
+    "ci_low": -0.2898,
+    "ci_high": -0.2497
+   },
+   {
+    "term": "log2_amount",
+    "label": "订单金额（log2，每翻倍）",
+    "coef": -0.011,
+    "se": 0.0055,
+    "p": 0.04658004391124662,
+    "ci_low": -0.0218,
+    "ci_high": -0.0002
+   },
+   {
+    "term": "freight_share_10pp",
+    "label": "运费占比（每 +10pp）",
+    "coef": -0.012,
+    "se": 0.005,
+    "p": 0.017852702324048265,
+    "ci_low": -0.0219,
+    "ci_high": -0.0021
+   },
+   {
+    "term": "item_cnt",
+    "label": "商品件数（截尾 10）",
+    "coef": -0.3191,
+    "se": 0.0114,
+    "p": 2.6657211185154297e-173,
+    "ci_low": -0.3414,
+    "ci_high": -0.2968
+   }
+  ]
+ },
+ "logit_low_review": {
+  "n": 94145,
+  "events": 11962,
+  "clusters": 91153,
+  "outcome": "低分评价（review_score ≤ 2）",
+  "pseudo_r2": 0.1571,
+  "se_method": "按 customer_unique_id 聚类稳健标准误",
+  "key_terms": [
+   {
+    "term": "late",
+    "label": "延迟交付（是 vs 否）",
+    "coef": 1.6654,
+    "se": 0.0428,
+    "p": 0.0,
+    "ci_low": 1.5815,
+    "ci_high": 1.7494,
+    "or": 5.288,
+    "or_ci_low": 4.862,
+    "or_ci_high": 5.751
+   },
+   {
+    "term": "delivery_days_10",
+    "label": "交付时长（每 +10 天）",
+    "coef": 0.4694,
+    "se": 0.0218,
+    "p": 8.819637243055682e-103,
+    "ci_low": 0.4266,
+    "ci_high": 0.5121,
+    "or": 1.599,
+    "or_ci_low": 1.532,
+    "or_ci_high": 1.669
+   },
+   {
+    "term": "log2_amount",
+    "label": "订单金额（log2，每翻倍）",
+    "coef": 0.0868,
+    "se": 0.015,
+    "p": 8.115502965314214e-09,
+    "ci_low": 0.0573,
+    "ci_high": 0.1163,
+    "or": 1.091,
+    "or_ci_low": 1.059,
+    "or_ci_high": 1.123
+   },
+   {
+    "term": "freight_share_10pp",
+    "label": "运费占比（每 +10pp）",
+    "coef": 0.0517,
+    "se": 0.0136,
+    "p": 0.0001402199080446233,
+    "ci_low": 0.0251,
+    "ci_high": 0.0783,
+    "or": 1.053,
+    "or_ci_low": 1.025,
+    "or_ci_high": 1.081
+   },
+   {
+    "term": "item_cnt",
+    "label": "商品件数（截尾 10）",
+    "coef": 0.5543,
+    "se": 0.0217,
+    "p": 6.395193132669154e-144,
+    "ci_low": 0.5117,
+    "ci_high": 0.5968,
+    "or": 1.741,
+    "or_ci_low": 1.668,
+    "or_ci_high": 1.816
+   }
+  ]
+ },
+ "propensity_ipw": {
+  "n": 94145,
+  "treated": 7533,
+  "control": 86612,
+  "propensity_auc": 0.714,
+  "propensity_quantiles": {
+   "0.01": 0.0103,
+   "0.1": 0.026,
+   "0.5": 0.0602,
+   "0.9": 0.166,
+   "0.99": 0.2856
+  },
+  "overlap_share_0.05_0.95_pct": 59.31,
+  "balance": [
+   {
+    "covariate": "log2_amount",
+    "smd_before": 0.086,
+    "smd_after": -0.003
+   },
+   {
+    "covariate": "freight_share_10pp",
+    "smd_before": 0.026,
+    "smd_after": 0.001
+   },
+   {
+    "covariate": "item_cnt",
+    "smd_before": -0.062,
+    "smd_after": -0.002
+   },
+   {
+    "covariate": "installments_c",
+    "smd_before": 0.03,
+    "smd_after": 0.004
+   }
+  ],
+  "att_review_score": {
+   "treated_mean": 2.569,
+   "control_mean": 4.296,
+   "raw_diff": -1.727,
+   "att": -1.703,
+   "treated_mean_w": 2.569,
+   "control_mean_w": 4.273
+  },
+  "att_low_review": {
+   "treated_mean": 0.539,
+   "control_mean": 0.091,
+   "raw_diff": 0.448,
+   "att": 0.445,
+   "treated_mean_w": 0.539,
+   "control_mean_w": 0.094
+  },
+  "att_high_review": {
+   "treated_mean": 0.346,
+   "control_mean": 0.828,
+   "raw_diff": -0.482,
+   "att": -0.475,
+   "treated_mean_w": 0.346,
+   "control_mean_w": 0.821
+  },
+  "covariates": "region + category(top10+其他) + pay_type + month 固定效应 + log2_amount + freight_share + item_cnt + installments"
+ },
+ "repeat_180d_cohort": {
+  "definition": "首单日 <= 2018-02-28（满 180 天随访），首单后 180 天内是否有严格更晚的第二笔订单",
+  "n": 55217,
+  "repeat_180d": 1548,
+  "rate_pct": 2.8,
+  "by_review": [
+   {
+    "review_band": "1~2 分",
+    "n": 7181,
+    "repeat": 189,
+    "repeat_pct": 2.63
+   },
+   {
+    "review_band": "3 分",
+    "n": 4811,
+    "repeat": 153,
+    "repeat_pct": 3.18
+   },
+   {
+    "review_band": "4~5 分",
+    "n": 42816,
+    "repeat": 1197,
+    "repeat_pct": 2.8
+   },
+   {
+    "review_band": "无评价",
+    "n": 409,
+    "repeat": 9,
+    "repeat_pct": 2.2
+   }
+  ],
+  "by_late": [
+   {
+    "late": 0,
+    "n": 50961,
+    "repeat": 1441,
+    "repeat_pct": 2.83
+   },
+   {
+    "late": 1,
+    "n": 4256,
+    "repeat": 107,
+    "repeat_pct": 2.51
+   }
+  ],
+  "by_delivery": [
+   {
+    "bucket": "≤3 天",
+    "n": 1876,
+    "repeat_pct": 2.88
+   },
+   {
+    "bucket": "4~7 天",
+    "n": 9692,
+    "repeat_pct": 2.85
+   },
+   {
+    "bucket": "8~14 天",
+    "n": 23730,
+    "repeat_pct": 2.93
+   },
+   {
+    "bucket": "15~21 天",
+    "n": 11761,
+    "repeat_pct": 2.75
+   },
+   {
+    "bucket": ">21 天",
+    "n": 8156,
+    "repeat_pct": 2.44
+   }
+  ],
+  "by_freight": [
+   {
+    "band": "<10%",
+    "n": 10272,
+    "repeat_pct": 2.37
+   },
+   {
+    "band": "10%~20%",
+    "n": 20566,
+    "repeat_pct": 2.86
+   },
+   {
+    "band": "20%~30%",
+    "n": 13330,
+    "repeat_pct": 2.68
+   },
+   {
+    "band": "≥30%",
+    "n": 11049,
+    "repeat_pct": 3.25
+   }
+  ],
+  "logit": {
+   "n": 53819,
+   "events": 1521,
+   "outcome": "首单后 180 天内复购（0/1）",
+   "covariates": "region + category(top8+其他) + pay_type + 首单季度固定效应 + item_cnt（截尾 10）",
+   "no_review": {
+    "pseudo_r2": 0.0128,
+    "terms": [
+     {
+      "term": "late",
+      "label": "延迟交付（是 vs 否）",
+      "coef": 0.1201,
+      "or": 1.128,
+      "or_ci_low": 0.863,
+      "or_ci_high": 1.473,
+      "p": 0.37891239279076716
+     },
+     {
+      "term": "delivery_days_10",
+      "label": "交付时长（每 +10 天）",
+      "coef": -0.0928,
+      "or": 0.911,
+      "or_ci_low": 0.838,
+      "or_ci_high": 0.992,
+      "p": 0.030949399838159374
+     },
+     {
+      "term": "log2_amount",
+      "label": "订单金额（log2，每翻倍）",
+      "coef": -0.0396,
+      "or": 0.961,
+      "or_ci_low": 0.89,
+      "or_ci_high": 1.038,
+      "p": 0.3140776308615386
+     },
+     {
+      "term": "freight_share_10pp",
+      "label": "运费占比（每 +10pp）",
+      "coef": 0.0532,
+      "or": 1.055,
+      "or_ci_low": 0.986,
+      "or_ci_high": 1.128,
+      "p": 0.12159687899347758
+     },
+     {
+      "term": "item_cnt",
+      "label": "商品件数（截尾 10）",
+      "coef": 0.1975,
+      "or": 1.218,
+      "or_ci_low": 1.116,
+      "or_ci_high": 1.33,
+      "p": 1.0497831563594293e-05
+     }
+    ]
+   },
+   "with_review": {
+    "pseudo_r2": 0.0129,
+    "terms": [
+     {
+      "term": "review_score",
+      "label": "review_score",
+      "coef": 0.0251,
+      "or": 1.025,
+      "or_ci_low": 0.981,
+      "or_ci_high": 1.072,
+      "p": 0.2647354118517271
+     },
+     {
+      "term": "late",
+      "label": "延迟交付（是 vs 否）",
+      "coef": 0.1499,
+      "or": 1.162,
+      "or_ci_low": 0.885,
+      "or_ci_high": 1.524,
+      "p": 0.2796415233225361
+     },
+     {
+      "term": "delivery_days_10",
+      "label": "交付时长（每 +10 天）",
+      "coef": -0.0861,
+      "or": 0.917,
+      "or_ci_low": 0.843,
+      "or_ci_high": 0.999,
+      "p": 0.046218716530627445
+     },
+     {
+      "term": "log2_amount",
+      "label": "订单金额（log2，每翻倍）",
+      "coef": -0.0395,
+      "or": 0.961,
+      "or_ci_low": 0.89,
+      "or_ci_high": 1.038,
+      "p": 0.31485160971266923
+     },
+     {
+      "term": "freight_share_10pp",
+      "label": "运费占比（每 +10pp）",
+      "coef": 0.0533,
+      "or": 1.055,
+      "or_ci_low": 0.986,
+      "or_ci_high": 1.128,
+      "p": 0.12045023460685948
+     },
+     {
+      "term": "item_cnt",
+      "label": "商品件数（截尾 10）",
+      "coef": 0.2043,
+      "or": 1.227,
+      "or_ci_low": 1.123,
+      "or_ci_high": 1.34,
+      "p": 5.910200484452635e-06
+     }
+    ]
+   }
+  }
+ }
+}
