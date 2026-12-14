@@ -115,10 +115,10 @@ allbe = [c["breakeven_redeem"] for c in coupon_grid]
 share_lo = min(z["share_of_gross_profit"] for z in zero)
 share_hi = max(z["share_of_gross_profit"] for z in zero)
 out["verdict"] = (
-    f"以 20 元券促进二次购买：盈亏平衡核销率 {min(g20):.1%}~{max(g20):.1%}（按 A 群客单 {AOV_OF['A']:.2f} 计），"
-    "低于 20%~35% 的常见核销区间，单位经济性不成立；"
-    f"10 元券在 +{max(c['assumed_lift'] for c in coupon_grid)*100:.0f}pp 提升假设下上限仅 {g10:.1%}，仍低于常规核销水平。"
-    f"券方案整体区间 {min(allbe):.2%}~{max(allbe):.2%}。"
+    f"以 20 元券促进二次购买：发放口径盈亏平衡核销率 {min(g20):.1%}~{max(g20):.1%}（按 A 群客单 {AOV_OF['A']:.2f} 计），"
+    "核销率低于该值即净收益为正、高于该值才转亏，判断须以实际核销率对照，不用行业单一区间代替；"
+    f"10 元券在 +{max(c['assumed_lift'] for c in coupon_grid)*100:.0f}pp 提升假设下上限为 {g10:.1%}。"
+    f"券方案整体区间 {min(allbe):.2%}~{max(allbe):.2%}（按群实际客单与假设提升计）。"
     f"零成本触达净收益非负，但全量年化增量毛利仅占全盘毛利 {share_lo:.1%}~{share_hi:.1%}，"
     "属量级有限的补充手段，不宜作为主策略。"
 )
