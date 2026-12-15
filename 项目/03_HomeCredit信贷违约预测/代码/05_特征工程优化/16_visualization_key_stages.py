@@ -93,7 +93,7 @@ stages = [
     ("+ 比率/分箱/逾期结构（178 维）", 0.78578, 0.00555),
     ("+ 两级聚合/切片/滞后（301 维）", 0.78707, 0.00128),
     ("剔除无效块 47 维（254 维池，实测 0 代价）", None, None),
-    ("最终：折内 RFE × 调参", 0.78910, 0.00203),
+    ("最终：剔除无效块 × 折内 RFE × 调参", 0.78935, 0.00228),
 ]
 fig, ax = plt.subplots(figsize=(9, 4.6))
 ys_pos, labels, widths, deltas = [], [], [], []
@@ -115,7 +115,7 @@ for pos, lab, d in zip(ys_pos, labels, deltas):
     if d is not None and "剔除" not in lab:
         ax.annotate(f"+{d:.5f}", xy=(0.7608, pos), va="center", fontsize=9,
                     color="white" if lab.startswith("最终") else "#374151")
-ax.text(0.7695, ys_pos[4], "该步并入最终配置实测 OOF 差 −0.0001（噪声），不单列柱形",
+ax.text(0.7695, ys_pos[4], "该步并入最终配置实测 OOF 较 301 池 +0.00015（噪声），不单列柱形",
         fontsize=9, color="#374151", va="center")
 ax.set_yticks(ys_pos)
 ax.set_yticklabels(labels, fontsize=10)
@@ -159,7 +159,7 @@ for ax, p, c, lab in [(axes[0], oof_b, C_BASE, "基线 138 维"),
     ax.spines[["top", "right"]].set_visible(False)
 axes[0].set_ylabel("累计占比")
 axes[0].legend(fontsize=9, loc="upper left")
-fig.suptitle("KS：好坏客户累计分布的最大间距（0.407 → 0.434）", y=1.02)
+fig.suptitle("KS：好坏客户累计分布的最大间距（0.407 → 0.437）", y=1.02)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig03_ks_curves.png"), dpi=150, bbox_inches="tight")
 plt.close(fig)
@@ -207,7 +207,7 @@ for ax, vb, vf, title in [(axes[0], cap_b, cap_f, "违约捕获率（数）"),
     ax.spines[["top", "right"]].set_visible(False)
 axes[0].set_ylabel("占比")
 axes[0].legend(fontsize=9)
-fig.suptitle("业务口径：同样拒绝最差 20% 申请人，最终模型多拦 3.0pp 违约 / 3.3pp 违约金额", y=1.02)
+fig.suptitle(f"业务口径：同样拒绝最差 20% 申请人，最终模型多拦 {(cap_f[1]-cap_b[1])*100:.1f}pp 违约 / {(acap_f[1]-acap_b[1])*100:.1f}pp 违约金额", y=1.02)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig05_capture_rate.png"), dpi=150, bbox_inches="tight")
 plt.close(fig)

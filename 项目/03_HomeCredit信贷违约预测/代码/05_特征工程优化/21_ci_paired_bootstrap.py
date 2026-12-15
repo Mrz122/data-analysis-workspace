@@ -3,7 +3,7 @@
 # 21 配对 bootstrap：给 OOF AUC 差异配 95% 置信区间（不重训任何模型）
 #
 # 【为什么要做】
-#   对外只能说「AUC 0.77156 → 0.78910」，不能说「显著」——因为没给不确定性。
+#   对外只能说「AUC 0.77156 → 0.78935」，不能说「显著」——因为没给不确定性。
 #   但**不需要重复 CV**：base 与 final 共享同一套 folds（11 号脚本里同一 folds 对象
 #   同时喂给两个模型，并按 SK_ID_CURR 做了行序 assert），折划分方差在构造上已被消除。
 #   剩下的是有限样本抽样误差 → 对已落盘的 OOF 做 bootstrap 即可，0 次训练。
@@ -19,12 +19,12 @@
 #        roc_auc_score 按平均秩处理并列，故直接用 sklearn 而非手写秩公式。
 #
 # 【本 CI 不覆盖什么（必须在对外表述里划清）】
-#   - 选择偏差：RFE 与 Optuna 在全训练集上做过，0.78910 是「挑出来的最优」，bootstrap 无能为力；
+#   - 选择偏差：RFE 与 Optuna 在全训练集上做过，0.78935 是「挑出来的最优」，bootstrap 无能为力；
 #   - 分布漂移：换一批申请人/换一年不保证；
-#   - holdout 已被二次使用（见 p1bd_removed_result.txt），故对外只报 OOF、不报 holdout 提升。
-#   → 正确表述：「在同折配对口径下，OOF AUC 差异 0.01754，配对 bootstrap 95% CI [a, b]」。
+#   - holdout 已累计使用 3 次（optuna 确认 / p1bd 剔除重跑 / 09 五折集成外推复验），对外以 OOF 为主；
+#   → 正确表述：「在同折配对口径下，OOF AUC 差异 0.01780，配对 bootstrap 95% CI [0.01648, 0.01919]」。
 #
-# 【终止点】Step 0 三个 AUC 必须同时复现（0.77156 / 0.78920 / 0.78910）。
+# 【终止点】Step 0 三个 AUC 必须同时复现（0.77156 / 0.78920 / 0.78935）。
 #   任一未命中即说明 y 重建或行序错位 → 直接退出，不做 bootstrap。
 #
 # 【运行】<py> 21_ci_paired_bootstrap.py [--B 2000] [--seed 42] [--indep 1000]
@@ -49,11 +49,11 @@ KEY, TARGET, N_RECENT = "SK_ID_CURR", "TARGET", 5000
 EXPECT = {
     "oof_base.npy": 0.77156,       # v1 138 维 + 默认参数
     "oof_final.npy": 0.78920,      # v4 301 维 + 调优参数 + 折内 RFE
-    "oof_final_v2.npy": 0.78910,   # v4 254 维（剔除 P1b/P1d 47 维）+ 同上
+    "oof_final_v2.npy": 0.78935,   # 2026-11-29 pool 修复后真 254 池 OOF（原 0.78910 是 301 池误标）
 }
 TOL = 1e-5
 
-# 本次对外要配 CI 的那一对：base vs final_v2（0.78910 属于 v2，不是 final）
+# 本次对外要配 CI 的那一对：base vs final_v2（0.78920 是 301 池 final，0.78935 是真 254 池 v2）
 PAIR = ("oof_base.npy", "oof_final_v2.npy")
 
 

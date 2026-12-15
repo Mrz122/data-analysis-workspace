@@ -42,10 +42,10 @@
     },
     {
       "model": "LightGBM 最终",
-      "auc": 0.7891,
-      "ks": 0.4335,
-      "pr_auc": 0.28134,
-      "brier": 0.06551
+      "auc": 0.78935,
+      "ks": 0.4367,
+      "pr_auc": 0.28094,
+      "brier": 0.06552
     }
   ],
   "calibration": {
@@ -60,17 +60,17 @@
       "mean_pred": 0.07973
     },
     "LightGBM 最终": {
-      "ece": 0.00265,
-      "brier": 0.06551,
-      "mean_pred": 0.07862
+      "ece": 0.00346,
+      "brier": 0.06552,
+      "mean_pred": 0.07902
     }
   },
   "dca_peak": {
     "threshold_pct": 5.0,
-    "nb_final": 80.806,
+    "nb_final": 81.131,
     "nb_base": 80.611
   },
-  "psi": 0.0909,
+  "psi": 0.0924,
   "folds": {
     "lr": {
       "mean": 0.73676,
@@ -81,8 +81,8 @@
       "sd": 0.00284
     },
     "final": {
-      "mean": 0.78915,
-      "sd": 0.00182
+      "mean": 0.78935,
+      "sd": 0.00246
     }
   }
 }

@@ -1,18 +1,18 @@
 {
   "hold_n": 5000,
   "hold_bad": 525,
-  "hold_auc": 0.79016,
-  "hold_auc_se": 0.00989,
+  "hold_auc": 0.7892,
+  "hold_auc_se": 0.0099,
   "oof_n": 302511,
-  "oof_auc": 0.7891,
+  "oof_auc": 0.78935,
   "oof_auc_se": 0.00156,
-  "auc_gap": 0.00107,
-  "gap_se": 0.01001,
-  "gap_z": 0.11,
+  "auc_gap": -0.00016,
+  "gap_se": 0.01002,
+  "gap_z": -0.02,
   "hold_95ci": [
-    0.77078,
-    0.80954
+    0.76979,
+    0.8086
   ],
-  "note": "holdout 已被消耗 2 次（optuna 参数确认、p1bd 剔除重跑），本轮为第 3 次使用，仅作参考性外推检查",
-  "elapsed_s": 495.1
+  "note": "holdout 已被消耗 2 次（optuna 参数确认、p1bd 剔除重跑），本轮为第 3 次使用，仅作参考性外推检查；测试集预测为 254 维池五折集成（固定调参、无折内 RFE），非 14 号单模型 holdout",
+  "elapsed_s": 1433.2
 }

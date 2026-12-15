@@ -4,7 +4,7 @@ Home Credit —— 21｜概率校准审计：isotonic / Platt 到底要不要做
 
 为什么单独做这一轮：
     09_统计建模 的结论是「三个模型都不需要 Platt / Isotonic 后处理」，依据是
-    ECE 只 0.27pp。但那是**论断**，不是**实验**——被问「你试过吗」就答不上来。
+    ECE 只 0.35pp。但那是**论断**，不是**实验**——被问「你试过吗」就答不上来。
     本脚本把这句话做成可复现的对照：真的拟合 isotonic 与 sigmoid，看 Brier、
     ECE、AUC 各自往哪边动，代价是什么。
 
@@ -218,7 +218,7 @@ def main():
         assert len(p) == len(y), f"{fn} 长度 {len(p)} ≠ {len(y)}"
         auc0 = roc_auc_score(y, p)
         print(f"【{tag}】OOF AUC = {auc0:.5f}"
-              f"{'  ✅ 与 final_config 的 0.78910 对齐' if abs(auc0-0.78910) < 5e-5 else ''}")
+              f"{'  ✅ 与 final_config 的 0.78935 对齐' if abs(auc0-0.78935) < 5e-5 else ''}")
         results[tag] = {"none": p}
         for m in ("platt", "sigmoid_on_p", "isotonic"):
             results[tag][m] = calibrate_oof(y, p, folds, m)
@@ -305,7 +305,7 @@ def main():
     # ---------------- 表 5：AUC 差异来自哪里（自证）
     print("## 五、自证：isotonic 的 AUC 变化到底来自哪")
     print("  isotonic 是单调非减映射，**单一**映射理论上不改排序。但表一里折外（cross-fitted）"
-          "isotonic 掉了 0.0005，\n  是映射错了，还是评估口径的问题？三组对照拆开看：\n"
+          "isotonic 掉了约 0.0006，\n  是映射错了，还是评估口径的问题？三组对照拆开看：\n"
           "    A 全局 isotonic —— 单一映射，在全部 OOF 上拟合一次（自拟合，含泄漏，"
           "只用于看'最有利上限'）\n"
           "    B 折外 isotonic —— 表一用的那个，每折独立拟合\n"
@@ -326,10 +326,10 @@ def main():
               f"{a_glob-a_raw:+10.6f}{a_iso-a_glob:+10.6f}{a_fix-a_iso:+10.6f}")
     print("\n  读法（很重要，别读错）：")
     print("   · A−原始 不是'isotonic 提升 AUC'，是**自拟合泄漏**——映射曲线用了自己样本的标签。")
-    print("   · C−B 只有 +0.00001 → **并列不是原因**，AUC 掉不是等距回归把边界压平造成的。")
+    print("   · C−B 只有 +0.00003~0.00004 → **并列不是原因**，AUC 掉不是等距回归把边界压平造成的。")
     print("   · B−A ≈ −0.001 → 真正的差异来自「五折各有一个校准器，预测落在互不可比的尺度上」，")
     print("     这是**折外评估的口径伪影**；生产部署只拟合一次全局校准器，不会有这个损失。")
-    print("   · 所以不能拿表一的「isotonic 让 AUC 掉 0.0005」去论证「isotonic 有害」，"
+    print("   · 所以不能拿表一的「isotonic 让 AUC 掉约 0.0006」去论证「isotonic 有害」，"
           "那是错的；\n     正确的论证是下面结论里的那条——原始校准误差本来就小到没有改善空间。")
     print()
 
@@ -349,8 +349,9 @@ def main():
               f"Isotonic {ei*100:.2f}pp")
         print(f"    Brier 构成：分辨力 Res {mm['res']:.5f}，校准误差 Rel {mm['rel']:.6f}"
               f"（Rel 只有 Res 的 {mm['rel']/mm['res']*100:.2f}%）")
-        print(f"    → Isotonic 的理论上限收益 = {b0-bi:.6f}（把 Rel 压到 0 换来的），"
-              f"相应 Brier 降幅 {abs(b0-bi)/b0*100:.3f}%")
+        print(f"    → Isotonic 实测 Brier 变化 = {bi - b0:+.6f}（实测降幅 {abs(bi - b0) / b0 * 100:.3f}%）；"
+              f"把 Rel 压到 0 的理论上限 ≈ {mm['rel']:.6f}（相对 Brier {mm['rel'] / b0 * 100:.3f}%，"
+              "差额来自分箱损失随并列结构变化）")
         print(f"    → Platt 把 Rel 从 {mm['rel']:.6f} 抬到 "
               f"{murphy(y, d['platt'])['rel']:.6f}，"
               f"ECE {e0*100:.2f}pp → {ep*100:.2f}pp（差 {(ep/e0-1)*100:.0f}%）")
@@ -368,8 +369,13 @@ def main():
     print("   ③ 但把 sigmoid 直接作用在**概率**上（sigmoid(a·p+b)）是有害的 —— "
           "只是那不是 Platt scaling。")
     print("      它把有界的 p 当成中段最陡的 S 形自变量，学出 a≈7.9、b≈−3.32，")
-    print("      ECE 从 0.27pp 恶化到 1.93pp、MCE 到 5.06pp。**错的是参数化，不是 Platt。**")
-    print("      这条要单独讲清楚，否则「Platt 有害」会被评审者一问参数化就推翻。")
+    _fin = [r for r in rows if r['model'].startswith("最终")]
+    _e0 = next(r['ece'] for r in _fin if r['method'] == 'none') * 100
+    _es = next(r['ece'] for r in _fin if r['method'] == 'sigmoid_on_p') * 100
+    _ms = next(r['mce'] for r in _fin if r['method'] == 'sigmoid_on_p') * 100
+    print(f"      ECE 从 {_e0:.2f}pp 恶化到 {_es:.2f}pp、MCE 到 {_ms:.2f}pp。"
+          "**错的是参数化，不是 Platt。**")
+    print("      这条要单独讲清楚，否则「Platt 有害」会被面试官一问参数化就推翻。")
     print("   ④ 两份 OOF（138 维基线 / 254 维最终）结论一致，不是某个模型的特例。")
     print("\n  折外五折拟合出的参数（A=1,B=0 为恒等）：")
     for tag, d in results.items():
@@ -382,7 +388,7 @@ def main():
             print(f"      sigmoid_on_p a = {[round(x[0],2) for x in op]}  "
                   f"b = {[round(x[1],3) for x in op]}")
     print("\n  注：本表只回答「校准器值不值得加」，不回答「模型概率在别的时期准不准」——")
-    print("      跨期漂移见 09_统计建模 §七（holdout 上 ECE 涨到 1.19pp、系统性低估 1.01pp），")
+    print("      跨期漂移见 09_统计建模 §七（holdout 分档校准差距见 _src/holdout_calibration.csv），")
     print("      那要靠按当期实际违约率做比例修正，不是 isotonic 能解决的。")
     print("      这也是为什么「不做校准器」不等于「概率永远能用」——两件事必须分开说。")
 

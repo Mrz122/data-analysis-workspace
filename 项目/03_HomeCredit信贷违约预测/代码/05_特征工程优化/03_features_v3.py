@@ -136,7 +136,10 @@ def main():
         wide = wide.merge(b, on=KEY, how="left")
         assert len(wide) == EXPECTED_ROWS, f"join 后行数异常: {len(wide)}"
 
-    n_base = pd.read_csv(args.base, nrows=0).shape[1]   # 列数用 shape[1]
+    # 由内存中的块推导，缺 base 文件时也能算（C-08）
+    n_base = wide.shape[1] - (
+        len(f_app.columns) + len(f_bureau.columns)
+        + len(f_inst.columns) + len(f_annuity.columns))
     n_new = wide.shape[1] - n_base
     out_path = os.path.join(args.out, "wide_table_v3.csv")
     wide.to_csv(out_path, index=False)

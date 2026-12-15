@@ -10,7 +10,20 @@
 文档/
 作品集发布/
 知识库/
+# tools/ 默认仅在本地保留；唯一例外是项目3复现用的统计/作图脚本（见下方白名单）
 tools/
+!tools/
+tools/*
+!tools/_p3_const.py
+!tools/build_drill_p3.py
+!tools/prep_p3_data.py
+!tools/prep_p3_stage.py
+!tools/prep_p3_stat_charts.py
+!tools/stat_model_p3.py
+!tools/stat_holdout_p3.py
+!tools/gen_p3_charts.sh
+!tools/gen_p3_stage_charts.sh
+!tools/gen_p3_stat_charts.sh
 skills/
 数据源/
 分析项目/

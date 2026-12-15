@@ -102,6 +102,11 @@ def main():
     print(f"[剔除重跑] 剔除 {len(excluded)} 维（P1b+P1d），特征池 301 → {len(pool)} 维",
           flush=True)
     assert not (excluded & set(pool))
+    # 路径1 修复：pool 必须真正物化，否则 OOF 仍是 301 池（ISSUE-01）
+    X = X[pool]
+    Xh = Xh[pool]
+    names = list(X.columns)
+    assert X.shape[1] == len(pool), "剔除后特征池维度不符"
 
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     oof = np.zeros(len(X))

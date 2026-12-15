@@ -5,7 +5,7 @@ Home Credit —— 254 维池 holdout 修正 + 业务指标 v2
 修正 14 号脚本疏漏：holdout 段 RFE 误用全量 301 池（K*=301 即证据），
 此处按 254 维池（剔除 P1b/P1d）重跑训练段内 RFE → 调优参数 → holdout AUC；
 并用 oof_final_v2.npy 重算业务口径（KS / 捕获率 / 金额捕获 / 利润曲线），
-产出 v2 文件供文档证据链引用（v1 文件对应被取代的 301 池配置，留档）。
+产出 v2 文件供简历证据链引用（v1 文件对应被取代的 301 池配置，留档）。
 
 运行：python 15_holdout_business_v2.py
 产出：../output/holdout_v2.txt / business_translation_v2.txt / profit_curve_v2.csv
@@ -165,7 +165,7 @@ def main():
 
     L = ["# 254 维池 holdout 修正 + 业务口径 v2",
          f"评估集 {len(yv)} 行（违约率 {yv.mean():.4%}）；holdout {len(Xh)} 行"
-         f"（违约率 {yh.mean():.4%}，第二次使用）",
+         f"（违约率 {yh.mean():.4%}；截至本脚本运行为第二次使用，累计口径见 README 评估纪律）",
          "=" * 76, "",
          f"holdout（训练段内 RFE K*={n_star_h}，254 维池）：AUC {hold_auc:.5f}",
          f"（对照 301 池旧值 0.78580；默认参数 0.78486）", "",
