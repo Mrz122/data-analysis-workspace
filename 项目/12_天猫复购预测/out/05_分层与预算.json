@@ -10,13 +10,13 @@
       "lift": 4.029,
       "positives": 13315,
       "pos_share": 0.3369,
-      "avg_score": 0.1501,
+      "avg_score": 0.15,
       "avg_R": 4.51,
       "avg_F": 5.0,
       "avg_M": 5.0,
-      "seg_top10_precision": 0.4877,
-      "seg_top10_lift": 13.103,
-      "seg_top10_lift_in_seg": 3.252,
+      "seg_top10_precision": 0.4864,
+      "seg_top10_lift": 13.067,
+      "seg_top10_lift_in_seg": 3.243,
       "rule_top10_lift_in_seg": 2.508
     },
     {
@@ -31,9 +31,9 @@
       "avg_R": 2.07,
       "avg_F": 5.0,
       "avg_M": 5.0,
-      "seg_top10_precision": 0.1994,
-      "seg_top10_lift": 5.358,
-      "seg_top10_lift_in_seg": 3.454,
+      "seg_top10_precision": 0.1999,
+      "seg_top10_lift": 5.371,
+      "seg_top10_lift_in_seg": 3.462,
       "rule_top10_lift_in_seg": 2.022
     },
     {
@@ -44,13 +44,13 @@
       "lift": 1.865,
       "positives": 109,
       "pos_share": 0.0028,
-      "avg_score": 0.0693,
+      "avg_score": 0.0685,
       "avg_R": 4.52,
       "avg_F": 5.0,
       "avg_M": 3.0,
-      "seg_top10_precision": 0.1975,
-      "seg_top10_lift": 5.305,
-      "seg_top10_lift_in_seg": 2.844,
+      "seg_top10_precision": 0.2229,
+      "seg_top10_lift": 5.989,
+      "seg_top10_lift_in_seg": 3.211,
       "rule_top10_lift_in_seg": 2.477
     },
     {
@@ -61,13 +61,13 @@
       "lift": 0.759,
       "positives": 57,
       "pos_share": 0.0014,
-      "avg_score": 0.0351,
+      "avg_score": 0.0349,
       "avg_R": 2.21,
       "avg_F": 5.0,
       "avg_M": 3.0,
-      "seg_top10_precision": 0.0594,
-      "seg_top10_lift": 1.596,
-      "seg_top10_lift_in_seg": 2.103,
+      "seg_top10_precision": 0.0644,
+      "seg_top10_lift": 1.729,
+      "seg_top10_lift_in_seg": 2.278,
       "rule_top10_lift_in_seg": 1.577
     },
     {
@@ -82,9 +82,9 @@
       "avg_R": 4.48,
       "avg_F": 3.0,
       "avg_M": 3.0,
-      "seg_top10_precision": 0.1149,
-      "seg_top10_lift": 3.087,
-      "seg_top10_lift_in_seg": 3.482,
+      "seg_top10_precision": 0.1133,
+      "seg_top10_lift": 3.043,
+      "seg_top10_lift_in_seg": 3.433,
       "rule_top10_lift_in_seg": 1.478
     },
     {
@@ -99,20 +99,20 @@
       "avg_R": 1.99,
       "avg_F": 3.0,
       "avg_M": 3.0,
-      "seg_top10_precision": 0.0711,
-      "seg_top10_lift": 1.911,
-      "seg_top10_lift_in_seg": 4.162,
+      "seg_top10_precision": 0.0708,
+      "seg_top10_lift": 1.903,
+      "seg_top10_lift_in_seg": 4.144,
       "rule_top10_lift_in_seg": 1.183
     }
   ],
   "allocation": {
     "模型_全局Top10": {
       "n": 106171,
-      "positives": 19251,
-      "precision": 0.1813,
-      "lift": 4.871,
-      "capture": 0.4871,
-      "per_1000_repurchase": 181
+      "positives": 19311,
+      "precision": 0.1819,
+      "lift": 4.886,
+      "capture": 0.4887,
+      "per_1000_repurchase": 182
     },
     "规则_全局Top10": {
       "n": 106171,
@@ -124,18 +124,18 @@
     },
     "RFM优先_段内模型序": {
       "n": 106171,
-      "positives": 16165,
-      "precision": 0.1523,
-      "lift": 4.09,
-      "capture": 0.409,
+      "positives": 16182,
+      "precision": 0.1524,
+      "lift": 4.095,
+      "capture": 0.4095,
       "per_1000_repurchase": 152
     }
   },
-  "model_vs_rule_capture_gap": 0.1104,
+  "model_vs_rule_capture_gap": 0.112,
   "seller_concentration": {
     "top100_candidate_share": 0.1889,
     "top100_positive_share": 0.493,
     "n_sellers": 4920
   },
-  "auc": 0.8234
+  "auc": 0.8236
 }

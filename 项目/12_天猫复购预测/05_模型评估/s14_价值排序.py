@@ -2,9 +2,9 @@
 """s14 · 价值加权排序：把「谁更可能买」升级成「谁更可能买、且买得多」。
 
 两段式：
-1. 概率层 p —— 复用 s4 的 OOF 分数（AUC 0.8217），不重训、不改口径；
-2. 强度层 μ —— 泊松回归预测「若复购，会买几件」（目标为标签窗内购买次数，
-   含 0，Poisson 天然处理零膨胀；同样按 user_id 分组五折，OOF 打分）；
+1. 概率层 p —— 复用 s4 的 OOF 分数（主口径 AUC 0.8236），不重训、不改口径；
+2. 强度层 μ —— 泊松回归预测标签窗内购买次数（含 0 的期望强度，Poisson 天然处理零膨胀；
+   不是「条件于复购的件数」），目标为标签窗内购买次数，按 user_id 分组五折、OOF 打分；
 3. 价值分 v = p × μ，比较同样触达量下的人数捕获率与件数捕获率。
 
 这一步回答的是「按人数排」还是「按价值排」——投放预算该按哪个组织。
@@ -49,10 +49,8 @@ def main():
     gkf = GroupKFold(n_splits=5)
     for tr, va in gkf.split(df, y_cnt, groups=df["user_id"].to_numpy()):
         dtr = lgb.Dataset(df[feats].iloc[tr], label=y_cnt[tr], categorical_feature=CATS)
-        dva = lgb.Dataset(df[feats].iloc[va], label=y_cnt[va], categorical_feature=CATS, reference=dtr)
-        b = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS, valid_sets=[dva],
-                      callbacks=[lgb.early_stopping(50, verbose=False)])
-        mu[va] = b.predict(df[feats].iloc[va], num_iteration=b.best_iteration)
+        b = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS)
+        mu[va] = b.predict(df[feats].iloc[va])
 
     out = df[["user_id", "seller_id", "key", "label", "y_cnt"]].copy()
     out["p"] = df["score"].to_numpy()

@@ -3,8 +3,8 @@
   "n_classes": 20,
   "baseline_popularity": 0.1544,
   "baseline_self_history": {
-    "acc_top1": 0.1359,
-    "acc_top3": 0.2454,
+    "acc_top1": 0.1531,
+    "acc_top3": 0.2625,
     "users_with_history": 50458,
     "acc_top1_on_history_subset": 0.1531,
     "acc_top3_on_history_subset": 0.2763
@@ -15,8 +15,12 @@
     "macro_f1": 0.0746
   },
   "delta_vs_self_history": {
-    "top1": 0.0489,
-    "top3": 0.1632
+    "top1": 0.0317,
+    "top3": 0.1461
+  },
+  "delta_vs_popularity": {
+    "top1": 0.0304,
+    "top3": 0.2542
   },
   "verdict": "模型在个人历史基线上仍有增益，可保留，但必须同时报告这条基线"
 }

@@ -50,21 +50,25 @@ def main():
     acc_bal, thr_bal = best_thr_acc(y[idx], s[idx])
     # 同一最优阈值回到原始分布
     acc_bal_thr_on_raw = float(accuracy_score(y, (s >= thr_bal).astype(int)))
+    k10 = max(int(round(n * 0.10)), 1)
+    top = np.argsort(-s)[:k10]
+    lift10 = float(y[top].mean() / y.mean())
+    all_neg = float(1 - y.mean())
 
     res = {
         "rows": int(n), "pos_rate": round(float(y.mean()), 4), "auc": round(auc, 4), "ks": round(ks, 4),
-        "A_原始_0.5阈值": {"acc": round(acc_half, 4), "all_negative_acc": round(float(1 - y.mean()), 4),
-                       "gap_vs_trivial_pp": round((acc_half - (1 - y.mean())) * 100, 2)},
+        "A_原始_0.5阈值": {"acc": round(acc_half, 4), "all_negative_acc": round(all_neg, 4),
+                       "gap_vs_trivial_pp": round((acc_half - all_neg) * 100, 2)},
         "B_原始_10%触达阈值": {"acc": round(acc10, 4), "thr": round(thr10, 6),
-                          "all_negative_acc": round(float(1 - y.mean()), 4),
-                          "gap_vs_trivial_pp": round((acc10 - (1 - y.mean())) * 100, 2)},
+                          "all_negative_acc": round(all_neg, 4),
+                          "gap_vs_trivial_pp": round((acc10 - all_neg) * 100, 2)},
         "C_平衡1比1_最优阈值": {"acc": round(acc_bal, 4), "thr": round(thr_bal, 6),
                            "acc_same_thr_on_raw": round(acc_bal_thr_on_raw, 4)},
         "conclusion": [
-            "原始分布下全判负即 96.28%：任何以准确率为主指标的说法都必须给出基准，否则无法判断优劣",
-            "业务判读口径（10% 触达）准确率 89.90%，低于全判负基线，说明准确率不能承担评价职责，应以 AUC/KS/Top-K 为准",
-            "以准确率为单一指标会误判：该指标依赖样本分布与判定阈值，与本数据的 3.72% 正例率不可比",
-            "本项目的正式指标为 AUC 0.8234 / KS 0.4883 / Top10% 提升 4.87 倍",
+            f"原始分布下全判负即 {all_neg:.2%}：任何以准确率为主指标的说法都必须给出基准，否则无法判断优劣",
+            f"业务判读口径（10% 触达）准确率 {acc10:.2%}，低于全判负基线，说明准确率不能承担评价职责，应以 AUC/KS/Top-K 为准",
+            f"以准确率为单一指标会误判：该指标依赖样本分布与判定阈值，与本数据的 {y.mean():.2%} 正例率不可比",
+            f"本项目的正式指标为 AUC {auc:.4f} / KS {ks:.4f} / Top10% 提升 {lift10:.2f} 倍",
         ],
     }
     with open(os.path.join(OUT, "07_准确率口径.json"), "w", encoding="utf-8") as fh:

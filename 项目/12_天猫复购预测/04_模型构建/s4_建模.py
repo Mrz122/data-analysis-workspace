@@ -44,19 +44,16 @@ def train_oof(df, feats, groups_col="user_id", n_splits=5, rounds=ROUNDS):
     X = df[feats]
     oof = np.zeros(len(df), dtype=np.float64)
     gkf = GroupKFold(n_splits=n_splits)
-    fold_auc, best_iters = [], []
+    fold_auc = []
     for k, (tr, va) in enumerate(gkf.split(X, y, groups=df[groups_col].to_numpy()), 1):
         dtr = lgb.Dataset(X.iloc[tr], label=y[tr], categorical_feature=CATS)
-        dva = lgb.Dataset(X.iloc[va], label=y[va], categorical_feature=CATS, reference=dtr)
-        booster = lgb.train(PARAMS, dtr, num_boost_round=rounds, valid_sets=[dva],
-                            callbacks=[lgb.early_stopping(50, verbose=False)])
-        oof[va] = booster.predict(X.iloc[va], num_iteration=booster.best_iteration)
+        booster = lgb.train(PARAMS, dtr, num_boost_round=rounds)
+        oof[va] = booster.predict(X.iloc[va])
         a, _ = auc_ks(y[va], oof[va])
         fold_auc.append(round(a, 4))
-        best_iters.append(booster.best_iteration)
         if k == 1:
             imp = pd.Series(booster.feature_importance("gain"), index=feats).sort_values(ascending=False)
-    return oof, fold_auc, best_iters, imp
+    return oof, fold_auc, imp
 
 
 def fit_full(df, feats, rounds):
@@ -71,13 +68,13 @@ def main():
     feats = feature_cols(df10)
     y10 = df10["label"].to_numpy()
 
-    oof, fold_auc, iters, imp = train_oof(df10, feats)
+    oof, fold_auc, imp = train_oof(df10, feats)
     auc10, ks10 = auc_ks(y10, oof)
     tk = topk_table(y10, oof)
     res["main_W10"] = {
         "rows": int(len(df10)), "pos_rate": round(float(y10.mean()), 4),
-        "n_features": len(feats), "folds": 5, "rounds_cap": ROUNDS,
-        "fold_auc": fold_auc, "best_iter_per_fold": [int(i) for i in iters],
+        "n_features": len(feats), "folds": 5, "rounds": ROUNDS,
+        "fold_auc": fold_auc, "rounds_per_fold": [ROUNDS] * 5,
         "oof_auc": round(auc10, 4), "oof_ks": round(ks10, 4),
         "topk": tk, "deciles": decile_table(y10, oof),
         "importance_top15": {k: round(float(v), 1) for k, v in imp.head(15).items()},
@@ -94,12 +91,12 @@ def main():
     for name in ("W_08", "W_09"):
         d = load(name)
         f = feature_cols(d)
-        o, fa, it, _ = train_oof(d, f)
+        o, fa, _ = train_oof(d, f)
         a, ks = auc_ks(d["label"].to_numpy(), o)
         res["rolling"][name] = {"rows": int(len(d)), "pos_rate": round(float(d["label"].mean()), 4),
                                 "fold_auc": fa, "oof_auc": round(a, 4), "oof_ks": round(ks, 4),
                                 "topk": topk_table(d["label"].to_numpy(), o)}
-        models[name] = fit_full(d, f, int(np.mean(it)))
+        models[name] = fit_full(d, f, ROUNDS)
         print(name, "OOF AUC", round(a, 4))
 
     # W_09 训练 → W_10 打分（未来一个月的外推确认）
@@ -112,7 +109,7 @@ def main():
             "topk": topk_table(d["label"].to_numpy(), p)}
         print(f"{src}->{tgt} AUC", round(a, 4))
 
-    # ---------- 大促窗（11-01~11-12，含双 11）：只用主模型做一次外推 ----------
+    # ---------- 大促窗（11-01~11-11，共 11 天，含双 11；11-12 仅 46 条残行已剔除）：只用主模型做一次外推 ----------
     lab = pd.read_parquet(os.path.join(DATA, "label_pairs.parquet"))
     promo = set(lab.loc[lab["period"] == "PROMO_1111", "key"].tolist())
     y_promo = df10["key"].isin(promo).to_numpy().astype(np.int8)
@@ -144,10 +141,8 @@ def main():
                       ("+活跃度", list(dict.fromkeys(base_set + groups["G5_活跃度"]))),
                       ("全量", feats)]:
         dtr = lgb.Dataset(df10[cols].iloc[tr], label=y10[tr], categorical_feature=CATS)
-        dva = lgb.Dataset(df10[cols].iloc[va], label=y10[va], categorical_feature=CATS, reference=dtr)
-        b = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS, valid_sets=[dva],
-                      callbacks=[lgb.early_stopping(50, verbose=False)])
-        a, ks = auc_ks(y10[va], b.predict(df10[cols].iloc[va], num_iteration=b.best_iteration))
+        b = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS)
+        a, ks = auc_ks(y10[va], b.predict(df10[cols].iloc[va]))
         ablation[tag] = {"n_features": len(cols), "auc": round(a, 4), "ks": round(ks, 4)}
         print("ablation", tag, round(a, 4))
     res["ablation_fold1"] = ablation

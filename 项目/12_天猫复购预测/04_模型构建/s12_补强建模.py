@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""s12 · 补强建模：同协议下比较「原 54 维 / +形态特征 / +折内商家编码」。
+"""s12 · 补强建模：同协议下比较「原 58 维 / +25 维形态特征 / +折内商家编码」。
 
 对照设计（严格同折、同参数、同轮数，只改特征）：
-  A  base54           —— 复现原水位（应≈0.8217）
-  B  base54 + 18 维形态特征（间隔、品类结构、大促临近度）
+  A  base58          —— 主口径 58 维（含 4 维犹豫强度）
+  B  base58 + 25 维形态特征（间隔、品类结构、大促临近度）
   C  B + 折内商家目标编码（平滑正例率，k=200，只在训练折算，验证折用训练折统计量）
 
 纪律：
 - 折按 user_id 分组；目标编码**绝不用验证折标签**，也不做全量编码；
-- 参数与轮数沿用 s4（lr 0.03、num_leaves 63、固定 400 上限）；
-- 只在主窗 W_10 上做三组对照，选定后 W_08/W_09 只跑一次确认，不做回调。
+- 参数与轮数沿用 s4（lr 0.03、num_leaves 63、固定 400 轮、不逐折早停）；
+- 只在主窗 W_10 上做三组对照，选定后 W_08/W_09 各跑一次确认，不做回调。
 
 输出：out/12_补强建模.json、out/data/oof2_W10.parquet
 运行：python 04_模型构建/s12_补强建模.py
@@ -36,9 +36,15 @@ PARAMS = dict(objective="binary", metric="auc", learning_rate=0.03, num_leaves=6
               bagging_freq=1, lambda_l2=1.0, num_threads=0, verbose=-1, seed=42)
 ROUNDS = 400
 
-NEW_PREFIX = ("p_interval", "p_due", "p_overdue", "p_rhythm", "p_share_last", "p_cat_share",
-              "p_is_main_cat", "u_interval", "u_due_ratio", "u_n_buy_days", "u_cat_hhi",
-              "u_top_cat_share", "days_to_promo")
+NEW_COLS = [
+    "p_interval_mean", "p_interval_std", "p_interval_cv", "p_last_interval",
+    "p_first_interval", "p_n_buy_days", "p_due_ratio", "p_overdue_ratio",
+    "p_interval_trend", "p_share_last7", "p_share_last30", "p_due_ratio_user",
+    "p_rhythm_vs_user", "p_cat_share", "p_is_main_cat",
+    "u_interval_mean", "u_interval_std", "u_interval_cv", "u_last_interval",
+    "u_first_interval", "u_n_buy_days", "u_due_ratio", "u_cat_hhi",
+    "u_top_cat_share", "days_to_promo",
+]
 
 
 def load2(name):
@@ -46,8 +52,10 @@ def load2(name):
 
 
 def split_cols(df):
-    base = [c for c in df.columns if c not in DROP and not c.startswith(NEW_PREFIX)]
-    new = [c for c in df.columns if c.startswith(NEW_PREFIX)]
+    base = [c for c in df.columns if c not in DROP and c not in NEW_COLS]
+    new = [c for c in df.columns if c in NEW_COLS]
+    assert len(base) == 58, f"主特征应为 58 维，实际 {len(base)}: {base}"
+    assert len(new) == len(NEW_COLS), f"新增特征缺失: {set(NEW_COLS) - set(new)}"
     return base, new
 
 
@@ -59,7 +67,7 @@ def te_table(tr: pd.DataFrame, prior: float, k: int = TE_K) -> pd.Series:
 def train_oof(df, feats, use_te=False, n_splits=5, rounds=ROUNDS):
     y = df["label"].to_numpy()
     oof = np.zeros(len(df), dtype=np.float64)
-    fold_auc, iters = [], []
+    fold_auc = []
     imp = None
     gkf = GroupKFold(n_splits=n_splits)
     for k, (tr, va) in enumerate(gkf.split(df, y, groups=df["user_id"].to_numpy()), 1):
@@ -74,16 +82,13 @@ def train_oof(df, feats, use_te=False, n_splits=5, rounds=ROUNDS):
             dva_df["s_te"] = dva_df["seller_id"].map(tbl).astype("float32").fillna(prior)
             cols = cols + ["s_te"]
         dtr = lgb.Dataset(dtr_df[cols], label=dtr_df["label"].to_numpy(), categorical_feature=CATS)
-        dva = lgb.Dataset(dva_df[cols], label=dva_df["label"].to_numpy(), categorical_feature=CATS, reference=dtr)
-        b = lgb.train(PARAMS, dtr, num_boost_round=rounds, valid_sets=[dva],
-                      callbacks=[lgb.early_stopping(50, verbose=False)])
-        oof[va] = b.predict(dva_df[cols], num_iteration=b.best_iteration)
+        b = lgb.train(PARAMS, dtr, num_boost_round=rounds)
+        oof[va] = b.predict(dva_df[cols])
         a, _ = auc_ks(y[va], oof[va])
         fold_auc.append(round(float(a), 4))
-        iters.append(int(b.best_iteration))
         if k == 1:
             imp = pd.Series(b.feature_importance("gain"), index=cols).sort_values(ascending=False)
-    return oof, fold_auc, iters, imp
+    return oof, fold_auc, imp
 
 
 def fit_full(df, feats, rounds, use_te=False):
@@ -105,14 +110,14 @@ def main():
     res = {"flow": {"base_cols": len(base), "new_cols": len(new), "new_names": new, "te_k": TE_K},
            "configs": {}}
 
-    configs = [("A_base54", base, False), ("B_+形态", base + new, False), ("C_+形态+商家TE", base + new, True)]
+    configs = [("A_base58", base, False), ("B_+形态", base + new, False), ("C_+形态+商家TE", base + new, True)]
     best = None
     for name, cols, use_te in configs:
-        oof, fold_auc, iters, imp = train_oof(df, cols, use_te=use_te)
+        oof, fold_auc, imp = train_oof(df, cols, use_te=use_te)
         auc, ks = auc_ks(y, oof)
         res["configs"][name] = {
             "n_features": len(cols) + (1 if use_te else 0),
-            "fold_auc": fold_auc, "best_iter": iters,
+            "fold_auc": fold_auc, "rounds": ROUNDS,
             "oof_auc": round(float(auc), 4), "oof_ks": round(float(ks), 4),
             "topk": topk_table(y, oof),
             "importance_top20": {k: round(float(v), 1) for k, v in imp.head(20).items()},
@@ -135,13 +140,13 @@ def main():
     for w in ("W_08", "W_09"):
         d = load2(w)
         b2, n2 = split_cols(d)
-        c2 = b2 + n2
-        o, fa, it, _ = train_oof(d, c2, use_te=use_te)
+        c2 = b2 if name == "A_base58" else b2 + n2
+        o, fa, _ = train_oof(d, c2, use_te=use_te)
         a, ksv = auc_ks(d["label"].to_numpy(), o)
         res["rolling"][w] = {"rows": int(len(d)), "pos_rate": round(float(d["label"].mean()), 4),
                              "fold_auc": fa, "oof_auc": round(float(a), 4), "oof_ks": round(float(ksv), 4),
                              "topk": topk_table(d["label"].to_numpy(), o)}
-        md, mcols = fit_full(d, c2, int(np.mean(it)), use_te=use_te)
+        md, mcols = fit_full(d, c2, ROUNDS, use_te=use_te)
         models[w] = (md, mcols)
         print(w, "AUC", round(a, 4))
 
@@ -150,9 +155,10 @@ def main():
         md, mcols = models[src]
         dd = d.copy()
         if use_te:
-            tbl = te_table(pd.read_parquet(os.path.join(DATA, f"feat2_{src}.parquet")),
-                           float(pd.read_parquet(os.path.join(DATA, f"feat2_{src}.parquet"))["label"].mean()))
-            dd["s_te"] = dd["seller_id"].map(tbl).astype("float32").fillna(float(dd["label"].mean()))
+            src_df = pd.read_parquet(os.path.join(DATA, f"feat2_{src}.parquet"), columns=["seller_id", "label"])
+            prior_src = float(src_df["label"].mean())
+            tbl = te_table(src_df, prior_src)
+            dd["s_te"] = dd["seller_id"].map(tbl).astype("float32").fillna(prior_src)
         p = md.predict(dd[mcols])
         a, ksv = auc_ks(d["label"].to_numpy(), p)
         res.setdefault("transfer", {})[f"{src}->{tgt}"] = {

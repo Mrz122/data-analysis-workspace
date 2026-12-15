@@ -90,8 +90,8 @@ def main():
         "ts_max": ts_max,
         "action_rows": {"browse_0": int(act_cnt[0]), "favorite_1": int(act_cnt[1]),
                         "cart_2": int(act_cnt[2]), "buy_3": int(act_cnt[3])},
-        "action_share": {k: round(v / n_rows, 4) for k, v in
-                         zip(["browse_0", "favorite_1", "cart_2", "buy_3"], act_cnt / n_rows)},
+        "action_share": {k: round(float(v) / n_rows, 4) for k, v in
+                         zip(["browse_0", "favorite_1", "cart_2", "buy_3"], act_cnt)},
         "month_rows": {str(k): v for k, v in sorted(month_rows.items())},
         "month_users": {str(k): nunique(v) for k, v in sorted(month_users.items())},
         "n_users": nunique(users),

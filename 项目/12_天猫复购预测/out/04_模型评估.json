@@ -4,53 +4,53 @@
     "pos_rate": 0.0372,
     "n_features": 58,
     "folds": 5,
-    "rounds_cap": 400,
+    "rounds": 400,
     "fold_auc": [
-      0.8234,
-      0.8186,
-      0.8282,
-      0.8204,
-      0.8268
+      0.8233,
+      0.8226,
+      0.8262,
+      0.823,
+      0.8232
     ],
-    "best_iter_per_fold": [
+    "rounds_per_fold": [
       400,
-      399,
-      398,
-      394,
-      397
+      400,
+      400,
+      400,
+      400
     ],
-    "oof_auc": 0.8234,
-    "oof_ks": 0.4883,
+    "oof_auc": 0.8236,
+    "oof_ks": 0.4884,
     "topk": {
       "1%": {
         "k": 10617,
-        "precision": 0.4643,
-        "lift": 12.473,
-        "capture": 0.1247
+        "precision": 0.4646,
+        "lift": 12.483,
+        "capture": 0.1248
       },
       "5%": {
         "k": 53085,
-        "precision": 0.2549,
-        "lift": 6.848,
-        "capture": 0.3424
+        "precision": 0.2538,
+        "lift": 6.82,
+        "capture": 0.341
       },
       "10%": {
         "k": 106171,
-        "precision": 0.1813,
-        "lift": 4.871,
-        "capture": 0.4871
+        "precision": 0.1819,
+        "lift": 4.886,
+        "capture": 0.4887
       },
       "20%": {
         "k": 212341,
-        "precision": 0.1225,
-        "lift": 3.292,
-        "capture": 0.6584
+        "precision": 0.1226,
+        "lift": 3.293,
+        "capture": 0.6585
       },
       "30%": {
         "k": 318512,
         "precision": 0.0952,
-        "lift": 2.558,
-        "capture": 0.7674
+        "lift": 2.559,
+        "capture": 0.7677
       },
       "base_rate": 0.0372
     },
@@ -58,80 +58,80 @@
       {
         "decile": 1,
         "n": 106171,
-        "pos_rate": 0.1813,
-        "lift": 4.871
+        "pos_rate": 0.1819,
+        "lift": 4.886
       },
       {
         "decile": 2,
         "n": 106171,
-        "pos_rate": 0.0637,
-        "lift": 1.712
+        "pos_rate": 0.0632,
+        "lift": 1.699
       },
       {
         "decile": 3,
         "n": 106171,
         "pos_rate": 0.0406,
-        "lift": 1.09
+        "lift": 1.092
       },
       {
         "decile": 4,
         "n": 106171,
-        "pos_rate": 0.0281,
-        "lift": 0.754
+        "pos_rate": 0.0288,
+        "lift": 0.775
       },
       {
         "decile": 5,
         "n": 106171,
-        "pos_rate": 0.0202,
-        "lift": 0.542
+        "pos_rate": 0.0189,
+        "lift": 0.509
       },
       {
         "decile": 6,
         "n": 106171,
-        "pos_rate": 0.0133,
-        "lift": 0.357
+        "pos_rate": 0.0141,
+        "lift": 0.379
       },
       {
         "decile": 7,
         "n": 106171,
-        "pos_rate": 0.0106,
-        "lift": 0.284
+        "pos_rate": 0.0103,
+        "lift": 0.277
       },
       {
         "decile": 8,
         "n": 106170,
-        "pos_rate": 0.0075,
-        "lift": 0.201
+        "pos_rate": 0.0074,
+        "lift": 0.198
       },
       {
         "decile": 9,
         "n": 106170,
         "pos_rate": 0.0046,
-        "lift": 0.124
+        "lift": 0.123
       },
       {
         "decile": 10,
         "n": 106170,
         "pos_rate": 0.0024,
-        "lift": 0.065
+        "lift": 0.064
       }
     ],
     "importance_top15": {
-      "s_repeat_pair_rate": 141188.9,
-      "p_span": 93765.4,
-      "p_buy_days": 91113.2,
-      "p_buy_items": 45356.0,
-      "p_browse_days": 45027.8,
-      "s_avg_buy_per_user": 43730.1,
-      "p_buy_cats": 39618.8,
-      "p_last_day": 39111.7,
-      "u_buys_last30": 33920.0,
-      "s_items": 28161.1,
-      "u_sellers_per_buy": 25032.0,
-      "p_first_day": 19466.0,
-      "s_buy_rows": 17835.6,
-      "p_last_lag": 17682.2,
-      "u_buy_per_active_day": 17615.1
+      "s_repeat_pair_rate": 133668.3,
+      "p_buy_days": 98487.0,
+      "p_span": 81477.4,
+      "s_avg_buy_per_user": 46123.4,
+      "p_buy_items": 45700.2,
+      "p_browse_days": 44816.1,
+      "p_buy_cats": 44056.1,
+      "u_buys_last30": 40600.9,
+      "p_last_day": 36655.4,
+      "s_items": 28335.0,
+      "u_sellers_per_buy": 21800.4,
+      "p_first_day": 19326.8,
+      "u_buy_per_active_day": 17710.1,
+      "s_buy_rows": 16695.4,
+      "u_last_day": 16482.5
     }
   },
   "rolling": {
@@ -139,44 +139,44 @@
       "rows": 579734,
       "pos_rate": 0.0314,
       "fold_auc": [
-        0.828,
-        0.8211,
-        0.8182,
-        0.8308,
-        0.8267
+        0.8234,
+        0.8218,
+        0.8306,
+        0.824,
+        0.824
       ],
-      "oof_auc": 0.8249,
-      "oof_ks": 0.4938,
+      "oof_auc": 0.8247,
+      "oof_ks": 0.4927,
       "topk": {
         "1%": {
           "k": 5797,
-          "precision": 0.4392,
-          "lift": 13.982,
-          "capture": 0.1398
+          "precision": 0.4371,
+          "lift": 13.916,
+          "capture": 0.1392
         },
         "5%": {
           "k": 28987,
-          "precision": 0.2253,
-          "lift": 7.172,
-          "capture": 0.3586
+          "precision": 0.2247,
+          "lift": 7.154,
+          "capture": 0.3577
         },
         "10%": {
           "k": 57973,
-          "precision": 0.1566,
-          "lift": 4.987,
-          "capture": 0.4987
+          "precision": 0.1563,
+          "lift": 4.975,
+          "capture": 0.4975
         },
         "20%": {
           "k": 115947,
-          "precision": 0.1052,
-          "lift": 3.35,
-          "capture": 0.67
+          "precision": 0.1048,
+          "lift": 3.338,
+          "capture": 0.6676
         },
         "30%": {
           "k": 173920,
-          "precision": 0.0807,
-          "lift": 2.569,
-          "capture": 0.7706
+          "precision": 0.0809,
+          "lift": 2.576,
+          "capture": 0.7728
         },
         "base_rate": 0.0314
       }
@@ -185,44 +185,44 @@
       "rows": 787007,
       "pos_rate": 0.0336,
       "fold_auc": [
-        0.8234,
-        0.829,
-        0.8265,
-        0.8227,
-        0.8219
+        0.8216,
+        0.8239,
+        0.8208,
+        0.8267,
+        0.8324
       ],
-      "oof_auc": 0.8247,
-      "oof_ks": 0.493,
+      "oof_auc": 0.8251,
+      "oof_ks": 0.4959,
       "topk": {
         "1%": {
           "k": 7870,
-          "precision": 0.4372,
-          "lift": 12.999,
-          "capture": 0.13
+          "precision": 0.4371,
+          "lift": 12.995,
+          "capture": 0.1299
         },
         "5%": {
           "k": 39350,
-          "precision": 0.2364,
-          "lift": 7.028,
-          "capture": 0.3514
+          "precision": 0.2367,
+          "lift": 7.036,
+          "capture": 0.3518
         },
         "10%": {
           "k": 78701,
-          "precision": 0.167,
-          "lift": 4.965,
-          "capture": 0.4965
+          "precision": 0.1676,
+          "lift": 4.983,
+          "capture": 0.4983
         },
         "20%": {
           "k": 157401,
           "precision": 0.1126,
-          "lift": 3.348,
-          "capture": 0.6696
+          "lift": 3.347,
+          "capture": 0.6695
         },
         "30%": {
           "k": 236102,
-          "precision": 0.0866,
-          "lift": 2.576,
-          "capture": 0.7727
+          "precision": 0.087,
+          "lift": 2.586,
+          "capture": 0.7756
         },
         "base_rate": 0.0336
       }
@@ -230,75 +230,75 @@
   },
   "transfer": {
     "W_09->W_10": {
-      "auc": 0.8136,
-      "ks": 0.4693,
+      "auc": 0.8134,
+      "ks": 0.4688,
       "topk": {
         "1%": {
           "k": 10617,
-          "precision": 0.4497,
-          "lift": 12.08,
-          "capture": 0.1208
+          "precision": 0.4471,
+          "lift": 12.012,
+          "capture": 0.1201
         },
         "5%": {
           "k": 53085,
-          "precision": 0.2442,
-          "lift": 6.562,
-          "capture": 0.3281
+          "precision": 0.2439,
+          "lift": 6.554,
+          "capture": 0.3277
         },
         "10%": {
           "k": 106171,
           "precision": 0.1752,
-          "lift": 4.707,
-          "capture": 0.4707
+          "lift": 4.706,
+          "capture": 0.4706
         },
         "20%": {
           "k": 212341,
           "precision": 0.1193,
-          "lift": 3.205,
-          "capture": 0.641
+          "lift": 3.206,
+          "capture": 0.6411
         },
         "30%": {
           "k": 318512,
-          "precision": 0.093,
+          "precision": 0.0929,
           "lift": 2.497,
-          "capture": 0.7492
+          "capture": 0.7491
         },
         "base_rate": 0.0372
       }
     },
     "W_08->W_09": {
-      "auc": 0.8147,
-      "ks": 0.477,
+      "auc": 0.8137,
+      "ks": 0.4759,
       "topk": {
         "1%": {
           "k": 7870,
-          "precision": 0.428,
-          "lift": 12.723,
-          "capture": 0.1272
+          "precision": 0.4222,
+          "lift": 12.553,
+          "capture": 0.1255
         },
         "5%": {
           "k": 39350,
-          "precision": 0.2306,
-          "lift": 6.856,
-          "capture": 0.3428
+          "precision": 0.2299,
+          "lift": 6.836,
+          "capture": 0.3418
         },
         "10%": {
           "k": 78701,
-          "precision": 0.1614,
-          "lift": 4.798,
-          "capture": 0.4798
+          "precision": 0.1606,
+          "lift": 4.776,
+          "capture": 0.4776
         },
         "20%": {
           "k": 157401,
-          "precision": 0.1093,
-          "lift": 3.249,
-          "capture": 0.6499
+          "precision": 0.1091,
+          "lift": 3.242,
+          "capture": 0.6485
         },
         "30%": {
           "k": 236102,
-          "precision": 0.0849,
-          "lift": 2.525,
-          "capture": 0.7576
+          "precision": 0.0848,
+          "lift": 2.522,
+          "capture": 0.7566
         },
         "base_rate": 0.0336
       }
@@ -308,37 +308,37 @@
     "rows": 1061707,
     "pos_rate": 0.0347,
     "auc_oof_score": 0.8043,
-    "ks": 0.4624,
+    "ks": 0.4626,
     "topk": {
       "1%": {
         "k": 10617,
-        "precision": 0.3684,
-        "lift": 10.622,
-        "capture": 0.1062
+        "precision": 0.3697,
+        "lift": 10.66,
+        "capture": 0.1066
       },
       "5%": {
         "k": 53085,
-        "precision": 0.2129,
-        "lift": 6.139,
-        "capture": 0.3069
+        "precision": 0.2131,
+        "lift": 6.145,
+        "capture": 0.3073
       },
       "10%": {
         "k": 106171,
         "precision": 0.1583,
-        "lift": 4.565,
-        "capture": 0.4565
+        "lift": 4.564,
+        "capture": 0.4564
       },
       "20%": {
         "k": 212341,
         "precision": 0.1101,
-        "lift": 3.175,
-        "capture": 0.6351
+        "lift": 3.174,
+        "capture": 0.6349
       },
       "30%": {
         "k": 318512,
-        "precision": 0.0861,
-        "lift": 2.483,
-        "capture": 0.745
+        "precision": 0.086,
+        "lift": 2.48,
+        "capture": 0.744
       },
       "base_rate": 0.0347
     }
@@ -346,22 +346,22 @@
   "ablation_fold1": {
     "base_交易+商家+属性": {
       "n_features": 43,
-      "auc": 0.8209,
-      "ks": 0.4828
+      "auc": 0.8216,
+      "ks": 0.4844
     },
     "+意图侧": {
       "n_features": 52,
-      "auc": 0.8234,
-      "ks": 0.4885
+      "auc": 0.8237,
+      "ks": 0.489
     },
     "+活跃度": {
       "n_features": 49,
-      "auc": 0.8214,
-      "ks": 0.4825
+      "auc": 0.8212,
+      "ks": 0.4866
     },
     "全量": {
       "n_features": 58,
-      "auc": 0.8234,
+      "auc": 0.8233,
       "ks": 0.4893
     }
   },

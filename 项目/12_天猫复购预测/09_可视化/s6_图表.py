@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""s6 · 图表：把评估与分层结果落成 6 张图（中文标签，微软雅黑）。"""
+"""s6 · 图表：把评估与分层结果落成 7 张图（中文标签，微软雅黑）。"""
 import json
 import os
 import sys
@@ -38,7 +38,8 @@ def fig_decile(res):
         ax.text(xi, yi + 0.4, f"{yi:.1f}%", ha="center", fontsize=8)
     ax.set_xlabel("模型分档（1 = 分数最高）")
     ax.set_ylabel("实际复购率（%）")
-    ax.set_title("复购率的分数单调性：首档为总体的 4.8 倍", fontsize=11)
+    first_lift = d[0]["pos_rate"] / base if base > 0 else 0
+    ax.set_title(f"复购率的分数单调性：首档为总体的 {first_lift:.1f} 倍", fontsize=11)
     ax.set_xticks(x)
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
@@ -78,7 +79,10 @@ def fig_lorenz():
     ax.plot(xs * 100, cum_pos * 100, color=C_MAIN, lw=2.0, label="复购正例累计占比")
     ax.plot([0, 100], [0, 100], color="#CBD2D9", ls=":", lw=1)
     ax.axvline(100 * 100 / len(s), color=C_RULE, ls="--", lw=1)
-    ax.annotate("前 100 家商家（2.0%）\n贡献 49.3% 正例", xy=(100 * 100 / len(s), 49.3), xytext=(12, 62),
+    top100_share = s["sum"].iloc[:100].sum() / s["sum"].sum() * 100
+    top100_frac = 100 / len(s) * 100
+    ax.annotate(f"前 100 家商家（{top100_frac:.1f}%）\n贡献 {top100_share:.1f}% 正例",
+                xy=(top100_frac, top100_share), xytext=(12, 62),
                 fontsize=9, color=C_RULE,
                 arrowprops=dict(arrowstyle="->", color=C_RULE, lw=1))
     ax.set_xlabel("商家累计占比（%，按候选量降序）")
@@ -120,7 +124,10 @@ def fig_windows(res):
     ax.set_xticks(x, names)
     ax.set_ylim(0.74, 0.86)
     ax.set_ylabel("AUC")
-    ax.set_title("三个逐月滚动窗口的稳定性与外推落差（≤1.2 个百分点）", fontsize=11)
+    drops = [res["rolling"]["W_08"]["oof_auc"] - res["transfer"]["W_08->W_09"]["auc"],
+             res["rolling"]["W_09"]["oof_auc"] - res["transfer"]["W_09->W_10"]["auc"]]
+    drop_max = max(drops) * 100
+    ax.set_title(f"三个逐月滚动窗口的稳定性与外推落差（≤{drop_max:.1f} 个百分点）", fontsize=11)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -138,7 +145,8 @@ def fig_segments(res):
     ax.axhline(1, color=C_RULE, ls="--", lw=1)
     ax.set_xticks(xs, [f"{s['seg']}\n{s['pos_rate']*100:.1f}%" for s in segs], fontsize=8)
     ax.set_ylabel("段内提升度（相对段内均值）")
-    ax.set_title("同一 RFM 段内，模型仍有 2.8~4.1 倍区分度；段间复购率差异小于段内", fontsize=10.5)
+    lifts = [s["seg_top10_lift_in_seg"] for s in segs]
+    ax.set_title(f"同一 RFM 段内，模型仍有 {min(lifts):.1f}~{max(lifts):.1f} 倍区分度；段间复购率差异小于段内", fontsize=10.5)
     ax.legend(frameon=False, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -159,7 +167,8 @@ def fig_models():
         ax.text(b.get_x() + b.get_width() / 2, v + 0.0015, f"{v:.4f}", ha="center", fontsize=9)
     ax.set_ylim(0.79, 0.83)
     ax.set_ylabel("五折 OOF AUC")
-    ax.set_title("随机森林与 LightGBM 同折对比：LightGBM 每折全胜（差距 0.53pp）", fontsize=10.5)
+    gap = (vals[0] - vals[2]) * 100
+    ax.set_title(f"随机森林与 LightGBM 同折对比：LightGBM 每折全胜（差距 {gap:.2f}pp）", fontsize=10.5)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "07_两模型对比.png"))

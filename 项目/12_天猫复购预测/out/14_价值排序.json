@@ -1,55 +1,55 @@
 {
   "rows": 1061707,
   "mu_stats": {
-    "mean_on_pos": 0.458,
+    "mean_on_pos": 0.455,
     "mean_on_neg": 0.065
   },
   "by_probability": {
     "5%": {
-      "persons_per_1k": 254.9,
-      "counts_per_1k": 771.7,
-      "person_capture": 0.3424,
-      "count_capture": 0.4809
+      "persons_per_1k": 253.8,
+      "counts_per_1k": 768.9,
+      "person_capture": 0.341,
+      "count_capture": 0.4792
     },
     "10%": {
-      "persons_per_1k": 181.3,
-      "counts_per_1k": 495.7,
-      "person_capture": 0.4871,
-      "count_capture": 0.6178
+      "persons_per_1k": 181.9,
+      "counts_per_1k": 497.3,
+      "person_capture": 0.4887,
+      "count_capture": 0.6198
     },
     "20%": {
-      "persons_per_1k": 122.5,
-      "counts_per_1k": 306.4,
-      "person_capture": 0.6584,
-      "count_capture": 0.7637
+      "persons_per_1k": 122.6,
+      "counts_per_1k": 306.6,
+      "person_capture": 0.6585,
+      "count_capture": 0.7643
     }
   },
   "by_value": {
     "5%": {
-      "persons_per_1k": 252.1,
-      "counts_per_1k": 778.2,
-      "person_capture": 0.3387,
-      "count_capture": 0.4849
+      "persons_per_1k": 252.5,
+      "counts_per_1k": 777.9,
+      "person_capture": 0.3391,
+      "count_capture": 0.4847
     },
     "10%": {
       "persons_per_1k": 180.0,
-      "counts_per_1k": 499.1,
-      "person_capture": 0.4835,
-      "count_capture": 0.622
+      "counts_per_1k": 498.7,
+      "person_capture": 0.4837,
+      "count_capture": 0.6215
     },
     "20%": {
-      "persons_per_1k": 122.1,
-      "counts_per_1k": 308.1,
-      "person_capture": 0.6562,
-      "count_capture": 0.7679
+      "persons_per_1k": 121.7,
+      "counts_per_1k": 307.5,
+      "person_capture": 0.6541,
+      "count_capture": 0.7664
     }
   },
   "delta_at_10pct": {
-    "counts_per_1k": 3.4,
-    "persons_per_1k": -1.3,
-    "count_capture": 0.0042,
-    "person_capture": -0.0036
+    "counts_per_1k": 1.4,
+    "persons_per_1k": -1.9,
+    "count_capture": 0.0017,
+    "person_capture": -0.005
   },
-  "spearman_p_mu": 0.9745,
-  "verdict": "按价值排序在同样触达量下多拿件数、少拿人数，件数捕获 +0.42pp、人数捕获 -0.36pp，证明「按人数排」与「按价值排」是两条不同的预算线，投放目标决定用哪条"
+  "spearman_p_mu": 0.9744,
+  "verdict": "按价值排序在同样触达量下多拿件数、少拿人数，件数捕获 +0.17pp、人数捕获 -0.50pp，证明「按人数排」与「按价值排」是两条不同的预算线，投放目标决定用哪条"
 }
