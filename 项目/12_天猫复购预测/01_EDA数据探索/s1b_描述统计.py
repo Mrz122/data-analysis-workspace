@@ -41,13 +41,16 @@ for ch in reader:
     ts = ch["time_stamp"].to_numpy(np.int32)
     n_rows += len(uid)
 
-    u_rows += np.bincount(uid, minlength=MAXU)
-    u_buy += np.bincount(uid[act == 3], minlength=MAXU)
-    u_browse += np.bincount(uid[act == 0], minlength=MAXU)
-    u_cart += np.bincount(uid[act == 2], minlength=MAXU)
-    u_fav += np.bincount(uid[act == 1], minlength=MAXU)
-    np.maximum.at(u_max, uid, ts)
-    np.minimum.at(u_min, uid, ts)
+    # 用户画像与用户-日聚合剔除 11-12 残行（时间窗截止 11-11），供官方标签支线复用
+    vt = ts <= 1111
+    uidv, actv, tsv = uid[vt], act[vt], ts[vt]
+    u_rows += np.bincount(uidv, minlength=MAXU)
+    u_buy += np.bincount(uidv[actv == 3], minlength=MAXU)
+    u_browse += np.bincount(uidv[actv == 0], minlength=MAXU)
+    u_cart += np.bincount(uidv[actv == 2], minlength=MAXU)
+    u_fav += np.bincount(uidv[actv == 1], minlength=MAXU)
+    np.maximum.at(u_max, uidv, tsv)
+    np.minimum.at(u_min, uidv, tsv)
 
     act_total += np.bincount(act, minlength=4)
     m = ts // 100
@@ -64,7 +67,7 @@ for ch in reader:
     for j in range(a.shape[1]):
         h = h * np.uint64(1000003) + a[:, j].astype(np.uint64)
     h_parts.append(h)
-    k_parts.append(uid.astype(np.uint64) * np.uint64(10000) + ts.astype(np.uint64))
+    k_parts.append(uidv.astype(np.uint64) * np.uint64(10000) + tsv.astype(np.uint64))
     del a, h
     print(f"  chunk {len(uid):,} rows | {time.time()-t0:.0f}s", flush=True)
 

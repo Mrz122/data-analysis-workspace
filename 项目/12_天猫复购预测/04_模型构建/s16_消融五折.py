@@ -3,7 +3,8 @@
 
 与 s4_建模.py 的关系：
 - 沿用同一套 LightGBM 参数（num_leaves=63、min_data_in_leaf=200、feature_fraction=0.8、
-  bagging_fraction=0.8、seed=42）与 ROUNDS=400、GroupKFold(n_splits=5)；
+  bagging_fraction=0.8、seed=42）与 ROUNDS=400 固定轮数（不逐折早停）、GroupKFold(n_splits=5)；
+- 特征顺序统一沿用 feat_W_10 原始列序，全量配置与主模型 s4 完全同输入；
 - 修正 s4 中特征组相互重叠的问题（u_buy_per_browse、u_buy_per_active_day、
   u_sellers_per_buy、p_buy_per_browse 曾同时归属两组），本脚本把每个特征只划到一组；
 - 消融由「第 1 折单折」扩为「五折全折」，并在 OOF 预测上做配对 bootstrap 估计
@@ -108,12 +109,12 @@ CONFIGS = {
 }
 
 
-def features_of(config_groups):
-    feats = []
+def features_of(config_groups, all_cols):
+    allow = set()
     for g in config_groups:
-        feats.extend(GROUPS[g])
-    # 保序去重，防分组笔误
-    return list(dict.fromkeys(feats))
+        allow.update(GROUPS[g])
+    # 始终按原始列序取特征，保证全量配置与 s4 主模型同输入顺序（LightGBM 列抽样对顺序敏感）
+    return [c for c in all_cols if c in allow]
 
 
 def rank_auc(y, score):
@@ -127,37 +128,72 @@ def rank_auc(y, score):
 
 
 def train_config(df, feats, splits):
-    """按既定折分组训练，返回 OOF 预测、每折 AUC、每折最优迭代。"""
+    """按既定折分组、固定 ROUNDS 轮训练，返回 OOF 预测与每折 AUC。"""
     y = df["label"].to_numpy()
     X = df[feats]
     oof = np.zeros(len(df), dtype=np.float64)
-    fold_auc, best_iters = [], []
+    fold_auc = []
     for k, (tr, va) in enumerate(splits, 1):
         dtr = lgb.Dataset(X.iloc[tr], label=y[tr], categorical_feature=CATS)
-        dva = lgb.Dataset(X.iloc[va], label=y[va], categorical_feature=CATS, reference=dtr)
-        booster = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS, valid_sets=[dva],
-                            callbacks=[lgb.early_stopping(50, verbose=False)])
-        pred = booster.predict(X.iloc[va], num_iteration=booster.best_iteration)
+        booster = lgb.train(PARAMS, dtr, num_boost_round=ROUNDS)
+        pred = booster.predict(X.iloc[va])
         oof[va] = pred
         fold_auc.append(round(rank_auc(y[va], pred), 4))
-        best_iters.append(int(booster.best_iteration))
-        print(f"  fold {k} AUC {fold_auc[-1]:.4f} best_iter {best_iters[-1]}", flush=True)
-    return oof, fold_auc, best_iters
+        print(f"  fold {k} AUC {fold_auc[-1]:.4f}", flush=True)
+    return oof, fold_auc
+
+
+def _prep_weighted_auc(y, score):
+    """按分数升序预排：返回顺序索引、排序后标签与同分并列组的位置区间。"""
+    order = np.argsort(score, kind="mergesort")
+    ys = y[order].astype(np.float64)
+    ss = score[order]
+    groups = []
+    uniq, counts = np.unique(ss, return_counts=True)
+    dup = uniq[counts > 1]
+    if len(dup):
+        left = np.searchsorted(ss, dup, side="left")
+        right = np.searchsorted(ss, dup, side="right")
+        groups = list(zip(left.tolist(), right.tolist()))
+    return order, ys, groups
+
+
+def _weighted_auc(w, order, ys, groups):
+    """带样本重数的秩和 AUC（同分取平均秩），与 roc_auc_score 口径一致。"""
+    ws = w[order]
+    pos = ws * ys
+    neg = ws - pos
+    total_pos = pos.sum()
+    total_neg = neg.sum()
+    if total_pos == 0 or total_neg == 0:
+        return float("nan")
+    cum = np.cumsum(neg) - neg
+    num = float(np.dot(pos, cum))
+    for l, r in groups:
+        p, q = pos[l:r], neg[l:r]
+        pg, qg = p.sum(), q.sum()
+        within = np.cumsum(q) - q
+        num += 0.5 * pg * qg - float(np.dot(p, within))
+    return num / (total_pos * total_neg)
 
 
 def paired_bootstrap(y, base_score, alt_score, n_boot=BOOTSTRAP_N, seed=BOOTSTRAP_SEED):
-    """配对 bootstrap：同一重抽样索引同时作用于两组预测，返回 ΔAUC 均值与 95% CI（pp）。"""
+    """配对 bootstrap：同一重抽样索引同时作用于两组预测，返回 ΔAUC 均值与 95% CI（pp）。
+
+    用排序后的加权秩和 AUC 计算每次重抽样，数学上与 roc_auc_score 等价，
+    避免对 100 万行 × 2000 次重复排序。
+    """
     rng = np.random.default_rng(seed)
     n = len(y)
+    base_prep = _prep_weighted_auc(y, base_score)
+    alt_prep = _prep_weighted_auc(y, alt_score)
     deltas = np.empty(n_boot, dtype=np.float64)
     used = 0
     for b in range(n_boot):
         idx = rng.integers(0, n, size=n)
-        yb = y[idx]
-        if yb.sum() == 0 or yb.sum() == len(yb):
-            continue
-        auc_base = rank_auc(yb, base_score[idx])
-        auc_alt = rank_auc(yb, alt_score[idx])
+        w = np.bincount(idx, minlength=n).astype(np.float64)
+        auc_base = _weighted_auc(w, *base_prep)
+        auc_alt = _weighted_auc(w, *alt_prep)
         if np.isnan(auc_base) or np.isnan(auc_alt):
             continue
         deltas[used] = auc_alt - auc_base
@@ -171,7 +207,6 @@ def paired_bootstrap(y, base_score, alt_score, n_boot=BOOTSTRAP_N, seed=BOOTSTRA
         "ci95_high_pp": round(float(hi * 100), 4),
         "ci_excludes_zero": bool(lo > 0 or hi < 0),
     }
-
 
 def main():
     df = pd.read_parquet(os.path.join(DATA, f"feat_{MAIN_WINDOW}.parquet"))
@@ -189,26 +224,30 @@ def main():
 
     oof_store = {}
     config_summary = {}
+    CACHE_VERSION = 2
     for tag, groups in CONFIGS.items():
-        feats = features_of(groups)
+        feats = features_of(groups, all_feats)
         cache = os.path.join(DATA, f"oof_ablation_{tag}.parquet")
         meta = os.path.join(DATA, f"oof_ablation_{tag}_meta.json")
+        cached, mobj = None, None
         if os.path.exists(cache) and os.path.exists(meta):
-            cached = pd.read_parquet(cache)
-            oof = cached["score"].to_numpy()
             with open(meta, "r", encoding="utf-8") as fh:
                 mobj = json.load(fh)
+            if mobj.get("cache_version") == CACHE_VERSION and mobj.get("rounds") == ROUNDS:
+                cached = pd.read_parquet(cache)
+        if cached is not None:
+            oof = cached["score"].to_numpy()
             fold_auc = mobj["fold_auc"]
-            best_iters = mobj["best_iter"]
-            print(f"[{tag}] 命中缓存 OOF（{len(oof)} 行）", flush=True)
+            print(f"[{tag}] 命中缓存 OOF（{len(oof)} 行，固定 {ROUNDS} 轮）", flush=True)
         else:
-            print(f"[{tag}] 训练 {len(feats)} 维 × {N_SPLITS} 折", flush=True)
-            oof, fold_auc, best_iters = train_config(df, feats, splits)
+            print(f"[{tag}] 训练 {len(feats)} 维 × {N_SPLITS} 折（固定 {ROUNDS} 轮）", flush=True)
+            oof, fold_auc = train_config(df, feats, splits)
             out = df[["user_id", "seller_id", "key", "label"]].copy()
             out["score"] = oof
             out.to_parquet(cache, index=False)
             with open(meta, "w", encoding="utf-8") as fh:
-                json.dump({"fold_auc": fold_auc, "best_iter": best_iters}, fh)
+                json.dump({"cache_version": CACHE_VERSION, "rounds": ROUNDS,
+                           "fold_auc": fold_auc, "rounds_per_fold": [ROUNDS] * N_SPLITS}, fh)
         oof_store[tag] = oof
         oof_auc, oof_ks = auc_ks(y, oof)
         arr = np.asarray(fold_auc, dtype=float)
@@ -218,7 +257,7 @@ def main():
             "fold_auc": fold_auc,
             "fold_auc_mean": round(float(arr.mean()), 4),
             "fold_auc_var": round(float(arr.var(ddof=1)), 6),
-            "best_iter_per_fold": best_iters,
+            "rounds_per_fold": [ROUNDS] * N_SPLITS,
             "oof_auc": round(oof_auc, 4),
             "oof_ks": round(oof_ks, 4),
         }
@@ -239,12 +278,13 @@ def main():
             "rows": int(len(df)),
             "n_features": len(all_feats),
             "n_splits": N_SPLITS,
-            "rounds_cap": ROUNDS,
+            "rounds": ROUNDS,
+            "early_stopping": False,
             "params": PARAMS,
             "bootstrap_n": BOOTSTRAP_N,
             "bootstrap_seed": BOOTSTRAP_SEED,
             "note": "消融五折复核；基准为交易+商家侧+人口属性，分别叠加意图侧、活跃度；"
-                    "ΔAUC 为相对基准的 OOF AUC 差，配对 bootstrap 同索引重抽样。",
+                    "固定 400 轮不逐折早停；ΔAUC 为相对基准的 OOF AUC 差，配对 bootstrap 同索引重抽样。",
         },
         "group_sizes": {g: len(v) for g, v in GROUPS.items()},
         "feature_groups": GROUPS,
@@ -252,12 +292,7 @@ def main():
         "configs": config_summary,
         "bootstrap_vs_base": bootstrap,
         "comparison_vs_fold1_original": {
-            "original_single_fold": {
-                "base_交易+商家+属性": {"n_features": 43, "auc": 0.8209, "ks": 0.4828},
-                "+意图侧": {"n_features": 52, "auc": 0.8234, "ks": 0.4885},
-                "+活跃度": {"n_features": 49, "auc": 0.8214, "ks": 0.4825},
-                "全量": {"n_features": 58, "auc": 0.8234, "ks": 0.4893},
-            },
+            "old_note": "旧版 s4 单折消融（特征组存在重叠）；仅作方向对照，绝对水位不可与新五折口径横比。",
             "new_five_fold": {
                 "base": {"fold_auc_mean": config_summary["base"]["fold_auc_mean"],
                          "oof_auc": config_summary["base"]["oof_auc"]},
@@ -270,6 +305,11 @@ def main():
             },
         },
     }
+    ev_path = os.path.join(OUT, "04_模型评估.json")
+    if os.path.exists(ev_path):
+        with open(ev_path, "r", encoding="utf-8") as fh:
+            abl = json.load(fh).get("ablation_fold1", {})
+        result["comparison_vs_fold1_original"]["original_single_fold"] = abl
 
     out_json = os.path.join(OUT, "17_消融五折.json")
     with open(out_json, "w", encoding="utf-8") as fh:

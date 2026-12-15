@@ -9,6 +9,8 @@
   1. 原始分布正例率 3.72%，准确率被多数类支配（全判负 = 96.28%），故同时给 AUC/KS/Top-K；
   2. 早停使用验证折会带来乐观偏置，故并列「固定轮数」与「早停」两套结果；
   3. 平衡集准确率（1:1 抽样）仅作口径对照，不可与原始分布混淆。
+本脚本固定使用**旧 54 维对照臂**（主口径 58 维去掉 4 维犹豫强度），
+与主模型 58 维（s4）区分，不混用指标；54 维用于对照「筛特征/两模型」流程本身。
 
 输出：out/06_复刻实验.json
 """
@@ -30,6 +32,8 @@ from paths import DATA, MAIN_WINDOW, OUT  # noqa: E402
 
 CATS = ["age_range", "gender"]
 DROP = ["user_id", "seller_id", "key", "label"]
+# 主口径 58 维含 4 维犹豫强度；本对照臂固定剔除这 4 维，得到可复现的旧 54 维口径
+LEGACY_DROP = ["p_browse_days", "p_browse_max_day", "p_browse_max_day_cap", "p_browse_per_day"]
 
 LGB_BASE = dict(objective="binary", metric="auc", learning_rate=0.03, num_leaves=63,
                 min_data_in_leaf=200, feature_fraction=0.8, bagging_fraction=0.8,
@@ -78,10 +82,12 @@ def main():
     df = pd.read_parquet(os.path.join(DATA, f"feat_{MAIN_WINDOW}.parquet"))
     y = df["label"].to_numpy()
     groups = df["user_id"].to_numpy()
-    feats_all = [c for c in df.columns if c not in DROP]
+    feats_all = [c for c in df.columns if c not in DROP and c not in LEGACY_DROP]
+    assert len(feats_all) == 54, f"旧 54 维对照臂应恰为 54 维，实际 {len(feats_all)}"
 
     res = {"rows": int(len(df)), "pos_rate": round(float(y.mean()), 4),
-           "majority_baseline_acc": round(float(1 - y.mean()), 4), "feature_steps": {}}
+           "majority_baseline_acc": round(float(1 - y.mean()), 4),
+           "legacy_excluded": LEGACY_DROP, "feature_steps": {}}
 
     # ---------- 步骤 1：相关性筛除 ----------
     kept_corr, dropped_corr = corr_prune(df, feats_all)

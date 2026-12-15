@@ -2,49 +2,49 @@
   "regular": {
     "rows": 1061707,
     "pos_rate": 0.0372,
-    "auc": 0.8234,
-    "brier": 0.031852,
+    "auc": 0.8236,
+    "brier": 0.031851,
     "reach": {
       "5%": {
         "k": 53085,
-        "precision": 0.2549,
-        "capture": 0.3424,
-        "persons_per_1k": 254.9
+        "precision": 0.2538,
+        "capture": 0.341,
+        "persons_per_1k": 253.8
       },
       "8%": {
         "k": 84937,
-        "precision": 0.204,
-        "capture": 0.4384,
-        "persons_per_1k": 204.0
+        "precision": 0.2033,
+        "capture": 0.4369,
+        "persons_per_1k": 203.3
       },
       "10%": {
         "k": 106171,
-        "precision": 0.1813,
-        "capture": 0.4871,
-        "persons_per_1k": 181.3
+        "precision": 0.1819,
+        "capture": 0.4887,
+        "persons_per_1k": 181.9
       },
       "12%": {
         "k": 127405,
-        "precision": 0.1647,
-        "capture": 0.5311,
-        "persons_per_1k": 164.7
+        "precision": 0.1649,
+        "capture": 0.5316,
+        "persons_per_1k": 164.9
       },
       "15%": {
         "k": 159256,
-        "precision": 0.1455,
-        "capture": 0.5864,
-        "persons_per_1k": 145.5
+        "precision": 0.145,
+        "capture": 0.5845,
+        "persons_per_1k": 145.0
       },
       "20%": {
         "k": 212341,
-        "precision": 0.1225,
-        "capture": 0.6584,
-        "persons_per_1k": 122.5
+        "precision": 0.1226,
+        "capture": 0.6585,
+        "persons_per_1k": 122.6
       },
       "30%": {
         "k": 318512,
         "precision": 0.0952,
-        "capture": 0.7674,
+        "capture": 0.7677,
         "persons_per_1k": 95.2
       }
     }
@@ -53,49 +53,49 @@
     "rows": 1061707,
     "pos_rate": 0.0347,
     "auc": 0.8043,
-    "brier": 0.030901,
+    "brier": 0.030897,
     "reach": {
       "5%": {
         "k": 53085,
-        "precision": 0.2129,
-        "capture": 0.3069,
-        "persons_per_1k": 212.9
+        "precision": 0.2131,
+        "capture": 0.3073,
+        "persons_per_1k": 213.1
       },
       "8%": {
         "k": 84937,
-        "precision": 0.1755,
-        "capture": 0.4047,
-        "persons_per_1k": 175.5
+        "precision": 0.1757,
+        "capture": 0.4052,
+        "persons_per_1k": 175.7
       },
       "10%": {
         "k": 106171,
         "precision": 0.1583,
-        "capture": 0.4565,
+        "capture": 0.4564,
         "persons_per_1k": 158.3
       },
       "12%": {
         "k": 127405,
-        "precision": 0.1448,
-        "capture": 0.5011,
-        "persons_per_1k": 144.8
+        "precision": 0.1449,
+        "capture": 0.5013,
+        "persons_per_1k": 144.9
       },
       "15%": {
         "k": 159256,
-        "precision": 0.1288,
-        "capture": 0.5572,
-        "persons_per_1k": 128.8
+        "precision": 0.1293,
+        "capture": 0.559,
+        "persons_per_1k": 129.3
       },
       "20%": {
         "k": 212341,
         "precision": 0.1101,
-        "capture": 0.6351,
+        "capture": 0.6349,
         "persons_per_1k": 110.1
       },
       "30%": {
         "k": 318512,
-        "precision": 0.0861,
-        "capture": 0.745,
-        "persons_per_1k": 86.1
+        "precision": 0.086,
+        "capture": 0.744,
+        "persons_per_1k": 86.0
       }
     }
   },
@@ -103,109 +103,109 @@
     {
       "band": 1,
       "n": 106171,
-      "regular_rate": 0.1813,
+      "regular_rate": 0.1819,
       "promo_rate": 0.1583,
-      "promo_overall": 4.565
+      "promo_overall": 4.564
     },
     {
       "band": 2,
       "n": 106171,
-      "regular_rate": 0.0637,
+      "regular_rate": 0.0632,
       "promo_rate": 0.0619,
-      "promo_overall": 1.786
+      "promo_overall": 1.785
     },
     {
       "band": 3,
       "n": 106171,
       "regular_rate": 0.0406,
-      "promo_rate": 0.0381,
-      "promo_overall": 1.099
+      "promo_rate": 0.0378,
+      "promo_overall": 1.091
     },
     {
       "band": 4,
       "n": 106171,
-      "regular_rate": 0.0281,
-      "promo_rate": 0.0262,
-      "promo_overall": 0.754
+      "regular_rate": 0.0288,
+      "promo_rate": 0.0267,
+      "promo_overall": 0.769
     },
     {
       "band": 5,
       "n": 106171,
-      "regular_rate": 0.0202,
-      "promo_rate": 0.0194,
-      "promo_overall": 0.56
+      "regular_rate": 0.0189,
+      "promo_rate": 0.0192,
+      "promo_overall": 0.553
     },
     {
       "band": 6,
       "n": 106171,
-      "regular_rate": 0.0133,
+      "regular_rate": 0.0141,
       "promo_rate": 0.0144,
       "promo_overall": 0.416
     },
     {
       "band": 7,
       "n": 106171,
-      "regular_rate": 0.0106,
-      "promo_rate": 0.0105,
-      "promo_overall": 0.303
+      "regular_rate": 0.0103,
+      "promo_rate": 0.0107,
+      "promo_overall": 0.307
     },
     {
       "band": 8,
       "n": 106170,
-      "regular_rate": 0.0075,
-      "promo_rate": 0.0084,
-      "promo_overall": 0.243
+      "regular_rate": 0.0074,
+      "promo_rate": 0.008,
+      "promo_overall": 0.23
     },
     {
       "band": 9,
       "n": 106170,
       "regular_rate": 0.0046,
-      "promo_rate": 0.0058,
-      "promo_overall": 0.167
+      "promo_rate": 0.006,
+      "promo_overall": 0.173
     },
     {
       "band": 10,
       "n": 106170,
       "regular_rate": 0.0024,
-      "promo_rate": 0.0037,
-      "promo_overall": 0.107
+      "promo_rate": 0.0039,
+      "promo_overall": 0.111
     }
   ],
-  "auc_drop": 0.0191,
-  "capture_drop_top10": 0.0306,
+  "auc_drop": 0.0193,
+  "capture_drop_top10": 0.0323,
   "keep_threshold_cost": {
     "promo_persons_per_1k_at_10pct": 158.3,
-    "regular_persons_per_1k_at_10pct": 181.3,
-    "lost_persons_per_1k": 23.0,
+    "regular_persons_per_1k_at_10pct": 181.9,
+    "lost_persons_per_1k": 23.6,
     "need_frac_to_hold_capture": {
-      "target_capture": 0.4871,
-      "frac": 0.1137,
-      "k": 120758,
-      "persons_per_1k": 148.5
+      "target_capture": 0.4887,
+      "frac": 0.1144,
+      "k": 121480,
+      "persons_per_1k": 148.1
     }
   },
   "recalibration": {
     "prior_train": 0.0372,
     "prior_promo": 0.0347,
     "raw": {
-      "brier": 0.030901,
+      "brier": 0.030897,
       "mean_pred": 0.037,
       "actual": 0.0347
     },
     "prior_shift": {
-      "brier": 0.030847,
+      "brier": 0.030844,
       "mean_pred": 0.0348,
       "needs_labels": false
     },
     "platt_from_regular": {
-      "brier": 0.031953,
+      "brier": 0.031955,
       "mean_pred": 0.0372,
       "needs_labels": true,
-      "coef": 10.0342,
-      "intercept": -3.9046
+      "coef": 10.0701,
+      "intercept": -3.9064
     },
     "platt_on_promo_oracle": {
-      "brier": 0.031611,
+      "brier": 0.031615,
       "note": "仅作上限参考，实际不可用（用了当期标签）"
     }
   },
@@ -213,67 +213,67 @@
     "regular": [
       {
         "target_capture": 0.3,
-        "frac": 0.0397,
-        "k": 42135,
-        "persons_per_1k": 281.4
+        "frac": 0.0399,
+        "k": 42356,
+        "persons_per_1k": 279.9
       },
       {
         "target_capture": 0.4,
         "frac": 0.0674,
-        "k": 71554,
-        "persons_per_1k": 220.9
+        "k": 71516,
+        "persons_per_1k": 221.0
       },
       {
         "target_capture": 0.45,
-        "frac": 0.0845,
-        "k": 89738,
-        "persons_per_1k": 198.2
+        "frac": 0.085,
+        "k": 90296,
+        "persons_per_1k": 197.0
       },
       {
         "target_capture": 0.5,
-        "frac": 0.1056,
-        "k": 112066,
-        "persons_per_1k": 176.3
+        "frac": 0.1052,
+        "k": 111677,
+        "persons_per_1k": 176.9
       },
       {
         "target_capture": 0.6,
-        "frac": 0.1586,
-        "k": 168403,
-        "persons_per_1k": 140.8
+        "frac": 0.1589,
+        "k": 168661,
+        "persons_per_1k": 140.6
       }
     ],
     "promo": [
       {
         "target_capture": 0.3,
         "frac": 0.0481,
-        "k": 51073,
-        "persons_per_1k": 216.3
+        "k": 51087,
+        "persons_per_1k": 216.2
       },
       {
         "target_capture": 0.4,
-        "frac": 0.0785,
-        "k": 83343,
-        "persons_per_1k": 176.7
+        "frac": 0.0782,
+        "k": 83061,
+        "persons_per_1k": 177.3
       },
       {
         "target_capture": 0.45,
-        "frac": 0.0973,
-        "k": 103276,
-        "persons_per_1k": 160.4
+        "frac": 0.0975,
+        "k": 103472,
+        "persons_per_1k": 160.1
       },
       {
         "target_capture": 0.5,
-        "frac": 0.1195,
-        "k": 126879,
-        "persons_per_1k": 145.1
+        "frac": 0.1194,
+        "k": 126773,
+        "persons_per_1k": 145.2
       },
       {
         "target_capture": 0.6,
-        "frac": 0.1753,
-        "k": 186067,
-        "persons_per_1k": 118.7
+        "frac": 0.1747,
+        "k": 185524,
+        "persons_per_1k": 119.1
       }
     ]
   },
-  "sop_note": "常规期按「覆盖 50% 复购」需触达约 10.6%；大促期同样覆盖率需触达更多，故 SOP 应改为「先定覆盖目标、再反推触达量」，而不是固定 Top-K 比例"
+  "sop_note": "常规期按「覆盖 50% 复购」需触达约 10.5%；大促期同样覆盖率需触达更多，故 SOP 应改为「先定覆盖目标、再反推触达量」，而不是固定 Top-K 比例"
 }

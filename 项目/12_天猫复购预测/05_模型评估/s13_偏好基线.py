@@ -35,7 +35,6 @@ def main():
     lab = buy[(buy["time_stamp"] >= LAB[0]) & (buy["time_stamp"] <= LAB[1])]
     top_cats = obs["cat_id"].value_counts().head(TOP_N_CATS).index.tolist()
     cats_map = {c: i for i, c in enumerate(sorted(top_cats))}
-    popular = int(pd.Series([cats_map.get(c, -1) for c in lab["cat_id"]]).value_counts().idxmax())
 
     # 标签：与 s7 同定义（仅 top20，不含其他桶）
     nxt = lab[lab["cat_id"].isin(top_cats)]
@@ -45,6 +44,7 @@ def main():
     target = target.reindex(users).dropna()
     y = target.map(cats_map).astype(int)
     cohort = y.index
+    popular = int(pd.Series(y).value_counts().idxmax())
 
     # 基线 1：猜用户观察期买得最多的 top20 品类（同 cohort）
     oc = (obs[obs["cat_id"].isin(top_cats) & obs["user_id"].isin(cohort)]
@@ -60,21 +60,31 @@ def main():
     acc1 = float((p1.to_numpy() == y.to_numpy()).mean())
     p3 = [pred3.get(u, [popular]) for u in cohort]
     acc3 = float(np.mean([yy in row for yy, row in zip(y.to_numpy(), p3)]))
+    baseline_popularity = float(pd.Series(y).value_counts(normalize=True).max())
+    assert popular == int(pd.Series(y).value_counts().idxmax())
 
     # 仅在「有历史主品类」的子集上复核一次（剔除以热门类兜底的部分）
     sub = y.index.isin(has_hist)
     acc1_sub = float((p1[sub].to_numpy() == y[sub].to_numpy()).mean())
     acc3_sub = float(np.mean([yy in row for yy, row in zip(y[sub].to_numpy(), [pred3.get(u, [popular]) for u in y.index[sub]])]))
 
+    with open(os.path.join(OUT, "06_复刻实验.json"), encoding="utf-8") as fh:
+        pref = json.load(fh)["preference"]
+    assert pref["users"] == len(cohort), (pref["users"], len(cohort))
+
     res = {"users": int(len(cohort)), "n_classes": len(cats_map),
-           "baseline_popularity": 0.1544,
+           "baseline_popularity": round(baseline_popularity, 4),
            "baseline_self_history": {
                "acc_top1": round(acc1, 4), "acc_top3": round(acc3, 4),
                "users_with_history": int(len(has_hist)),
                "acc_top1_on_history_subset": round(acc1_sub, 4),
                "acc_top3_on_history_subset": round(acc3_sub, 4)},
-           "model": {"acc_top1": 0.1848, "acc_top3": 0.4086, "macro_f1": 0.0746},
-           "delta_vs_self_history": {"top1": round(0.1848 - acc1, 4), "top3": round(0.4086 - acc3, 4)}}
+           "model": {"acc_top1": pref["acc_top1"], "acc_top3": pref["acc_top3"],
+                     "macro_f1": pref["macro_f1"]},
+           "delta_vs_self_history": {"top1": round(pref["acc_top1"] - acc1, 4),
+                                     "top3": round(pref["acc_top3"] - acc3, 4)},
+           "delta_vs_popularity": {"top1": round(pref["acc_top1"] - baseline_popularity, 4),
+                                   "top3": round(pref["acc_top3"] - baseline_popularity, 4)}}
     d1, d3 = res["delta_vs_self_history"]["top1"], res["delta_vs_self_history"]["top3"]
     res["verdict"] = ("模型未跑赢「猜用户自己的历史主品类」基线，Top1/Top3 均落后："
                       "该任务应降级为「带个人历史先验的品类倾向排序」，不作为独立建模成果"
