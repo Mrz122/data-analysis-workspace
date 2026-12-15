@@ -11,7 +11,6 @@ sklearn 的 CalibratedClassifierCV(method='sigmoid') 也是对 logit/decision_fu
 零重训，读已存档 OOF。
 """
 import os
-import pathlib
 import sys
 import numpy as np
 import pandas as pd
@@ -21,9 +20,8 @@ from sklearn.metrics import brier_score_loss, roc_auc_score, roc_curve
 from sklearn.model_selection import StratifiedKFold
 
 sys.stdout.reconfigure(encoding='utf-8')
-# 路径以本文件为基准：项目/03_HomeCredit信贷违约预测/代码/05_特征工程优化/
-PROJ = pathlib.Path(__file__).resolve().parents[2]
-OUT = str(PROJ.parent / '90_其他分析项目' / '算法研究' / '03_复现_HomeCredit' / 'output')
+_here = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(_here), 'output')
 KEY, TARGET = 'SK_ID_CURR', 'TARGET'
 N_RECENT, SEED_CV, NF = 5000, 42, 5
 

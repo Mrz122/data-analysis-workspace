@@ -4,7 +4,7 @@
 > 方法：TreeSHAP——LightGBM 原生 `pred_contrib=True`（与 `shap.TreeExplainer` 同算法；已做"贡献值之和 + 偏置 = 原始打分"逐行断言验证）。
 > 解释样本：**17,000 行，全部未参与训练**（早停内集抽样 12,000 + holdout 5,000），杜绝"模型背出来的答案被当成解释"。
 > 偏置（基准起点 log-odds）：-2.9622。
-> 图与明细：`可视化\fig07~10`；`算法研究\03_复现_HomeCredit\output\shap_summary.txt`、`shap_top_features.csv`、`shap_interactions_summary.txt`、`shap_interactions.csv`。
+> 图与明细：`可视化\fig07~10`；`项目\90_其他分析项目\算法研究\03_复现_HomeCredit\output\shap_summary.txt`、`shap_top_features.csv`、`shap_interactions_summary.txt`、`shap_interactions.csv`。
 
 ---
 
@@ -97,9 +97,9 @@ P0 比率/聚合 6 席（ext_mean、ext_max、ext_min、credit_annuity_ratio、c
 
 | 图 | 内容 | 一句话结论 |
 |---|---|---|
-| fig01 | AUC 里程碑 | 0.77156→0.78910，每批同口径单独归因，无效 47 维剔除实测 0 代价 |
-| fig02 | ROC 对比 | 最终模型整体左上偏移（AUC +0.0175） |
-| fig03 | KS 累计分布 | 好坏客户最大分离度 0.407→0.434 |
+| fig01 | AUC 里程碑 | 0.77156→0.78935，每批同口径单独归因，无效 47 维剔除实测 +0.00015（噪声级） |
+| fig02 | ROC 对比 | 最终模型整体左上偏移（AUC +0.0178） |
+| fig03 | KS 累计分布 | 好坏客户最大分离度 0.4072→0.4367 |
 | fig04 | 打分分布 | 违约（橙）与正常（蓝）拉得更开，高风险端更集中 |
-| fig05 | 捕获率 | 拒绝最差 20%：多拦 3.0pp 违约 / 3.3pp 违约金额 |
-| fig06 | 利润曲线 | 峰值 3.96%→4.15% @通过率 79%，不筛选仅 2.14% |
+| fig05 | 捕获率 | 拒绝最差 20%：多拦 2.8pp 违约 / 3.0pp 违约金额 |
+| fig06 | 利润曲线 | 峰值 3.96%→4.11% @通过率 79%；同口径全放行端点 2.65%（静态实际坏账基准 2.14%，口径不同） |

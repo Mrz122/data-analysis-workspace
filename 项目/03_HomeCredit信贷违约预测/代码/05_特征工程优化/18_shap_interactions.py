@@ -10,7 +10,7 @@
 #        CODE_GENDER×ORGANIZATION_TYPE），而真交互值口径下 shap 对 LightGBM 类别分裂
 #        **不自洽**（数值特征自洽度差 0.0034 vs 类别特征 0.0375），这两条结论已撤下。
 #   保留原因：作为"近似方法的失效记录"（相关性代理≠交互、残差位移≠Φ_ij），
-#   评审若被问"你怎么逐步收敛到正确方法"时是现成素材。
+#   面试若被问"你怎么逐步收敛到正确方法"时是现成素材。
 #
 # 【为什么不是"真交互值"】原计划用 LightGBM 原生 pred_interact=True 算 SHAP 交互值矩阵，
 #   实测不成立：LightGBM 4.6.0 的 Booster.predict() 报 `[Warning] Unknown parameter:

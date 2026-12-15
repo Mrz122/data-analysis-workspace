@@ -1,0 +1,6 @@
+﻿block,features,auc_delta
+p1e_pos_card,24,0.00115
+p1a_two_level,32,8e-05
+p1c_prev_lags,20,3e-05
+p1d_inst_slices,37,-0.00025
+p1b_prev_slices,10,-0.00033
