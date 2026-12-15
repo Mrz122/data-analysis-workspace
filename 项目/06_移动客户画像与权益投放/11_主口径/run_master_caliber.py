@@ -162,7 +162,7 @@ def main() -> int:
     bb_pred = load_npy("10_模型评估/_输出/te_pred_bag5.npy")
     bb = metrics(y_te, bb_pred)
     print(f"链 B 参照 18f bag5：AUC={bb['AUC']} Top5%={bb['Top5%']} Top1%={bb['Top1%']}"
-          f"（对照声称 0.7441 / 61.87% / 75.15%）")
+          f"（对照声称 0.7441 / 61.85% / 75.20%）")
 
     # ---- 链 C：线上 24f 外部批（既有产物复算；标签取外部留批表）
     ho = pd.read_csv(ROOT / "线上建模" / "train" / "score_holdout_test.csv", encoding="utf-8")
@@ -224,9 +224,9 @@ def main() -> int:
             "标签口径": label_note,
             "AUC": bb["AUC"], "Top5%命中率": bb["Top5%"], "Top1%命中率": bb["Top1%"],
             "OOF参考AUC": None,
-            "原文档声称AUC": 0.7441, "原文档声称Top5%": 0.6187, "原文档声称Top1%": 0.7515,
+            "原文档声称AUC": 0.7441, "原文档声称Top5%": 0.6185, "原文档声称Top1%": 0.7520,
             "是否可横比": "参照行，不参与对外横比",
-            "不可横比原因": "bagging 仅为降低单次训练波动的稳健性措施；种子级分析显示 Top1% 增益在 499 人分母下"
+            "不可横比原因": "bagging 仅为降低单次训练波动的稳健性措施；种子级分析显示 Top1% 增益在 500 人分母下"
                             "不可区分于抽样噪声，不单独作为对外指标。",
             "预测产物": "10_模型评估/_输出/te_pred_bag5.npy",
         },

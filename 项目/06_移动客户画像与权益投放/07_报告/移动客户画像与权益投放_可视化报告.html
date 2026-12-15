@@ -55,28 +55,63 @@ li { margin:6px 0; }
 <div class="sub">
 中国移动福建公司 2018 年某月脱敏样本（DataFountain / DCIC 2019 公开赛题数据）｜
 训练 49,976 人 × 30 字段（含信用分），测试 49,958 人 × 29 字段（无标签）｜
-全部数字由 <span class="mono">pipeline.py</span> 重算
+首屏指标 = 链 B 唯一对外主口径（独立测试批 49,958 行 · 18 特征主种子单模 XGBoost）；正文 01–12 章为 pipeline 链 A 方法全流程（24 特征 · 训练批 5 折 OOF / 样本内口径），不对外引用
 </div>
 <div class="lead">
-<b>一句话结论：</b>线下的消费能力，能从通信行为里推出来——只用 23 个通信与 APP 行为字段，
-AUC 就到 <b>0.7392</b>；再加两个「消费金额」字段只涨
-<b>+0.0055</b>，说明<b>钱在行为里，不在账单里</b>。
-按这个分数取 Top 5%，命中率 <b>61.37%</b>（随机投 24.25%），
-Top 5% 名单里每捞到一个目标客的触达成本 <b>4.89 元</b>——
-但这份数据没有营销响应标签，所以只报成本，不报 ROI。
+<b>口径先说清：</b>唯一对外数字是<b>链 B</b>——独立测试批 18 特征主种子单模（训练批 5 折定轮数后全量训练），
+AUC <b>0.7435</b>；按这个分数取 Top 1% 命中 <b>74.60%</b>、
+Top 5% 命中 <b>62.29%</b>（测试批基准 24.66%，Lift 2.53×）。
+按人均 3 元触达成本折算，单个目标客成本 Top 1% <b>4.02 元</b>、
+Top 5% <b>4.82 元</b>、默认 Top 10% <b>5.38 元</b>。
+完整 Top-K 决策表见第 00 章，明细见 <span class="mono">07_报告/19_TOP_K成本曲线与投放搭配.md</span>。
+两组口径不混引：01–12 章保留 pipeline 链 A（24 特征 · 5 折 OOF / 样本内）的完整方法叙述，
+其中的 0.7392 / 61.37% / 4.89 元是链 A 内部口径，只用于说明方法、不对标链 B。
 <br><br>
-<b>报告覆盖：</b>MySQL 星型仓建设与 10 张业务报表（第 11 章）、需求侧点名的七类算法同口径对照（第 5 章）、
-可交付规则卡（第 8 章）、无监督异常识别的失败与正确用法（第 10 章）、
-预算约束下的投放分配（第 9 章）、监控与边界（第 12 章）。
+<b>报告覆盖：</b>首屏与第 00 章为对外主口径；第 01–12 章覆盖数据与异常值（01）、五维画像聚类（02）、自造标签（03）、
+分组消融（04）、七类算法对照（05–06）、名单与成本（07）、规则卡（08）、权益与预算（09）、
+双轨异常识别（10）、MySQL 星型仓与 10 张报表（11）、监控与边界（12）。
 </div>
 <div class="kpis">
-  <div class="kpi"><b>0.739</b><span>跨域推断 AUC（XGBoost）</span></div>
-  <div class="kpi"><b>61.4%</b><span>Top 5% 名单命中率</span></div>
-  <div class="kpi"><b>2.53×</b><span>Top 5% Lift</span></div>
-  <div class="kpi"><b>4.89</b><span>Top 5% 单个目标客成本</span></div>
+  <div class="kpi"><b>0.7435</b><span>链 B 测试批 AUC（18f XGBoost）</span></div>
+  <div class="kpi"><b>62.29%</b><span>链 B Top 5% 名单命中率</span></div>
+  <div class="kpi"><b>2.53×</b><span>链 B Top 5% Lift</span></div>
+  <div class="kpi"><b>4.82</b><span>链 B Top 5% 单个目标客成本（元）</span></div>
   <div class="kpi"><b>155 万</b><span>MySQL 仓行数（7 表 / 10 报表）</span></div>
 </div>
+<div class="sub" style="margin-top:8px">
+↑ 前 4 个模型指标为链 B 唯一对外口径（独立测试批 49,958 行）；第 01–12 章为链 A 方法过程口径。
+</div>
 </header>
+
+<h2><span class="num">00</span>主口径（唯一对外数字）：独立测试批 49,958 行上的链 B</h2>
+
+<p>项目历史上有三条建模链路：链 A（pipeline 24 特征、训练批 5 折 OOF）、链 B（08–10 的 18 特征主种子单模，
+独立测试批）、链 C（线上 24 特征 HistGBDT + isotonic，补充实验）。三者特征数、种子、训练口径与评估批不同，
+<b>不能直接横比</b>；逐项差异见 <span class="mono">11_主口径/README.md</span> 与
+<span class="mono">11_主口径/_输出/主口径表.csv</span>。对外只引用链 B。</p>
+
+<table>
+<tr><th>链 B · 独立测试批口径</th><th class="num-c">数值</th><th>说明</th></tr>
+<tr><td>评估批</td><td class="num-c">49,958</td><td>冻结测试批（剔除 ≥91 岁兜底值后）；正例 12,319（24.66%）</td></tr>
+<tr><td>AUC</td><td class="num-c"><b>0.7435</b></td><td>18 特征 · 主种子 20261029 · XGBoost（轮数取训练批 CV 中位数）</td></tr>
+<tr><td>AP / KS</td><td class="num-c">0.4767 / 0.3583</td><td>测试批未参与特征构造 / 筛选 / 调参 / 选种子</td></tr>
+<tr><td>Top 1% 命中</td><td class="num-c"><b>74.60%</b></td><td>500 人；Lift 3.03×；单目标客成本 4.02 元</td></tr>
+<tr><td>Top 5% 命中</td><td class="num-c"><b>62.29%</b></td><td>2,498 人；Lift 2.53×；单目标客成本 4.82 元</td></tr>
+<tr><td>Top 10% 命中</td><td class="num-c">55.76%</td><td>4,996 人；Lift 2.26×；默认推荐宽度，单目标客成本 5.38 元</td></tr>
+</table>
+
+<table>
+<tr><th>名单宽度</th><th class="num-c">命中率</th><th class="num-c">Lift</th><th class="num-c">覆盖目标客</th><th class="num-c">单个目标客成本</th><th class="num-c">需要 R/C ≥</th></tr>
+<tr><td>前 1%</td><td class="num-c">74.60%</td><td class="num-c">3.03×</td><td class="num-c">3.0%</td><td class="num-c">4.02 元</td><td class="num-c">1.34</td></tr><tr><td>前 5%</td><td class="num-c">62.29%</td><td class="num-c">2.53×</td><td class="num-c">12.6%</td><td class="num-c">4.82 元</td><td class="num-c">1.61</td></tr><tr><td><b>前 10%（默认）</b></td><td class="num-c">55.76%</td><td class="num-c">2.26×</td><td class="num-c">22.6%</td><td class="num-c">5.38 元</td><td class="num-c">1.79</td></tr><tr><td>前 20%</td><td class="num-c">49.45%</td><td class="num-c">2.01×</td><td class="num-c">40.1%</td><td class="num-c">6.07 元</td><td class="num-c">2.02</td></tr><tr><td>前 30%</td><td class="num-c">44.97%</td><td class="num-c">1.82×</td><td class="num-c">54.7%</td><td class="num-c">6.67 元</td><td class="num-c">2.22</td></tr><tr><td>前 50%</td><td class="num-c">37.85%</td><td class="num-c">1.53×</td><td class="num-c">76.7%</td><td class="num-c">7.93 元</td><td class="num-c">2.64</td></tr>
+</table>
+
+<div class="box ok">
+<div class="t">怎么用这张表</div>
+<b>默认投前 10%</b>（5.38 元/目标客、覆盖 22.6% 目标客、R/C ≥ 1.79 才不亏）；预算紧取前 5%（4.82 元、覆盖 12.6%）；
+<b>硬上限前 50%</b>（7.93 元、覆盖 76.7%）；超过 50% 后尾部 5% 命中仅 2.0%（是随机的约 1/12），不应再铺。
+触达成本按人均 3 元假设，数据无营销响应标签，因此只报成本与盈亏平衡门槛，不报 ROI。
+本章与 19 号报告同源（<span class="mono">19_topk_tables.json</span>），第 07 章的样本内成本表只作链 A 方法演示。
+</div>
 
 <h2><span class="num">01</span>这份数据是什么：一个月快照，以及它做不了什么</h2>
 
@@ -235,16 +270,16 @@ APP 广度、社交密度）对 AUC 的增量是 <b>-0.0007</b>——<b>不只�
 
 <table>
 <tr><th>模型</th><th class="num-c">AUC</th><th class="num-c">AP</th><th class="num-c">KS</th><th class="num-c">5 折耗时</th><th>备注</th></tr>
-<tr><td>XGBoost</td><td class="num-c">0.7392</td><td class="num-c">0.4662</td><td class="num-c">0.3524</td><td class="num-c">5.3s</td><td>—</td></tr><tr><td>LightGBM</td><td class="num-c">0.7366</td><td class="num-c">0.4623</td><td class="num-c">0.3515</td><td class="num-c">4.0s</td><td>—</td></tr><tr><td>神经网络 MLP 64-32</td><td class="num-c">0.7309</td><td class="num-c">0.4476</td><td class="num-c">0.3446</td><td class="num-c">20.6s</td><td>标准化后训练</td></tr><tr><td>决策树 depth6</td><td class="num-c">0.7221</td><td class="num-c">0.4388</td><td class="num-c">0.3322</td><td class="num-c">1.3s</td><td>—</td></tr><tr><td>Logistic 回归</td><td class="num-c">0.7214</td><td class="num-c">0.4294</td><td class="num-c">0.3230</td><td class="num-c">0.3s</td><td>—</td></tr><tr><td>朴素贝叶斯</td><td class="num-c">0.6721</td><td class="num-c">0.3704</td><td class="num-c">0.2488</td><td class="num-c">0.2s</td><td>—</td></tr><tr><td>SVM (RBF)</td><td class="num-c">0.6561</td><td class="num-c">0.3933</td><td class="num-c">0.2688</td><td class="num-c">68.3s</td><td>抽样8k训练</td></tr>
+<tr><td>XGBoost</td><td class="num-c">0.7392</td><td class="num-c">0.4662</td><td class="num-c">0.3524</td><td class="num-c">6.1s</td><td>—</td></tr><tr><td>LightGBM</td><td class="num-c">0.7366</td><td class="num-c">0.4623</td><td class="num-c">0.3515</td><td class="num-c">4.5s</td><td>—</td></tr><tr><td>神经网络 MLP 64-32</td><td class="num-c">0.7309</td><td class="num-c">0.4476</td><td class="num-c">0.3446</td><td class="num-c">19.5s</td><td>标准化后训练</td></tr><tr><td>决策树 depth6</td><td class="num-c">0.7221</td><td class="num-c">0.4388</td><td class="num-c">0.3322</td><td class="num-c">1.4s</td><td>—</td></tr><tr><td>Logistic 回归</td><td class="num-c">0.7214</td><td class="num-c">0.4294</td><td class="num-c">0.3230</td><td class="num-c">0.3s</td><td>—</td></tr><tr><td>朴素贝叶斯</td><td class="num-c">0.6721</td><td class="num-c">0.3704</td><td class="num-c">0.2488</td><td class="num-c">0.3s</td><td>—</td></tr><tr><td>SVM (RBF)</td><td class="num-c">0.6561</td><td class="num-c">0.3933</td><td class="num-c">0.2688</td><td class="num-c">66.3s</td><td>抽样8k训练</td></tr>
 </table>
 
 <div class="fig">
-<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="152" y="24.8" width="99.1" height="17.3" fill="#b3261e" opacity="0.85" rx="2"/><text x="144" y="37.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">SVM (RBF)</text><text x="258.1" y="37.4" font-size="10.5" fill="#b3261e" font-weight="600">0.6561</text><text x="674" y="37.4" text-anchor="end" font-size="9.5" fill="#8b8b8b">68s</text><rect x="152" y="55.6" width="151.9" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="68.3" text-anchor="end" font-size="10.5" fill="#1a1a1a">朴素贝叶斯</text><text x="310.9" y="68.3" font-size="10.5" fill="#0f6f6f" font-weight="600">0.6721</text><text x="674" y="68.3" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="86.5" width="314.8" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="99.1" text-anchor="end" font-size="10.5" fill="#1a1a1a">Logistic 回归</text><text x="473.8" y="99.1" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7214</text><text x="674" y="99.1" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="117.4" width="317.1" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="130.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">决策树 depth6</text><text x="476.1" y="130.0" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7221</text><text x="674" y="130.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">1s</text><rect x="152" y="148.2" width="346.2" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="160.9" text-anchor="end" font-size="10.5" fill="#1a1a1a">神经网络 MLP 64-32</text><text x="505.2" y="160.9" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7309</text><text x="674" y="160.9" text-anchor="end" font-size="9.5" fill="#8b8b8b">21s</text><rect x="152" y="179.1" width="365.0" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="191.7" text-anchor="end" font-size="10.5" fill="#1a1a1a">LightGBM</text><text x="524.0" y="191.7" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7366</text><text x="674" y="191.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">4s</text><rect x="152" y="209.9" width="373.6" height="17.3" fill="#1a5fb4" opacity="1.0" rx="2"/><text x="144" y="222.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">XGBoost</text><text x="532.6" y="222.6" font-size="10.5" fill="#1a5fb4" font-weight="600">0.7392</text><text x="674" y="222.6" text-anchor="end" font-size="9.5" fill="#8b8b8b">5s</text><line x1="152" y1="234" x2="552" y2="234" stroke="#333"/><text x="674" y="12" text-anchor="end" font-size="9.5" fill="#8b8b8b">训练耗时（5 折）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">7 类方法同口径 5 折 OOF AUC（横轴自 0.63 起）；SVM 为抽样 8000 训练</text></svg>
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="152" y="24.8" width="99.1" height="17.3" fill="#b3261e" opacity="0.85" rx="2"/><text x="144" y="37.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">SVM (RBF)</text><text x="258.1" y="37.4" font-size="10.5" fill="#b3261e" font-weight="600">0.6561</text><text x="674" y="37.4" text-anchor="end" font-size="9.5" fill="#8b8b8b">66s</text><rect x="152" y="55.6" width="151.9" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="68.3" text-anchor="end" font-size="10.5" fill="#1a1a1a">朴素贝叶斯</text><text x="310.9" y="68.3" font-size="10.5" fill="#0f6f6f" font-weight="600">0.6721</text><text x="674" y="68.3" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="86.5" width="314.8" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="99.1" text-anchor="end" font-size="10.5" fill="#1a1a1a">Logistic 回归</text><text x="473.8" y="99.1" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7214</text><text x="674" y="99.1" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="117.4" width="317.1" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="130.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">决策树 depth6</text><text x="476.1" y="130.0" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7221</text><text x="674" y="130.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">1s</text><rect x="152" y="148.2" width="346.2" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="160.9" text-anchor="end" font-size="10.5" fill="#1a1a1a">神经网络 MLP 64-32</text><text x="505.2" y="160.9" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7309</text><text x="674" y="160.9" text-anchor="end" font-size="9.5" fill="#8b8b8b">20s</text><rect x="152" y="179.1" width="365.0" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="191.7" text-anchor="end" font-size="10.5" fill="#1a1a1a">LightGBM</text><text x="524.0" y="191.7" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7366</text><text x="674" y="191.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">4s</text><rect x="152" y="209.9" width="373.6" height="17.3" fill="#1a5fb4" opacity="1.0" rx="2"/><text x="144" y="222.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">XGBoost</text><text x="532.6" y="222.6" font-size="10.5" fill="#1a5fb4" font-weight="600">0.7392</text><text x="674" y="222.6" text-anchor="end" font-size="9.5" fill="#8b8b8b">6s</text><line x1="152" y1="234" x2="552" y2="234" stroke="#333"/><text x="674" y="12" text-anchor="end" font-size="9.5" fill="#8b8b8b">训练耗时（5 折）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">7 类方法同口径 5 折 OOF AUC（横轴自 0.63 起）；SVM 为抽样 8000 训练</text></svg>
 <div class="cap"><b>图 4｜七类方法同口径对照。</b>横轴自 0.63 起画，
 避免把 0.02 的差距看成断崖。最右一列是 5 折总耗时：SVM 抽了 8000 行训练仍要
-68 秒，
+66 秒，
 是 LightGBM（4 秒）的
-17 倍，
+15 倍，
 AUC 还低 0.0831。</div>
 </div>
 
@@ -309,6 +344,15 @@ AUC 还低 0.0831。</div>
 所以<b>只看排序和相对差异，不解释绝对值</b>，更不能对外说「客户平均每月用理财 App 多少次」。</p>
 
 <h2><span class="num">07</span>名单：命中率、覆盖，以及「捞一个人要多少钱」</h2>
+
+<div class="box warn">
+<div class="t">本章是链 A 内部口径（训练批样本内 / 5 折 OOF），不是对外数字</div>
+图 7、图 8 与下面两张表来自 <span class="mono">08_名单命中.csv</span> / <span class="mono">10_触达成本.csv</span>
+（pipeline 链 A 训练批全量打分，样本内口径），只用于演示「名单宽度 ↔ 成本」的分析方法。
+对外一律引用第 00 章与 <span class="mono">19_TOP_K成本曲线与投放搭配.md</span> 的独立测试批链 B 口径：
+Top 1% 命中 74.60% / 4.02 元、Top 5% 62.29% / 4.82 元、
+Top 10% 55.76% / 5.38 元。
+</div>
 
 <div class="fig">
 <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="58" y1="216.0" x2="618" y2="216.0" stroke="#ededed"/><text x="52" y="220.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">0.0</text><line x1="58" y1="152.0" x2="618" y2="152.0" stroke="#ededed"/><text x="52" y="156.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">1.2</text><line x1="58" y1="88.0" x2="618" y2="88.0" stroke="#ededed"/><text x="52" y="92.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">2.4</text><line x1="58" y1="24.0" x2="618" y2="24.0" stroke="#ededed"/><text x="52" y="28.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">3.6</text><text x="624" y="220.0" font-size="9.5" fill="#8a6100">0%</text><text x="624" y="156.0" font-size="9.5" fill="#8a6100">33%</text><text x="624" y="92.0" font-size="9.5" fill="#8a6100">67%</text><text x="624" y="28.0" font-size="9.5" fill="#8a6100">100%</text><line x1="58" y1="216" x2="618" y2="216" stroke="#333"/><polyline points="104.7,62.4 198.0,82.9 291.3,96.6 384.7,111.3 478.0,121.3 571.3,136.0" fill="none" stroke="#1a5fb4" stroke-width="2.2"/><polyline points="104.7,210.4 198.0,191.8 291.3,172.4 384.7,139.8 478.0,112.5 571.3,70.1" fill="none" stroke="#8a6100" stroke-width="2.2" stroke-dasharray="5,3"/><circle cx="104.7" cy="62.4" r="3" fill="#1a5fb4"/><circle cx="198.0" cy="82.9" r="3" fill="#1a5fb4"/><circle cx="291.3" cy="96.6" r="3" fill="#1a5fb4"/><circle cx="384.7" cy="111.3" r="3" fill="#1a5fb4"/><circle cx="478.0" cy="121.3" r="3" fill="#1a5fb4"/><circle cx="571.3" cy="136.0" r="3" fill="#1a5fb4"/><circle cx="104.7" cy="210.4" r="2.6" fill="#8a6100"/><circle cx="198.0" cy="191.8" r="2.6" fill="#8a6100"/><circle cx="291.3" cy="172.4" r="2.6" fill="#8a6100"/><circle cx="384.7" cy="139.8" r="2.6" fill="#8a6100"/><circle cx="478.0" cy="112.5" r="2.6" fill="#8a6100"/><circle cx="571.3" cy="70.1" r="2.6" fill="#8a6100"/><text x="104.7" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 1%</text><text x="198.0" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 5%</text><text x="291.3" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 10%</text><text x="384.7" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 20%</text><text x="478.0" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 30%</text><text x="571.3" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 50%</text><text x="58" y="16" font-size="10.5" fill="#1a5fb4">Lift（左轴）</text><text x="618" y="16" text-anchor="end" font-size="10.5" fill="#8a6100">覆盖率（右轴）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">随机投的期望命中率 24.25%</text></svg>
@@ -616,7 +660,8 @@ Top 10% 50.4%。样本减半后重合率仍有这个水平，
 代码：<span class="mono">pipeline.py</span>（S0–S12 十三段，约 148 秒）｜
 MySQL 仓：<span class="mono">01_SQL_MySQL/</span>（7 表 / 155 万行 / 504 MB，10 张业务报表）｜
 中间结果：<span class="mono">07_报告/output/</span> 下 31 个产物 ｜
-所有图表与文案由 <span class="mono">build_report.py</span> 从中间结果自动生成，无硬编码数字。
+所有图表与文案由 <span class="mono">build_report.py</span> 从中间结果自动生成，无硬编码数字 ｜
+首屏与第 00 章来自 <span class="mono">11_主口径/_输出/主口径表.csv</span>、<span class="mono">08_特征工程/_输出/04_holdout.csv</span>、<span class="mono">19_topk_tables.json</span>；01–12 章来自 <span class="mono">pipeline.py</span>。
 </footer>
 
 </div>
