@@ -71,33 +71,28 @@ df_clean['engagement_score'] = df_clean['total_pages_visited'] * (
 df_clean['device_os'] = df_clean['device'] + '_' + df_clean['operative_system']
 df_clean['device_os_enc'] = LabelEncoder().fit_transform(df_clean['device_os'])
 
-market_stats = df_clean.groupby('market')['converted'].agg(['mean','count'])
-global_mean = df_clean['converted'].mean()
-alpha = 10
-df_clean['market_target_enc'] = df_clean['market'].map(
-    lambda x: (market_stats.loc[x, 'mean']*market_stats.loc[x, 'count'] + global_mean*alpha)
-               / (market_stats.loc[x, 'count'] + alpha)
-)
+# 注：不构造全样本目标编码（旧 market_target_enc 只用训练折算，已从主口径删除）
 
 print("新增特征: is_mobile, is_ios, is_direct, is_female, page_depth_ratio,")
-print("          engagement_score, device_os_enc, market_target_enc")
+print("          engagement_score, device_os_enc")
 
 
 
 
 
 print("\n" + "="*60)
-print("【3】数据泄漏诊断 + 无泄漏特征）")
+print("【3】数据泄漏诊断 + 事后归因特征（12 维 + 浏览深度，无目标编码）")
 print("="*60)
 
 print("⚠️  原始代码使用 product_page/payment_page 预测 confirmation_page")
 print("    存在数据泄漏，AUC虚高至1.0，模型无法落地！\n")
 
+# 事后归因特征：12 维进站即知字段 + total_pages_visited（会话结束才可知）
+# 无目标编码；主口径数字以 _verify_12dim.py 落盘的 model_cv_verify.txt 为准
 no_leak_features = [
     'new_user', 'age', 'sex_enc', 'market', 'device_enc',
     'operative_system_enc', 'source_enc', 'is_mobile', 'is_ios',
-    'is_direct', 'is_female', 'device_os_enc', 'market_target_enc',
-    'total_pages_visited'
+    'is_direct', 'is_female', 'device_os_enc', 'total_pages_visited'
 ]
 X = df_clean[no_leak_features]
 y = df_clean['converted']
@@ -109,7 +104,7 @@ scaler = StandardScaler()
 X_train_s = scaler.fit_transform(X_train)
 X_test_s = scaler.transform(X_test)
 
-print(f"无泄漏特征数: {len(no_leak_features)}")
+print(f"事后归因特征数（12 维 + 浏览深度，无目标编码）: {len(no_leak_features)}")
 print(f"训练集: {len(X_train):,} | 测试集: {len(X_test):,}")
 
 
@@ -141,6 +136,7 @@ xgb = XGBClassifier(
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 auc_cv = cross_val_score(xgb, X_train, y_train, cv=cv, scoring='roc_auc', n_jobs=-1)
 print(f"5折CV AUC: {auc_cv.mean():.4f} (+/- {auc_cv.std():.4f})")
+print("  [口径说明] 此处 5 折 CV 在 80% 训练集上计算，略低于全量 5 折；对外统一以全量口径为准（_verify_12dim.py / model_cv_verify.txt）")
 
 
 xgb.fit(X_train, y_train)
@@ -366,7 +362,7 @@ print("\n" + "="*60)
 print("【9】Pipeline工程化（ColumnTransformer + SelectKBest）")
 print("="*60)
 
-numeric_features = ['age', 'total_pages_visited', 'market_target_enc', 'engagement_score']
+numeric_features = ['age', 'total_pages_visited', 'engagement_score']
 categorical_features = ['sex', 'device', 'operative_system', 'source', 'market']
 
 numeric_transformer = Pipeline(steps=[
@@ -403,8 +399,9 @@ y_prob_p = pipeline.predict_proba(X_test_p)[:, 1]
 auc_p = roc_auc_score(y_test_p, y_prob_p)
 print(f"XGBoost Pipeline AUC: {auc_p:.4f}")
 # ⚠️ 此AUC(≈0.99)含半泄漏特征engagement_score(由product_page/payment_page参与计算),
-#    仅演示Pipeline工程用法, 不可作为模型效果结论; 现行口径见 _verify_13dim.py 落盘的 model_cv_verify.txt
-#    (14 维 CV 0.9457 / 13 维 CV 0.6775, 2026-12-11 全量 99,998 行重跑)
+#    仅演示Pipeline工程用法, 不可作为模型效果结论; 现行口径见 _verify_12dim.py 落盘的 model_cv_verify.txt
+#    (事后归因 13 特征 CV 0.9457 / 测试 0.9450; 12 维纯实时 CV 0.6797 / 测试 0.6661, 2026-12-15 重跑)
+#    目标编码已删除: 旧 13 维全样本编码不进入任何口径; 折内编码对照亦无增益
 
 selector = pipeline.named_steps['selector']
 ohe = pipeline.named_steps['preprocessor'].named_transformers_['cat'].named_steps['onehot']
@@ -456,7 +453,6 @@ def risk_tier(row):
     if row['is_mobile'] == 1: score += 20
     if row['total_pages_visited'] < 5: score += 25
     if row['age'] > 35: score += 15
-    if row['market_target_enc'] < df_clean['market_target_enc'].median(): score += 10
     if score >= 70: return '极高风险'
     elif score >= 50: return '高风险'
     elif score >= 30: return '中风险'
