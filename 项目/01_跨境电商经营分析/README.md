@@ -85,6 +85,8 @@
 | 差评率（≤2 星） | **12.81%**（12,273 单，分母 95,832 有评分订单） |
 | 复购率 | 3.0%（2,801 / 93,358） |
 
+> **差评相关样本为三层嵌套口径**：有评分订单 95,832 单（差评 12,273 单，12.81%）→ 签收与承诺时间齐全 95,824 单（差评 12,272 单，率不变）→ 运费可算 94,500 单（差评率 12.76%）。前两层差异仅来自履约时间戳缺失（8 单）；第三层再剔除运费不可算的订单，率随之小幅变动。下文各处以实际样本标注。
+
 **选品与定价（2026-12 新增，`6_select_price`）**
 
 | 读数 | 值 |
@@ -145,7 +147,15 @@
 ## 五、可复现路径
 
 ```bash
-# 0) 环境：Python 3 + pandas（可选：Power BI Desktop）
+# 0) 环境与数据
+#    依赖：pip install -r requirements.txt（pandas / numpy / scipy / scikit-learn /
+#          matplotlib / xgboost / shap；Power BI Desktop 可选）
+#    数据：Kaggle「Brazilian E-Commerce Public Dataset by Olist」9 个 CSV——
+#          olist_orders_dataset / olist_order_items_dataset / olist_order_payments_dataset /
+#          olist_order_reviews_dataset / olist_customers_dataset / olist_sellers_dataset /
+#          olist_products_dataset / olist_geolocation_dataset / product_category_name_translation
+#    放置：06_可复现工程/data/raw/（原始数据不入库，见 .gitignore 的 **/data/）
+#    校验：01_build_db.py 逐表比对 CSV 行数与入库行数，不一致即中断
 
 # 1) 建库 + 指标导出（可执行后端 SQLite）
 cd 06_可复现工程/1_sql
@@ -180,7 +190,7 @@ cd ../../..
 cd 06_可复现工程/4_model_非主体
 python 17_new_split_baseline.py   # 时序 5:2:3 主模型 LR-L1
 
-# 5) MySQL 展示口径（需 MySQL 8.0+）
+# 6) MySQL 展示口径（需 MySQL 8.0+）
 mysql -u root -p < 01_SQL_MySQL/01_ddl_mysql.sql
 mysql -u root -p < 01_SQL_MySQL/02_load_mysql.sql
 mysql -u root -p < 01_SQL_MySQL/03_queries_mysql.sql
@@ -217,4 +227,4 @@ mysql -u root -p < 01_SQL_MySQL/03_queries_mysql.sql
 - **做法**：用 4 个时间戳拆成"支付确认时长（approve_days）/ 卖家备货时长（handover_days）/ 干线运输时长（transit_days）"三段；`shipping_limit_date` 顺带产出**卖家按期发货率（90.93%）**。
 - **已验证结论**：2018-03 事件月的恶化**集中在干线运输段**（12.97 天 vs 2017-10 的 8.41 天），而支付确认（0.36 天）与卖家备货（2.98 天）几乎不动 → **慢在承运环节，不在卖家侧**，把原结论（"履约根因需业务侧补承运商数据"）往前推了一步。
 - **产出**：三段时长堆叠趋势图 + 事件月分解表（页4）。
-- **坑**：三段时长有 **1,382 条负值**（交承运商早于审批 1,359 + 签收早于交承运商 23，属 Olist 系统时间戳倒挂），已用 `stage_valid` 标记，趋势图必须过滤（`stage_valid=1` 覆盖 **95.62%**）。
+- **坑**：三段时长有 **1,382 条负值**（交承运商早于审批 1,359 + 签收早于交承运商 23，属 Olist 系统时间戳倒挂），已用 `stage_valid` 标记：三段时长（approve / handover / transit）齐全且均非负才为 1，任一为负或缺失即置 0。覆盖数随分母口径不同——**全量 99,441 单**下 `stage_valid=1` 为 95,088 单（95.62%；未通过 4,353 单 = 任一为负 1,382 + 时间戳缺失 2,980 − 重叠 9）；**已妥投 96,478 单**下为 95,082 单（98.55%；未通过 1,396 单 = 任一为负 1,373（1,350 + 23）+ 时间戳缺失 23，两类无重叠）。上一条「已验证结论」中的三段时长与 12.97 / 8.41 天均为**已妥投**口径，趋势图按 `stage_valid=1` 过滤。
