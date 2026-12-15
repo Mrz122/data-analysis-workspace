@@ -96,6 +96,8 @@ CLV 分两套口径：增量口径只含未来 6 个月期望毛利（合计 32,
 
 ## 六、复现顺序
 
+环境：Python 3.14（3.14.3 验证）；依赖见根目录 `requirements.txt`，`python -m pip install -r requirements.txt` 安装；下列命令均在项目根目录执行。原始数据不入库，脚本以自身位置推导路径，读取仓库内 `数据源/` 下的 Olist 原始 CSV。
+
 ```
 python 01_数据准备\s1_勘探.py
 python 01_数据准备\s2_清洗与宽表.py
