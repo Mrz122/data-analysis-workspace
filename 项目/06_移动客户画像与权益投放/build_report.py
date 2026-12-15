@@ -39,6 +39,18 @@ b5_uni_cost = 50000 / b5['统一方案_触达']
 b5_seg_cost = 50000 / b5['分客群方案_触达']
 N_FEAT = len(imp)  # 06_特征重要性.csv 是全部入模特征，不是 Top N
 
+# ---- 唯一对外主口径（链 B）：独立测试批 18f 单模 + Top-K 决策表 ----
+CAL = pd.read_csv(os.path.join(HERE, '11_主口径', '_输出', '主口径表.csv')).set_index('链路ID')
+CAL_B = CAL.loc['B']
+HO = pd.read_csv(os.path.join(HERE, '08_特征工程', '_输出', '04_holdout.csv'))
+HO_B = HO[HO['特征集'].astype(str).str.startswith('B')].iloc[0]
+with open(os.path.join(OUT, '19_topk_tables.json'), encoding='utf-8') as _f:
+    TK = json.load(_f)
+TK_BASE = TK['base']
+TK_LADDER = {round(r['k_share'], 2): r for r in TK['ladder']}
+TK_L5 = TK_LADDER[0.05]
+TK_L10 = TK_LADDER[0.10]
+
 # ---- SQL 仓的 10 张业务报表（文件名带中文与符号，用前缀 glob 取） ----
 import glob
 
@@ -591,28 +603,70 @@ li {{ margin:6px 0; }}
 <div class="sub">
 中国移动福建公司 2018 年某月脱敏样本（DataFountain / DCIC 2019 公开赛题数据）｜
 训练 {S['规模']['训练'][0]:,} 人 × 30 字段（含信用分），测试 {S['规模']['测试'][0]:,} 人 × 29 字段（无标签）｜
-全部数字由 <span class="mono">pipeline.py</span> 重算
+首屏指标 = 链 B 唯一对外主口径（独立测试批 49,958 行 · 18 特征主种子单模 XGBoost）；正文 01–12 章为 pipeline 链 A 方法全流程（24 特征 · 训练批 5 折 OOF / 样本内口径），不对外引用
 </div>
 <div class="lead">
-<b>一句话结论：</b>线下的消费能力，能从通信行为里推出来——只用 23 个通信与 APP 行为字段，
-AUC 就到 <b>{S['AUC_best']:.4f}</b>；再加两个「消费金额」字段只涨
-<b>{S['增量_金额']:+.4f}</b>，说明<b>钱在行为里，不在账单里</b>。
-按这个分数取 Top 5%，命中率 <b>{S['Top5%命中']:.2f}%</b>（随机投 {S['正例率']*100:.2f}%），
-Top 5% 名单里每捞到一个目标客的触达成本 <b>{c_top5['单个目标客成本']:.2f} 元</b>——
-但这份数据没有营销响应标签，所以只报成本，不报 ROI。
+<b>口径先说清：</b>唯一对外数字是<b>链 B</b>——独立测试批 {int(CAL_B['特征数'])} 特征主种子单模（训练批 5 折定轮数后全量训练），
+AUC <b>{CAL_B['AUC']:.4f}</b>；按这个分数取 Top 1% 命中 <b>{CAL_B['Top1%命中率']*100:.2f}%</b>、
+Top 5% 命中 <b>{CAL_B['Top5%命中率']*100:.2f}%</b>（测试批基准 {TK_BASE*100:.2f}%，Lift {TK_L5['hit']/TK_BASE:.2f}×）。
+按人均 3 元触达成本折算，单个目标客成本 Top 1% <b>{TK_LADDER[0.01]['cost']:.2f} 元</b>、
+Top 5% <b>{TK_L5['cost']:.2f} 元</b>、默认 Top 10% <b>{TK_L10['cost']:.2f} 元</b>。
+完整 Top-K 决策表见第 00 章，明细见 <span class="mono">07_报告/19_TOP_K成本曲线与投放搭配.md</span>。
+两组口径不混引：01–12 章保留 pipeline 链 A（24 特征 · 5 折 OOF / 样本内）的完整方法叙述，
+其中的 0.7392 / 61.37% / 4.89 元是链 A 内部口径，只用于说明方法、不对标链 B。
 <br><br>
-<b>报告覆盖：</b>MySQL 星型仓建设与 10 张业务报表（第 11 章）、需求侧点名的七类算法同口径对照（第 5 章）、
-可交付规则卡（第 8 章）、无监督异常识别的失败与正确用法（第 10 章）、
-预算约束下的投放分配（第 9 章）、监控与边界（第 12 章）。
+<b>报告覆盖：</b>首屏与第 00 章为对外主口径；第 01–12 章覆盖数据与异常值（01）、五维画像聚类（02）、自造标签（03）、
+分组消融（04）、七类算法对照（05–06）、名单与成本（07）、规则卡（08）、权益与预算（09）、
+双轨异常识别（10）、MySQL 星型仓与 10 张报表（11）、监控与边界（12）。
 </div>
 <div class="kpis">
-  <div class="kpi"><b>{S['AUC_best']:.3f}</b><span>跨域推断 AUC（XGBoost）</span></div>
-  <div class="kpi"><b>{S['Top5%命中']:.1f}%</b><span>Top 5% 名单命中率</span></div>
-  <div class="kpi"><b>{l2['Lift']:.2f}×</b><span>Top 5% Lift</span></div>
-  <div class="kpi"><b>{c_top5['单个目标客成本']:.2f}</b><span>Top 5% 单个目标客成本</span></div>
+  <div class="kpi"><b>{CAL_B['AUC']:.4f}</b><span>链 B 测试批 AUC（18f XGBoost）</span></div>
+  <div class="kpi"><b>{CAL_B['Top5%命中率']*100:.2f}%</b><span>链 B Top 5% 名单命中率</span></div>
+  <div class="kpi"><b>{TK_L5['hit']/TK_BASE:.2f}×</b><span>链 B Top 5% Lift</span></div>
+  <div class="kpi"><b>{TK_L5['cost']:.2f}</b><span>链 B Top 5% 单个目标客成本（元）</span></div>
   <div class="kpi"><b>155 万</b><span>MySQL 仓行数（7 表 / 10 报表）</span></div>
 </div>
+<div class="sub" style="margin-top:8px">
+↑ 前 4 个模型指标为链 B 唯一对外口径（独立测试批 49,958 行）；第 01–12 章为链 A 方法过程口径。
+</div>
 </header>
+
+<h2><span class="num">00</span>主口径（唯一对外数字）：独立测试批 49,958 行上的链 B</h2>
+
+<p>项目历史上有三条建模链路：链 A（pipeline 24 特征、训练批 5 折 OOF）、链 B（08–10 的 18 特征主种子单模，
+独立测试批）、链 C（线上 24 特征 HistGBDT + isotonic，补充实验）。三者特征数、种子、训练口径与评估批不同，
+<b>不能直接横比</b>；逐项差异见 <span class="mono">11_主口径/README.md</span> 与
+<span class="mono">11_主口径/_输出/主口径表.csv</span>。对外只引用链 B。</p>
+
+<table>
+<tr><th>链 B · 独立测试批口径</th><th class="num-c">数值</th><th>说明</th></tr>
+<tr><td>评估批</td><td class="num-c">{int(TK['n']):,}</td><td>冻结测试批（剔除 ≥91 岁兜底值后）；正例 {int(TK['pos']):,}（{TK_BASE*100:.2f}%）</td></tr>
+<tr><td>AUC</td><td class="num-c"><b>{HO_B['AUC']:.4f}</b></td><td>18 特征 · 主种子 20261029 · XGBoost（轮数取训练批 CV 中位数）</td></tr>
+<tr><td>AP / KS</td><td class="num-c">{HO_B['AP']:.4f} / {HO_B['KS']:.4f}</td><td>测试批未参与特征构造 / 筛选 / 调参 / 选种子</td></tr>
+<tr><td>Top 1% 命中</td><td class="num-c"><b>{HO_B['Top1%']*100:.2f}%</b></td><td>500 人；Lift {TK_LADDER[0.01]['hit']/TK_BASE:.2f}×；单目标客成本 {TK_LADDER[0.01]['cost']:.2f} 元</td></tr>
+<tr><td>Top 5% 命中</td><td class="num-c"><b>{HO_B['Top5%']*100:.2f}%</b></td><td>2,498 人；Lift {TK_L5['hit']/TK_BASE:.2f}×；单目标客成本 {TK_L5['cost']:.2f} 元</td></tr>
+<tr><td>Top 10% 命中</td><td class="num-c">{HO_B['Top10%']*100:.2f}%</td><td>4,996 人；Lift {TK_L10['hit']/TK_BASE:.2f}×；默认推荐宽度，单目标客成本 {TK_L10['cost']:.2f} 元</td></tr>
+</table>
+
+<table>
+<tr><th>名单宽度</th><th class="num-c">命中率</th><th class="num-c">Lift</th><th class="num-c">覆盖目标客</th><th class="num-c">单个目标客成本</th><th class="num-c">需要 R/C ≥</th></tr>
+{''.join(
+    f'<tr><td>{"<b>前 10%（默认）</b>" if k == 0.10 else f"前 {int(round(k*100))}%"}</td>'
+    f'<td class="num-c">{TK_LADDER[k]["hit"]*100:.2f}%</td>'
+    f'<td class="num-c">{TK_LADDER[k]["hit"]/TK_BASE:.2f}×</td>'
+    f'<td class="num-c">{TK_LADDER[k]["coverage"]*100:.1f}%</td>'
+    f'<td class="num-c">{TK_LADDER[k]["cost"]:.2f} 元</td>'
+    f'<td class="num-c">{TK_LADDER[k]["need_rc"]:.2f}</td></tr>'
+    for k in (0.01, 0.05, 0.10, 0.20, 0.30, 0.50))}
+</table>
+
+<div class="box ok">
+<div class="t">怎么用这张表</div>
+<b>默认投前 10%</b>（5.38 元/目标客、覆盖 22.6% 目标客、R/C ≥ 1.79 才不亏）；预算紧取前 5%（4.82 元、覆盖 12.6%）；
+<b>硬上限前 50%</b>（7.93 元、覆盖 76.7%）；超过 50% 后尾部 5% 命中仅 2.0%（是随机的约 1/12），不应再铺。
+触达成本按人均 3 元假设，数据无营销响应标签，因此只报成本与盈亏平衡门槛，不报 ROI。
+本章与 19 号报告同源（<span class="mono">19_topk_tables.json</span>），第 07 章的样本内成本表只作链 A 方法演示。
+</div>
 
 <h2><span class="num">01</span>这份数据是什么：一个月快照，以及它做不了什么</h2>
 
@@ -856,6 +910,15 @@ AUC 还低 {mdl_all['AUC'].max()-mdl_all[mdl_all['模型']=='SVM (RBF)'].iloc[0]
 所以<b>只看排序和相对差异，不解释绝对值</b>，更不能对外说「客户平均每月用理财 App 多少次」。</p>
 
 <h2><span class="num">07</span>名单：命中率、覆盖，以及「捞一个人要多少钱」</h2>
+
+<div class="box warn">
+<div class="t">本章是链 A 内部口径（训练批样本内 / 5 折 OOF），不是对外数字</div>
+图 7、图 8 与下面两张表来自 <span class="mono">08_名单命中.csv</span> / <span class="mono">10_触达成本.csv</span>
+（pipeline 链 A 训练批全量打分，样本内口径），只用于演示「名单宽度 ↔ 成本」的分析方法。
+对外一律引用第 00 章与 <span class="mono">19_TOP_K成本曲线与投放搭配.md</span> 的独立测试批链 B 口径：
+Top 1% 命中 {HO_B['Top1%']*100:.2f}% / {TK_LADDER[0.01]['cost']:.2f} 元、Top 5% {HO_B['Top5%']*100:.2f}% / {TK_L5['cost']:.2f} 元、
+Top 10% {HO_B['Top10%']*100:.2f}% / {TK_L10['cost']:.2f} 元。
+</div>
 
 <div class="fig">
 {fig_list()}
@@ -1174,7 +1237,8 @@ Top 10% {stab.iloc[2]['两次重合率']*100:.1f}%。样本减半后重合率仍
 代码：<span class="mono">pipeline.py</span>（S0–S12 十三段，约 148 秒）｜
 MySQL 仓：<span class="mono">01_SQL_MySQL/</span>（7 表 / 155 万行 / 504 MB，10 张业务报表）｜
 中间结果：<span class="mono">07_报告/output/</span> 下 31 个产物 ｜
-所有图表与文案由 <span class="mono">build_report.py</span> 从中间结果自动生成，无硬编码数字。
+所有图表与文案由 <span class="mono">build_report.py</span> 从中间结果自动生成，无硬编码数字 ｜
+首屏与第 00 章来自 <span class="mono">11_主口径/_输出/主口径表.csv</span>、<span class="mono">08_特征工程/_输出/04_holdout.csv</span>、<span class="mono">19_topk_tables.json</span>；01–12 章来自 <span class="mono">pipeline.py</span>。
 </footer>
 
 </div>

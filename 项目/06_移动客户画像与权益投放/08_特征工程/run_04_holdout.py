@@ -109,7 +109,8 @@ def ev(yy, pp):
            'AP': round(float(average_precision_score(yy, pp)), 4),
            'KS': round(ks_of(yy, pp), 4)}
     for frac in (0.01, 0.05, 0.10):
-        n = int(len(yy) * frac)
+        # 名单人数按 round(n×比例) 取整，与 25_topk_cost_curve.py / 11_主口径 统一
+        n = max(1, int(round(len(yy) * frac)))
         out[f'Top{int(frac*100)}%'] = round(float(yy[o[:n]].mean()), 4)
     return out
 
@@ -149,7 +150,7 @@ o = np.argsort(-p)
 base_rate = yte.mean()
 print(f'  随机投的期望命中率 = {base_rate*100:.2f}%')
 for frac in (0.01, 0.05, 0.10, 0.20):
-    n = int(len(yte) * frac)
+    n = max(1, int(round(len(yte) * frac)))
     hit = yte[o[:n]].mean()
     print(f'  Top{int(frac*100):>2}%  人数 {n:>6,}  命中 {hit*100:5.2f}%  Lift {hit/base_rate:5.2f}')
 

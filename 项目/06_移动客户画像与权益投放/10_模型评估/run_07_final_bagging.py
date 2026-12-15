@@ -89,7 +89,8 @@ def ev(y, p):
            'AP': round(float(average_precision_score(y, p)), 4),
            'KS': round(ks_of(y, p), 4)}
     for frac in (0.01, 0.05, 0.10, 0.20):
-        n = int(len(y) * frac)
+        # 测试批 Top-K 名单人数按 round(n×比例) 取整，与 11_主口径 / 25_topk_cost_curve 统一
+        n = max(1, int(round(len(y) * frac)))
         out[f'Top{int(frac*100)}%'] = round(float(y[o[:n]].mean()), 4)
     return out
 
@@ -355,7 +356,7 @@ def main():
 
     # 名单口径的种子级分析
     print('\n  —— 名单命中口径的种子级分析（Top1%）——')
-    n1 = int(len(yte) * 0.01)
+    n1 = max(1, int(round(len(yte) * 0.01)))
     single_top1 = np.array([yte[np.argsort(-te_by_seed[s])[:n1]].mean() for s in SEED_POOL])
     # bagged 的种子级波动：每次随机抽 n_bag 个种子组成一袋，看它的 Top1% 波动。
     # ⚠️ 上一版写成 `te_by_seed[s].mean(axis=0)`——字典取出的已是 1 维向量，
@@ -389,10 +390,11 @@ def main():
           f'Top1% 标准差 {noise.std(ddof=1)*100:.2f}pp，'
           f'极差 {(noise.max()-noise.min())*100:.2f}pp')
     print(f'    Top1% 只有 {n1} 人 → 命中率的**抽样噪声**本身就这个量级。')
-    print('    → 所以「单模型种子间极差 3.21pp vs bagged 4.01pp」这个对比')
+    print(f'    → 所以「单模型种子间极差 {(single_top1.max()-single_top1.min())*100:.2f}pp vs '
+          f'bagged {(bag_top1.max()-bag_top1.min())*100:.2f}pp」这个对比')
     print('      **不构成证据**（两者都远小于抽样噪声）。')
     print('    → 关于名单质量，**只有 AUC 的种子级结论是可信的**；')
-    print('      名单命中率的差异（+0.68pp）在 499 人的分母下无法与噪声区分，')
+    print(f'      名单命中率的差异（{d_top1:+.2f}pp）在 {n1} 人的分母下无法与噪声区分，')
     print('      不应写进结论。这是「分母太小就别谈精度」的典型。')
 
     # 泛化性 CI（口径不同，只作交付参考）
@@ -454,7 +456,7 @@ def main():
     o = np.argsort(-te_bag)
     print(f'  随机投的期望命中率 = {base*100:.2f}%')
     for frac in (0.01, 0.05, 0.10, 0.20, 0.30):
-        n = int(len(yte) * frac)
+        n = max(1, int(round(len(yte) * frac)))
         hit = yte[o[:n]].mean()
         hit_s = float(np.mean([yte[np.argsort(-p)[:n]].mean() for p in te_preds]))
         print(f'  Top{frac*100:>4.0f}%  人数 {n:>6,}  命中 {hit*100:5.2f}%  '
