@@ -1,7 +1,12 @@
+# 项目 01 · 跨境电商经营分析
+# 运行环境：Python 3（pandas 3 / numpy 2 系列）；原始 CSV 不入库，见 README「五、可复现路径」
+# 安装：python -m pip install -r requirements.txt
+# 说明：与仓库内其他项目一致采用版本下限；技术栈按代码实际 import 生成，非环境全量快照
 matplotlib>=3.10
 numpy>=2.4
 pandas>=2.3
 scikit-learn>=1.8
 scipy>=1.17
-shap
+shap>=0.54
 xgboost>=3.2
+# sqlglot==30.22.0 仅用于 MySQL 展示口径的一次性方言校验，不入运行依赖（见 README 六、目录约定）
