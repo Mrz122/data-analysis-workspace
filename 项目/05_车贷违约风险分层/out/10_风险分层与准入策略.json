@@ -1,0 +1,369 @@
+{
+ "base": {
+  "rows": 199717,
+  "default_rate": 0.1774
+ },
+ "risk_deciles": [
+  {
+   "decile": "D1",
+   "rows": 19972,
+   "positives": 6663,
+   "default_rate": 0.3336,
+   "lift": 1.88,
+   "capture": 0.1881,
+   "cum_capture": 0.1881,
+   "score_max": 0.6766,
+   "score_min": 0.2863,
+   "score_mean": 0.3392,
+   "suggested_action": "高风险：建议拒绝或强制人工复核 + 补充抵押/担保；如放款需加强贷后监控"
+  },
+  {
+   "decile": "D2",
+   "rows": 19971,
+   "positives": 5187,
+   "default_rate": 0.2597,
+   "lift": 1.46,
+   "capture": 0.1464,
+   "cum_capture": 0.3345,
+   "score_max": 0.2862,
+   "score_min": 0.2443,
+   "score_mean": 0.2634,
+   "suggested_action": "高风险：人工复核 + 降额或提高首付；限制营销活动"
+  },
+  {
+   "decile": "D3",
+   "rows": 19972,
+   "positives": 4660,
+   "default_rate": 0.2333,
+   "lift": 1.32,
+   "capture": 0.1315,
+   "cum_capture": 0.466,
+   "score_max": 0.2443,
+   "score_min": 0.216,
+   "score_mean": 0.2295,
+   "suggested_action": "中高风险：标准审核 + 降额观察；补充收入/用途核验"
+  },
+  {
+   "decile": "D4",
+   "rows": 19972,
+   "positives": 4110,
+   "default_rate": 0.2058,
+   "lift": 1.16,
+   "capture": 0.116,
+   "cum_capture": 0.582,
+   "score_max": 0.216,
+   "score_min": 0.1922,
+   "score_mean": 0.2039,
+   "suggested_action": "中高风险：标准审核，关注 LTV 与逾期历史"
+  },
+  {
+   "decile": "D5",
+   "rows": 19971,
+   "positives": 3681,
+   "default_rate": 0.1843,
+   "lift": 1.04,
+   "capture": 0.1039,
+   "cum_capture": 0.6859,
+   "score_max": 0.1922,
+   "score_min": 0.1695,
+   "score_mean": 0.1808,
+   "suggested_action": "中等风险：常规审批，按标准额度执行"
+  },
+  {
+   "decile": "D6",
+   "rows": 19972,
+   "positives": 3265,
+   "default_rate": 0.1635,
+   "lift": 0.92,
+   "capture": 0.0922,
+   "cum_capture": 0.7781,
+   "score_max": 0.1695,
+   "score_min": 0.1465,
+   "score_mean": 0.158,
+   "suggested_action": "中等风险：常规审批"
+  },
+  {
+   "decile": "D7",
+   "rows": 19972,
+   "positives": 2657,
+   "default_rate": 0.133,
+   "lift": 0.75,
+   "capture": 0.075,
+   "cum_capture": 0.8531,
+   "score_max": 0.1465,
+   "score_min": 0.1231,
+   "score_mean": 0.1348,
+   "suggested_action": "中低风险：常规/快速审批"
+  },
+  {
+   "decile": "D8",
+   "rows": 19972,
+   "positives": 2237,
+   "default_rate": 0.112,
+   "lift": 0.63,
+   "capture": 0.0631,
+   "cum_capture": 0.9162,
+   "score_max": 0.1231,
+   "score_min": 0.1008,
+   "score_mean": 0.1117,
+   "suggested_action": "低风险：快速通道"
+  },
+  {
+   "decile": "D9",
+   "rows": 19971,
+   "positives": 1771,
+   "default_rate": 0.0887,
+   "lift": 0.5,
+   "capture": 0.05,
+   "cum_capture": 0.9662,
+   "score_max": 0.1008,
+   "score_min": 0.0785,
+   "score_mean": 0.0901,
+   "suggested_action": "低风险：快速通道 + 可考虑标准优惠"
+  },
+  {
+   "decile": "D10",
+   "rows": 19972,
+   "positives": 1197,
+   "default_rate": 0.0599,
+   "lift": 0.34,
+   "capture": 0.0338,
+   "cum_capture": 1.0,
+   "score_max": 0.0785,
+   "score_min": 0.0173,
+   "score_mean": 0.0601,
+   "suggested_action": "极低风险：快速通道（仍需满足基本准入）"
+  }
+ ],
+ "thresholds": [
+  {
+   "threshold": 0.1,
+   "flagged_rows": 160565,
+   "flagged_share": 0.804,
+   "precision_default_rate": 0.2027,
+   "recall": 0.9185,
+   "lift": 1.14
+  },
+  {
+   "threshold": 0.15,
+   "flagged_rows": 116811,
+   "flagged_share": 0.5849,
+   "precision_default_rate": 0.2318,
+   "recall": 0.7642,
+   "lift": 1.31
+  },
+  {
+   "threshold": 0.1774,
+   "flagged_rows": 92849,
+   "flagged_share": 0.4649,
+   "precision_default_rate": 0.2484,
+   "recall": 0.6511,
+   "lift": 1.4
+  },
+  {
+   "threshold": 0.2,
+   "flagged_rows": 73103,
+   "flagged_share": 0.366,
+   "precision_default_rate": 0.2639,
+   "recall": 0.5446,
+   "lift": 1.49
+  },
+  {
+   "threshold": 0.25,
+   "flagged_rows": 36580,
+   "flagged_share": 0.1832,
+   "precision_default_rate": 0.3013,
+   "recall": 0.3111,
+   "lift": 1.7
+  },
+  {
+   "threshold": 0.3,
+   "flagged_rows": 15661,
+   "flagged_share": 0.0784,
+   "precision_default_rate": 0.3474,
+   "recall": 0.1536,
+   "lift": 1.96
+  },
+  {
+   "threshold": 0.4,
+   "flagged_rows": 2336,
+   "flagged_share": 0.0117,
+   "precision_default_rate": 0.4281,
+   "recall": 0.0282,
+   "lift": 2.41
+  },
+  {
+   "threshold": 0.5,
+   "flagged_rows": 208,
+   "flagged_share": 0.001,
+   "precision_default_rate": 0.524,
+   "recall": 0.0031,
+   "lift": 2.95
+  }
+ ],
+ "reject_worst": [
+  {
+   "reject_share": 0.05,
+   "reject_rows": 9986,
+   "reject_score_cutoff": 0.3247,
+   "bad_capture": 0.1042,
+   "reject_precision": 0.3697,
+   "approved_default_rate": 0.1673,
+   "approved_default_drop_pp": 1.01,
+   "approved_relative_drop": 0.0571,
+   "approved_share": 0.95
+  },
+  {
+   "reject_share": 0.1,
+   "reject_rows": 19972,
+   "reject_score_cutoff": 0.2862,
+   "bad_capture": 0.1881,
+   "reject_precision": 0.3336,
+   "approved_default_rate": 0.16,
+   "approved_default_drop_pp": 1.74,
+   "approved_relative_drop": 0.0979,
+   "approved_share": 0.9
+  },
+  {
+   "reject_share": 0.2,
+   "reject_rows": 39943,
+   "reject_score_cutoff": 0.2443,
+   "bad_capture": 0.3345,
+   "reject_precision": 0.2967,
+   "approved_default_rate": 0.1476,
+   "approved_default_drop_pp": 2.98,
+   "approved_relative_drop": 0.1681,
+   "approved_share": 0.8
+  },
+  {
+   "reject_share": 0.3,
+   "reject_rows": 59915,
+   "reject_score_cutoff": 0.216,
+   "bad_capture": 0.466,
+   "reject_precision": 0.2756,
+   "approved_default_rate": 0.1353,
+   "approved_default_drop_pp": 4.21,
+   "approved_relative_drop": 0.2372,
+   "approved_share": 0.7
+  },
+  {
+   "reject_share": 0.4,
+   "reject_rows": 79887,
+   "reject_score_cutoff": 0.1922,
+   "bad_capture": 0.582,
+   "reject_precision": 0.2581,
+   "approved_default_rate": 0.1236,
+   "approved_default_drop_pp": 5.38,
+   "approved_relative_drop": 0.3034,
+   "approved_share": 0.6
+  },
+  {
+   "reject_share": 0.5,
+   "reject_rows": 99858,
+   "reject_score_cutoff": 0.1695,
+   "bad_capture": 0.6859,
+   "reject_precision": 0.2434,
+   "approved_default_rate": 0.1114,
+   "approved_default_drop_pp": 6.6,
+   "approved_relative_drop": 0.3719,
+   "approved_share": 0.5
+  }
+ ],
+ "cold_start_no_credit_record": {
+  "name": "无征信记录子群（credit_score<=0 且 credit_history<=0，占位值口径）",
+  "rows": 98747,
+  "row_share": 0.4944,
+  "default_rate": 0.1896,
+  "model_metrics": {
+   "auc": 0.6301,
+   "ks": 0.1883,
+   "pr_auc": 0.2755,
+   "base_rate": 0.1896,
+   "brier": 0.1486,
+   "ece_10bin_equal_freq": 0.0016,
+   "logloss": 0.4691,
+   "mean_pred": 0.1895
+  },
+  "top10": {
+   "top_pct": 0.1,
+   "rows": 9875,
+   "positives": 3178,
+   "precision": 0.3218,
+   "lift": 1.7,
+   "capture": 0.1698
+  },
+  "fallback_rule_ltv_gt_0p82": {
+   "definition": "无征信记录时退回：LTV>0.82 或 有逾期记录 → 高风险（人工复核）",
+   "flag_rows": 17277,
+   "flag_share_in_segment": 0.175,
+   "flag_precision": 0.2488,
+   "flag_capture": 0.2296,
+   "lift_vs_segment": 1.31,
+   "unflagged_default_rate": 0.177
+  }
+ },
+ "segment_policy": [
+  {
+   "segment": "有征信记录",
+   "rows": 100970,
+   "share": 0.5056,
+   "default_rate": 0.1655,
+   "auc": 0.6792,
+   "top10_precision": 0.347,
+   "top10_lift": 2.1,
+   "recommendation": "模型分数可直接用于排序，按 D1-D10 分档配置审批"
+  },
+  {
+   "segment": "无征信记录",
+   "rows": 98747,
+   "share": 0.4944,
+   "default_rate": 0.1896,
+   "auc": 0.6301,
+   "top10_precision": 0.3218,
+   "top10_lift": 1.7,
+   "recommendation": "模型仍可用但缺征信信号：分数仅作辅助，叠加 LTV/逾期/就业等可解释规则，并单独监控分数漂移"
+  }
+ ],
+ "static_rule_grid_ltv_overdue": [
+  {
+   "ltv_gt_0.82": false,
+   "has_overdue": false,
+   "rows": 140103,
+   "row_share": 0.7015,
+   "default_rate": 0.1602,
+   "lift": 0.9
+  },
+  {
+   "ltv_gt_0.82": false,
+   "has_overdue": true,
+   "rows": 17147,
+   "row_share": 0.0859,
+   "default_rate": 0.2104,
+   "lift": 1.19
+  },
+  {
+   "ltv_gt_0.82": true,
+   "has_overdue": false,
+   "rows": 36584,
+   "row_share": 0.1832,
+   "default_rate": 0.2146,
+   "lift": 1.21
+  },
+  {
+   "ltv_gt_0.82": true,
+   "has_overdue": true,
+   "rows": 5883,
+   "row_share": 0.0295,
+   "default_rate": 0.2597,
+   "lift": 1.46
+  }
+ ],
+ "notes": [
+  "分数来自 5 折 OOF LightGBM；阈值与分档基于同一横截面 OOF，上线新样本需按实际分布重新校准/重定阈值",
+  "无成本、利息、LGD、回收率字段：不做 ROI/利润/盈亏平衡计算，拒绝/通过建议只是风险排序分层",
+  "无时间轴：无法验证跨期稳定性或滚动表现；上线前需补时间外验证与 A/B 或影子运行",
+  "概率阈值 0.50 仅触达极少数高分段，不能用于全量准入；准入建议用拒绝最差 K% 或十分位/分位阈值",
+  "冷启动无征信记录占约一半样本，模型 AUC 可能低于有记录组，需结合可解释规则并单独监控"
+ ],
+ "runtime_seconds": 0.3
+}

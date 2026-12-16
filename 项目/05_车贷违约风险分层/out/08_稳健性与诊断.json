@@ -1,0 +1,758 @@
+{
+ "protocol": {
+  "rows": 199717,
+  "seed": 42,
+  "bootstrap_n": 1000,
+  "paired_bootstrap_n": 500,
+  "note": "行级有放回 bootstrap（每次 n=199,717；一行=一位客户，无重复客户），百分位 95% CI；OOF 分数来自 5 个折模型，CI 只反映评估集抽样不确定性，不含模型重训方差；无时间轴，无法给时间漂移区间"
+ },
+ "main_bootstrap": {
+  "auc": {
+   "point": 0.6567,
+   "boot_mean": 0.6568,
+   "boot_sd": 0.0015,
+   "ci95": [
+    0.654,
+    0.6598
+   ]
+  },
+  "ks": {
+   "point": 0.2271,
+   "boot_mean": 0.2279,
+   "boot_sd": 0.0027,
+   "ci95": [
+    0.2227,
+    0.2331
+   ]
+  },
+  "pr_auc": {
+   "point": 0.2808,
+   "boot_mean": 0.281,
+   "boot_sd": 0.0021,
+   "ci95": [
+    0.2771,
+    0.2852
+   ]
+  },
+  "brier": {
+   "point": 0.1393,
+   "boot_mean": 0.1393,
+   "boot_sd": 0.0005,
+   "ci95": [
+    0.1384,
+    0.1403
+   ]
+  },
+  "top10_precision": {
+   "point": 0.3336,
+   "boot_mean": 0.3337,
+   "boot_sd": 0.0033,
+   "ci95": [
+    0.3273,
+    0.3402
+   ]
+  },
+  "top10_lift": {
+   "point": 1.88,
+   "boot_mean": 1.88,
+   "boot_sd": 0.02,
+   "ci95": [
+    1.85,
+    1.92
+   ]
+  },
+  "top10_capture": {
+   "point": 0.1881,
+   "boot_mean": 0.1881,
+   "boot_sd": 0.0018,
+   "ci95": [
+    0.1846,
+    0.1916
+   ]
+  },
+  "threshold_0.20": {
+   "precision": {
+    "point": 0.2639,
+    "boot_mean": 0.264,
+    "boot_sd": 0.0015,
+    "ci95": [
+     0.2611,
+     0.2669
+    ]
+   },
+   "recall": {
+    "point": 0.5446,
+    "boot_mean": 0.5446,
+    "boot_sd": 0.0026,
+    "ci95": [
+     0.5393,
+     0.5495
+    ]
+   },
+   "flagged_share": {
+    "point": 0.366,
+    "boot_mean": 0.366,
+    "boot_sd": 0.0011,
+    "ci95": [
+     0.364,
+     0.368
+    ]
+   }
+  }
+ },
+ "paired_bootstrap": {
+  "vs_logistic": {
+   "auc_main": 0.6567,
+   "auc_baseline": 0.6436,
+   "delta_auc": {
+    "point": 0.0132,
+    "boot_mean": 0.0132,
+    "ci95": [
+     0.0118,
+     0.0145
+    ],
+    "ci_excludes_zero": true
+   },
+   "top10_precision_main": 0.3336,
+   "top10_precision_baseline": 0.315,
+   "delta_top10_precision": {
+    "point": 0.0186,
+    "boot_mean": 0.0184,
+    "ci95": [
+     0.0137,
+     0.0235
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "vs_rule_combo": {
+   "auc_main": 0.6567,
+   "auc_baseline": 0.5771,
+   "delta_auc": {
+    "point": 0.0796,
+    "boot_mean": 0.0796,
+    "ci95": [
+     0.0764,
+     0.0832
+    ],
+    "ci_excludes_zero": true
+   },
+   "top10_precision_main": 0.3336,
+   "top10_precision_baseline": 0.24,
+   "delta_top10_precision": {
+    "point": 0.0936,
+    "boot_mean": 0.0935,
+    "ci95": [
+     0.0863,
+     0.1003
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "note": "配对 bootstrap 共用同一重抽样索引；LGB 主模型 5 折 OOF vs Logistic 5 折 OOF（同折同索引）/ 确定性组合规则"
+ },
+ "group_robustness": {
+  "note": "非官方分组指标，仅检验不同机构/区域子样本排序是否同向；子群 AUC 低于整体常见于组内违约率差异被组间均值解释（辛普森），不能据此说模型对某机构无效",
+  "branch_id": {
+   "criteria": "rows>=500 且 positives>=30",
+   "n_groups_used": 68,
+   "row_share_covered": 0.9819,
+   "auc_macro": 0.6408,
+   "auc_weighted": 0.6458,
+   "auc_min": 0.5551,
+   "auc_p25": 0.6239,
+   "auc_median": 0.6442,
+   "auc_p75": 0.6582,
+   "auc_max": 0.7023,
+   "lowest5": [
+    {
+     "group": "17",
+     "rows": 1003,
+     "default_rate": 0.1236,
+     "auc": 0.5551
+    },
+    {
+     "group": "120",
+     "rows": 3570,
+     "default_rate": 0.2151,
+     "auc": 0.5768
+    },
+    {
+     "group": "9",
+     "rows": 2165,
+     "default_rate": 0.1594,
+     "auc": 0.5928
+    },
+    {
+     "group": "85",
+     "rows": 1570,
+     "default_rate": 0.2057,
+     "auc": 0.597
+    },
+    {
+     "group": "35",
+     "rows": 579,
+     "default_rate": 0.2314,
+     "auc": 0.6006
+    }
+   ],
+   "highest5": [
+    {
+     "group": "73",
+     "rows": 1231,
+     "default_rate": 0.1673,
+     "auc": 0.6817
+    },
+    {
+     "group": "13",
+     "rows": 2525,
+     "default_rate": 0.1838,
+     "auc": 0.6848
+    },
+    {
+     "group": "67",
+     "rows": 9761,
+     "default_rate": 0.1591,
+     "auc": 0.6886
+    },
+    {
+     "group": "130",
+     "rows": 916,
+     "default_rate": 0.1659,
+     "auc": 0.6905
+    },
+    {
+     "group": "68",
+     "rows": 1975,
+     "default_rate": 0.1615,
+     "auc": 0.7023
+    }
+   ]
+  },
+  "supplier_id": {
+   "criteria": "rows>=1000 且 positives>=30",
+   "n_groups_used": 6,
+   "row_share_covered": 0.0325,
+   "auc_macro": 0.6536,
+   "auc_weighted": 0.652,
+   "auc_min": 0.5792,
+   "auc_p25": 0.6489,
+   "auc_median": 0.6554,
+   "auc_p75": 0.6818,
+   "auc_max": 0.6946,
+   "lowest5": [
+    {
+     "group": "18317",
+     "rows": 1191,
+     "default_rate": 0.2897,
+     "auc": 0.5792
+    },
+    {
+     "group": "15663",
+     "rows": 1061,
+     "default_rate": 0.2008,
+     "auc": 0.6479
+    },
+    {
+     "group": "17980",
+     "rows": 1083,
+     "default_rate": 0.1893,
+     "auc": 0.6519
+    },
+    {
+     "group": "15694",
+     "rows": 1064,
+     "default_rate": 0.2575,
+     "auc": 0.6589
+    },
+    {
+     "group": "18166",
+     "rows": 1035,
+     "default_rate": 0.1121,
+     "auc": 0.6894
+    }
+   ],
+   "highest5": [
+    {
+     "group": "15663",
+     "rows": 1061,
+     "default_rate": 0.2008,
+     "auc": 0.6479
+    },
+    {
+     "group": "17980",
+     "rows": 1083,
+     "default_rate": 0.1893,
+     "auc": 0.6519
+    },
+    {
+     "group": "15694",
+     "rows": 1064,
+     "default_rate": 0.2575,
+     "auc": 0.6589
+    },
+    {
+     "group": "18166",
+     "rows": 1035,
+     "default_rate": 0.1121,
+     "auc": 0.6894
+    },
+    {
+     "group": "14234",
+     "rows": 1064,
+     "default_rate": 0.2002,
+     "auc": 0.6946
+    }
+   ]
+  },
+  "area_id": {
+   "criteria": "rows>=500 且 positives>=20",
+   "n_groups_used": 19,
+   "row_share_covered": 0.9982,
+   "auc_macro": 0.6428,
+   "auc_weighted": 0.6474,
+   "auc_min": 0.5768,
+   "auc_p25": 0.6318,
+   "auc_median": 0.6418,
+   "auc_p75": 0.6579,
+   "auc_max": 0.6763,
+   "lowest5": [
+    {
+     "group": "12",
+     "rows": 3570,
+     "default_rate": 0.2151,
+     "auc": 0.5768
+    },
+    {
+     "group": "17",
+     "rows": 3388,
+     "default_rate": 0.2066,
+     "auc": 0.616
+    },
+    {
+     "group": "2",
+     "rows": 3505,
+     "default_rate": 0.2228,
+     "auc": 0.6247
+    },
+    {
+     "group": "18",
+     "rows": 4665,
+     "default_rate": 0.1796,
+     "auc": 0.6289
+    },
+    {
+     "group": "13",
+     "rows": 15055,
+     "default_rate": 0.2549,
+     "auc": 0.6307
+    }
+   ],
+   "highest5": [
+    {
+     "group": "10",
+     "rows": 3127,
+     "default_rate": 0.1452,
+     "auc": 0.6583
+    },
+    {
+     "group": "8",
+     "rows": 12146,
+     "default_rate": 0.1867,
+     "auc": 0.6613
+    },
+    {
+     "group": "1",
+     "rows": 7748,
+     "default_rate": 0.1417,
+     "auc": 0.668
+    },
+    {
+     "group": "11",
+     "rows": 5793,
+     "default_rate": 0.1645,
+     "auc": 0.6681
+    },
+    {
+     "group": "6",
+     "rows": 28799,
+     "default_rate": 0.1676,
+     "auc": 0.6763
+    }
+   ]
+  }
+ },
+ "permutation_importance": {
+  "protocol": "第 1 折训练模型（159,773 行）在第 1 折验证集（39,943 行）上逐列打乱 5 次，记录 ROC AUC 下降均值；仅单折",
+  "top10": [
+   {
+    "feature": "ltv",
+    "auc_drop_mean": 0.041,
+    "auc_drop_sd": 0.002,
+    "gain_share": 0.1365,
+    "gain_rank": 2,
+    "perm_rank": 1
+   },
+   {
+    "feature": "area_id",
+    "auc_drop_mean": 0.0253,
+    "auc_drop_sd": 0.0008,
+    "gain_share": 0.1534,
+    "gain_rank": 1,
+    "perm_rank": 2
+   },
+   {
+    "feature": "credit_score_clean",
+    "auc_drop_mean": 0.0106,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0853,
+    "gain_rank": 3,
+    "perm_rank": 3
+   },
+   {
+    "feature": "employment_type",
+    "auc_drop_mean": 0.0098,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0255,
+    "gain_rank": 14,
+    "perm_rank": 4
+   },
+   {
+    "feature": "manufacturer_id",
+    "auc_drop_mean": 0.0075,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.044,
+    "gain_rank": 5,
+    "perm_rank": 5
+   },
+   {
+    "feature": "disbursed_amount_log",
+    "auc_drop_mean": 0.0059,
+    "auc_drop_sd": 0.0002,
+    "gain_share": 0.0774,
+    "gain_rank": 4,
+    "perm_rank": 6
+   },
+   {
+    "feature": "recent_defaulted_no",
+    "auc_drop_mean": 0.005,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.0157,
+    "gain_rank": 21,
+    "perm_rank": 7
+   },
+   {
+    "feature": "age",
+    "auc_drop_mean": 0.0048,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0397,
+    "gain_rank": 6,
+    "perm_rank": 8
+   },
+   {
+    "feature": "credit_level_clean",
+    "auc_drop_mean": 0.0046,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0369,
+    "gain_rank": 7,
+    "perm_rank": 9
+   },
+   {
+    "feature": "disbursed_to_sanction",
+    "auc_drop_mean": 0.0046,
+    "auc_drop_sd": 0.001,
+    "gain_share": 0.0322,
+    "gain_rank": 11,
+    "perm_rank": 10
+   }
+  ],
+  "all": [
+   {
+    "feature": "ltv",
+    "auc_drop_mean": 0.041,
+    "auc_drop_sd": 0.002,
+    "gain_share": 0.1365,
+    "gain_rank": 2,
+    "perm_rank": 1
+   },
+   {
+    "feature": "area_id",
+    "auc_drop_mean": 0.0253,
+    "auc_drop_sd": 0.0008,
+    "gain_share": 0.1534,
+    "gain_rank": 1,
+    "perm_rank": 2
+   },
+   {
+    "feature": "credit_score_clean",
+    "auc_drop_mean": 0.0106,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0853,
+    "gain_rank": 3,
+    "perm_rank": 3
+   },
+   {
+    "feature": "employment_type",
+    "auc_drop_mean": 0.0098,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0255,
+    "gain_rank": 14,
+    "perm_rank": 4
+   },
+   {
+    "feature": "manufacturer_id",
+    "auc_drop_mean": 0.0075,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.044,
+    "gain_rank": 5,
+    "perm_rank": 5
+   },
+   {
+    "feature": "disbursed_amount_log",
+    "auc_drop_mean": 0.0059,
+    "auc_drop_sd": 0.0002,
+    "gain_share": 0.0774,
+    "gain_rank": 4,
+    "perm_rank": 6
+   },
+   {
+    "feature": "recent_defaulted_no",
+    "auc_drop_mean": 0.005,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.0157,
+    "gain_rank": 21,
+    "perm_rank": 7
+   },
+   {
+    "feature": "age",
+    "auc_drop_mean": 0.0048,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0397,
+    "gain_rank": 6,
+    "perm_rank": 8
+   },
+   {
+    "feature": "credit_level_clean",
+    "auc_drop_mean": 0.0046,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0369,
+    "gain_rank": 7,
+    "perm_rank": 9
+   },
+   {
+    "feature": "disbursed_to_sanction",
+    "auc_drop_mean": 0.0046,
+    "auc_drop_sd": 0.001,
+    "gain_share": 0.0322,
+    "gain_rank": 11,
+    "perm_rank": 10
+   },
+   {
+    "feature": "monthly_payment_burden",
+    "auc_drop_mean": 0.0029,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.0344,
+    "gain_rank": 8,
+    "perm_rank": 11
+   },
+   {
+    "feature": "overdue_per_loan",
+    "auc_drop_mean": 0.0024,
+    "auc_drop_sd": 0.0002,
+    "gain_share": 0.0273,
+    "gain_rank": 13,
+    "perm_rank": 12
+   },
+   {
+    "feature": "enquirie_no",
+    "auc_drop_mean": 0.0023,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0166,
+    "gain_rank": 20,
+    "perm_rank": 13
+   },
+   {
+    "feature": "monthly_payment_log",
+    "auc_drop_mean": 0.0017,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0253,
+    "gain_rank": 15,
+    "perm_rank": 14
+   },
+   {
+    "feature": "sanction_to_asset",
+    "auc_drop_mean": 0.0014,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0329,
+    "gain_rank": 10,
+    "perm_rank": 15
+   },
+   {
+    "feature": "utilization",
+    "auc_drop_mean": 0.0013,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.032,
+    "gain_rank": 12,
+    "perm_rank": 16
+   },
+   {
+    "feature": "asset_cost_log",
+    "auc_drop_mean": 0.0011,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0334,
+    "gain_rank": 9,
+    "perm_rank": 17
+   },
+   {
+    "feature": "enquiry_per_loan",
+    "auc_drop_mean": 0.0009,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0186,
+    "gain_rank": 19,
+    "perm_rank": 18
+   },
+   {
+    "feature": "average_age_clean",
+    "auc_drop_mean": 0.0008,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0222,
+    "gain_rank": 17,
+    "perm_rank": 19
+   },
+   {
+    "feature": "recent_new_per_loan",
+    "auc_drop_mean": 0.0008,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0122,
+    "gain_rank": 23,
+    "perm_rank": 20
+   }
+  ],
+  "note": "ΔAUC 衡量对全局 AUC 的边际贡献（已计入特征相关性）；±SD 仅反映 5 次打乱随机性，不是抽样标准误或置信区间；gain 份额与置换重要性口径不同"
+ },
+ "collinearity": {
+  "method": "全样本 199,717 行，39 个主特征两两 Spearman 秩相关绝对值（含类别编码列）",
+  "pairs_abs_ge_0_8": 28,
+  "pairs_abs_ge_0_7": 40,
+  "top_pairs": [
+   {
+    "a": "recent_defaulted_no",
+    "b": "has_recent_default",
+    "abs_spearman": 0.9995
+   },
+   {
+    "a": "total_overdue_no",
+    "b": "has_overdue",
+    "abs_spearman": 0.9986
+   },
+   {
+    "a": "credit_score_clean",
+    "b": "credit_level_clean",
+    "abs_spearman": 0.9953
+   },
+   {
+    "a": "total_loan_no",
+    "b": "main_loan_no",
+    "abs_spearman": 0.9932
+   },
+   {
+    "a": "enquirie_no",
+    "b": "enquiry_per_loan",
+    "abs_spearman": 0.9893
+   },
+   {
+    "a": "has_overdue",
+    "b": "overdue_per_loan",
+    "abs_spearman": 0.9891
+   },
+   {
+    "a": "total_overdue_no",
+    "b": "overdue_per_loan",
+    "abs_spearman": 0.9841
+   },
+   {
+    "a": "total_overdue_no",
+    "b": "main_overdue_no",
+    "abs_spearman": 0.9798
+   },
+   {
+    "a": "has_overdue",
+    "b": "main_overdue_no",
+    "abs_spearman": 0.9781
+   },
+   {
+    "a": "sanction_to_asset",
+    "b": "outstanding_to_asset",
+    "abs_spearman": 0.9622
+   },
+   {
+    "a": "overdue_per_loan",
+    "b": "main_overdue_no",
+    "abs_spearman": 0.9617
+   },
+   {
+    "a": "sanction_to_asset",
+    "b": "active_no",
+    "abs_spearman": 0.9556
+   },
+   {
+    "a": "active_no",
+    "b": "outstanding_to_asset",
+    "abs_spearman": 0.9293
+   },
+   {
+    "a": "total_loan_no",
+    "b": "has_credit_record",
+    "abs_spearman": 0.9256
+   },
+   {
+    "a": "main_loan_no",
+    "b": "has_credit_record",
+    "abs_spearman": 0.919
+   }
+  ],
+  "max_abs_corr_by_feature": {
+   "disbursed_amount_log": 0.6677,
+   "asset_cost_log": 0.6677,
+   "ltv": 0.4543,
+   "sanction_to_asset": 0.9622,
+   "monthly_payment_log": 0.7521,
+   "monthly_payment_burden": 0.7521,
+   "total_loan_no": 0.9932,
+   "main_loan_no": 0.9932,
+   "has_sub_account": 0.4725,
+   "active_no": 0.9556,
+   "inactive_no": 0.8581,
+   "active_share": 0.7037,
+   "age": 0.2552,
+   "employment_type": 0.1648,
+   "Driving_flag": 0.0345,
+   "passport_flag": 0.0179,
+   "area_id": 0.0724,
+   "manufacturer_id": 0.1756,
+   "has_credit_record": 0.9256,
+   "credit_score_clean": 0.9953,
+   "credit_history_clean": 0.7111,
+   "average_age_clean": 0.7111,
+   "credit_level_clean": 0.9953,
+   "unrated": 0.8865,
+   "enquirie_no": 0.9893,
+   "enquiry_per_loan": 0.9893,
+   "recent_new_loan_no": 0.9099,
+   "recent_new_per_loan": 0.9099,
+   "utilization": 0.5381,
+   "outstanding_to_asset": 0.9622,
+   "disbursed_to_sanction": 0.1623,
+   "total_overdue_no": 0.9986,
+   "has_overdue": 0.9986,
+   "overdue_per_loan": 0.9891,
+   "main_overdue_no": 0.9798,
+   "sub_overdue_no": 0.4725,
+   "recent_defaulted_no": 0.9995,
+   "has_recent_default": 0.9995,
+   "negative_outstanding": 0.1047
+  },
+  "note": "树模型对共线不敏感但 gain 会在高相关特征间分摊；已主动剔除完全共线的 total_* 汇总列与重复比率，残余相关（如 ltv/outstanding_to_asset）需结合置换重要性解读"
+ },
+ "runtime_seconds": 341.5
+}

@@ -1,0 +1,834 @@
+{
+ "protocol": {
+  "rows": 199717,
+  "folds": 5,
+  "seed": 42,
+  "base_rate": 0.1774,
+  "main_model": "LightGBM_全量39维",
+  "params": {
+   "n_estimators": 400,
+   "learning_rate": 0.03,
+   "num_leaves": 31,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 10.0,
+   "random_state": 42,
+   "verbose": -1,
+   "n_jobs": 4
+  },
+  "logistic_reference": "Logistic C=0.5（见 out/06_基线模型.json）",
+  "no_time_axis": "disbursed_date 恒为 2019，无法做时间外验证；5 折分层 OOF 是唯一评估协议，指标偏乐观风险仅在无时间漂移前提下成立"
+ },
+ "ablation": [
+  {
+   "model": "A_资产与申请",
+   "n_features": 18,
+   "metrics": {
+    "auc": 0.6339,
+    "ks": 0.194,
+    "pr_auc": 0.262,
+    "base_rate": 0.1774,
+    "brier": 0.1411,
+    "ece_10bin_equal_freq": 0.002,
+    "logloss": 0.4508,
+    "mean_pred": 0.1772
+   },
+   "fold_auc": [
+    0.631,
+    0.6335,
+    0.6311,
+    0.6372,
+    0.6368
+   ],
+   "fold_auc_min": 0.631,
+   "fold_auc_max": 0.6372,
+   "top10_precision": 0.3064,
+   "top10_lift": 1.73,
+   "top20_precision": 0.2785
+  },
+  {
+   "model": "B_加征信历史",
+   "n_features": 28,
+   "metrics": {
+    "auc": 0.653,
+    "ks": 0.2206,
+    "pr_auc": 0.2769,
+    "base_rate": 0.1774,
+    "brier": 0.1397,
+    "ece_10bin_equal_freq": 0.002,
+    "logloss": 0.4457,
+    "mean_pred": 0.1772
+   },
+   "fold_auc": [
+    0.6529,
+    0.6506,
+    0.6511,
+    0.6564,
+    0.6545
+   ],
+   "fold_auc_min": 0.6506,
+   "fold_auc_max": 0.6564,
+   "top10_precision": 0.3313,
+   "top10_lift": 1.87,
+   "top20_precision": 0.2949
+  },
+  {
+   "model": "C_加额度使用",
+   "n_features": 31,
+   "metrics": {
+    "auc": 0.6548,
+    "ks": 0.2242,
+    "pr_auc": 0.2783,
+    "base_rate": 0.1774,
+    "brier": 0.1395,
+    "ece_10bin_equal_freq": 0.002,
+    "logloss": 0.4452,
+    "mean_pred": 0.1772
+   },
+   "fold_auc": [
+    0.6543,
+    0.653,
+    0.6527,
+    0.6564,
+    0.6575
+   ],
+   "fold_auc_min": 0.6527,
+   "fold_auc_max": 0.6575,
+   "top10_precision": 0.3295,
+   "top10_lift": 1.86,
+   "top20_precision": 0.2957
+  },
+  {
+   "model": "D_全量主模型",
+   "n_features": 39,
+   "metrics": {
+    "auc": 0.6567,
+    "ks": 0.2271,
+    "pr_auc": 0.2808,
+    "base_rate": 0.1774,
+    "brier": 0.1393,
+    "ece_10bin_equal_freq": 0.0028,
+    "logloss": 0.4446,
+    "mean_pred": 0.1771
+   },
+   "fold_auc": [
+    0.6561,
+    0.6553,
+    0.6551,
+    0.6577,
+    0.6595
+   ],
+   "fold_auc_min": 0.6551,
+   "fold_auc_max": 0.6595,
+   "top10_precision": 0.3336,
+   "top10_lift": 1.88,
+   "top20_precision": 0.2967
+  },
+  {
+   "model": "E_剔除逾期历史",
+   "n_features": 32,
+   "metrics": {
+    "auc": 0.6545,
+    "ks": 0.2235,
+    "pr_auc": 0.2777,
+    "base_rate": 0.1774,
+    "brier": 0.1396,
+    "ece_10bin_equal_freq": 0.002,
+    "logloss": 0.4453,
+    "mean_pred": 0.1771
+   },
+   "fold_auc": [
+    0.6539,
+    0.6527,
+    0.6527,
+    0.6563,
+    0.6571
+   ],
+   "fold_auc_min": 0.6527,
+   "fold_auc_max": 0.6571,
+   "top10_precision": 0.3308,
+   "top10_lift": 1.86,
+   "top20_precision": 0.2955
+  }
+ ],
+ "main": {
+  "metrics": {
+   "auc": 0.6567,
+   "ks": 0.2271,
+   "pr_auc": 0.2808,
+   "base_rate": 0.1774,
+   "brier": 0.1393,
+   "ece_10bin_equal_freq": 0.0028,
+   "logloss": 0.4446,
+   "mean_pred": 0.1771
+  },
+  "fold_auc": [
+   0.6561,
+   0.6553,
+   0.6551,
+   0.6577,
+   0.6595
+  ],
+  "topk": [
+   {
+    "top_pct": 0.05,
+    "rows": 9986,
+    "positives": 3692,
+    "precision": 0.3697,
+    "lift": 2.08,
+    "capture": 0.1042
+   },
+   {
+    "top_pct": 0.1,
+    "rows": 19972,
+    "positives": 6663,
+    "precision": 0.3336,
+    "lift": 1.88,
+    "capture": 0.1881
+   },
+   {
+    "top_pct": 0.2,
+    "rows": 39943,
+    "positives": 11850,
+    "precision": 0.2967,
+    "lift": 1.67,
+    "capture": 0.3345
+   },
+   {
+    "top_pct": 0.3,
+    "rows": 59915,
+    "positives": 16510,
+    "precision": 0.2756,
+    "lift": 1.55,
+    "capture": 0.466
+   },
+   {
+    "top_pct": 0.5,
+    "rows": 99858,
+    "positives": 24301,
+    "precision": 0.2434,
+    "lift": 1.37,
+    "capture": 0.6859
+   }
+  ],
+  "risk_deciles": [
+   {
+    "decile": "D1",
+    "rows": 19972,
+    "positives": 6663,
+    "default_rate": 0.3336,
+    "lift": 1.88,
+    "capture": 0.1881,
+    "cum_capture": 0.1881,
+    "score_max": 0.6766,
+    "score_min": 0.2863,
+    "score_mean": 0.3392
+   },
+   {
+    "decile": "D2",
+    "rows": 19971,
+    "positives": 5187,
+    "default_rate": 0.2597,
+    "lift": 1.46,
+    "capture": 0.1464,
+    "cum_capture": 0.3345,
+    "score_max": 0.2862,
+    "score_min": 0.2443,
+    "score_mean": 0.2634
+   },
+   {
+    "decile": "D3",
+    "rows": 19972,
+    "positives": 4660,
+    "default_rate": 0.2333,
+    "lift": 1.32,
+    "capture": 0.1315,
+    "cum_capture": 0.466,
+    "score_max": 0.2443,
+    "score_min": 0.216,
+    "score_mean": 0.2295
+   },
+   {
+    "decile": "D4",
+    "rows": 19972,
+    "positives": 4110,
+    "default_rate": 0.2058,
+    "lift": 1.16,
+    "capture": 0.116,
+    "cum_capture": 0.582,
+    "score_max": 0.216,
+    "score_min": 0.1922,
+    "score_mean": 0.2039
+   },
+   {
+    "decile": "D5",
+    "rows": 19971,
+    "positives": 3681,
+    "default_rate": 0.1843,
+    "lift": 1.04,
+    "capture": 0.1039,
+    "cum_capture": 0.6859,
+    "score_max": 0.1922,
+    "score_min": 0.1695,
+    "score_mean": 0.1808
+   },
+   {
+    "decile": "D6",
+    "rows": 19972,
+    "positives": 3265,
+    "default_rate": 0.1635,
+    "lift": 0.92,
+    "capture": 0.0922,
+    "cum_capture": 0.7781,
+    "score_max": 0.1695,
+    "score_min": 0.1465,
+    "score_mean": 0.158
+   },
+   {
+    "decile": "D7",
+    "rows": 19972,
+    "positives": 2657,
+    "default_rate": 0.133,
+    "lift": 0.75,
+    "capture": 0.075,
+    "cum_capture": 0.8531,
+    "score_max": 0.1465,
+    "score_min": 0.1231,
+    "score_mean": 0.1348
+   },
+   {
+    "decile": "D8",
+    "rows": 19972,
+    "positives": 2237,
+    "default_rate": 0.112,
+    "lift": 0.63,
+    "capture": 0.0631,
+    "cum_capture": 0.9162,
+    "score_max": 0.1231,
+    "score_min": 0.1008,
+    "score_mean": 0.1117
+   },
+   {
+    "decile": "D9",
+    "rows": 19971,
+    "positives": 1771,
+    "default_rate": 0.0887,
+    "lift": 0.5,
+    "capture": 0.05,
+    "cum_capture": 0.9662,
+    "score_max": 0.1008,
+    "score_min": 0.0785,
+    "score_mean": 0.0901
+   },
+   {
+    "decile": "D10",
+    "rows": 19972,
+    "positives": 1197,
+    "default_rate": 0.0599,
+    "lift": 0.34,
+    "capture": 0.0338,
+    "cum_capture": 1.0,
+    "score_max": 0.0785,
+    "score_min": 0.0173,
+    "score_mean": 0.0601
+   }
+  ],
+  "thresholds": [
+   {
+    "threshold": 0.1,
+    "flagged_rows": 160565,
+    "flagged_share": 0.804,
+    "precision_default_rate": 0.2027,
+    "recall": 0.9185,
+    "lift": 1.14
+   },
+   {
+    "threshold": 0.15,
+    "flagged_rows": 116811,
+    "flagged_share": 0.5849,
+    "precision_default_rate": 0.2318,
+    "recall": 0.7642,
+    "lift": 1.31
+   },
+   {
+    "threshold": 0.1774,
+    "flagged_rows": 92849,
+    "flagged_share": 0.4649,
+    "precision_default_rate": 0.2484,
+    "recall": 0.6511,
+    "lift": 1.4
+   },
+   {
+    "threshold": 0.2,
+    "flagged_rows": 73103,
+    "flagged_share": 0.366,
+    "precision_default_rate": 0.2639,
+    "recall": 0.5446,
+    "lift": 1.49
+   },
+   {
+    "threshold": 0.25,
+    "flagged_rows": 36580,
+    "flagged_share": 0.1832,
+    "precision_default_rate": 0.3013,
+    "recall": 0.3111,
+    "lift": 1.7
+   },
+   {
+    "threshold": 0.3,
+    "flagged_rows": 15661,
+    "flagged_share": 0.0784,
+    "precision_default_rate": 0.3474,
+    "recall": 0.1536,
+    "lift": 1.96
+   },
+   {
+    "threshold": 0.4,
+    "flagged_rows": 2336,
+    "flagged_share": 0.0117,
+    "precision_default_rate": 0.4281,
+    "recall": 0.0282,
+    "lift": 2.41
+   },
+   {
+    "threshold": 0.5,
+    "flagged_rows": 208,
+    "flagged_share": 0.001,
+    "precision_default_rate": 0.524,
+    "recall": 0.0031,
+    "lift": 2.95
+   }
+  ],
+  "calibration": [
+   {
+    "bin": 1,
+    "rows": 19972,
+    "mean_pred": 0.0601,
+    "observed_rate": 0.0599,
+    "gap_pp": -0.02
+   },
+   {
+    "bin": 2,
+    "rows": 19972,
+    "mean_pred": 0.0901,
+    "observed_rate": 0.0887,
+    "gap_pp": -0.15
+   },
+   {
+    "bin": 3,
+    "rows": 19971,
+    "mean_pred": 0.1117,
+    "observed_rate": 0.112,
+    "gap_pp": 0.03
+   },
+   {
+    "bin": 4,
+    "rows": 19972,
+    "mean_pred": 0.1348,
+    "observed_rate": 0.133,
+    "gap_pp": -0.18
+   },
+   {
+    "bin": 5,
+    "rows": 19971,
+    "mean_pred": 0.158,
+    "observed_rate": 0.1635,
+    "gap_pp": 0.55
+   },
+   {
+    "bin": 6,
+    "rows": 19972,
+    "mean_pred": 0.1808,
+    "observed_rate": 0.1843,
+    "gap_pp": 0.35
+   },
+   {
+    "bin": 7,
+    "rows": 19972,
+    "mean_pred": 0.2039,
+    "observed_rate": 0.2058,
+    "gap_pp": 0.19
+   },
+   {
+    "bin": 8,
+    "rows": 19971,
+    "mean_pred": 0.2295,
+    "observed_rate": 0.2333,
+    "gap_pp": 0.39
+   },
+   {
+    "bin": 9,
+    "rows": 19972,
+    "mean_pred": 0.2634,
+    "observed_rate": 0.2597,
+    "gap_pp": -0.37
+   },
+   {
+    "bin": 10,
+    "rows": 19972,
+    "mean_pred": 0.3392,
+    "observed_rate": 0.3336,
+    "gap_pp": -0.55
+   }
+  ],
+  "segments": {
+   "credit_history_band": [
+    {
+     "segment": "无征信记录",
+     "rows": 98747,
+     "row_share": 0.4944,
+     "positives": 18721,
+     "default_rate": 0.1896,
+     "auc": 0.6301,
+     "ks": 0.1883,
+     "top10_precision": 0.3218,
+     "top10_lift": 1.7
+    },
+    {
+     "segment": "有征信记录",
+     "rows": 100970,
+     "row_share": 0.5056,
+     "positives": 16707,
+     "default_rate": 0.1655,
+     "auc": 0.6792,
+     "ks": 0.2619,
+     "top10_precision": 0.347,
+     "top10_lift": 2.1
+    }
+   ],
+   "unrated": [
+    {
+     "segment": "已评级",
+     "rows": 88984,
+     "row_share": 0.4456,
+     "positives": 14562,
+     "default_rate": 0.1636,
+     "auc": 0.683,
+     "ks": 0.2682,
+     "top10_precision": 0.3472,
+     "top10_lift": 2.12
+    },
+    {
+     "segment": "未评级",
+     "rows": 110733,
+     "row_share": 0.5544,
+     "positives": 20866,
+     "default_rate": 0.1884,
+     "auc": 0.632,
+     "ks": 0.1902,
+     "top10_precision": 0.3236,
+     "top10_lift": 1.72
+    }
+   ],
+   "overdue_band": [
+    {
+     "segment": "无逾期记录",
+     "rows": 176687,
+     "row_share": 0.8847,
+     "positives": 30292,
+     "default_rate": 0.1714,
+     "auc": 0.653,
+     "ks": 0.2238,
+     "top10_precision": 0.3168,
+     "top10_lift": 1.85
+    },
+    {
+     "segment": "有逾期记录",
+     "rows": 23030,
+     "row_share": 0.1153,
+     "positives": 5136,
+     "default_rate": 0.223,
+     "auc": 0.6595,
+     "ks": 0.2287,
+     "top10_precision": 0.3943,
+     "top10_lift": 1.77
+    }
+   ],
+   "employment": [
+    {
+     "segment": "0_其他/未分类",
+     "rows": 108941,
+     "row_share": 0.5455,
+     "positives": 20339,
+     "default_rate": 0.1867,
+     "auc": 0.653,
+     "ks": 0.2228,
+     "top10_precision": 0.3485,
+     "top10_lift": 1.87
+    },
+    {
+     "segment": "1_受雇",
+     "rows": 84195,
+     "row_share": 0.4216,
+     "positives": 13925,
+     "default_rate": 0.1654,
+     "auc": 0.6622,
+     "ks": 0.2381,
+     "top10_precision": 0.3095,
+     "top10_lift": 1.87
+    },
+    {
+     "segment": "2_自营",
+     "rows": 6581,
+     "row_share": 0.033,
+     "positives": 1164,
+     "default_rate": 0.1769,
+     "auc": 0.6203,
+     "ks": 0.1855,
+     "top10_precision": 0.304,
+     "top10_lift": 1.72
+    }
+   ],
+   "ltv_band": [
+    {
+     "segment": "中低LTV(≤0.80)",
+     "rows": 143781,
+     "row_share": 0.7199,
+     "positives": 23233,
+     "default_rate": 0.1616,
+     "auc": 0.6582,
+     "ks": 0.2296,
+     "top10_precision": 0.3154,
+     "top10_lift": 1.95
+    },
+    {
+     "segment": "高LTV(>0.80)",
+     "rows": 55936,
+     "row_share": 0.2801,
+     "positives": 12195,
+     "default_rate": 0.218,
+     "auc": 0.6275,
+     "ks": 0.1769,
+     "top10_precision": 0.3704,
+     "top10_lift": 1.7
+    }
+   ],
+   "util_history": [
+    {
+     "segment": "无历史放款(使用率缺失)",
+     "rows": 116927,
+     "row_share": 0.5855,
+     "positives": 21665,
+     "default_rate": 0.1853,
+     "auc": 0.6358,
+     "ks": 0.1974,
+     "top10_precision": 0.3225,
+     "top10_lift": 1.74
+    },
+    {
+     "segment": "有历史放款(使用率可算)",
+     "rows": 82790,
+     "row_share": 0.4145,
+     "positives": 13763,
+     "default_rate": 0.1662,
+     "auc": 0.6829,
+     "ks": 0.2683,
+     "top10_precision": 0.3528,
+     "top10_lift": 2.12
+    }
+   ],
+   "age_band": [
+    {
+     "segment": "18-25",
+     "rows": 45459,
+     "row_share": 0.2276,
+     "positives": 8967,
+     "default_rate": 0.1973,
+     "auc": 0.632,
+     "ks": 0.1902,
+     "top10_precision": 0.3506,
+     "top10_lift": 1.78
+    },
+    {
+     "segment": "26-35",
+     "rows": 75007,
+     "row_share": 0.3756,
+     "positives": 13497,
+     "default_rate": 0.1799,
+     "auc": 0.6585,
+     "ks": 0.2316,
+     "top10_precision": 0.3414,
+     "top10_lift": 1.9
+    },
+    {
+     "segment": "36-45",
+     "rows": 49114,
+     "row_share": 0.2459,
+     "positives": 8181,
+     "default_rate": 0.1666,
+     "auc": 0.6575,
+     "ks": 0.2301,
+     "top10_precision": 0.3091,
+     "top10_lift": 1.86
+    },
+    {
+     "segment": "46-69",
+     "rows": 30137,
+     "row_share": 0.1509,
+     "positives": 4783,
+     "default_rate": 0.1587,
+     "auc": 0.6802,
+     "ks": 0.2679,
+     "top10_precision": 0.3159,
+     "top10_lift": 1.99
+    }
+   ]
+  },
+  "importance_gain": [
+   {
+    "feature": "area_id",
+    "gain": 27336.0,
+    "gain_share": 0.1534,
+    "rank": 1
+   },
+   {
+    "feature": "ltv",
+    "gain": 24313.9,
+    "gain_share": 0.1365,
+    "rank": 2
+   },
+   {
+    "feature": "credit_score_clean",
+    "gain": 15192.3,
+    "gain_share": 0.0853,
+    "rank": 3
+   },
+   {
+    "feature": "disbursed_amount_log",
+    "gain": 13793.1,
+    "gain_share": 0.0774,
+    "rank": 4
+   },
+   {
+    "feature": "manufacturer_id",
+    "gain": 7846.7,
+    "gain_share": 0.044,
+    "rank": 5
+   },
+   {
+    "feature": "age",
+    "gain": 7081.3,
+    "gain_share": 0.0397,
+    "rank": 6
+   },
+   {
+    "feature": "credit_level_clean",
+    "gain": 6567.9,
+    "gain_share": 0.0369,
+    "rank": 7
+   },
+   {
+    "feature": "monthly_payment_burden",
+    "gain": 6134.0,
+    "gain_share": 0.0344,
+    "rank": 8
+   },
+   {
+    "feature": "asset_cost_log",
+    "gain": 5953.3,
+    "gain_share": 0.0334,
+    "rank": 9
+   },
+   {
+    "feature": "sanction_to_asset",
+    "gain": 5855.3,
+    "gain_share": 0.0329,
+    "rank": 10
+   },
+   {
+    "feature": "disbursed_to_sanction",
+    "gain": 5733.6,
+    "gain_share": 0.0322,
+    "rank": 11
+   },
+   {
+    "feature": "utilization",
+    "gain": 5699.8,
+    "gain_share": 0.032,
+    "rank": 12
+   },
+   {
+    "feature": "overdue_per_loan",
+    "gain": 4865.8,
+    "gain_share": 0.0273,
+    "rank": 13
+   },
+   {
+    "feature": "employment_type",
+    "gain": 4543.2,
+    "gain_share": 0.0255,
+    "rank": 14
+   },
+   {
+    "feature": "monthly_payment_log",
+    "gain": 4502.3,
+    "gain_share": 0.0253,
+    "rank": 15
+   },
+   {
+    "feature": "credit_history_clean",
+    "gain": 4167.1,
+    "gain_share": 0.0234,
+    "rank": 16
+   },
+   {
+    "feature": "average_age_clean",
+    "gain": 3959.2,
+    "gain_share": 0.0222,
+    "rank": 17
+   },
+   {
+    "feature": "outstanding_to_asset",
+    "gain": 3523.2,
+    "gain_share": 0.0198,
+    "rank": 18
+   },
+   {
+    "feature": "enquiry_per_loan",
+    "gain": 3319.6,
+    "gain_share": 0.0186,
+    "rank": 19
+   },
+   {
+    "feature": "enquirie_no",
+    "gain": 2957.7,
+    "gain_share": 0.0166,
+    "rank": 20
+   },
+   {
+    "feature": "recent_defaulted_no",
+    "gain": 2794.7,
+    "gain_share": 0.0157,
+    "rank": 21
+   },
+   {
+    "feature": "inactive_no",
+    "gain": 2215.0,
+    "gain_share": 0.0124,
+    "rank": 22
+   },
+   {
+    "feature": "recent_new_per_loan",
+    "gain": 2180.2,
+    "gain_share": 0.0122,
+    "rank": 23
+   },
+   {
+    "feature": "active_share",
+    "gain": 2147.8,
+    "gain_share": 0.0121,
+    "rank": 24
+   },
+   {
+    "feature": "main_loan_no",
+    "gain": 1342.1,
+    "gain_share": 0.0075,
+    "rank": 25
+   }
+  ],
+  "importance_note": "5 折平均 split gain；高相关特征会分摊 gain，不能把 gain 份额当作独立贡献，独立贡献看 out/08 置换重要性"
+ },
+ "runtime_seconds": 150.0
+}
