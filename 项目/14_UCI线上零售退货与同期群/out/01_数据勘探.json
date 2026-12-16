@@ -1,0 +1,233 @@
+{
+ "source": {
+  "path": "数据源/_dataset_probe/uci_retail2/online_retail_II.xlsx",
+  "sheets": {
+   "Year 2009-2010": 525461,
+   "Year 2010-2011": 541910
+  },
+  "rows": 1067371,
+  "business_columns": [
+   "Invoice",
+   "StockCode",
+   "Description",
+   "Quantity",
+   "InvoiceDate",
+   "Price",
+   "Customer ID",
+   "Country"
+  ],
+  "internal_columns": [
+   "sheet"
+  ]
+ },
+ "time_window": {
+  "start": "2009-12-01 07:45:00",
+  "end": "2011-12-09 12:50:00",
+  "calendar_months": 25,
+  "partial_first_month": "2009-12 从 12-01 开始，基本完整；2009 年只有 12 月",
+  "partial_last_month": "2011-12 只到 12-09，属于不完整月，月度/同期群分析需单独处理",
+  "countries": 43
+ },
+ "keys": {
+  "invoices": 53628,
+  "cancel_invoices": 8292,
+  "non_cancel_invoices": 45336,
+  "customers": 5942,
+  "stock_codes": 5305,
+  "countries": 43
+ },
+ "missing": {
+  "Invoice": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "StockCode": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "Description": {
+   "count": 4382,
+   "pct": 0.0041054141437232225
+  },
+  "Quantity": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "InvoiceDate": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "Price": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "Customer ID": {
+   "count": 243007,
+   "pct": 0.22766872999172733
+  },
+  "Country": {
+   "count": 0,
+   "pct": 0.0
+  }
+ },
+ "duplicates": {
+  "exact_duplicate_rows": 12133,
+  "exact_duplicate_rate": 0.011367181607894537,
+  "handling": "不删除主口径：数据无行号/行 ID，完全相同的行可能是同发票同 SKU 多行或重复录入，无法区分；另做去重敏感性对照。",
+  "dedup_rows": 1055238,
+  "dedup_positive_amount": 20914265.038000003,
+  "dedup_negative_amount_abs": 1523788.38,
+  "dedup_all_line_return_amount_rate": 0.07285880604608219
+ },
+ "invoice_prefix": {
+  "5": 939382,
+  "4": 108489,
+  "C": 19494,
+  "A": 6
+ },
+ "value_ranges": {
+  "quantity": {
+   "min": -80995.0,
+   "max": 80995.0,
+   "zero_rows": 0
+  },
+  "price": {
+   "min": -53594.36,
+   "max": 38970.0,
+   "le_zero_rows": 6207,
+   "negative_rows": 5
+  },
+  "amount": {
+   "min": -168469.6,
+   "max": 168469.6
+  }
+ },
+ "cancellations_and_returns": {
+  "cancel_rows": 19494,
+  "cancel_row_share": 0.018263565339511754,
+  "negative_qty_rows": 22950,
+  "negative_qty_row_share": 0.021501427338760374,
+  "both_cancel_and_negative": 19493,
+  "cancel_without_negative": 1,
+  "negative_without_cancel": 3457,
+  "cancel_invoices": 8292,
+  "cancel_invoice_share_of_all_invoices": 0.1546207205191318,
+  "cancel_rows_per_cancel_invoice": 2.350940665701881,
+  "non_cancel_rows_per_invoice": 23.113574201517558,
+  "positive_sale_rows": 1041671,
+  "negative_row_rate_vs_positive_rows": 0.022031908347261275,
+  "cancel_row_nonneg_example": [
+   {
+    "Invoice": "C496350",
+    "StockCode": "M",
+    "Quantity": 1,
+    "Price": 373.57,
+    "InvoiceDate": "2010-02-01 08:24:00"
+   }
+  ]
+ },
+ "amounts": {
+  "positive_sale_amount": 20972968.138,
+  "negative_amount_abs": 1527041.43,
+  "net_amount": 19445926.708,
+  "all_line_return_amount_rate": 0.07280998187534651,
+  "cancel_negative_amount_abs": 1527041.43,
+  "cancel_positive_amount": 373.57,
+  "cancel_net_amount_abs": 1526667.86,
+  "merch_row_count": 1061278,
+  "merch_row_share": 0.9942915818398663,
+  "merch_positive_amount": 20108995.4,
+  "merch_negative_amount_abs": 726519.39,
+  "merch_negative_row_count": 21711,
+  "merch_return_amount_rate": 0.03612907435445532,
+  "nonmerch_negative_amount_abs": 800522.04,
+  "nonmerch_share_of_all_negative_amount": 0.5242307276496094,
+  "nonmerch_top_codes": [
+   {
+    "StockCode": "M",
+    "amount": 423886.17000000004,
+    "rows": 537
+   },
+   {
+    "StockCode": "AMAZONFEE",
+    "amount": 294772.71,
+    "rows": 39
+   },
+   {
+    "StockCode": "BANK CHARGES",
+    "amount": 36096.87,
+    "rows": 67
+   },
+   {
+    "StockCode": "POST",
+    "amount": 15256.42,
+    "rows": 229
+   },
+   {
+    "StockCode": "D",
+    "amount": 13882.43,
+    "rows": 172
+   },
+   {
+    "StockCode": "CRUK",
+    "amount": 7933.43,
+    "rows": 16
+   },
+   {
+    "StockCode": "S",
+    "amount": 6202.65,
+    "rows": 101
+   },
+   {
+    "StockCode": "ADJUST",
+    "amount": 2062.69,
+    "rows": 31
+   }
+  ]
+ },
+ "top_negative_rows": [
+  {
+   "Invoice": "C581484",
+   "StockCode": "23843",
+   "Description": "PAPER CRAFT , LITTLE BIRDIE",
+   "Quantity": -80995,
+   "Price": 2.08,
+   "amount": -168469.6,
+   "Customer ID": 16446.0,
+   "Country": "United Kingdom",
+   "InvoiceDate": "2011-12-09 09:27:00"
+  },
+  {
+   "Invoice": "C541433",
+   "StockCode": "23166",
+   "Description": "MEDIUM CERAMIC TOP STORAGE JAR",
+   "Quantity": -74215,
+   "Price": 1.04,
+   "amount": -77183.6,
+   "Customer ID": 12346.0,
+   "Country": "United Kingdom",
+   "InvoiceDate": "2011-01-18 10:17:00"
+  },
+  {
+   "Invoice": "C556445",
+   "StockCode": "M",
+   "Description": "Manual",
+   "Quantity": -1,
+   "Price": 38970.0,
+   "amount": -38970.0,
+   "Customer ID": 15098.0,
+   "Country": "United Kingdom",
+   "InvoiceDate": "2011-06-10 15:31:00"
+  }
+ ],
+ "quality_flags": [
+  "Customer ID 缺失 243,007 行（22.77%）：客户级同期群/复购只覆盖有 ID 的 77.23% 行，不能外推到全部交易。",
+  "Description 缺失 4,382 行（0.41%）；Invoice/StockCode/Quantity/InvoiceDate/Price/Country 无缺失。",
+  "存在 12,133 行完全重复（1.14%）：无行 ID 无法判断是否重复录入，主口径保留，另给去重敏感性。",
+  "非商品调整行（StockCode 非数字开头，如 M / AMAZONFEE / BANK CHARGES / POST）占 0.57% 行，却贡献 52.4% 的负金额；看板/报告必须区分全量与商品口径。",
+  "C 前缀发票行 19,494（1.83%），但独立 C 发票 8,292 张（占全部 53,628 张发票 15.46%）；行占比与发票占比差异大，需同时报告。",
+  "C 发票净额 £1,526,667.86 与 C 负行绝对值 £1,527,041.43 相差 £373.57（C 发票中有 1 行正向调整）；金额口径必须说明是净额还是绝对负金额。",
+  "非 C 负数量行中有 3,457 行 Price=0、金额 £0（纯调整行），不影响金额退货率，但会计入负行数，行口径与金额口径不可互相校验。",
+  "2011-12 只到 12-09 且含超大取消 23843（£168,469.60，2011-12-09）；另一笔超大取消 23166（£77,183.60）在 2011-01-18，不在 2011-12；月度退货率与同期群右删失需单独处理。"
+ ]
+}

@@ -1,0 +1,666 @@
+{
+ "definitions": {
+  "return_amount_rate": "|负数量行金额| / 正向销售行金额；正向销售行 = Quantity>0 且 Price>0",
+  "cancel_invoice": "Invoice 以 C 开头（大小写不敏感）；代表取消/退货发票",
+  "negative_line": "Quantity<0；包含 C 发票退货与非 C 负数量调整",
+  "merch_scope": "StockCode 以数字开头（如 85123A 计入，POST/M/AMAZONFEE/BANK CHARGES 等非商品调整行剔除）",
+  "merch_scope_rationale": "非商品调整行仅 0.57% 行但贡献 52.4% 负金额，直接混算会把手工调整/费用误读为商品退货。",
+  "cancel_amount_semantics": "C 发票金额同时报告：cancel_negative_amount_abs（C 发票负行金额绝对值，1,527,041.43）与 cancel_net_amount_abs（C 发票净额绝对值，1,526,667.86 = 负行绝对值 - 正向调整 373.57）；二者相差 1 行正向调整。",
+  "non_cancel_negative": "非 C 负数量行 3,457 行 Price=0、amount=0，属于零金额调整行；不改变金额退货率，但会计入负行数，行率与金额率不可互相校验。"
+ },
+ "overall": {
+  "rows": 1067371,
+  "positive_sale_rows": 1041671,
+  "negative_rows": 22950,
+  "negative_rows_all_line": 22950,
+  "cancel_rows": 19494,
+  "cancel_invoice_count": 8292,
+  "all_invoices": 53628,
+  "cancel_invoice_share": 0.1546207205191318,
+  "cancel_invoice_share_ci95_wilson": {
+   "low": 0.15158547994666394,
+   "high": 0.1577054394984741
+  },
+  "positive_amount": 20972968.138,
+  "negative_amount_abs": 1527041.43,
+  "net_amount": 19445926.708,
+  "all_line_return_amount_rate": 0.07280998187534651,
+  "negative_row_rate_vs_positive_rows": 0.022031908347261275,
+  "non_cancel_negative_rows": 3457,
+  "non_cancel_negative_zero_amount_rows": 3457,
+  "cancel_negative_amount_abs": 1527041.43,
+  "cancel_positive_amount": 373.57,
+  "cancel_net_amount_abs": 1526667.86,
+  "merch": {
+   "positive_amount": 20108995.4,
+   "negative_amount_abs": 726519.39,
+   "positive_rows": 1036877,
+   "negative_rows": 21711,
+   "return_amount_rate": 0.03612907435445532,
+   "return_row_rate": 0.02093883845432004
+  },
+  "nonmerch": {
+   "rows": 6093,
+   "negative_rows": 1239,
+   "negative_amount_abs": 800522.04,
+   "share_of_all_negative_amount": 0.5242307276496094,
+   "share_of_all_negative_rows": 0.053986928104575164,
+   "top_codes": [
+    {
+     "StockCode": "M",
+     "description": "Manual",
+     "amount_abs": 423886.17000000004,
+     "rows": 537,
+     "share_of_all_negative_amount": 0.27758655506812285
+    },
+    {
+     "StockCode": "AMAZONFEE",
+     "description": "AMAZON FEE",
+     "amount_abs": 294772.71,
+     "rows": 39,
+     "share_of_all_negative_amount": 0.19303517521459784
+    },
+    {
+     "StockCode": "BANK CHARGES",
+     "description": " Bank Charges",
+     "amount_abs": 36096.87,
+     "rows": 67,
+     "share_of_all_negative_amount": 0.02363843527153026
+    },
+    {
+     "StockCode": "POST",
+     "description": "POSTAGE",
+     "amount_abs": 15256.42,
+     "rows": 229,
+     "share_of_all_negative_amount": 0.009990835677588657
+    },
+    {
+     "StockCode": "D",
+     "description": "Discount",
+     "amount_abs": 13882.43,
+     "rows": 172,
+     "share_of_all_negative_amount": 0.009091063102328534
+    },
+    {
+     "StockCode": "CRUK",
+     "description": "CRUK Commission",
+     "amount_abs": 7933.43,
+     "rows": 16,
+     "share_of_all_negative_amount": 0.005195294537621026
+    },
+    {
+     "StockCode": "S",
+     "description": "SAMPLES",
+     "amount_abs": 6202.65,
+     "rows": 101,
+     "share_of_all_negative_amount": 0.004061874077640447
+    },
+    {
+     "StockCode": "ADJUST",
+     "description": "Adjustment by john on 26/01/2010 16",
+     "amount_abs": 2062.69,
+     "rows": 31,
+     "share_of_all_negative_amount": 0.001350775401031523
+    },
+    {
+     "StockCode": "C2",
+     "description": "CARRIAGE",
+     "amount_abs": 290.0,
+     "rows": 7,
+     "share_of_all_negative_amount": 0.0001899097131896415
+    },
+    {
+     "StockCode": "gift_0001_80",
+     "description": "Dotcomgiftshop Gift Voucher £80.00",
+     "amount_abs": 69.56,
+     "rows": 1,
+     "share_of_all_negative_amount": 4.555213672231539e-05
+    }
+   ]
+  }
+ },
+ "monthly": [
+  {
+   "month": "2009-12",
+   "is_partial": false,
+   "rows": 45228,
+   "pos_amount": 825685.76,
+   "neg_amount_abs": 25838.65,
+   "return_amount_rate": 0.03129356378872272,
+   "cancel_rows": 1015,
+   "cancel_invoices": 401,
+   "merch_pos_amount": 800939.83,
+   "merch_neg_amount_abs": 19561.28,
+   "merch_return_rate": 0.024422908272647648
+  },
+  {
+   "month": "2010-01",
+   "is_partial": false,
+   "rows": 31555,
+   "pos_amount": 652708.5,
+   "neg_amount_abs": 28675.61,
+   "return_amount_rate": 0.04393325644163281,
+   "cancel_rows": 686,
+   "cancel_invoices": 300,
+   "merch_pos_amount": 613824.59,
+   "merch_neg_amount_abs": 7465.63,
+   "merch_return_rate": 0.012162481141395787
+  },
+  {
+   "month": "2010-02",
+   "is_partial": false,
+   "rows": 29388,
+   "pos_amount": 553713.31,
+   "neg_amount_abs": 20621.88,
+   "return_amount_rate": 0.03724288323315098,
+   "cancel_rows": 576,
+   "cancel_invoices": 240,
+   "merch_pos_amount": 539728.55,
+   "merch_neg_amount_abs": 12584.39,
+   "merch_return_rate": 0.023316146607401077
+  },
+  {
+   "month": "2010-03",
+   "is_partial": false,
+   "rows": 41511,
+   "pos_amount": 833570.13,
+   "neg_amount_abs": 67721.37,
+   "return_amount_rate": 0.08124255834210066,
+   "cancel_rows": 844,
+   "cancel_invoices": 407,
+   "merch_pos_amount": 764293.49,
+   "merch_neg_amount_abs": 9657.2,
+   "merch_return_rate": 0.012635460233999899
+  },
+  {
+   "month": "2010-04",
+   "is_partial": false,
+   "rows": 34057,
+   "pos_amount": 681528.99,
+   "neg_amount_abs": 37354.2,
+   "return_amount_rate": 0.0548094071396452,
+   "cancel_rows": 626,
+   "cancel_invoices": 304,
+   "merch_pos_amount": 648886.07,
+   "merch_neg_amount_abs": 10025.26,
+   "merch_return_rate": 0.015449954103653357
+  },
+  {
+   "month": "2010-05",
+   "is_partial": false,
+   "rows": 35323,
+   "pos_amount": 659858.86,
+   "neg_amount_abs": 44536.03,
+   "return_amount_rate": 0.06749326666614737,
+   "cancel_rows": 983,
+   "cancel_invoices": 407,
+   "merch_pos_amount": 645627.64,
+   "merch_neg_amount_abs": 37294.14,
+   "merch_return_rate": 0.057764162637151034
+  },
+  {
+   "month": "2010-06",
+   "is_partial": false,
+   "rows": 39983,
+   "pos_amount": 752270.14,
+   "neg_amount_abs": 72483.53,
+   "return_amount_rate": 0.09635306008556979,
+   "cancel_rows": 793,
+   "cancel_invoices": 357,
+   "merch_pos_amount": 699172.3,
+   "merch_neg_amount_abs": 26344.01,
+   "merch_return_rate": 0.037678852551795886
+  },
+  {
+   "month": "2010-07",
+   "is_partial": false,
+   "rows": 33383,
+   "pos_amount": 650712.94,
+   "neg_amount_abs": 31444.79,
+   "return_amount_rate": 0.048323597191720205,
+   "cancel_rows": 734,
+   "cancel_invoices": 344,
+   "merch_pos_amount": 634886.18,
+   "merch_neg_amount_abs": 17132.73,
+   "merch_return_rate": 0.026985514159404127
+  },
+  {
+   "month": "2010-08",
+   "is_partial": false,
+   "rows": 33306,
+   "pos_amount": 697274.91,
+   "neg_amount_abs": 40498.57,
+   "return_amount_rate": 0.05808120931814397,
+   "cancel_rows": 573,
+   "cancel_invoices": 273,
+   "merch_pos_amount": 676059.87,
+   "merch_neg_amount_abs": 12418.65,
+   "merch_return_rate": 0.018369157157634573
+  },
+  {
+   "month": "2010-09",
+   "is_partial": false,
+   "rows": 42091,
+   "pos_amount": 924333.01,
+   "neg_amount_abs": 70682.58,
+   "return_amount_rate": 0.07646873925181061,
+   "cancel_rows": 812,
+   "cancel_invoices": 371,
+   "merch_pos_amount": 871859.66,
+   "merch_neg_amount_abs": 27777.97,
+   "merch_return_rate": 0.031860597839794544
+  },
+  {
+   "month": "2010-10",
+   "is_partial": false,
+   "rows": 59098,
+   "pos_amount": 1165483.91,
+   "neg_amount_abs": 81389.69,
+   "return_amount_rate": 0.06983338791867148,
+   "cancel_rows": 1041,
+   "cancel_invoices": 476,
+   "merch_pos_amount": 1097939.37,
+   "merch_neg_amount_abs": 25550.02,
+   "merch_return_rate": 0.023270884256568734
+  },
+  {
+   "month": "2010-11",
+   "is_partial": false,
+   "rows": 78015,
+   "pos_amount": 1470272.48,
+   "neg_amount_abs": 47617.84,
+   "return_amount_rate": 0.03238708510358966,
+   "cancel_rows": 1194,
+   "cancel_invoices": 576,
+   "merch_pos_amount": 1435532.81,
+   "merch_neg_amount_abs": 35120.88,
+   "merch_return_rate": 0.024465396928127332
+  },
+  {
+   "month": "2010-12",
+   "is_partial": false,
+   "rows": 65004,
+   "pos_amount": 1262598.79,
+   "neg_amount_abs": 136153.32,
+   "return_amount_rate": 0.10783577576531655,
+   "cancel_rows": 1057,
+   "cancel_invoices": 326,
+   "merch_pos_amount": 1187076.07,
+   "merch_neg_amount_abs": 24470.91,
+   "merch_return_rate": 0.02061444133062172
+  },
+  {
+   "month": "2011-01",
+   "is_partial": false,
+   "rows": 35147,
+   "pos_amount": 691364.56,
+   "neg_amount_abs": 131364.3,
+   "return_amount_rate": 0.19000728067403397,
+   "cancel_rows": 701,
+   "cancel_invoices": 260,
+   "merch_pos_amount": 671914.94,
+   "merch_neg_amount_abs": 91526.3,
+   "merch_return_rate": 0.13621709319337355
+  },
+  {
+   "month": "2011-02",
+   "is_partial": false,
+   "rows": 27707,
+   "pos_amount": 523631.89,
+   "neg_amount_abs": 25569.24,
+   "return_amount_rate": 0.04883056301250101,
+   "cancel_rows": 475,
+   "cancel_invoices": 219,
+   "merch_pos_amount": 508869.75,
+   "merch_neg_amount_abs": 8375.87,
+   "merch_return_rate": 0.01645975222539756
+  },
+  {
+   "month": "2011-03",
+   "is_partial": false,
+   "rows": 36748,
+   "pos_amount": 717639.36,
+   "neg_amount_abs": 34372.28,
+   "return_amount_rate": 0.047896313825373224,
+   "cancel_rows": 699,
+   "cancel_invoices": 318,
+   "merch_pos_amount": 691132.59,
+   "merch_neg_amount_abs": 10675.3,
+   "merch_return_rate": 0.015446095516925338
+  },
+  {
+   "month": "2011-04",
+   "is_partial": false,
+   "rows": 29916,
+   "pos_amount": 537808.62,
+   "neg_amount_abs": 44601.5,
+   "return_amount_rate": 0.08293191715124998,
+   "cancel_rows": 559,
+   "cancel_invoices": 240,
+   "merch_pos_amount": 516194.91,
+   "merch_neg_amount_abs": 33316.91,
+   "merch_return_rate": 0.06454327494240499
+  },
+  {
+   "month": "2011-05",
+   "is_partial": false,
+   "rows": 37030,
+   "pos_amount": 770536.02,
+   "neg_amount_abs": 47202.51,
+   "return_amount_rate": 0.06125931659885284,
+   "cancel_rows": 621,
+   "cancel_invoices": 314,
+   "merch_pos_amount": 741153.76,
+   "merch_neg_amount_abs": 8948.23,
+   "merch_return_rate": 0.01207337867381257
+  },
+  {
+   "month": "2011-06",
+   "is_partial": false,
+   "rows": 36874,
+   "pos_amount": 761739.9,
+   "neg_amount_abs": 70616.78,
+   "return_amount_rate": 0.09270458328361163,
+   "cancel_rows": 711,
+   "cancel_invoices": 329,
+   "merch_pos_amount": 738751.87,
+   "merch_neg_amount_abs": 13760.84,
+   "merch_return_rate": 0.018627147434496512
+  },
+  {
+   "month": "2011-07",
+   "is_partial": false,
+   "rows": 39518,
+   "pos_amount": 719221.19,
+   "neg_amount_abs": 37921.08,
+   "return_amount_rate": 0.052725198415350914,
+   "cancel_rows": 685,
+   "cancel_invoices": 270,
+   "merch_pos_amount": 689289.86,
+   "merch_neg_amount_abs": 11409.21,
+   "merch_return_rate": 0.01655212220879036
+  },
+  {
+   "month": "2011-08",
+   "is_partial": false,
+   "rows": 35284,
+   "pos_amount": 759138.38,
+   "neg_amount_abs": 54333.75,
+   "return_amount_rate": 0.0715729192877852,
+   "cancel_rows": 668,
+   "cancel_invoices": 278,
+   "merch_pos_amount": 725493.76,
+   "merch_neg_amount_abs": 22929.52,
+   "merch_return_rate": 0.03160539933520586
+  },
+  {
+   "month": "2011-09",
+   "is_partial": false,
+   "rows": 50226,
+   "pos_amount": 1058590.17,
+   "neg_amount_abs": 38902.55,
+   "return_amount_rate": 0.03674939653605626,
+   "cancel_rows": 805,
+   "cancel_invoices": 333,
+   "merch_pos_amount": 1030468.78,
+   "merch_neg_amount_abs": 17044.68,
+   "merch_return_rate": 0.016540704901316854
+  },
+  {
+   "month": "2011-10",
+   "is_partial": false,
+   "rows": 60742,
+   "pos_amount": 1154979.3,
+   "neg_amount_abs": 84274.63,
+   "return_amount_rate": 0.07296635532775352,
+   "cancel_rows": 1200,
+   "cancel_invoices": 362,
+   "merch_pos_amount": 1106666.53,
+   "merch_neg_amount_abs": 43992.16,
+   "merch_return_rate": 0.039751956716356104
+  },
+  {
+   "month": "2011-11",
+   "is_partial": false,
+   "rows": 84711,
+   "pos_amount": 1509496.33,
+   "neg_amount_abs": 47740.08,
+   "return_amount_rate": 0.03162649623666193,
+   "cancel_rows": 1076,
+   "cancel_invoices": 441,
+   "merch_pos_amount": 1457742.24,
+   "merch_neg_amount_abs": 25010.54,
+   "merch_return_rate": 0.017157038681955186
+  },
+  {
+   "month": "2011-12",
+   "is_partial": true,
+   "rows": 25526,
+   "pos_amount": 638810.68,
+   "neg_amount_abs": 205124.67,
+   "return_amount_rate": 0.3211040084677357,
+   "cancel_rows": 360,
+   "cancel_invoices": 146,
+   "merch_pos_amount": 615489.98,
+   "merch_neg_amount_abs": 174126.76,
+   "merch_return_rate": 0.2829075462771953
+  }
+ ],
+ "outlier_sensitivity": {
+  "top_negative_rows": [
+   {
+    "invoice": "C581484",
+    "stock_code": "23843",
+    "description": "PAPER CRAFT , LITTLE BIRDIE",
+    "quantity": -80995,
+    "price": 2.08,
+    "amount": -168469.6,
+    "customer_id": 16446,
+    "country": "United Kingdom",
+    "datetime": "2011-12-09 09:27:00",
+    "month": "2011-12",
+    "is_cancel": true
+   },
+   {
+    "invoice": "C541433",
+    "stock_code": "23166",
+    "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+    "quantity": -74215,
+    "price": 1.04,
+    "amount": -77183.6,
+    "customer_id": 12346,
+    "country": "United Kingdom",
+    "datetime": "2011-01-18 10:17:00",
+    "month": "2011-01",
+    "is_cancel": true
+   },
+   {
+    "invoice": "C556445",
+    "stock_code": "M",
+    "description": "Manual",
+    "quantity": -1,
+    "price": 38970.0,
+    "amount": -38970.0,
+    "customer_id": 15098,
+    "country": "United Kingdom",
+    "datetime": "2011-06-10 15:31:00",
+    "month": "2011-06",
+    "is_cancel": true
+   },
+   {
+    "invoice": "C512770",
+    "stock_code": "M",
+    "description": "Manual",
+    "quantity": -1,
+    "price": 25111.09,
+    "amount": -25111.09,
+    "customer_id": 17399,
+    "country": "United Kingdom",
+    "datetime": "2010-06-17 16:52:00",
+    "month": "2010-06",
+    "is_cancel": true
+   },
+   {
+    "invoice": "C520667",
+    "stock_code": "BANK CHARGES",
+    "description": "Bank Charges",
+    "quantity": -1,
+    "price": 18910.69,
+    "amount": -18910.69,
+    "customer_id": null,
+    "country": "United Kingdom",
+    "datetime": "2010-08-27 13:42:00",
+    "month": "2010-08",
+    "is_cancel": true
+   }
+  ],
+  "top2_stock_codes": [
+   "23843",
+   "23166"
+  ],
+  "merch_return_amount_rate_ex_top2_rows": 0.023912989208799564,
+  "merch_return_amount_rate_primary": 0.03612907435445532,
+  "note": "两笔最大取消行分别是 23843（80,995 件，2011-12-09，£168,469.60）与 23166（74,215 件，2011-01-18，£77,183.60），均为单笔超大额；剔除后商品退货金额率从 3.61% 降至 2.39%。"
+ },
+ "top_return_products": [
+  {
+   "StockCode": "23843",
+   "description": "PAPER CRAFT , LITTLE BIRDIE",
+   "gross_amount": 168469.6,
+   "neg_amount_abs": 168469.6,
+   "neg_rows": 1,
+   "pos_rows": 1,
+   "return_amount_rate": 1.0,
+   "return_row_rate": 1.0
+  },
+  {
+   "StockCode": "23166",
+   "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+   "gross_amount": 81700.92,
+   "neg_amount_abs": 77479.64,
+   "neg_rows": 10,
+   "pos_rows": 250,
+   "return_amount_rate": 0.9483325279568455,
+   "return_row_rate": 0.04
+  },
+  {
+   "StockCode": "22423",
+   "description": "REGENCY CAKESTAND 3 TIER",
+   "gross_amount": 344563.25,
+   "neg_amount_abs": 16749.6,
+   "neg_rows": 359,
+   "pos_rows": 4061,
+   "return_amount_rate": 0.04861110405709256,
+   "return_row_rate": 0.08840187146023147
+  },
+  {
+   "StockCode": "85123A",
+   "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+   "gross_amount": 263109.67,
+   "neg_amount_abs": 9389.65,
+   "neg_rows": 137,
+   "pos_rows": 5686,
+   "return_amount_rate": 0.03568720982394908,
+   "return_row_rate": 0.02409426661976785
+  },
+  {
+   "StockCode": "71477",
+   "description": "short",
+   "gross_amount": 46546.53,
+   "neg_amount_abs": 7173.87,
+   "neg_rows": 74,
+   "pos_rows": 860,
+   "return_amount_rate": 0.15412255220743631,
+   "return_row_rate": 0.08604651162790698
+  },
+  {
+   "StockCode": "21108",
+   "description": "FAIRY CAKE FLANNEL ASSORTED COLOUR",
+   "gross_amount": 25887.35,
+   "neg_amount_abs": 6614.37,
+   "neg_rows": 4,
+   "pos_rows": 643,
+   "return_amount_rate": 0.25550587449082274,
+   "return_row_rate": 0.006220839813374806
+  },
+  {
+   "StockCode": "79323W",
+   "description": " WHITE CHERRY LIGHTS",
+   "gross_amount": 18048.72,
+   "neg_amount_abs": 6421.1,
+   "neg_rows": 128,
+   "pos_rows": 350,
+   "return_amount_rate": 0.3557648409416291,
+   "return_row_rate": 0.3657142857142857
+  },
+  {
+   "StockCode": "21843",
+   "description": "RETRO SPOT CAKE STAND",
+   "gross_amount": 66620.2,
+   "neg_amount_abs": 5401.6,
+   "neg_rows": 163,
+   "pos_rows": 1570,
+   "return_amount_rate": 0.08108051311764301,
+   "return_row_rate": 0.10382165605095542
+  },
+  {
+   "StockCode": "84078A",
+   "description": "SET/4 WHITE RETRO STORAGE CUBES ",
+   "gross_amount": 43921.51,
+   "neg_amount_abs": 5187.65,
+   "neg_rows": 22,
+   "pos_rows": 329,
+   "return_amount_rate": 0.11811183176534683,
+   "return_row_rate": 0.0668693009118541
+  },
+  {
+   "StockCode": "23113",
+   "description": "Damaged",
+   "gross_amount": 5868.5,
+   "neg_amount_abs": 4803.06,
+   "neg_rows": 7,
+   "pos_rows": 57,
+   "return_amount_rate": 0.8184476442020959,
+   "return_row_rate": 0.12280701754385964
+  },
+  {
+   "StockCode": "48185",
+   "description": "DOOR MAT FAIRY CAKE",
+   "gross_amount": 46104.34,
+   "neg_amount_abs": 4678.68,
+   "neg_rows": 9,
+   "pos_rows": 1010,
+   "return_amount_rate": 0.1014802511000049,
+   "return_row_rate": 0.00891089108910891
+  },
+  {
+   "StockCode": "47566B",
+   "description": "TEA TIME PARTY BUNTING",
+   "gross_amount": 25987.9,
+   "neg_amount_abs": 4490.5,
+   "neg_rows": 16,
+   "pos_rows": 784,
+   "return_amount_rate": 0.17279195317820986,
+   "return_row_rate": 0.02040816326530612
+  }
+ ],
+ "customer_returns": {
+  "identified_customers": 5942,
+  "customers_with_positive_sale": 5878,
+  "customers_with_negative_or_cancel_line": 2572,
+  "share_of_identified_customers": 0.4328508919555705,
+  "returning_customers_with_positive_sale": 2511,
+  "share_of_positive_buyers": 0.42718611772711806,
+  "share_of_positive_buyers_ci95_wilson": {
+   "low": 0.41459161551301055,
+   "high": 0.43987573362471527
+  },
+  "share_of_identified_customers_ci95_wilson": {
+   "low": 0.4203001006811677,
+   "high": 0.4454884531208712
+  },
+  "identified_negative_amount_abs": 1095136.79,
+  "median_customer_negative_amount_abs": 42.81,
+  "top10pct_returning_customers_share_of_negative_amount": 0.8568585573679797
+ }
+}
