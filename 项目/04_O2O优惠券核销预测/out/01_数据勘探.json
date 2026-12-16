@@ -1,0 +1,202 @@
+{
+ "offline": {
+  "rows": 1754884,
+  "cols": [
+   "User_id",
+   "Merchant_id",
+   "Coupon_id",
+   "Discount_rate",
+   "Distance",
+   "Date_received",
+   "Date"
+  ],
+  "missing": {
+   "User_id": 0,
+   "Merchant_id": 0,
+   "Coupon_id": 701602,
+   "Discount_rate": 701602,
+   "Distance": 106003,
+   "Date_received": 701602,
+   "Date": 977900
+  },
+  "date_received_range": [
+   20160101,
+   20160615
+  ],
+  "date_range": [
+   20160101,
+   20160630
+  ],
+  "date_received_without_coupon": 0,
+  "coupon_rows": 1053282,
+  "plain_consume_rows": 701602,
+  "unique_users": 539438,
+  "unique_merchants": 8415,
+  "unique_coupons": 9738,
+  "duplicate_full_rows_all": 37893,
+  "duplicate_full_rows_coupon": 37893,
+  "gap_negative_rows": 0,
+  "gap_gt_window_rows": 10987,
+  "label_positive": 64395,
+  "label_negative": 988887,
+  "base_rate": 0.061137,
+  "gap_stats": {
+   "count": 75382,
+   "mean": 7.82,
+   "median": 6.0,
+   "p25": 2.0,
+   "p75": 10.0,
+   "max": 96.0,
+   "same_day_positives": 5847
+  },
+  "discount": {
+   "n_unique": 45,
+   "parse_fail": 0,
+   "full_reduction_rows": 1020010,
+   "discount_rate_rows": 33272,
+   "full_amt_min_max": [
+    5.0,
+    300.0
+   ],
+   "ratio_min_max": [
+    0.01,
+    0.95
+   ],
+   "top10_values": {
+    "30:5": 270712,
+    "100:10": 182554,
+    "200:20": 111046,
+    "20:5": 91013,
+    "20:1": 51705,
+    "50:5": 47379,
+    "100:30": 38196,
+    "200:30": 29327,
+    "300:30": 28979,
+    "50:10": 28452
+   }
+  },
+  "distance": {
+   "missing_rows": 106003,
+   "missing_rate": 0.1006,
+   "min": 0.0,
+   "max": 10.0,
+   "value_counts": {
+    "0.0": 348179,
+    "1.0": 143871,
+    "2.0": 81279,
+    "3.0": 54944,
+    "4.0": 40542,
+    "5.0": 31010,
+    "6.0": 24658,
+    "7.0": 19682,
+    "8.0": 16404,
+    "9.0": 13961,
+    "10.0": 172749,
+    "nan": 106003
+   }
+  },
+  "month_rows": {
+   "1": 371539,
+   "2": 133433,
+   "3": 103903,
+   "4": 138094,
+   "5": 215348,
+   "6": 90965
+  },
+  "month_base_rate": {
+   "1": 0.0265,
+   "2": 0.04,
+   "3": 0.1472,
+   "4": 0.0422,
+   "5": 0.1002,
+   "6": 0.0716
+  }
+ },
+ "online": {
+  "rows": 11429826,
+  "cols": [
+   "User_id",
+   "Merchant_id",
+   "Action",
+   "Coupon_id",
+   "Discount_rate",
+   "Date_received",
+   "Date"
+  ],
+  "action_counts": {
+   "0": 9401780,
+   "1": 1372148,
+   "2": 655898
+  },
+  "action_share": {
+   "0": 0.8226,
+   "1": 0.12,
+   "2": 0.0574
+  },
+  "date_received_range": [
+   20160101,
+   20160615
+  ],
+  "date_range": [
+   20160101,
+   20160630
+  ],
+  "unique_users": 762858,
+  "unique_merchants": 7999,
+  "coupon_rows": 872357,
+  "coupon_fixed_rows": 131546,
+  "coupon_missing_rows": 10557469,
+  "coupon_rows_by_action": {
+   "1": 216459,
+   "2": 655898
+  },
+  "coupon_discount_types": {
+   "full_reduction": 740811,
+   "discount_rate": 131546
+  },
+  "distance_missing_rate": null
+ },
+ "test": {
+  "rows": 113640,
+  "cols": [
+   "User_id",
+   "Merchant_id",
+   "Coupon_id",
+   "Discount_rate",
+   "Distance",
+   "Date_received"
+  ],
+  "missing": {
+   "User_id": 0,
+   "Merchant_id": 0,
+   "Coupon_id": 0,
+   "Discount_rate": 0,
+   "Distance": 12064,
+   "Date_received": 0
+  },
+  "date_received_range": [
+   20160701,
+   20160731
+  ],
+  "unique_users": 76309,
+  "unique_merchants": 1559,
+  "unique_coupons": 2050,
+  "discount_n_unique": 42,
+  "discount_parse_fail": 0,
+  "distance_missing_rate": 0.1062,
+  "overlap_with_offline": {
+   "user_seen_row_share": 1.0,
+   "merchant_seen_row_share": 1.0,
+   "coupon_seen_row_share": 0.1636,
+   "all_three_seen_row_share": 0.1636,
+   "user_unseen_rows": 4
+  }
+ },
+ "checks": {
+  "offline_coupon_rows_eq_label_rows": true,
+  "gap_negative_zero": true,
+  "date_received_max_0615": true,
+  "date_max_0630": true,
+  "15日窗口完整_期末日减领券上界=15": true
+ }
+}

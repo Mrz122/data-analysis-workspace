@@ -1,0 +1,252 @@
+{
+ "valid_rows": 205246,
+ "valid_positives": 18277,
+ "base_rate": 0.089,
+ "budget_table": [
+  {
+   "top_pct": 0.05,
+   "budget_rows": 10262,
+   "precision": 0.508,
+   "lift": 5.7,
+   "capture": 0.2852,
+   "hits_per_1000": 508.0,
+   "incremental_hits_per_1000": 419.0,
+   "rule_distance_lift": 1.31,
+   "rule_distance_precision": 0.1168
+  },
+  {
+   "top_pct": 0.1,
+   "budget_rows": 20525,
+   "precision": 0.3852,
+   "lift": 4.33,
+   "capture": 0.4326,
+   "hits_per_1000": 385.2,
+   "incremental_hits_per_1000": 296.2,
+   "rule_distance_lift": 1.37,
+   "rule_distance_precision": 0.1217
+  },
+  {
+   "top_pct": 0.2,
+   "budget_rows": 41049,
+   "precision": 0.2772,
+   "lift": 3.11,
+   "capture": 0.6225,
+   "hits_per_1000": 277.2,
+   "incremental_hits_per_1000": 188.2,
+   "rule_distance_lift": 1.4,
+   "rule_distance_precision": 0.1243
+  },
+  {
+   "top_pct": 0.3,
+   "budget_rows": 61574,
+   "precision": 0.2205,
+   "lift": 2.48,
+   "capture": 0.7427,
+   "hits_per_1000": 220.5,
+   "incremental_hits_per_1000": 131.5,
+   "rule_distance_lift": 1.4,
+   "rule_distance_precision": 0.125
+  },
+  {
+   "top_pct": 0.5,
+   "budget_rows": 102623,
+   "precision": 0.1578,
+   "lift": 1.77,
+   "capture": 0.8858,
+   "hits_per_1000": 157.8,
+   "incremental_hits_per_1000": 68.8,
+   "rule_distance_lift": 1.3,
+   "rule_distance_precision": 0.116
+  }
+ ],
+ "threshold_table": [
+  {
+   "threshold": 0.03,
+   "reach_rows": 135563,
+   "reach_share": 0.6605,
+   "precision": 0.1277,
+   "lift": 1.43,
+   "recall": 0.9471
+  },
+  {
+   "threshold": 0.05,
+   "reach_rows": 106840,
+   "reach_share": 0.5205,
+   "precision": 0.153,
+   "lift": 1.72,
+   "recall": 0.8942
+  },
+  {
+   "threshold": 0.0664,
+   "reach_rows": 86155,
+   "reach_share": 0.4198,
+   "precision": 0.1781,
+   "lift": 2.0,
+   "recall": 0.8395
+  },
+  {
+   "threshold": 0.1,
+   "reach_rows": 58697,
+   "reach_share": 0.286,
+   "precision": 0.2267,
+   "lift": 2.55,
+   "recall": 0.728
+  },
+  {
+   "threshold": 0.15,
+   "reach_rows": 35608,
+   "reach_share": 0.1735,
+   "precision": 0.2972,
+   "lift": 3.34,
+   "recall": 0.5791
+  },
+  {
+   "threshold": 0.2,
+   "reach_rows": 23282,
+   "reach_share": 0.1134,
+   "precision": 0.3644,
+   "lift": 4.09,
+   "recall": 0.4641
+  },
+  {
+   "threshold": 0.3,
+   "reach_rows": 11887,
+   "reach_share": 0.0579,
+   "precision": 0.483,
+   "lift": 5.42,
+   "recall": 0.3142
+  },
+  {
+   "threshold": 0.5,
+   "reach_rows": 4389,
+   "reach_share": 0.0214,
+   "precision": 0.6756,
+   "lift": 7.59,
+   "recall": 0.1622
+  }
+ ],
+ "decile_actions": [
+  {
+   "decile": 1,
+   "rows": 20525,
+   "score_min": 0.2163,
+   "score_max": 0.9942,
+   "actual_rate": 0.3852,
+   "lift": 4.33,
+   "capture_share": 0.4326,
+   "action": "重点投放（模型高分 10%，精确率约 4.3× 基线）"
+  },
+  {
+   "decile": 2,
+   "rows": 20525,
+   "score_min": 0.1348,
+   "score_max": 0.2162,
+   "actual_rate": 0.1692,
+   "lift": 1.9,
+   "capture_share": 0.19,
+   "action": "常规投放（次高分 10%，精确率约 1.9× 基线）"
+  },
+  {
+   "decile": 3,
+   "rows": 20524,
+   "score_min": 0.0953,
+   "score_max": 0.1348,
+   "actual_rate": 0.107,
+   "lift": 1.2,
+   "capture_share": 0.1202,
+   "action": "观察/限额投放"
+  },
+  {
+   "decile": 4,
+   "rows": 20525,
+   "score_min": 0.0702,
+   "score_max": 0.0953,
+   "actual_rate": 0.0729,
+   "lift": 0.82,
+   "capture_share": 0.0819,
+   "action": "观察/限额投放"
+  },
+  {
+   "decile": 5,
+   "rows": 20524,
+   "score_min": 0.0528,
+   "score_max": 0.0702,
+   "actual_rate": 0.0544,
+   "lift": 0.61,
+   "capture_share": 0.0611,
+   "action": "仅零成本触达"
+  },
+  {
+   "decile": 6,
+   "rows": 20525,
+   "score_min": 0.038,
+   "score_max": 0.0528,
+   "actual_rate": 0.0366,
+   "lift": 0.41,
+   "capture_share": 0.0411,
+   "action": "仅零成本触达"
+  },
+  {
+   "decile": 7,
+   "rows": 20524,
+   "score_min": 0.0258,
+   "score_max": 0.038,
+   "actual_rate": 0.0268,
+   "lift": 0.3,
+   "capture_share": 0.0301,
+   "action": "仅零成本触达"
+  },
+  {
+   "decile": 8,
+   "rows": 20525,
+   "score_min": 0.0157,
+   "score_max": 0.0258,
+   "actual_rate": 0.0223,
+   "lift": 0.25,
+   "capture_share": 0.0251,
+   "action": "不投券（改用非补贴触达）"
+  },
+  {
+   "decile": 9,
+   "rows": 20524,
+   "score_min": 0.008,
+   "score_max": 0.0157,
+   "actual_rate": 0.0111,
+   "lift": 0.12,
+   "capture_share": 0.0124,
+   "action": "不投券（改用非补贴触达）"
+  },
+  {
+   "decile": 10,
+   "rows": 20525,
+   "score_min": 0.0003,
+   "score_max": 0.008,
+   "actual_rate": 0.0049,
+   "lift": 0.05,
+   "capture_share": 0.0055,
+   "action": "不投券（改用非补贴触达）"
+  }
+ ],
+ "cold_start": {
+  "segment": "领券前无消费且无领券历史",
+  "rows": 64878,
+  "share": 0.3161,
+  "rate": 0.0465,
+  "auc": 0.771,
+  "top10_precision": 0.1568,
+  "top10_lift": 3.37,
+  "fallback": "模型仍可用（AUC/ lift 见上）；若上线要求可解释规则，退回距离≤500m + 券门槛≤50 元兜底"
+ },
+ "coupon_cold_start_valid": {
+  "share": 0.1486,
+  "rate": 0.0417,
+  "top10_lift": 4.94
+ },
+ "test_set_risk": {
+  "test_rows": 113640,
+  "user_seen_row_share": 1.0,
+  "merchant_seen_row_share": 1.0,
+  "coupon_seen_row_share": 0.1636,
+  "note": "测试集用户/商户几乎全部在历史出现，但券模板仅 16.36% 有历史（验证窗为 85.14% 有历史）→ 券历史特征 c_* 在测试集大面积缺失；主模型对券模板历史依赖高，上线前需用券模板无历史验证子群（AUC 见 segments）确认退化可控"
+ }
+}
