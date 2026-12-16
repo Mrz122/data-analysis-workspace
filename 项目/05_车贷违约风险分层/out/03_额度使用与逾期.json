@@ -1,0 +1,726 @@
+{
+ "base": {
+  "rows": 199717,
+  "default_rate": 0.1774
+ },
+ "ltv": {
+  "definition": "loan_to_asset_ratio = disbursed_amount / asset_cost（与字段 ltv 同源但更简洁；实测一致率 100%）",
+  "quintiles": [
+   {
+    "bin": "(0.0936, 0.64]",
+    "rows": 39944,
+    "positives": 4806,
+    "default_rate": 0.1203,
+    "lift": 0.68
+   },
+   {
+    "bin": "(0.64, 0.718]",
+    "rows": 39943,
+    "positives": 6317,
+    "default_rate": 0.1582,
+    "lift": 0.89
+   },
+   {
+    "bin": "(0.718, 0.769]",
+    "rows": 39943,
+    "positives": 7262,
+    "default_rate": 0.1818,
+    "lift": 1.02
+   },
+   {
+    "bin": "(0.769, 0.823]",
+    "rows": 39944,
+    "positives": 8218,
+    "default_rate": 0.2057,
+    "lift": 1.16
+   },
+   {
+    "bin": "(0.823, 0.938]",
+    "rows": 39943,
+    "positives": 8825,
+    "default_rate": 0.2209,
+    "lift": 1.25
+   }
+  ],
+  "binned": [
+   {
+    "bin": "Q1_低LTV(≤0.64)",
+    "rows": 39937,
+    "positives": 4805,
+    "default_rate": 0.1203,
+    "lift": 0.68,
+    "row_share": 0.2
+   },
+   {
+    "bin": "Q2(0.64,0.718]",
+    "rows": 40114,
+    "positives": 6358,
+    "default_rate": 0.1585,
+    "lift": 0.89,
+    "row_share": 0.2009
+   },
+   {
+    "bin": "Q3(0.718,0.769]",
+    "rows": 39397,
+    "positives": 7147,
+    "default_rate": 0.1814,
+    "lift": 1.02,
+    "row_share": 0.1973
+   },
+   {
+    "bin": "Q4(0.769,0.823]",
+    "rows": 40338,
+    "positives": 8296,
+    "default_rate": 0.2057,
+    "lift": 1.16,
+    "row_share": 0.202
+   },
+   {
+    "bin": "Q5_高LTV(>0.823)",
+    "rows": 39931,
+    "positives": 8822,
+    "default_rate": 0.2209,
+    "lift": 1.25,
+    "row_share": 0.1999
+   }
+  ],
+  "spread_q5_minus_q1_pp": 10.06
+ },
+ "utilization": {
+  "definition": "total_outstanding_loan / total_disbursed_loan（截断 0-5；仅在历史累计放款 total_disbursed_loan>0 时定义，负未结清额排除）",
+  "coverage_rows": 82459,
+  "negative_outstanding_rows": 409,
+  "zero_disbursed_rows": 116927,
+  "quintiles": [
+   {
+    "bin": "(-0.001, 0.333]",
+    "rows": 16492,
+    "positives": 2618,
+    "default_rate": 0.1587,
+    "lift": 0.89
+   },
+   {
+    "bin": "(0.333, 0.597]",
+    "rows": 16492,
+    "positives": 2719,
+    "default_rate": 0.1649,
+    "lift": 0.93
+   },
+   {
+    "bin": "(0.597, 0.786]",
+    "rows": 16491,
+    "positives": 2760,
+    "default_rate": 0.1674,
+    "lift": 0.94
+   },
+   {
+    "bin": "(0.786, 0.947]",
+    "rows": 16492,
+    "positives": 2627,
+    "default_rate": 0.1593,
+    "lift": 0.9
+   },
+   {
+    "bin": "(0.947, 5.0]",
+    "rows": 16492,
+    "positives": 2995,
+    "default_rate": 0.1816,
+    "lift": 1.02
+   }
+  ],
+  "binned": [
+   {
+    "bin": "Q1_≤0.333",
+    "rows": 16261,
+    "positives": 2577,
+    "default_rate": 0.1585,
+    "lift": 0.89,
+    "row_share": 0.0814
+   },
+   {
+    "bin": "Q2(0.333,0.595]",
+    "rows": 16550,
+    "positives": 2730,
+    "default_rate": 0.165,
+    "lift": 0.93,
+    "row_share": 0.0829
+   },
+   {
+    "bin": "Q3(0.595,0.785]",
+    "rows": 16560,
+    "positives": 2770,
+    "default_rate": 0.1673,
+    "lift": 0.94,
+    "row_share": 0.0829
+   },
+   {
+    "bin": "Q4(0.785,0.946]",
+    "rows": 16490,
+    "positives": 2630,
+    "default_rate": 0.1595,
+    "lift": 0.9,
+    "row_share": 0.0826
+   },
+   {
+    "bin": "Q5_>0.946",
+    "rows": 16598,
+    "positives": 3012,
+    "default_rate": 0.1815,
+    "lift": 1.02,
+    "row_share": 0.0831
+   }
+  ],
+  "note": "total_disbursed_loan>0 的 82,790 行（41.45%）可定义使用率；其中 331 行未结清额为负被排除后，本表分档/分位基于 82,459 行（41.29%）。其余 116,927 行（58.55%）total_disbursed_loan=0（无历史放款/新客），使用率未定义而非真实 0；建模时负未结清截断为 0 并保留 82,790 行、缺失加指示。使用率与违约率仅弱正相关（分档 Q5 18.15% vs Q1 15.85%，+2.30pp，非单调）"
+ },
+ "ltv_x_utilization": {
+  "cells": [
+   {
+    "ltv_bin": "Q1_低LTV(≤0.64)",
+    "util_bin": "Q1_≤0.333",
+    "rows": 2803,
+    "default_rate": 0.1067
+   },
+   {
+    "ltv_bin": "Q1_低LTV(≤0.64)",
+    "util_bin": "Q2(0.333,0.595]",
+    "rows": 2675,
+    "default_rate": 0.1118
+   },
+   {
+    "ltv_bin": "Q1_低LTV(≤0.64)",
+    "util_bin": "Q3(0.595,0.785]",
+    "rows": 2769,
+    "default_rate": 0.1206
+   },
+   {
+    "ltv_bin": "Q1_低LTV(≤0.64)",
+    "util_bin": "Q4(0.785,0.946]",
+    "rows": 2742,
+    "default_rate": 0.1109
+   },
+   {
+    "ltv_bin": "Q1_低LTV(≤0.64)",
+    "util_bin": "Q5_>0.946",
+    "rows": 2986,
+    "default_rate": 0.1323
+   },
+   {
+    "ltv_bin": "Q2(0.64,0.718]",
+    "util_bin": "Q1_≤0.333",
+    "rows": 3040,
+    "default_rate": 0.1336
+   },
+   {
+    "ltv_bin": "Q2(0.64,0.718]",
+    "util_bin": "Q2(0.333,0.595]",
+    "rows": 2912,
+    "default_rate": 0.1363
+   },
+   {
+    "ltv_bin": "Q2(0.64,0.718]",
+    "util_bin": "Q3(0.595,0.785]",
+    "rows": 2999,
+    "default_rate": 0.1487
+   },
+   {
+    "ltv_bin": "Q2(0.64,0.718]",
+    "util_bin": "Q4(0.785,0.946]",
+    "rows": 3002,
+    "default_rate": 0.1539
+   },
+   {
+    "ltv_bin": "Q2(0.64,0.718]",
+    "util_bin": "Q5_>0.946",
+    "rows": 3179,
+    "default_rate": 0.1648
+   },
+   {
+    "ltv_bin": "Q3(0.718,0.769]",
+    "util_bin": "Q1_≤0.333",
+    "rows": 3164,
+    "default_rate": 0.1523
+   },
+   {
+    "ltv_bin": "Q3(0.718,0.769]",
+    "util_bin": "Q2(0.333,0.595]",
+    "rows": 3302,
+    "default_rate": 0.169
+   },
+   {
+    "ltv_bin": "Q3(0.718,0.769]",
+    "util_bin": "Q3(0.595,0.785]",
+    "rows": 3208,
+    "default_rate": 0.1649
+   },
+   {
+    "ltv_bin": "Q3(0.718,0.769]",
+    "util_bin": "Q4(0.785,0.946]",
+    "rows": 3188,
+    "default_rate": 0.1612
+   },
+   {
+    "ltv_bin": "Q3(0.718,0.769]",
+    "util_bin": "Q5_>0.946",
+    "rows": 3368,
+    "default_rate": 0.1755
+   },
+   {
+    "ltv_bin": "Q4(0.769,0.823]",
+    "util_bin": "Q1_≤0.333",
+    "rows": 3398,
+    "default_rate": 0.1886
+   },
+   {
+    "ltv_bin": "Q4(0.769,0.823]",
+    "util_bin": "Q2(0.333,0.595]",
+    "rows": 3599,
+    "default_rate": 0.1745
+   },
+   {
+    "ltv_bin": "Q4(0.769,0.823]",
+    "util_bin": "Q3(0.595,0.785]",
+    "rows": 3526,
+    "default_rate": 0.1883
+   },
+   {
+    "ltv_bin": "Q4(0.769,0.823]",
+    "util_bin": "Q4(0.785,0.946]",
+    "rows": 3532,
+    "default_rate": 0.1755
+   },
+   {
+    "ltv_bin": "Q4(0.769,0.823]",
+    "util_bin": "Q5_>0.946",
+    "rows": 3351,
+    "default_rate": 0.2065
+   },
+   {
+    "ltv_bin": "Q5_高LTV(>0.823)",
+    "util_bin": "Q1_≤0.333",
+    "rows": 3856,
+    "default_rate": 0.1942
+   },
+   {
+    "ltv_bin": "Q5_高LTV(>0.823)",
+    "util_bin": "Q2(0.333,0.595]",
+    "rows": 4062,
+    "default_rate": 0.2088
+   },
+   {
+    "ltv_bin": "Q5_高LTV(>0.823)",
+    "util_bin": "Q3(0.595,0.785]",
+    "rows": 4058,
+    "default_rate": 0.1964
+   },
+   {
+    "ltv_bin": "Q5_高LTV(>0.823)",
+    "util_bin": "Q4(0.785,0.946]",
+    "rows": 4026,
+    "default_rate": 0.1813
+   },
+   {
+    "ltv_bin": "Q5_高LTV(>0.823)",
+    "util_bin": "Q5_>0.946",
+    "rows": 3714,
+    "default_rate": 0.2181
+   }
+  ],
+  "note": "LTV 五档 × 使用率五档；每格为行数与违约率，用于静态风险矩阵"
+ },
+ "overdue_and_bureau_counts": [
+  {
+   "feature": "total_overdue_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 176687,
+     "default_rate": 0.1714,
+     "lift": 0.97
+    },
+    {
+     "value": "1",
+     "rows": 17438,
+     "default_rate": 0.2195,
+     "lift": 1.24
+    },
+    {
+     "value": "2",
+     "rows": 3761,
+     "default_rate": 0.2329,
+     "lift": 1.31
+    },
+    {
+     "value": "3",
+     "rows": 1097,
+     "default_rate": 0.2434,
+     "lift": 1.37
+    },
+    {
+     "value": "4",
+     "rows": 374,
+     "default_rate": 0.2406,
+     "lift": 1.36
+    },
+    {
+     "value": "5",
+     "rows": 360,
+     "default_rate": 0.2083,
+     "lift": 1.17
+    }
+   ]
+  },
+  {
+   "feature": "main_account_overdue_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 177524,
+     "default_rate": 0.1713,
+     "lift": 0.97
+    },
+    {
+     "value": "1",
+     "rows": 16929,
+     "default_rate": 0.2221,
+     "lift": 1.25
+    },
+    {
+     "value": "2",
+     "rows": 3584,
+     "default_rate": 0.2388,
+     "lift": 1.35
+    },
+    {
+     "value": "3",
+     "rows": 1006,
+     "default_rate": 0.2416,
+     "lift": 1.36
+    },
+    {
+     "value": "4",
+     "rows": 344,
+     "default_rate": 0.25,
+     "lift": 1.41
+    },
+    {
+     "value": "5",
+     "rows": 330,
+     "default_rate": 0.2121,
+     "lift": 1.2
+    }
+   ]
+  },
+  {
+   "feature": "sub_account_overdue_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 198567,
+     "default_rate": 0.1775,
+     "lift": 1.0
+    },
+    {
+     "value": "1",
+     "rows": 968,
+     "default_rate": 0.1457,
+     "lift": 0.82
+    },
+    {
+     "value": "2",
+     "rows": 111,
+     "default_rate": 0.1892,
+     "lift": 1.07
+    },
+    {
+     "value": "3",
+     "rows": 41,
+     "default_rate": 0.1951,
+     "lift": 1.1
+    },
+    {
+     "value": "4",
+     "rows": 16,
+     "default_rate": 0.125,
+     "lift": 0.7
+    },
+    {
+     "value": "5",
+     "rows": 14,
+     "default_rate": 0.2143,
+     "lift": 1.21
+    }
+   ]
+  },
+  {
+   "feature": "last_six_month_defaulted_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 184345,
+     "default_rate": 0.1735,
+     "lift": 0.98
+    },
+    {
+     "value": "1",
+     "rows": 12655,
+     "default_rate": 0.2224,
+     "lift": 1.25
+    },
+    {
+     "value": "2",
+     "rows": 2054,
+     "default_rate": 0.2254,
+     "lift": 1.27
+    },
+    {
+     "value": "3",
+     "rows": 459,
+     "default_rate": 0.244,
+     "lift": 1.38
+    },
+    {
+     "value": "4",
+     "rows": 111,
+     "default_rate": 0.2793,
+     "lift": 1.57
+    },
+    {
+     "value": "5",
+     "rows": 93,
+     "default_rate": 0.2581,
+     "lift": 1.45
+    }
+   ]
+  },
+  {
+   "feature": "last_six_month_new_loan_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 155081,
+     "default_rate": 0.1834,
+     "lift": 1.03
+    },
+    {
+     "value": "1",
+     "rows": 27757,
+     "default_rate": 0.1618,
+     "lift": 0.91
+    },
+    {
+     "value": "2",
+     "rows": 9474,
+     "default_rate": 0.1541,
+     "lift": 0.87
+    },
+    {
+     "value": "3",
+     "rows": 3874,
+     "default_rate": 0.1417,
+     "lift": 0.8
+    },
+    {
+     "value": "4",
+     "rows": 1679,
+     "default_rate": 0.1435,
+     "lift": 0.81
+    },
+    {
+     "value": "5",
+     "rows": 1852,
+     "default_rate": 0.135,
+     "lift": 0.76
+    }
+   ]
+  },
+  {
+   "feature": "enquirie_no",
+   "bins": [
+    {
+     "value": "0",
+     "rows": 173239,
+     "default_rate": 0.1717,
+     "lift": 0.97
+    },
+    {
+     "value": "1",
+     "rows": 18972,
+     "default_rate": 0.2015,
+     "lift": 1.14
+    },
+    {
+     "value": "2",
+     "rows": 4608,
+     "default_rate": 0.2361,
+     "lift": 1.33
+    },
+    {
+     "value": "3",
+     "rows": 1469,
+     "default_rate": 0.2342,
+     "lift": 1.32
+    },
+    {
+     "value": "4",
+     "rows": 645,
+     "default_rate": 0.2527,
+     "lift": 1.42
+    },
+    {
+     "value": "5",
+     "rows": 784,
+     "default_rate": 0.3304,
+     "lift": 1.86
+    }
+   ]
+  }
+ ],
+ "account_structure": {
+  "by_sub_account_present": [
+   {
+    "bin": "0",
+    "rows": 194668,
+    "positives": 34674,
+    "default_rate": 0.1781,
+    "lift": 1.0,
+    "row_share": 0.9747
+   },
+   {
+    "bin": "1",
+    "rows": 5049,
+    "positives": 754,
+    "default_rate": 0.1493,
+    "lift": 0.84,
+    "row_share": 0.0253
+   }
+  ],
+  "by_main_active_present": [
+   {
+    "bin": "0",
+    "rows": 116995,
+    "positives": 21702,
+    "default_rate": 0.1855,
+    "lift": 1.05,
+    "row_share": 0.5858
+   },
+   {
+    "bin": "1",
+    "rows": 82722,
+    "positives": 13726,
+    "default_rate": 0.1659,
+    "lift": 0.94,
+    "row_share": 0.4142
+   }
+  ],
+  "by_main_inactive_present": [
+   {
+    "bin": "0",
+    "rows": 128291,
+    "positives": 24225,
+    "default_rate": 0.1888,
+    "lift": 1.06,
+    "row_share": 0.6424
+   },
+   {
+    "bin": "1",
+    "rows": 71426,
+    "positives": 11203,
+    "default_rate": 0.1568,
+    "lift": 0.88,
+    "row_share": 0.3576
+   }
+  ],
+  "by_total_loan_count": [
+   {
+    "bin": "0笔",
+    "rows": 98703,
+    "positives": 18714,
+    "default_rate": 0.1896,
+    "lift": 1.07,
+    "row_share": 0.4942
+   },
+   {
+    "bin": "1笔",
+    "rows": 29903,
+    "positives": 5444,
+    "default_rate": 0.1821,
+    "lift": 1.03,
+    "row_share": 0.1497
+   },
+   {
+    "bin": "2笔",
+    "rows": 16904,
+    "positives": 2943,
+    "default_rate": 0.1741,
+    "lift": 0.98,
+    "row_share": 0.0846
+   },
+   {
+    "bin": "3-4笔",
+    "rows": 19512,
+    "positives": 3144,
+    "default_rate": 0.1611,
+    "lift": 0.91,
+    "row_share": 0.0977
+   },
+   {
+    "bin": "5-10笔",
+    "rows": 22924,
+    "positives": 3581,
+    "default_rate": 0.1562,
+    "lift": 0.88,
+    "row_share": 0.1148
+   },
+   {
+    "bin": ">10笔",
+    "rows": 11771,
+    "positives": 1602,
+    "default_rate": 0.1361,
+    "lift": 0.77,
+    "row_share": 0.0589
+   }
+  ],
+  "active_share_quintiles": [
+   {
+    "bin": "(-0.001, 0.158]",
+    "rows": 20236,
+    "positives": 3328,
+    "default_rate": 0.1645,
+    "lift": 0.93
+   },
+   {
+    "bin": "(0.158, 0.429]",
+    "rows": 20961,
+    "positives": 3176,
+    "default_rate": 0.1515,
+    "lift": 0.85
+   },
+   {
+    "bin": "(0.429, 0.667]",
+    "rows": 24109,
+    "positives": 3724,
+    "default_rate": 0.1545,
+    "lift": 0.87
+   },
+   {
+    "bin": "(0.667, 1.0]",
+    "rows": 35708,
+    "positives": 6486,
+    "default_rate": 0.1816,
+    "lift": 1.02
+   }
+  ]
+ },
+ "negative_outstanding_rows": {
+  "rows": 409,
+  "default_rate": 0.1222,
+  "note": "负未结清额疑似冲正/退款或录入异常，单列 negative_outstanding 标记并截断为 0，不能当正常余额使用"
+ },
+ "key_findings": [
+  "LTV（放款/车价）是数值特征里最强单变量信号：Q1 违约率 12.03% → Q5 21.99%",
+  "逾期历史存在但弱：有逾期记录者违约率 21.4%-24.0%，无逾期 17.1%-17.7%；不是标签副本",
+  "近期多头/查询：enquirie_no 高、last_six_month_new_loan_no 多与更高违约率相关（方向相反的两类行为需一起看）",
+  "额度使用率在高档略升（Q1 15.8% → Q5 18.2%），远弱于 LTV，需与 LTV 交叉看"
+ ],
+ "runtime_seconds": 2.6
+}

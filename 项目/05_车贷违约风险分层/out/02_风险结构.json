@@ -1,0 +1,1267 @@
+{
+ "base": {
+  "rows": 199717,
+  "positives": 35428,
+  "default_rate": 0.1774
+ },
+ "credit_record_missing": {
+  "zero_placeholder_rows": {
+   "credit_score==0": 99692,
+   "credit_history==0": 101552,
+   "average_age==0": 101753,
+   "Credit_level==-1": 110733
+  },
+  "by_has_credit_record": [
+   {
+    "has_credit_score": 0.0,
+    "rows": 99692,
+    "positives": 18918,
+    "default_rate": 0.1898,
+    "lift": 1.07,
+    "row_share": 0.4992
+   },
+   {
+    "has_credit_score": 1.0,
+    "rows": 100025,
+    "positives": 16510,
+    "default_rate": 0.1651,
+    "lift": 0.93,
+    "row_share": 0.5008
+   }
+  ],
+  "by_unrated": [
+   {
+    "unrated": 0.0,
+    "rows": 88984,
+    "positives": 14562,
+    "default_rate": 0.1636,
+    "lift": 0.92,
+    "row_share": 0.4456
+   },
+   {
+    "unrated": 1.0,
+    "rows": 110733,
+    "positives": 20866,
+    "default_rate": 0.1884,
+    "lift": 1.06,
+    "row_share": 0.5544
+   }
+  ],
+  "interpretation": "约一半客户 credit_score/credit_history/average_age 同时为 0（无征信记录，占位值不是真实 0 分）；无记录组违约率高于有记录组，但差异约 2.5pp；该组不能按信用分连续解释，需单独冷启动策略"
+ },
+ "credit_score_bins": [
+  {
+   "credit_score_bin": "0_无记录",
+   "rows": 99692,
+   "positives": 18918,
+   "default_rate": 0.1898,
+   "lift": 1.07,
+   "row_share": 0.4992
+  },
+  {
+   "credit_score_bin": "(0,100]",
+   "rows": 11041,
+   "positives": 1948,
+   "default_rate": 0.1764,
+   "lift": 0.99,
+   "row_share": 0.0553
+  },
+  {
+   "credit_score_bin": "(100,300]",
+   "rows": 7354,
+   "positives": 1849,
+   "default_rate": 0.2514,
+   "lift": 1.42,
+   "row_share": 0.0368
+  },
+  {
+   "credit_score_bin": "(300,500]",
+   "rows": 7100,
+   "positives": 1643,
+   "default_rate": 0.2314,
+   "lift": 1.3,
+   "row_share": 0.0356
+  },
+  {
+   "credit_score_bin": "(500,650]",
+   "rows": 18051,
+   "positives": 3637,
+   "default_rate": 0.2015,
+   "lift": 1.14,
+   "row_share": 0.0904
+  },
+  {
+   "credit_score_bin": "(650,750]",
+   "rows": 34074,
+   "positives": 4801,
+   "default_rate": 0.1409,
+   "lift": 0.79,
+   "row_share": 0.1706
+  },
+  {
+   "credit_score_bin": "(750,900]",
+   "rows": 22405,
+   "positives": 2632,
+   "default_rate": 0.1175,
+   "lift": 0.66,
+   "row_share": 0.1122
+  }
+ ],
+ "credit_history_bins": [
+  {
+   "credit_history_bin": "0_无记录",
+   "rows": 101552,
+   "positives": 19277,
+   "default_rate": 0.1898,
+   "lift": 1.07,
+   "row_share": 0.5085
+  },
+  {
+   "credit_history_bin": "1-12",
+   "rows": 27954,
+   "positives": 4841,
+   "default_rate": 0.1732,
+   "lift": 0.98,
+   "row_share": 0.14
+  },
+  {
+   "credit_history_bin": "13-24",
+   "rows": 26630,
+   "positives": 4278,
+   "default_rate": 0.1606,
+   "lift": 0.91,
+   "row_share": 0.1333
+  },
+  {
+   "credit_history_bin": "25-48",
+   "rows": 27188,
+   "positives": 4605,
+   "default_rate": 0.1694,
+   "lift": 0.95,
+   "row_share": 0.1361
+  },
+  {
+   "credit_history_bin": "49-72",
+   "rows": 10280,
+   "positives": 1574,
+   "default_rate": 0.1531,
+   "lift": 0.86,
+   "row_share": 0.0515
+  },
+  {
+   "credit_history_bin": "73-120",
+   "rows": 6113,
+   "positives": 853,
+   "default_rate": 0.1395,
+   "lift": 0.79,
+   "row_share": 0.0306
+  }
+ ],
+ "average_age_bins": [
+  {
+   "average_age_bin": "0_无记录",
+   "rows": 101753,
+   "positives": 19337,
+   "default_rate": 0.19,
+   "lift": 1.07,
+   "row_share": 0.5095
+  },
+  {
+   "average_age_bin": "1-24",
+   "rows": 75768,
+   "positives": 12490,
+   "default_rate": 0.1648,
+   "lift": 0.93,
+   "row_share": 0.3794
+  },
+  {
+   "average_age_bin": "25-48",
+   "rows": 17039,
+   "positives": 2799,
+   "default_rate": 0.1643,
+   "lift": 0.93,
+   "row_share": 0.0853
+  },
+  {
+   "average_age_bin": "49-72",
+   "rows": 3769,
+   "positives": 577,
+   "default_rate": 0.1531,
+   "lift": 0.86,
+   "row_share": 0.0189
+  },
+  {
+   "average_age_bin": "73-120",
+   "rows": 1388,
+   "positives": 225,
+   "default_rate": 0.1621,
+   "lift": 0.91,
+   "row_share": 0.0069
+  }
+ ],
+ "credit_level": [
+  {
+   "Credit_level": "-1",
+   "rows": 110733,
+   "positives": 20866,
+   "default_rate": 0.1884,
+   "lift": 1.06,
+   "row_share": 0.5544
+  },
+  {
+   "Credit_level": "1",
+   "rows": 7354,
+   "positives": 1849,
+   "default_rate": 0.2514,
+   "lift": 1.42,
+   "row_share": 0.0368
+  },
+  {
+   "Credit_level": "2",
+   "rows": 957,
+   "positives": 212,
+   "default_rate": 0.2215,
+   "lift": 1.25,
+   "row_share": 0.0048
+  },
+  {
+   "Credit_level": "3",
+   "rows": 7007,
+   "positives": 1614,
+   "default_rate": 0.2303,
+   "lift": 1.3,
+   "row_share": 0.0351
+  },
+  {
+   "Credit_level": "4",
+   "rows": 3195,
+   "positives": 688,
+   "default_rate": 0.2153,
+   "lift": 1.21,
+   "row_share": 0.016
+  },
+  {
+   "Credit_level": "5",
+   "rows": 4683,
+   "positives": 1050,
+   "default_rate": 0.2242,
+   "lift": 1.26,
+   "row_share": 0.0234
+  },
+  {
+   "Credit_level": "6",
+   "rows": 5833,
+   "positives": 1158,
+   "default_rate": 0.1985,
+   "lift": 1.12,
+   "row_share": 0.0292
+  },
+  {
+   "Credit_level": "7",
+   "rows": 3476,
+   "positives": 558,
+   "default_rate": 0.1605,
+   "lift": 0.9,
+   "row_share": 0.0174
+  },
+  {
+   "Credit_level": "8",
+   "rows": 7329,
+   "positives": 1121,
+   "default_rate": 0.153,
+   "lift": 0.86,
+   "row_share": 0.0367
+  },
+  {
+   "Credit_level": "9",
+   "rows": 5061,
+   "positives": 706,
+   "default_rate": 0.1395,
+   "lift": 0.79,
+   "row_share": 0.0253
+  },
+  {
+   "Credit_level": "10",
+   "rows": 9881,
+   "positives": 1155,
+   "default_rate": 0.1169,
+   "lift": 0.66,
+   "row_share": 0.0495
+  },
+  {
+   "Credit_level": "11",
+   "rows": 13880,
+   "positives": 1978,
+   "default_rate": 0.1425,
+   "lift": 0.8,
+   "row_share": 0.0695
+  },
+  {
+   "Credit_level": "12",
+   "rows": 8027,
+   "positives": 825,
+   "default_rate": 0.1028,
+   "lift": 0.58,
+   "row_share": 0.0402
+  },
+  {
+   "Credit_level": "13",
+   "rows": 12301,
+   "positives": 1648,
+   "default_rate": 0.134,
+   "lift": 0.76,
+   "row_share": 0.0616
+  }
+ ],
+ "employment_type": [
+  {
+   "employment_type": 0.0,
+   "rows": 108941,
+   "positives": 20339,
+   "default_rate": 0.1867,
+   "lift": 1.05,
+   "row_share": 0.5455
+  },
+  {
+   "employment_type": 1.0,
+   "rows": 84195,
+   "positives": 13925,
+   "default_rate": 0.1654,
+   "lift": 0.93,
+   "row_share": 0.4216
+  },
+  {
+   "employment_type": 2.0,
+   "rows": 6581,
+   "positives": 1164,
+   "default_rate": 0.1769,
+   "lift": 1.0,
+   "row_share": 0.033
+  }
+ ],
+ "age_bins": [
+  {
+   "age_bin": "18-25",
+   "rows": 45459,
+   "positives": 8967,
+   "default_rate": 0.1973,
+   "lift": 1.11,
+   "row_share": 0.2276
+  },
+  {
+   "age_bin": "26-30",
+   "rows": 41032,
+   "positives": 7531,
+   "default_rate": 0.1835,
+   "lift": 1.03,
+   "row_share": 0.2055
+  },
+  {
+   "age_bin": "31-35",
+   "rows": 33975,
+   "positives": 5966,
+   "default_rate": 0.1756,
+   "lift": 0.99,
+   "row_share": 0.1701
+  },
+  {
+   "age_bin": "36-40",
+   "rows": 27069,
+   "positives": 4534,
+   "default_rate": 0.1675,
+   "lift": 0.94,
+   "row_share": 0.1355
+  },
+  {
+   "age_bin": "41-45",
+   "rows": 22045,
+   "positives": 3647,
+   "default_rate": 0.1654,
+   "lift": 0.93,
+   "row_share": 0.1104
+  },
+  {
+   "age_bin": "46-50",
+   "rows": 15753,
+   "positives": 2591,
+   "default_rate": 0.1645,
+   "lift": 0.93,
+   "row_share": 0.0789
+  },
+  {
+   "age_bin": "51-55",
+   "rows": 8988,
+   "positives": 1397,
+   "default_rate": 0.1554,
+   "lift": 0.88,
+   "row_share": 0.045
+  },
+  {
+   "age_bin": "56-60",
+   "rows": 4579,
+   "positives": 711,
+   "default_rate": 0.1553,
+   "lift": 0.88,
+   "row_share": 0.0229
+  },
+  {
+   "age_bin": "61-69",
+   "rows": 817,
+   "positives": 84,
+   "default_rate": 0.1028,
+   "lift": 0.58,
+   "row_share": 0.0041
+  }
+ ],
+ "id_flags": {
+  "Driving_flag": [
+   {
+    "Driving_flag": 0.0,
+    "rows": 195054,
+    "positives": 34688,
+    "default_rate": 0.1778,
+    "lift": 1.0,
+    "row_share": 0.9767
+   },
+   {
+    "Driving_flag": 1.0,
+    "rows": 4663,
+    "positives": 740,
+    "default_rate": 0.1587,
+    "lift": 0.89,
+    "row_share": 0.0233
+   }
+  ],
+  "passport_flag": [
+   {
+    "passport_flag": 0.0,
+    "rows": 199289,
+    "positives": 35372,
+    "default_rate": 0.1775,
+    "lift": 1.0,
+    "row_share": 0.9979
+   },
+   {
+    "passport_flag": 1.0,
+    "rows": 428,
+    "positives": 56,
+    "default_rate": 0.1308,
+    "lift": 0.74,
+    "row_share": 0.0021
+   }
+  ],
+  "note": "mobileno_flag/idcard_flag 为常量全 1，无区分度"
+ },
+ "area": {
+  "n_areas": 22,
+  "chi2_test": {
+   "chi2": 1178.13,
+   "dof": 21,
+   "p_value": 2.764e-236,
+   "cramers_v": 0.0768,
+   "note": "粗分类卡方；高基数类（area/branch/supplier）存在小期望频数，p 值仅供描述"
+  },
+  "all_areas": [
+   {
+    "area_id": 13.0,
+    "rows": 15055,
+    "positives": 3837,
+    "default_rate": 0.2549,
+    "lift": 1.44,
+    "row_share": 0.0754
+   },
+   {
+    "area_id": 14.0,
+    "rows": 7917,
+    "positives": 1830,
+    "default_rate": 0.2311,
+    "lift": 1.3,
+    "row_share": 0.0396
+   },
+   {
+    "area_id": 2.0,
+    "rows": 3505,
+    "positives": 781,
+    "default_rate": 0.2228,
+    "lift": 1.26,
+    "row_share": 0.0175
+   },
+   {
+    "area_id": 12.0,
+    "rows": 3570,
+    "positives": 768,
+    "default_rate": 0.2151,
+    "lift": 1.21,
+    "row_share": 0.0179
+   },
+   {
+    "area_id": 17.0,
+    "rows": 3388,
+    "positives": 700,
+    "default_rate": 0.2066,
+    "lift": 1.16,
+    "row_share": 0.017
+   },
+   {
+    "area_id": 8.0,
+    "rows": 12146,
+    "positives": 2268,
+    "default_rate": 0.1867,
+    "lift": 1.05,
+    "row_share": 0.0608
+   },
+   {
+    "area_id": 18.0,
+    "rows": 4665,
+    "positives": 838,
+    "default_rate": 0.1796,
+    "lift": 1.01,
+    "row_share": 0.0234
+   },
+   {
+    "area_id": 15.0,
+    "rows": 4403,
+    "positives": 770,
+    "default_rate": 0.1749,
+    "lift": 0.99,
+    "row_share": 0.022
+   },
+   {
+    "area_id": 9.0,
+    "rows": 13599,
+    "positives": 2375,
+    "default_rate": 0.1746,
+    "lift": 0.98,
+    "row_share": 0.0681
+   },
+   {
+    "area_id": 4.0,
+    "rows": 38455,
+    "positives": 6507,
+    "default_rate": 0.1692,
+    "lift": 0.95,
+    "row_share": 0.1925
+   },
+   {
+    "area_id": 7.0,
+    "rows": 5808,
+    "positives": 976,
+    "default_rate": 0.168,
+    "lift": 0.95,
+    "row_share": 0.0291
+   },
+   {
+    "area_id": 6.0,
+    "rows": 28799,
+    "positives": 4826,
+    "default_rate": 0.1676,
+    "lift": 0.94,
+    "row_share": 0.1442
+   },
+   {
+    "area_id": 11.0,
+    "rows": 5793,
+    "positives": 953,
+    "default_rate": 0.1645,
+    "lift": 0.93,
+    "row_share": 0.029
+   },
+   {
+    "area_id": 21.0,
+    "rows": 131,
+    "positives": 21,
+    "default_rate": 0.1603,
+    "lift": 0.9,
+    "row_share": 0.0007
+   },
+   {
+    "area_id": 5.0,
+    "rows": 8720,
+    "positives": 1391,
+    "default_rate": 0.1595,
+    "lift": 0.9,
+    "row_share": 0.0437
+   },
+   {
+    "area_id": 3.0,
+    "rows": 29450,
+    "positives": 4516,
+    "default_rate": 0.1533,
+    "lift": 0.86,
+    "row_share": 0.1475
+   },
+   {
+    "area_id": 16.0,
+    "rows": 2322,
+    "positives": 356,
+    "default_rate": 0.1533,
+    "lift": 0.86,
+    "row_share": 0.0116
+   },
+   {
+    "area_id": 19.0,
+    "rows": 889,
+    "positives": 132,
+    "default_rate": 0.1485,
+    "lift": 0.84,
+    "row_share": 0.0045
+   },
+   {
+    "area_id": 10.0,
+    "rows": 3127,
+    "positives": 454,
+    "default_rate": 0.1452,
+    "lift": 0.82,
+    "row_share": 0.0157
+   },
+   {
+    "area_id": 1.0,
+    "rows": 7748,
+    "positives": 1098,
+    "default_rate": 0.1417,
+    "lift": 0.8,
+    "row_share": 0.0388
+   },
+   {
+    "area_id": 20.0,
+    "rows": 164,
+    "positives": 23,
+    "default_rate": 0.1402,
+    "lift": 0.79,
+    "row_share": 0.0008
+   },
+   {
+    "area_id": 22.0,
+    "rows": 63,
+    "positives": 8,
+    "default_rate": 0.127,
+    "lift": 0.72,
+    "row_share": 0.0003
+   }
+  ],
+  "areas_count_ge_500": [
+   {
+    "area_id": 1.0,
+    "rows": 7748,
+    "positives": 1098,
+    "default_rate": 0.1417,
+    "lift": 0.8,
+    "row_share": 0.0388
+   },
+   {
+    "area_id": 2.0,
+    "rows": 3505,
+    "positives": 781,
+    "default_rate": 0.2228,
+    "lift": 1.26,
+    "row_share": 0.0175
+   },
+   {
+    "area_id": 3.0,
+    "rows": 29450,
+    "positives": 4516,
+    "default_rate": 0.1533,
+    "lift": 0.86,
+    "row_share": 0.1475
+   },
+   {
+    "area_id": 4.0,
+    "rows": 38455,
+    "positives": 6507,
+    "default_rate": 0.1692,
+    "lift": 0.95,
+    "row_share": 0.1925
+   },
+   {
+    "area_id": 5.0,
+    "rows": 8720,
+    "positives": 1391,
+    "default_rate": 0.1595,
+    "lift": 0.9,
+    "row_share": 0.0437
+   },
+   {
+    "area_id": 6.0,
+    "rows": 28799,
+    "positives": 4826,
+    "default_rate": 0.1676,
+    "lift": 0.94,
+    "row_share": 0.1442
+   },
+   {
+    "area_id": 7.0,
+    "rows": 5808,
+    "positives": 976,
+    "default_rate": 0.168,
+    "lift": 0.95,
+    "row_share": 0.0291
+   },
+   {
+    "area_id": 8.0,
+    "rows": 12146,
+    "positives": 2268,
+    "default_rate": 0.1867,
+    "lift": 1.05,
+    "row_share": 0.0608
+   },
+   {
+    "area_id": 9.0,
+    "rows": 13599,
+    "positives": 2375,
+    "default_rate": 0.1746,
+    "lift": 0.98,
+    "row_share": 0.0681
+   },
+   {
+    "area_id": 10.0,
+    "rows": 3127,
+    "positives": 454,
+    "default_rate": 0.1452,
+    "lift": 0.82,
+    "row_share": 0.0157
+   },
+   {
+    "area_id": 11.0,
+    "rows": 5793,
+    "positives": 953,
+    "default_rate": 0.1645,
+    "lift": 0.93,
+    "row_share": 0.029
+   },
+   {
+    "area_id": 12.0,
+    "rows": 3570,
+    "positives": 768,
+    "default_rate": 0.2151,
+    "lift": 1.21,
+    "row_share": 0.0179
+   },
+   {
+    "area_id": 13.0,
+    "rows": 15055,
+    "positives": 3837,
+    "default_rate": 0.2549,
+    "lift": 1.44,
+    "row_share": 0.0754
+   },
+   {
+    "area_id": 14.0,
+    "rows": 7917,
+    "positives": 1830,
+    "default_rate": 0.2311,
+    "lift": 1.3,
+    "row_share": 0.0396
+   },
+   {
+    "area_id": 15.0,
+    "rows": 4403,
+    "positives": 770,
+    "default_rate": 0.1749,
+    "lift": 0.99,
+    "row_share": 0.022
+   },
+   {
+    "area_id": 16.0,
+    "rows": 2322,
+    "positives": 356,
+    "default_rate": 0.1533,
+    "lift": 0.86,
+    "row_share": 0.0116
+   },
+   {
+    "area_id": 17.0,
+    "rows": 3388,
+    "positives": 700,
+    "default_rate": 0.2066,
+    "lift": 1.16,
+    "row_share": 0.017
+   },
+   {
+    "area_id": 18.0,
+    "rows": 4665,
+    "positives": 838,
+    "default_rate": 0.1796,
+    "lift": 1.01,
+    "row_share": 0.0234
+   },
+   {
+    "area_id": 19.0,
+    "rows": 889,
+    "positives": 132,
+    "default_rate": 0.1485,
+    "lift": 0.84,
+    "row_share": 0.0045
+   }
+  ]
+ },
+ "channel_dispersion": {
+  "branch": {
+   "n_entities": 82,
+   "entities_share_count_ge_500": 0.8293,
+   "rows_share_count_ge_500": 0.9819,
+   "n_entities_ge_500": 68,
+   "ge500_rate_min": 0.1103,
+   "ge500_rate_max": 0.2847,
+   "ge500_lowest5": [
+    {
+     "id": 152,
+     "rows": 4314,
+     "default_rate": 0.1103
+    },
+    {
+     "id": 8,
+     "rows": 2778,
+     "default_rate": 0.112
+    },
+    {
+     "id": 1,
+     "rows": 4961,
+     "default_rate": 0.1226
+    },
+    {
+     "id": 17,
+     "rows": 1003,
+     "default_rate": 0.1236
+    },
+    {
+     "id": 19,
+     "rows": 5046,
+     "default_rate": 0.1286
+    }
+   ],
+   "ge500_highest5": [
+    {
+     "id": 146,
+     "rows": 4504,
+     "default_rate": 0.2398
+    },
+    {
+     "id": 78,
+     "rows": 1853,
+     "default_rate": 0.2434
+    },
+    {
+     "id": 36,
+     "rows": 7461,
+     "default_rate": 0.2477
+    },
+    {
+     "id": 254,
+     "rows": 1427,
+     "default_rate": 0.2754
+    },
+    {
+     "id": 251,
+     "rows": 3189,
+     "default_rate": 0.2847
+    }
+   ],
+   "chi2_test": {
+    "chi2": 2171.2,
+    "dof": 81,
+    "p_value": 0.0,
+    "cramers_v": 0.1043,
+    "note": "粗分类卡方；高基数类（area/branch/supplier）存在小期望频数，p 值仅供描述"
+   },
+   "note": "branch 仅用于业务离散度审计，不进主模型；小样本实体违约率波动大，默认避免按 ID 做硬规则"
+  },
+  "supplier": {
+   "n_entities": 2935,
+   "entities_share_count_ge_500": 0.0129,
+   "rows_share_count_ge_500": 0.1409,
+   "n_entities_ge_500": 38,
+   "ge500_rate_min": 0.0935,
+   "ge500_rate_max": 0.3019,
+   "ge500_lowest5": [
+    {
+     "id": 14375,
+     "rows": 973,
+     "default_rate": 0.0935
+    },
+    {
+     "id": 16277,
+     "rows": 540,
+     "default_rate": 0.1056
+    },
+    {
+     "id": 22350,
+     "rows": 540,
+     "default_rate": 0.1093
+    },
+    {
+     "id": 18166,
+     "rows": 1035,
+     "default_rate": 0.1121
+    },
+    {
+     "id": 14834,
+     "rows": 535,
+     "default_rate": 0.1234
+    }
+   ],
+   "ge500_highest5": [
+    {
+     "id": 21980,
+     "rows": 955,
+     "default_rate": 0.2534
+    },
+    {
+     "id": 15694,
+     "rows": 1064,
+     "default_rate": 0.2575
+    },
+    {
+     "id": 18473,
+     "rows": 825,
+     "default_rate": 0.2655
+    },
+    {
+     "id": 18317,
+     "rows": 1191,
+     "default_rate": 0.2897
+    },
+    {
+     "id": 20292,
+     "rows": 583,
+     "default_rate": 0.3019
+    }
+   ],
+   "chi2_test": {
+    "note": "supplier 2,935 个取值，卡方期望频数过小，不做卡方；看 >=500 行实体的率区间即可"
+   },
+   "note": "supplier 仅用于业务离散度审计，不进主模型；小样本实体违约率波动大，默认避免按 ID 做硬规则"
+  },
+  "employee": {
+   "n_entities": 3257,
+   "entities_share_count_ge_500": 0.0,
+   "rows_share_count_ge_500": 0.0,
+   "n_entities_ge_500": 0,
+   "ge500_rate_min": null,
+   "ge500_rate_max": null,
+   "ge500_lowest5": [],
+   "ge500_highest5": [],
+   "chi2_test": {
+    "chi2": 8593.36,
+    "dof": 3256,
+    "p_value": 0.0,
+    "cramers_v": 0.2074,
+    "note": "粗分类卡方；高基数类（area/branch/supplier）存在小期望频数，p 值仅供描述"
+   },
+   "note": "employee 仅用于业务离散度审计，不进主模型；小样本实体违约率波动大，默认避免按 ID 做硬规则"
+  },
+  "manufacturer": {
+   "n_entities": 11,
+   "entities_share_count_ge_500": 0.7273,
+   "rows_share_count_ge_500": 0.9999,
+   "n_entities_ge_500": 8,
+   "ge500_rate_min": 0.1551,
+   "ge500_rate_max": 0.2231,
+   "ge500_lowest5": [
+    {
+     "id": 145,
+     "rows": 664,
+     "default_rate": 0.1551
+    },
+    {
+     "id": 86,
+     "rows": 94164,
+     "default_rate": 0.167
+    },
+    {
+     "id": 67,
+     "rows": 2034,
+     "default_rate": 0.1681
+    },
+    {
+     "id": 51,
+     "rows": 23356,
+     "default_rate": 0.1697
+    },
+    {
+     "id": 49,
+     "rows": 8760,
+     "default_rate": 0.1813
+    }
+   ],
+   "ge500_highest5": [
+    {
+     "id": 51,
+     "rows": 23356,
+     "default_rate": 0.1697
+    },
+    {
+     "id": 49,
+     "rows": 8760,
+     "default_rate": 0.1813
+    },
+    {
+     "id": 120,
+     "rows": 8257,
+     "default_rate": 0.1826
+    },
+    {
+     "id": 45,
+     "rows": 48370,
+     "default_rate": 0.1872
+    },
+    {
+     "id": 48,
+     "rows": 14096,
+     "default_rate": 0.2231
+    }
+   ],
+   "chi2_test": {
+    "chi2": 320.25,
+    "dof": 10,
+    "p_value": 8.059e-63,
+    "cramers_v": 0.04,
+    "note": "粗分类卡方；高基数类（area/branch/supplier）存在小期望频数，p 值仅供描述"
+   },
+   "note": "manufacturer 仅用于业务离散度审计，不进主模型；小样本实体违约率波动大，默认避免按 ID 做硬规则"
+  }
+ },
+ "univariate_auc": [
+  {
+   "feature": "ltv",
+   "auc": 0.5699,
+   "abs_lift": 0.0699
+  },
+  {
+   "feature": "loan_to_asset_ratio",
+   "auc": 0.5698,
+   "abs_lift": 0.0698
+  },
+  {
+   "feature": "disbursed_amount",
+   "auc": 0.5648,
+   "abs_lift": 0.0648
+  },
+  {
+   "feature": "credit_score",
+   "auc": 0.4611,
+   "abs_lift": 0.0389
+  },
+  {
+   "feature": "Credit_level",
+   "auc": 0.4631,
+   "abs_lift": 0.0369
+  },
+  {
+   "feature": "area_id",
+   "auc": 0.5331,
+   "abs_lift": 0.0331
+  },
+  {
+   "feature": "main_account_loan_no",
+   "auc": 0.472,
+   "abs_lift": 0.028
+  },
+  {
+   "feature": "total_account_loan_no",
+   "auc": 0.4721,
+   "abs_lift": 0.0279
+  },
+  {
+   "feature": "main_account_inactive_loan_no",
+   "auc": 0.4725,
+   "abs_lift": 0.0275
+  },
+  {
+   "feature": "year_of_birth",
+   "auc": 0.5275,
+   "abs_lift": 0.0275
+  },
+  {
+   "feature": "age",
+   "auc": 0.4725,
+   "abs_lift": 0.0275
+  },
+  {
+   "feature": "sub_account_inactive_loan_no",
+   "auc": 0.4726,
+   "abs_lift": 0.0274
+  },
+  {
+   "feature": "credit_history",
+   "auc": 0.4751,
+   "abs_lift": 0.0249
+  },
+  {
+   "feature": "total_sanction_loan",
+   "auc": 0.476,
+   "abs_lift": 0.024
+  },
+  {
+   "feature": "main_account_sanction_loan",
+   "auc": 0.4761,
+   "abs_lift": 0.0239
+  },
+  {
+   "feature": "average_age",
+   "auc": 0.4767,
+   "abs_lift": 0.0233
+  },
+  {
+   "feature": "total_disbursed_loan",
+   "auc": 0.4768,
+   "abs_lift": 0.0232
+  },
+  {
+   "feature": "main_account_disbursed_loan",
+   "auc": 0.477,
+   "abs_lift": 0.023
+  },
+  {
+   "feature": "main_account_tenure",
+   "auc": 0.4779,
+   "abs_lift": 0.0221
+  },
+  {
+   "feature": "branch_id",
+   "auc": 0.5214,
+   "abs_lift": 0.0214
+  },
+  {
+   "feature": "main_account_active_loan_no",
+   "auc": 0.4787,
+   "abs_lift": 0.0213
+  },
+  {
+   "feature": "supplier_id",
+   "auc": 0.5213,
+   "abs_lift": 0.0213
+  },
+  {
+   "feature": "total_outstanding_loan",
+   "auc": 0.4798,
+   "abs_lift": 0.0202
+  },
+  {
+   "feature": "main_account_outstanding_loan",
+   "auc": 0.4801,
+   "abs_lift": 0.0199
+  },
+  {
+   "feature": "outstanding_disburse_ratio",
+   "auc": 0.4811,
+   "abs_lift": 0.0189
+  },
+  {
+   "feature": "main_account_overdue_no",
+   "auc": 0.5186,
+   "abs_lift": 0.0186
+  },
+  {
+   "feature": "total_overdue_no",
+   "auc": 0.5181,
+   "abs_lift": 0.0181
+  },
+  {
+   "feature": "manufacturer_id",
+   "auc": 0.4823,
+   "abs_lift": 0.0177
+  },
+  {
+   "feature": "enquirie_no",
+   "auc": 0.5174,
+   "abs_lift": 0.0174
+  },
+  {
+   "feature": "employment_type",
+   "auc": 0.4832,
+   "abs_lift": 0.0168
+  },
+  {
+   "feature": "last_six_month_new_loan_no",
+   "auc": 0.4835,
+   "abs_lift": 0.0165
+  },
+  {
+   "feature": "active_to_inactive_act_ratio",
+   "auc": 0.4854,
+   "abs_lift": 0.0146
+  },
+  {
+   "feature": "employee_code_id",
+   "auc": 0.5137,
+   "abs_lift": 0.0137
+  },
+  {
+   "feature": "last_six_month_defaulted_no",
+   "auc": 0.5124,
+   "abs_lift": 0.0124
+  },
+  {
+   "feature": "asset_cost",
+   "auc": 0.5121,
+   "abs_lift": 0.0121
+  },
+  {
+   "feature": "disburse_to_sactioned_ratio",
+   "auc": 0.5113,
+   "abs_lift": 0.0113
+  },
+  {
+   "feature": "total_monthly_payment",
+   "auc": 0.4937,
+   "abs_lift": 0.0063
+  },
+  {
+   "feature": "main_account_monthly_payment",
+   "auc": 0.4942,
+   "abs_lift": 0.0058
+  },
+  {
+   "feature": "sub_account_loan_no",
+   "auc": 0.4976,
+   "abs_lift": 0.0024
+  },
+  {
+   "feature": "sub_account_active_loan_no",
+   "auc": 0.4984,
+   "abs_lift": 0.0016
+  },
+  {
+   "feature": "sub_account_disbursed_loan",
+   "auc": 0.4984,
+   "abs_lift": 0.0016
+  },
+  {
+   "feature": "total_inactive_loan_no",
+   "auc": 0.4984,
+   "abs_lift": 0.0016
+  },
+  {
+   "feature": "sub_account_sanction_loan",
+   "auc": 0.4985,
+   "abs_lift": 0.0015
+  },
+  {
+   "feature": "sub_account_tenure",
+   "auc": 0.4985,
+   "abs_lift": 0.0015
+  },
+  {
+   "feature": "sub_account_outstanding_loan",
+   "auc": 0.4987,
+   "abs_lift": 0.0013
+  },
+  {
+   "feature": "sub_account_monthly_payment",
+   "auc": 0.4992,
+   "abs_lift": 0.0008
+  },
+  {
+   "feature": "sub_account_overdue_no",
+   "auc": 0.4995,
+   "abs_lift": 0.0005
+  }
+ ],
+ "notes": [
+  "所有分层默认率均为横截面关联，不能作因果解释；无时间轴，不能验证时间稳定性",
+  "credit_score/history/average_age 的 0 是无记录占位，应单独看「0_无记录」档而非并入连续轴",
+  "Credit_level 违约率并非严格单调（等级 1-5 高、10/12/13 低、11 回升），仅作分层参考",
+  "单变量 AUC 最高约 0.57（LTV），整体信号偏弱，模型增益有限，主模型预期 AUC 0.65 左右"
+ ],
+ "runtime_seconds": 3.8
+}

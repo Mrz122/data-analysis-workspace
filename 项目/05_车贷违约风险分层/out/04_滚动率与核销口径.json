@@ -1,0 +1,121 @@
+{
+ "rolling_rate": {
+  "applicable": false,
+  "definition_required": "滚动率（roll rate / 状态迁移率）需要相邻两期（如 M0→M1、M1→M2）月末账户状态（正常/逾期 1-30/31-60/61-90/90+ 天/核销），按「上期状态 × 本期状态」计算迁移矩阵",
+  "why_not_possible": [
+   "disbursed_date 仅一个取值 2019（unique=1），没有月份/日期粒度，无法定义观察期与表现期",
+   "没有申请日、首期还款日、月末 DPD 状态、还款计划或任何多期快照字段",
+   "loan_default 只有一个最终二值标签，不能拆成「上期未逾期→本期逾期」等迁移计数"
+  ],
+  "required_fields_if_recomputed": [
+   "account_id / loan_id + 观察月（yyyymm）",
+   "月末 DPD 或逾期账龄桶（M0/M1/M2/M3+）",
+   "余额、应还、实还、核销标记（charge_off_flag）",
+   "至少连续 2 期快照才能算 M0→M1 等滚动率"
+  ],
+  "conclusion": "本数据不支持真实滚动率分析；不做任何伪迁移矩阵，改用静态截面分层替代并在报告明示"
+ },
+ "writeoff_amount": {
+  "applicable": false,
+  "why": "字段说明中只有 sanction_loan（授信/批准额度）、disbursed_loan（放款额）、outstanding_loan（未结清额），没有坏账核销额/核销笔数字段",
+  "note": "不能把 sanction_loan 当『核销额』；若业务口头称『核销额』指坏账核销金额，本数据无法支持，需补充 charge_off_amount/charge_off_flag"
+ },
+ "static_alternatives": {
+  "overdue_bucket_distribution": {
+   "rows": [
+    {
+     "total_overdue_no_clipped_5": "0",
+     "rows": 176687,
+     "row_share": 0.8847,
+     "positives": 30292,
+     "default_rate": 0.1714,
+     "lift": 0.97
+    },
+    {
+     "total_overdue_no_clipped_5": "1",
+     "rows": 17438,
+     "row_share": 0.0873,
+     "positives": 3828,
+     "default_rate": 0.2195,
+     "lift": 1.24
+    },
+    {
+     "total_overdue_no_clipped_5": "2",
+     "rows": 3761,
+     "row_share": 0.0188,
+     "positives": 876,
+     "default_rate": 0.2329,
+     "lift": 1.31
+    },
+    {
+     "total_overdue_no_clipped_5": "3",
+     "rows": 1097,
+     "row_share": 0.0055,
+     "positives": 267,
+     "default_rate": 0.2434,
+     "lift": 1.37
+    },
+    {
+     "total_overdue_no_clipped_5": "4",
+     "rows": 374,
+     "row_share": 0.0019,
+     "positives": 90,
+     "default_rate": 0.2406,
+     "lift": 1.36
+    },
+    {
+     "total_overdue_no_clipped_5": "5",
+     "rows": 360,
+     "row_share": 0.0018,
+     "positives": 75,
+     "default_rate": 0.2083,
+     "lift": 1.17
+    }
+   ],
+   "note": "按当前累计逾期笔数分档的静态违约率阶梯，只能说明逾期历史的关联强弱；不是滚动率，也不能推断「逾期 1 次下月变成逾期 2 次」的概率"
+  },
+  "ltv_x_overdue_static_matrix": {
+   "rows": [
+    {
+     "ltv_group": "中低LTV(≤0.82)",
+     "overdue_flag": "无逾期记录",
+     "rows": 140103,
+     "positives": 22442,
+     "default_rate": 0.1602,
+     "lift": 0.9
+    },
+    {
+     "ltv_group": "中低LTV(≤0.82)",
+     "overdue_flag": "有逾期记录",
+     "rows": 17147,
+     "positives": 3608,
+     "default_rate": 0.2104,
+     "lift": 1.19
+    },
+    {
+     "ltv_group": "高LTV(>0.82)",
+     "overdue_flag": "无逾期记录",
+     "rows": 36584,
+     "positives": 7850,
+     "default_rate": 0.2146,
+     "lift": 1.21
+    },
+    {
+     "ltv_group": "高LTV(>0.82)",
+     "overdue_flag": "有逾期记录",
+     "rows": 5883,
+     "positives": 1528,
+     "default_rate": 0.2597,
+     "lift": 1.46
+    }
+   ],
+   "note": "高/中低 LTV × 是否有逾期记录 的静态交叉分层"
+  },
+  "overdue_logic_checks": {
+   "total_overdue_no_gt_total_account_loan_no": 0,
+   "loan_count_zero_but_overdue_positive": 0,
+   "note": "少量逻辑矛盾，按原值保留并在特征中显式标记；不影响总体分层方向"
+  }
+ },
+ "runtime_seconds": 1.0
+}

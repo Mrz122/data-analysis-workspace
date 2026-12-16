@@ -1,0 +1,707 @@
+{
+ "base": {
+  "rows": 199717,
+  "positives": 35428,
+  "rate": 0.1774
+ },
+ "two_proportion_tests": [
+  {
+   "test": "LTV 高（>0.823）vs 低（≤0.64）",
+   "group_a": {
+    "rows": 39931,
+    "positives": 8822,
+    "rate": 0.2209
+   },
+   "group_b": {
+    "rows": 39937,
+    "positives": 4805,
+    "rate": 0.1203
+   },
+   "diff_pp": 10.06,
+   "risk_ratio": 1.84,
+   "ci95_diff_pp": [
+    9.54,
+    10.58
+   ],
+   "z": 37.8,
+   "p_value_z": 0.0,
+   "chi2": 1428.47,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  },
+  {
+   "test": "有逾期记录 vs 无逾期记录",
+   "group_a": {
+    "rows": 23030,
+    "positives": 5136,
+    "rate": 0.223
+   },
+   "group_b": {
+    "rows": 176687,
+    "positives": 30292,
+    "rate": 0.1714
+   },
+   "diff_pp": 5.16,
+   "risk_ratio": 1.3,
+   "ci95_diff_pp": [
+    4.59,
+    5.72
+   ],
+   "z": 19.27,
+   "p_value_z": 9.705e-83,
+   "chi2": 371.31,
+   "p_value_chi2": 9.705e-83,
+   "significant_0.05": true
+  },
+  {
+   "test": "近 6 月有违约记录 vs 无",
+   "group_a": {
+    "rows": 15372,
+    "positives": 3445,
+    "rate": 0.2241
+   },
+   "group_b": {
+    "rows": 184345,
+    "positives": 31983,
+    "rate": 0.1735
+   },
+   "diff_pp": 5.06,
+   "risk_ratio": 1.29,
+   "ci95_diff_pp": [
+    4.38,
+    5.74
+   ],
+   "z": 15.78,
+   "p_value_z": 4.104e-56,
+   "chi2": 249.09,
+   "p_value_chi2": 4.104e-56,
+   "significant_0.05": true
+  },
+  {
+   "test": "有征信记录 vs 无征信记录",
+   "group_a": {
+    "rows": 100970,
+    "positives": 16707,
+    "rate": 0.1655
+   },
+   "group_b": {
+    "rows": 98747,
+    "positives": 18721,
+    "rate": 0.1896
+   },
+   "diff_pp": -2.41,
+   "risk_ratio": 0.87,
+   "ci95_diff_pp": [
+    -2.75,
+    -2.08
+   ],
+   "z": -14.11,
+   "p_value_z": 3.376e-45,
+   "chi2": 199.04,
+   "p_value_chi2": 3.376e-45,
+   "significant_0.05": true
+  },
+  {
+   "test": "就业类型 0 vs 1",
+   "group_a": {
+    "rows": 108941,
+    "positives": 20339,
+    "rate": 0.1867
+   },
+   "group_b": {
+    "rows": 84195,
+    "positives": 13925,
+    "rate": 0.1654
+   },
+   "diff_pp": 2.13,
+   "risk_ratio": 1.13,
+   "ci95_diff_pp": [
+    1.79,
+    2.47
+   ],
+   "z": 12.16,
+   "p_value_z": 5.386e-34,
+   "chi2": 147.75,
+   "p_value_chi2": 5.386e-34,
+   "significant_0.05": true
+  },
+  {
+   "test": "额度使用率 Q5（>0.946）vs Q1（≤0.333）",
+   "group_a": {
+    "rows": 16598,
+    "positives": 3012,
+    "rate": 0.1815
+   },
+   "group_b": {
+    "rows": 16592,
+    "positives": 2621,
+    "rate": 0.158
+   },
+   "diff_pp": 2.35,
+   "risk_ratio": 1.15,
+   "ci95_diff_pp": [
+    1.54,
+    3.16
+   ],
+   "z": 5.7,
+   "p_value_z": 1.181e-08,
+   "chi2": 32.52,
+   "p_value_chi2": 1.181e-08,
+   "significant_0.05": true
+  },
+  {
+   "test": "信用等级低档（1-5）vs 高档（10-13）",
+   "group_a": {
+    "rows": 23196,
+    "positives": 5413,
+    "rate": 0.2334
+   },
+   "group_b": {
+    "rows": 44089,
+    "positives": 5606,
+    "rate": 0.1272
+   },
+   "diff_pp": 10.62,
+   "risk_ratio": 1.84,
+   "ci95_diff_pp": [
+    9.99,
+    11.25
+   ],
+   "z": 35.38,
+   "p_value_z": 3.15e-274,
+   "chi2": 1251.94,
+   "p_value_chi2": 3.15e-274,
+   "significant_0.05": true
+  },
+  {
+   "test": "有查询记录 vs 无查询记录",
+   "group_a": {
+    "rows": 26478,
+    "positives": 5676,
+    "rate": 0.2144
+   },
+   "group_b": {
+    "rows": 173239,
+    "positives": 29752,
+    "rate": 0.1717
+   },
+   "diff_pp": 4.26,
+   "risk_ratio": 1.25,
+   "ci95_diff_pp": [
+    3.74,
+    4.79
+   ],
+   "z": 16.91,
+   "p_value_z": 3.706e-64,
+   "chi2": 286.0,
+   "p_value_chi2": 3.706e-64,
+   "significant_0.05": true
+  },
+  {
+   "test": "高 LTV(>0.82) 且无征信记录 vs 中低 LTV 且有征信记录",
+   "group_a": {
+    "rows": 17260,
+    "positives": 4298,
+    "rate": 0.249
+   },
+   "group_b": {
+    "rows": 75763,
+    "positives": 11627,
+    "rate": 0.1535
+   },
+   "diff_pp": 9.55,
+   "risk_ratio": 1.62,
+   "ci95_diff_pp": [
+    8.86,
+    10.25
+   ],
+   "z": 30.08,
+   "p_value_z": 1.015e-198,
+   "chi2": 904.53,
+   "p_value_chi2": 1.015e-198,
+   "significant_0.05": true
+  }
+ ],
+ "multiple_testing_note": "共 9 个探索性两比例检验，p 值为未校正双侧值；Bonferroni 阈值约 0.0056；结果用于方向/量级判断，不作确证性结论",
+ "chi_square_tests": [
+  {
+   "variable": "Credit_level（-1 与 1-13）",
+   "levels": 14,
+   "chi2": 1551.26,
+   "dof": 13,
+   "p_value": 0.0,
+   "cramers_v": 0.0881
+  },
+  {
+   "variable": "employment_type",
+   "levels": 3,
+   "chi2": 147.77,
+   "dof": 2,
+   "p_value": 8.161e-33,
+   "cramers_v": 0.0272
+  },
+  {
+   "variable": "area_id（22 类）",
+   "levels": 22,
+   "chi2": 1178.13,
+   "dof": 21,
+   "p_value": 2.764e-236,
+   "cramers_v": 0.0768
+  }
+ ],
+ "controlled_logit": {
+  "formula": "label ~ ltv_z + utilization_z + util_missing + disbursed_log_z + no_credit_record + credit_history_z + credit_level_z + unrated + log_enquiry_z + log_new_loan_z + log_overdue_z + has_recent_default + log_loan_count_z + active_share_z + active_share_missing + age_z + C(employment_type) + C(area_id)",
+  "n_obs": 199717,
+  "pseudo_r2_mcfadden": 0.0356,
+  "converged": true,
+  "se_type": "HC1 异方差稳健标准误",
+  "key_terms": {
+   "ltv_z": {
+    "term": "ltv_z",
+    "odds_ratio": 1.3443,
+    "ci95_or": [
+     1.322,
+     1.367
+    ],
+    "p_value": 5.475e-263
+   },
+   "utilization_z": {
+    "term": "utilization_z",
+    "odds_ratio": 0.9971,
+    "ci95_or": [
+     0.9845,
+     1.0099
+    ],
+    "p_value": 0.6579
+   },
+   "no_credit_record": {
+    "term": "no_credit_record",
+    "odds_ratio": 0.7766,
+    "ci95_or": [
+     0.3399,
+     1.7744
+    ],
+    "p_value": 0.5486
+   },
+   "credit_history_z": {
+    "term": "credit_history_z",
+    "odds_ratio": 0.9357,
+    "ci95_or": [
+     0.9224,
+     0.9493
+    ],
+    "p_value": 1.217e-19
+   },
+   "credit_level_z": {
+    "term": "credit_level_z",
+    "odds_ratio": 0.8283,
+    "ci95_or": [
+     0.8143,
+     0.8427
+    ],
+    "p_value": 9.468e-103
+   },
+   "log_enquiry_z": {
+    "term": "log_enquiry_z",
+    "odds_ratio": 1.1325,
+    "ci95_or": [
+     1.1194,
+     1.1458
+    ],
+    "p_value": 1.122e-97
+   },
+   "log_overdue_z": {
+    "term": "log_overdue_z",
+    "odds_ratio": 1.0511,
+    "ci95_or": [
+     1.0328,
+     1.0698
+    ],
+    "p_value": 2.817e-08
+   },
+   "has_recent_default": {
+    "term": "has_recent_default",
+    "odds_ratio": 1.3132,
+    "ci95_or": [
+     1.2506,
+     1.379
+    ],
+    "p_value": 8.278e-28
+   },
+   "log_loan_count_z": {
+    "term": "log_loan_count_z",
+    "odds_ratio": 0.7634,
+    "ci95_or": [
+     0.7346,
+     0.7934
+    ],
+    "p_value": 5.759e-43
+   },
+   "age_z": {
+    "term": "age_z",
+    "odds_ratio": 0.8999,
+    "ci95_or": [
+     0.8883,
+     0.9117
+    ],
+    "p_value": 8.209e-57
+   }
+  },
+  "coefficients": [
+   {
+    "term": "C(employment_type)[T.1]",
+    "odds_ratio": 0.8102,
+    "ci95_or": [
+     0.7899,
+     0.831
+    ],
+    "p_value": 2.312e-59
+   },
+   {
+    "term": "C(employment_type)[T.2]",
+    "odds_ratio": 0.7928,
+    "ci95_or": [
+     0.7396,
+     0.8499
+    ],
+    "p_value": 5.999e-11
+   },
+   {
+    "term": "C(area_id)[T.10]",
+    "odds_ratio": 1.0936,
+    "ci95_or": [
+     0.9701,
+     1.2328
+    ],
+    "p_value": 0.1433
+   },
+   {
+    "term": "C(area_id)[T.11]",
+    "odds_ratio": 1.0968,
+    "ci95_or": [
+     0.9968,
+     1.2068
+    ],
+    "p_value": 0.05826
+   },
+   {
+    "term": "C(area_id)[T.12]",
+    "odds_ratio": 2.155,
+    "ci95_or": [
+     1.937,
+     2.3975
+    ],
+    "p_value": 3.336e-45
+   },
+   {
+    "term": "C(area_id)[T.13]",
+    "odds_ratio": 2.2657,
+    "ci95_or": [
+     2.0983,
+     2.4465
+    ],
+    "p_value": 7.726e-97
+   },
+   {
+    "term": "C(area_id)[T.14]",
+    "odds_ratio": 1.7461,
+    "ci95_or": [
+     1.6042,
+     1.9005
+    ],
+    "p_value": 5.223e-38
+   },
+   {
+    "term": "C(area_id)[T.15]",
+    "odds_ratio": 1.3272,
+    "ci95_or": [
+     1.1987,
+     1.4695
+    ],
+    "p_value": 5.123e-08
+   },
+   {
+    "term": "C(area_id)[T.16]",
+    "odds_ratio": 1.0798,
+    "ci95_or": [
+     0.9474,
+     1.2308
+    ],
+    "p_value": 0.2501
+   },
+   {
+    "term": "C(area_id)[T.17]",
+    "odds_ratio": 1.6061,
+    "ci95_or": [
+     1.4422,
+     1.7887
+    ],
+    "p_value": 6.308e-18
+   },
+   {
+    "term": "C(area_id)[T.18]",
+    "odds_ratio": 1.325,
+    "ci95_or": [
+     1.1989,
+     1.4643
+    ],
+    "p_value": 3.482e-08
+   },
+   {
+    "term": "C(area_id)[T.19]",
+    "odds_ratio": 0.9985,
+    "ci95_or": [
+     0.8182,
+     1.2185
+    ],
+    "p_value": 0.9882
+   },
+   {
+    "term": "C(area_id)[T.2]",
+    "odds_ratio": 1.7519,
+    "ci95_or": [
+     1.5791,
+     1.9435
+    ],
+    "p_value": 3.404e-26
+   },
+   {
+    "term": "C(area_id)[T.20]",
+    "odds_ratio": 0.9867,
+    "ci95_or": [
+     0.6259,
+     1.5556
+    ],
+    "p_value": 0.954
+   },
+   {
+    "term": "C(area_id)[T.21]",
+    "odds_ratio": 1.5404,
+    "ci95_or": [
+     0.9623,
+     2.4659
+    ],
+    "p_value": 0.0719
+   },
+   {
+    "term": "C(area_id)[T.22]",
+    "odds_ratio": 0.959,
+    "ci95_or": [
+     0.4526,
+     2.032
+    ],
+    "p_value": 0.913
+   },
+   {
+    "term": "C(area_id)[T.3]",
+    "odds_ratio": 1.17,
+    "ci95_or": [
+     1.0858,
+     1.2607
+    ],
+    "p_value": 3.776e-05
+   },
+   {
+    "term": "C(area_id)[T.4]",
+    "odds_ratio": 1.1414,
+    "ci95_or": [
+     1.0635,
+     1.2251
+    ],
+    "p_value": 0.0002457
+   },
+   {
+    "term": "C(area_id)[T.5]",
+    "odds_ratio": 1.2516,
+    "ci95_or": [
+     1.1468,
+     1.3661
+    ],
+    "p_value": 4.997e-07
+   },
+   {
+    "term": "C(area_id)[T.6]",
+    "odds_ratio": 1.2109,
+    "ci95_or": [
+     1.127,
+     1.3011
+    ],
+    "p_value": 1.776e-07
+   },
+   {
+    "term": "C(area_id)[T.7]",
+    "odds_ratio": 1.2412,
+    "ci95_or": [
+     1.1272,
+     1.3666
+    ],
+    "p_value": 1.092e-05
+   },
+   {
+    "term": "C(area_id)[T.8]",
+    "odds_ratio": 1.3779,
+    "ci95_or": [
+     1.2713,
+     1.4934
+    ],
+    "p_value": 6.094e-15
+   },
+   {
+    "term": "C(area_id)[T.9]",
+    "odds_ratio": 1.1887,
+    "ci95_or": [
+     1.0983,
+     1.2866
+    ],
+    "p_value": 1.847e-05
+   },
+   {
+    "term": "ltv_z",
+    "odds_ratio": 1.3443,
+    "ci95_or": [
+     1.322,
+     1.367
+    ],
+    "p_value": 5.475e-263
+   },
+   {
+    "term": "utilization_z",
+    "odds_ratio": 0.9971,
+    "ci95_or": [
+     0.9845,
+     1.0099
+    ],
+    "p_value": 0.6579
+   },
+   {
+    "term": "util_missing",
+    "odds_ratio": 0.9539,
+    "ci95_or": [
+     0.8813,
+     1.0325
+    ],
+    "p_value": 0.243
+   },
+   {
+    "term": "disbursed_log_z",
+    "odds_ratio": 1.094,
+    "ci95_or": [
+     1.0772,
+     1.111
+    ],
+    "p_value": 5.246e-30
+   },
+   {
+    "term": "no_credit_record",
+    "odds_ratio": 0.7766,
+    "ci95_or": [
+     0.3399,
+     1.7744
+    ],
+    "p_value": 0.5486
+   },
+   {
+    "term": "credit_history_z",
+    "odds_ratio": 0.9357,
+    "ci95_or": [
+     0.9224,
+     0.9493
+    ],
+    "p_value": 1.217e-19
+   },
+   {
+    "term": "credit_level_z",
+    "odds_ratio": 0.8283,
+    "ci95_or": [
+     0.8143,
+     0.8427
+    ],
+    "p_value": 9.468e-103
+   },
+   {
+    "term": "unrated",
+    "odds_ratio": 1.0405,
+    "ci95_or": [
+     0.9845,
+     1.0996
+    ],
+    "p_value": 0.1595
+   },
+   {
+    "term": "log_enquiry_z",
+    "odds_ratio": 1.1325,
+    "ci95_or": [
+     1.1194,
+     1.1458
+    ],
+    "p_value": 1.122e-97
+   },
+   {
+    "term": "log_new_loan_z",
+    "odds_ratio": 0.9575,
+    "ci95_or": [
+     0.9394,
+     0.9759
+    ],
+    "p_value": 8.011e-06
+   },
+   {
+    "term": "log_overdue_z",
+    "odds_ratio": 1.0511,
+    "ci95_or": [
+     1.0328,
+     1.0698
+    ],
+    "p_value": 2.817e-08
+   },
+   {
+    "term": "has_recent_default",
+    "odds_ratio": 1.3132,
+    "ci95_or": [
+     1.2506,
+     1.379
+    ],
+    "p_value": 8.278e-28
+   },
+   {
+    "term": "log_loan_count_z",
+    "odds_ratio": 0.7634,
+    "ci95_or": [
+     0.7346,
+     0.7934
+    ],
+    "p_value": 5.759e-43
+   },
+   {
+    "term": "active_share_z",
+    "odds_ratio": 0.9661,
+    "ci95_or": [
+     0.945,
+     0.9877
+    ],
+    "p_value": 0.002228
+   },
+   {
+    "term": "active_share_missing",
+    "odds_ratio": 1.1063,
+    "ci95_or": [
+     0.4848,
+     2.5244
+    ],
+    "p_value": 0.8104
+   },
+   {
+    "term": "age_z",
+    "odds_ratio": 0.8999,
+    "ci95_or": [
+     0.8883,
+     0.9117
+    ],
+    "p_value": 8.209e-57
+   }
+  ],
+  "note": "横截面观察 Logistic 回归：连续变量按 1 SD 标准化后报告 OR；utilization 与 active_share 缺失用全样本中位数填补并加缺失指示（非缺失随机假设）；控制 LTV、放款额、征信记录/历史/等级、近6月查询与新贷、逾期历史、账户数、年龄、就业类型、区域固定效应；不放入 credit_score 与 has_overdue 是因为它们分别与信用等级/逾期笔数高度重合，避免重复计权；no_credit_record 与 unrated 99% 重合（98,747 行同时命中），条件 OR 可能因共线反向或不显著，只作控制不单独解读；HC1 只修正异方差，未做用户聚类/时间聚类（一行一客户、无时间轴）；系数是关联不是因果，且逾期字段可能与标签同期观测，不能解读为时间先后"
+ },
+ "caveat": "所有检验只用于把分层描述从均值对比升级为带不确定性的关联，不能当作因果效应或准入策略的直接依据",
+ "runtime_seconds": 4.4
+}

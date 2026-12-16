@@ -1,0 +1,189 @@
+{
+ "protocol": {
+  "rows": 199717,
+  "folds": 5,
+  "seed": 42,
+  "base_rate": 0.1774,
+  "note": "无时间轴，全部为分层 5 折交叉验证 OOF；规则基线不打分拟合，直接在同一批 199,717 行上评估"
+ },
+ "models": [
+  {
+   "model": "rule_ltv",
+   "description": "静态规则：仅按 LTV（loan_to_asset_ratio）降序",
+   "metrics": {
+    "auc": 0.5698,
+    "ks": 0.1048,
+    "pr_auc": 0.2069,
+    "base_rate": 0.1774,
+    "brier": null,
+    "ece_10bin_equal_freq": null,
+    "logloss": null,
+    "mean_pred": null
+   },
+   "topk": [
+    {
+     "top_pct": 0.05,
+     "rows": 9986,
+     "positives": 2155,
+     "precision": 0.2158,
+     "lift": 1.22,
+     "capture": 0.0608
+    },
+    {
+     "top_pct": 0.1,
+     "rows": 19972,
+     "positives": 4361,
+     "precision": 0.2184,
+     "lift": 1.23,
+     "capture": 0.1231
+    },
+    {
+     "top_pct": 0.2,
+     "rows": 39943,
+     "positives": 8825,
+     "precision": 0.2209,
+     "lift": 1.25,
+     "capture": 0.2491
+    },
+    {
+     "top_pct": 0.3,
+     "rows": 59915,
+     "positives": 12996,
+     "precision": 0.2169,
+     "lift": 1.22,
+     "capture": 0.3668
+    },
+    {
+     "top_pct": 0.5,
+     "rows": 99858,
+     "positives": 20675,
+     "precision": 0.207,
+     "lift": 1.17,
+     "capture": 0.5836
+    }
+   ]
+  },
+  {
+   "model": "rule_ltv_overdue_enquiry",
+   "description": "静态规则：LTV + 0.10×有逾期 + 0.02×min(查询次数,10)",
+   "metrics": {
+    "auc": 0.5771,
+    "ks": 0.1133,
+    "pr_auc": 0.2169,
+    "base_rate": 0.1774,
+    "brier": null,
+    "ece_10bin_equal_freq": null,
+    "logloss": null,
+    "mean_pred": null
+   },
+   "topk": [
+    {
+     "top_pct": 0.05,
+     "rows": 9986,
+     "positives": 2531,
+     "precision": 0.2535,
+     "lift": 1.43,
+     "capture": 0.0714
+    },
+    {
+     "top_pct": 0.1,
+     "rows": 19972,
+     "positives": 4794,
+     "precision": 0.24,
+     "lift": 1.35,
+     "capture": 0.1353
+    },
+    {
+     "top_pct": 0.2,
+     "rows": 39943,
+     "positives": 9062,
+     "precision": 0.2269,
+     "lift": 1.28,
+     "capture": 0.2558
+    },
+    {
+     "top_pct": 0.3,
+     "rows": 59915,
+     "positives": 13354,
+     "precision": 0.2229,
+     "lift": 1.26,
+     "capture": 0.3769
+    },
+    {
+     "top_pct": 0.5,
+     "rows": 99858,
+     "positives": 20983,
+     "precision": 0.2101,
+     "lift": 1.18,
+     "capture": 0.5923
+    }
+   ]
+  },
+  {
+   "model": "logistic_full",
+   "description": "Logistic 回归（39 维全量特征，5 折 OOF，折内中位数填补+缺失指示+标准化+one-hot，C=0.5）",
+   "metrics": {
+    "auc": 0.6436,
+    "ks": 0.2086,
+    "pr_auc": 0.2673,
+    "base_rate": 0.1774,
+    "brier": 0.1405,
+    "ece_10bin_equal_freq": 0.0041,
+    "logloss": 0.4486,
+    "mean_pred": 0.1774
+   },
+   "topk": [
+    {
+     "top_pct": 0.05,
+     "rows": 9986,
+     "positives": 3463,
+     "precision": 0.3468,
+     "lift": 1.95,
+     "capture": 0.0977
+    },
+    {
+     "top_pct": 0.1,
+     "rows": 19972,
+     "positives": 6292,
+     "precision": 0.315,
+     "lift": 1.78,
+     "capture": 0.1776
+    },
+    {
+     "top_pct": 0.2,
+     "rows": 39943,
+     "positives": 11428,
+     "precision": 0.2861,
+     "lift": 1.61,
+     "capture": 0.3226
+    },
+    {
+     "top_pct": 0.3,
+     "rows": 59915,
+     "positives": 15994,
+     "precision": 0.2669,
+     "lift": 1.5,
+     "capture": 0.4515
+    },
+    {
+     "top_pct": 0.5,
+     "rows": 99858,
+     "positives": 23769,
+     "precision": 0.238,
+     "lift": 1.34,
+     "capture": 0.6709
+    }
+   ]
+  }
+ ],
+ "folds_auc": {
+  "logistic_full": [
+   0.6411,
+   0.6414,
+   0.6404,
+   0.646,
+   0.649
+  ]
+ },
+ "runtime_seconds": 20.1
+}
