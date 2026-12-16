@@ -1,0 +1,357 @@
+{
+ "base": {
+  "rows": 1053282,
+  "positives": 64395,
+  "rate": 0.0611
+ },
+ "two_proportion_tests": [
+  {
+   "test": "券类型：直接折扣 vs 满减",
+   "group_a": {
+    "rows": 33272,
+    "positives": 3852,
+    "rate": 0.1158
+   },
+   "group_b": {
+    "rows": 1020010,
+    "positives": 60543,
+    "rate": 0.0594
+   },
+   "diff_pp": 5.64,
+   "risk_ratio": 1.95,
+   "ci95_diff_pp": [
+    5.29,
+    5.99
+   ],
+   "z": 42.27,
+   "p_value_z": 0.0,
+   "chi2": 1786.74,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  },
+  {
+   "test": "满减门槛：≤50 元 vs >50 元",
+   "group_a": {
+    "rows": 578004,
+    "positives": 52658,
+    "rate": 0.0911
+   },
+   "group_b": {
+    "rows": 442006,
+    "positives": 7885,
+    "rate": 0.0178
+   },
+   "diff_pp": 7.33,
+   "risk_ratio": 5.11,
+   "ci95_diff_pp": [
+    7.24,
+    7.41
+   ],
+   "z": 155.18,
+   "p_value_z": 0.0,
+   "chi2": 24079.71,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  },
+  {
+   "test": "用户历史：有消费记录 vs 无消费记录",
+   "group_a": {
+    "rows": 303565,
+    "positives": 40624,
+    "rate": 0.1338
+   },
+   "group_b": {
+    "rows": 749717,
+    "positives": 23771,
+    "rate": 0.0317
+   },
+   "diff_pp": 10.21,
+   "risk_ratio": 4.22,
+   "ci95_diff_pp": [
+    10.08,
+    10.34
+   ],
+   "z": 198.13,
+   "p_value_z": 0.0,
+   "chi2": 39254.21,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  },
+  {
+   "test": "距离：0 档（<500m）vs 1 档",
+   "group_a": {
+    "rows": 348179,
+    "positives": 40281,
+    "rate": 0.1157
+   },
+   "group_b": {
+    "rows": 143871,
+    "positives": 7212,
+    "rate": 0.0501
+   },
+   "diff_pp": 6.56,
+   "risk_ratio": 2.31,
+   "ci95_diff_pp": [
+    6.4,
+    6.71
+   ],
+   "z": 70.84,
+   "p_value_z": 0.0,
+   "chi2": 5018.06,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  },
+  {
+   "test": "商户规模：≥1000 行 vs <10 行",
+   "group_a": {
+    "rows": 875995,
+    "positives": 39803,
+    "rate": 0.0454
+   },
+   "group_b": {
+    "rows": 12154,
+    "positives": 2114,
+    "rate": 0.1739
+   },
+   "diff_pp": -12.85,
+   "risk_ratio": 0.26,
+   "ci95_diff_pp": [
+    -13.53,
+    -12.17
+   ],
+   "z": -66.34,
+   "p_value_z": 0.0,
+   "chi2": 4401.63,
+   "p_value_chi2": 0.0,
+   "significant_0.05": true
+  }
+ ],
+ "multiple_testing_note": "共 5 个探索性两比例检验，p 值为未校正双侧值；Bonferroni 阈值约 0.0100",
+ "controlled_logit": {
+  "formula": "label ~ is_full + discount_ratio + log_full_amt + C(distance_cat) + u_has_consume + log_u_consume_days + log_u_received + log_m_received + log_c_received + C(month_cat)",
+  "n_obs": 1053282,
+  "pseudo_r2_mcfadden": 0.1784,
+  "converged": true,
+  "coefficients": [
+   {
+    "term": "C(distance_cat)[T.1]",
+    "odds_ratio": 0.6149,
+    "ci95_or": [
+     0.5985,
+     0.6318
+    ],
+    "p_value": 1.241e-271
+   },
+   {
+    "term": "C(distance_cat)[T.2]",
+    "odds_ratio": 0.4917,
+    "ci95_or": [
+     0.4724,
+     0.5118
+    ],
+    "p_value": 2.266e-264
+   },
+   {
+    "term": "C(distance_cat)[T.3]",
+    "odds_ratio": 0.395,
+    "ci95_or": [
+     0.3743,
+     0.4169
+    ],
+    "p_value": 4.927e-250
+   },
+   {
+    "term": "C(distance_cat)[T.4]",
+    "odds_ratio": 0.3895,
+    "ci95_or": [
+     0.3654,
+     0.4152
+    ],
+    "p_value": 3.279e-184
+   },
+   {
+    "term": "C(distance_cat)[T.5]",
+    "odds_ratio": 0.3372,
+    "ci95_or": [
+     0.3118,
+     0.3647
+    ],
+    "p_value": 2.964e-163
+   },
+   {
+    "term": "C(distance_cat)[T.6]",
+    "odds_ratio": 0.3119,
+    "ci95_or": [
+     0.2847,
+     0.3417
+    ],
+    "p_value": 3.466e-138
+   },
+   {
+    "term": "C(distance_cat)[T.7]",
+    "odds_ratio": 0.263,
+    "ci95_or": [
+     0.2352,
+     0.294
+    ],
+    "p_value": 8.838e-122
+   },
+   {
+    "term": "C(distance_cat)[T.8]",
+    "odds_ratio": 0.313,
+    "ci95_or": [
+     0.2796,
+     0.3505
+    ],
+    "p_value": 3.959e-90
+   },
+   {
+    "term": "C(distance_cat)[T.9]",
+    "odds_ratio": 0.3021,
+    "ci95_or": [
+     0.2668,
+     0.342
+    ],
+    "p_value": 1.008e-79
+   },
+   {
+    "term": "C(distance_cat)[T.10]",
+    "odds_ratio": 0.2189,
+    "ci95_or": [
+     0.2091,
+     0.2292
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "C(distance_cat)[T.缺失]",
+    "odds_ratio": 1.0764,
+    "ci95_or": [
+     1.0459,
+     1.1079
+    ],
+    "p_value": 5.367e-07
+   },
+   {
+    "term": "C(month_cat)[T.2]",
+    "odds_ratio": 1.2426,
+    "ci95_or": [
+     1.1991,
+     1.2877
+    ],
+    "p_value": 7.393e-33
+   },
+   {
+    "term": "C(month_cat)[T.3]",
+    "odds_ratio": 1.9246,
+    "ci95_or": [
+     1.8692,
+     1.9816
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "C(month_cat)[T.4]",
+    "odds_ratio": 0.736,
+    "ci95_or": [
+     0.7097,
+     0.7632
+    ],
+    "p_value": 2.038e-61
+   },
+   {
+    "term": "C(month_cat)[T.5]",
+    "odds_ratio": 1.0559,
+    "ci95_or": [
+     1.0262,
+     1.0863
+    ],
+    "p_value": 0.000182
+   },
+   {
+    "term": "C(month_cat)[T.6]",
+    "odds_ratio": 0.7389,
+    "ci95_or": [
+     0.7125,
+     0.7664
+    ],
+    "p_value": 2.172e-59
+   },
+   {
+    "term": "is_full",
+    "odds_ratio": 6.5387,
+    "ci95_or": [
+     6.0439,
+     7.074
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "discount_ratio",
+    "odds_ratio": 1.4557,
+    "ci95_or": [
+     1.3286,
+     1.5951
+    ],
+    "p_value": 8.155e-16
+   },
+   {
+    "term": "log_full_amt",
+    "odds_ratio": 0.5619,
+    "ci95_or": [
+     0.5541,
+     0.5697
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "u_has_consume",
+    "odds_ratio": 1.3317,
+    "ci95_or": [
+     1.2944,
+     1.3701
+    ],
+    "p_value": 5.605e-87
+   },
+   {
+    "term": "log_u_consume_days",
+    "odds_ratio": 1.6436,
+    "ci95_or": [
+     1.6182,
+     1.6693
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "log_u_received",
+    "odds_ratio": 1.105,
+    "ci95_or": [
+     1.0901,
+     1.1201
+    ],
+    "p_value": 2.728e-47
+   },
+   {
+    "term": "log_m_received",
+    "odds_ratio": 0.9113,
+    "ci95_or": [
+     0.9073,
+     0.9153
+    ],
+    "p_value": 0.0
+   },
+   {
+    "term": "log_c_received",
+    "odds_ratio": 0.9953,
+    "ci95_or": [
+     0.9913,
+     0.9993
+    ],
+    "p_value": 0.02264
+   }
+  ],
+  "note": "全样本观察性 Logistic 回归：控制券类型、门槛、自付比例、距离（含缺失类）、月固定效应及用户/商户/券历史计数；系数为关联不是因果，且未纳入用户/商户随机效应；使用全样本（含验证窗）且默认按行独立估计标准误、未做用户/商户聚类稳健 SE，p 值与 OR 置信区间偏乐观，仅用于判断方向与量级；is_full 与 discount_ratio 跨券类型业务含义不同，二者系数不作折扣力度效应解读"
+ },
+ "caveat": "所有检验只用于把业务结构描述从「均值对比」升级为「带不确定性的关联」，仍不能当作因果效应",
+ "runtime_seconds": 19.0
+}

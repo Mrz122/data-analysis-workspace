@@ -1,0 +1,195 @@
+{
+ "funnel_offline": {
+  "steps": [
+   {
+    "步骤": "领券",
+    "口径": "offline 中 Coupon_id 非空的领券行",
+    "rows": 1053282,
+    "占领券比例": 1.0,
+    "相对上一步转化率": null
+   },
+   {
+    "步骤": "有核销记录",
+    "口径": "Date 非空（任意时间消费）",
+    "rows": 75382,
+    "占领券比例": 0.0716,
+    "相对上一步转化率": 0.0716
+   },
+   {
+    "步骤": "15日内核销",
+    "口径": "0 <= Date - Date_received <= 15",
+    "rows": 64395,
+    "占领券比例": 0.0611,
+    "相对上一步转化率": 0.8542
+   }
+  ],
+  "out_of_window": {
+   "rows": 10987,
+   "share_of_issued": 0.0104
+  },
+  "note": "窗外核销（gap>15）计负例，不计入「15日内核销」；领券止于 6/15、消费止于 6/30，窗口完整无截断。"
+ },
+ "online_action_composition": {
+  "rows_total": 11429826,
+  "events": [
+   {
+    "Action": "0",
+    "行为": "浏览/点击",
+    "events": 9401780,
+    "share": 0.8226
+   },
+   {
+    "Action": "1",
+    "行为": "购买",
+    "events": 1372148,
+    "share": 0.12
+   },
+   {
+    "Action": "2",
+    "行为": "领券",
+    "events": 655898,
+    "share": 0.0574
+   }
+  ],
+  "ratios_vs_browse": {
+   "购买_相对_浏览": 0.1459,
+   "领券_相对_浏览": 0.0698
+  },
+  "coupon_fixed_rows": 131546,
+  "note": "online 表无 session/无用户级路径串联，且以事件计数呈现；只能说明行为构成，不能当作严格的浏览→购买→领券用户漏斗。"
+ },
+ "rf_segmentation": {
+  "cutoff_date": 20160520,
+  "observation_window": "20160101-20160520",
+  "valid_window": "20160521-20160615",
+  "valid_rows": 205246,
+  "valid_positives": 18277,
+  "valid_rate": 0.089,
+  "segments": [
+   {
+    "分层": "高频近期（R≤30天，F≥5天）",
+    "rows": 27307,
+    "row_share": 0.133,
+    "positives": 6076,
+    "positive_share": 0.3324,
+    "rate": 0.2225,
+    "lift_vs_valid": 2.5
+   },
+   {
+    "分层": "近期低频（R≤30天，F1–4天）",
+    "rows": 33276,
+    "row_share": 0.1621,
+    "positives": 4021,
+    "positive_share": 0.22,
+    "rate": 0.1208,
+    "lift_vs_valid": 1.36
+   },
+   {
+    "分层": "中期沉默（31–90天）",
+    "rows": 24165,
+    "row_share": 0.1177,
+    "positives": 2086,
+    "positive_share": 0.1141,
+    "rate": 0.0863,
+    "lift_vs_valid": 0.97
+   },
+   {
+    "分层": "长期沉默（>90天）",
+    "rows": 11701,
+    "row_share": 0.057,
+    "positives": 553,
+    "positive_share": 0.0303,
+    "rate": 0.0473,
+    "lift_vs_valid": 0.53
+   },
+   {
+    "分层": "无消费记录",
+    "rows": 108797,
+    "row_share": 0.5301,
+    "positives": 5541,
+    "positive_share": 0.3032,
+    "rate": 0.0509,
+    "lift_vs_valid": 0.57
+   }
+  ],
+  "r_buckets": [
+   {
+    "R": "无消费",
+    "rows": 108797,
+    "row_share": 0.5301,
+    "rate": 0.0509,
+    "lift_vs_valid": 0.57
+   },
+   {
+    "R": "≤7天",
+    "rows": 32713,
+    "row_share": 0.1594,
+    "rate": 0.2044,
+    "lift_vs_valid": 2.3
+   },
+   {
+    "R": "8-30天",
+    "rows": 27870,
+    "row_share": 0.1358,
+    "rate": 0.1224,
+    "lift_vs_valid": 1.37
+   },
+   {
+    "R": "31-90天",
+    "rows": 24165,
+    "row_share": 0.1177,
+    "rate": 0.0863,
+    "lift_vs_valid": 0.97
+   },
+   {
+    "R": ">90天",
+    "rows": 11701,
+    "row_share": 0.057,
+    "rate": 0.0473,
+    "lift_vs_valid": 0.53
+   }
+  ],
+  "f_buckets": [
+   {
+    "F": "0天",
+    "rows": 108797,
+    "row_share": 0.5301,
+    "rate": 0.0509,
+    "lift_vs_valid": 0.57
+   },
+   {
+    "F": "1天",
+    "rows": 33782,
+    "row_share": 0.1646,
+    "rate": 0.0727,
+    "lift_vs_valid": 0.82
+   },
+   {
+    "F": "2-4天",
+    "rows": 32415,
+    "row_share": 0.1579,
+    "rate": 0.1176,
+    "lift_vs_valid": 1.32
+   },
+   {
+    "F": "5-9天",
+    "rows": 16852,
+    "row_share": 0.0821,
+    "rate": 0.1663,
+    "lift_vs_valid": 1.87
+   },
+   {
+    "F": "≥10天",
+    "rows": 13400,
+    "row_share": 0.0653,
+    "rate": 0.2737,
+    "lift_vs_valid": 3.07
+   }
+  ],
+  "notes": [
+   "只做 RF 不做 M：数据无订单金额/GMV/毛利，无法计算 Monetary，不称 RFM。",
+   "R = 截止日 2016-05-20 减最近一次消费日（天）；F = 2016-01-01~05-20 内去重消费日数（含领券核销与普通消费行，Date 非空）。",
+   "所有 RF 均来自验证窗前（≤05-20），在验证窗（05-21~06-15）领券行上评估，不存在未来信息泄漏；分层仅作描述/分层投放参考，lift 为预测性关联而非因果。"
+  ]
+ }
+}

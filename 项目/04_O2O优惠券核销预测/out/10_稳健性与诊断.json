@@ -1,0 +1,620 @@
+{
+ "protocol": {
+  "seed": 42,
+  "bootstrap_main_n": 1000,
+  "bootstrap_paired_n": 500,
+  "bootstrap_group_n": 1000,
+  "note": "行级有放回 bootstrap（每次 n=205,246，百分位 95% CI），未按用户聚类，主指标与配对检验区间可能略偏窄；分组 AUC 按 Coupon_id 整组有放回抽样；配对检验共用同一重抽样索引"
+ },
+ "main_bootstrap": {
+  "auc_global": {
+   "point": 0.8227,
+   "boot_mean": 0.8227,
+   "boot_sd": 0.0016,
+   "ci95": [
+    0.8196,
+    0.8259
+   ]
+  },
+  "top10_precision": {
+   "point": 0.3852,
+   "boot_mean": 0.3851,
+   "boot_sd": 0.0035,
+   "ci95": [
+    0.3782,
+    0.3921
+   ]
+  },
+  "top10_lift": {
+   "point": 4.33,
+   "boot_mean": 4.33,
+   "boot_sd": 0.03,
+   "ci95": [
+    4.27,
+    4.39
+   ]
+  },
+  "top10_capture": {
+   "point": 0.4326,
+   "boot_mean": 0.4326,
+   "boot_sd": 0.0031,
+   "ci95": [
+    0.4267,
+    0.4386
+   ]
+  },
+  "threshold_fixed": 0.0664,
+  "threshold_precision": {
+   "point": 0.1781,
+   "boot_mean": 0.178,
+   "boot_sd": 0.0013,
+   "ci95": [
+    0.1755,
+    0.1807
+   ]
+  },
+  "threshold_recall": {
+   "point": 0.8395,
+   "boot_mean": 0.8396,
+   "boot_sd": 0.0027,
+   "ci95": [
+    0.8344,
+    0.8453
+   ]
+  },
+  "threshold_reach_share": {
+   "point": 0.4198,
+   "boot_mean": 0.4198,
+   "boot_sd": 0.0011,
+   "ci95": [
+    0.4177,
+    0.4218
+   ]
+  }
+ },
+ "group_auc_bootstrap": {
+  "official_group_auc_macro": {
+   "point": 0.5854,
+   "boot_mean": 0.5853,
+   "boot_sd": 0.0057,
+   "ci95": [
+    0.5742,
+    0.5964
+   ]
+  },
+  "group_auc_weighted": {
+   "point": 0.661,
+   "boot_mean": 0.6593,
+   "boot_sd": 0.0116,
+   "ci95": [
+    0.6348,
+    0.6802
+   ]
+  },
+  "macro_groups_size_ge10_pos_ge2": {
+   "point": 0.639,
+   "boot_mean": 0.6391,
+   "boot_sd": 0.0058,
+   "ci95": [
+    0.6274,
+    0.6507
+   ]
+  },
+  "n_groups_total": 5696,
+  "n_groups_used": 2722,
+  "n_groups_large": 1067,
+  "note": "组级 cluster bootstrap：按 Coupon_id 整组重抽样，仅统计同时含正负例的组"
+ },
+ "paired_bootstrap": {
+  "vs_static_model_A": {
+   "auc_main": 0.8227,
+   "auc_baseline": 0.649,
+   "delta_auc": {
+    "point": 0.1737,
+    "boot_mean": 0.1737,
+    "ci95": [
+     0.1699,
+     0.1775
+    ],
+    "ci_excludes_zero": true
+   },
+   "top10_precision_main": 0.3852,
+   "top10_precision_baseline": 0.135,
+   "delta_top10_precision": {
+    "point": 0.2502,
+    "boot_mean": 0.2501,
+    "ci95": [
+     0.2436,
+     0.2574
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "vs_business_combo_rule": {
+   "top10_precision_main": 0.3852,
+   "top10_precision_baseline": 0.1799,
+   "delta_auc": {
+    "point": 0.1685,
+    "boot_mean": 0.1685,
+    "ci95": [
+     0.1649,
+     0.1727
+    ],
+    "ci_excludes_zero": true
+   },
+   "delta_top10_precision": {
+    "point": 0.2053,
+    "boot_mean": 0.2078,
+    "ci95": [
+     0.2012,
+     0.2145
+    ],
+    "ci_excludes_zero": true
+   }
+  },
+  "note": "配对 bootstrap：同一行级重抽样索引同时作用于两组分数；Δ>0 表示主模型更好；A=券面距离 6 维 LightGBM，组合规则=10×有消费+5×有领券历史−距离"
+ },
+ "rolling_windows": {
+  "protocol": "扩展训练窗（expanding）+ 不重叠验证窗，每窗用相同 LightGBM 参数重新训练；不等同于随机 KFold；W3 即主切分，额外独立时间外推证据仅 W1/W2，且扩展训练窗相互包含、彼此重叠",
+  "folds": [
+   {
+    "window": "W1",
+    "train_range": [
+     20160101,
+     20160320
+    ],
+    "valid_range": [
+     20160321,
+     20160420
+    ],
+    "train_rows": 521156,
+    "train_rate": 0.0317,
+    "valid_rows": 170322,
+    "valid_rate": 0.0987,
+    "auc_global": 0.7486,
+    "official_group_auc_macro": 0.568,
+    "top10_precision": 0.2753,
+    "top10_lift": 2.79,
+    "top10_capture": 0.2788
+   },
+   {
+    "window": "W2",
+    "train_range": [
+     20160101,
+     20160420
+    ],
+    "valid_range": [
+     20160421,
+     20160520
+    ],
+    "train_rows": 691478,
+    "train_rate": 0.0482,
+    "valid_rows": 156558,
+    "valid_rate": 0.0816,
+    "auc_global": 0.7865,
+    "official_group_auc_macro": 0.5762,
+    "top10_precision": 0.3061,
+    "top10_lift": 3.75,
+    "top10_capture": 0.3751
+   },
+   {
+    "window": "W3",
+    "train_range": [
+     20160101,
+     20160520
+    ],
+    "valid_range": [
+     20160521,
+     20160615
+    ],
+    "train_rows": 848036,
+    "train_rate": 0.0544,
+    "valid_rows": 205246,
+    "valid_rate": 0.089,
+    "auc_global": 0.8227,
+    "official_group_auc_macro": 0.5854,
+    "top10_precision": 0.3852,
+    "top10_lift": 4.33,
+    "top10_capture": 0.4326
+   }
+  ],
+  "summary": {
+   "auc_global": {
+    "mean": 0.7859,
+    "min": 0.7486,
+    "max": 0.8227
+   },
+   "official_group_auc_macro": {
+    "mean": 0.5765,
+    "min": 0.568,
+    "max": 0.5854
+   },
+   "top10_lift": {
+    "mean": 3.62,
+    "min": 2.79,
+    "max": 4.33
+   }
+  }
+ },
+ "permutation_importance": {
+  "protocol": "验证窗 205,246 行，打乱单列 5 次，记录 ROC AUC 下降均值；scoring=roc_auc",
+  "features": [
+   {
+    "feature": "c_prior_redeem_rate",
+    "auc_drop_mean": 0.036,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.2588,
+    "gain_rank": 1,
+    "perm_rank": 1
+   },
+   {
+    "feature": "c_prior_received",
+    "auc_drop_mean": 0.0322,
+    "auc_drop_sd": 0.0008,
+    "gain_share": 0.0802,
+    "gain_rank": 4,
+    "perm_rank": 2
+   },
+   {
+    "feature": "m_prior_received",
+    "auc_drop_mean": 0.0159,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0459,
+    "gain_rank": 7,
+    "perm_rank": 3
+   },
+   {
+    "feature": "u_days_since_last_consume",
+    "auc_drop_mean": 0.0154,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.1006,
+    "gain_rank": 2,
+    "perm_rank": 4
+   },
+   {
+    "feature": "Distance",
+    "auc_drop_mean": 0.0143,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.0945,
+    "gain_rank": 3,
+    "perm_rank": 5
+   },
+   {
+    "feature": "m_prior_redeem_cnt",
+    "auc_drop_mean": 0.0105,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0357,
+    "gain_rank": 10,
+    "perm_rank": 6
+   },
+   {
+    "feature": "full_amt",
+    "auc_drop_mean": 0.01,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0577,
+    "gain_rank": 6,
+    "perm_rank": 7
+   },
+   {
+    "feature": "um_prior_redeem_rate",
+    "auc_drop_mean": 0.0093,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0702,
+    "gain_rank": 5,
+    "perm_rank": 8
+   },
+   {
+    "feature": "m_prior_redeem_rate",
+    "auc_drop_mean": 0.0091,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0451,
+    "gain_rank": 8,
+    "perm_rank": 9
+   },
+   {
+    "feature": "discount_ratio",
+    "auc_drop_mean": 0.0057,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0274,
+    "gain_rank": 12,
+    "perm_rank": 10
+   },
+   {
+    "feature": "reduce_amt",
+    "auc_drop_mean": 0.0053,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0388,
+    "gain_rank": 9,
+    "perm_rank": 11
+   },
+   {
+    "feature": "um_prior_received",
+    "auc_drop_mean": 0.0053,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0088,
+    "gain_rank": 18,
+    "perm_rank": 12
+   },
+   {
+    "feature": "u_days_since_last_receive",
+    "auc_drop_mean": 0.0043,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0174,
+    "gain_rank": 16,
+    "perm_rank": 13
+   },
+   {
+    "feature": "u_prior_consume_cnt",
+    "auc_drop_mean": 0.0033,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0319,
+    "gain_rank": 11,
+    "perm_rank": 14
+   },
+   {
+    "feature": "u_prior_received",
+    "auc_drop_mean": 0.0018,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0062,
+    "gain_rank": 19,
+    "perm_rank": 15
+   },
+   {
+    "feature": "u_prior_consume_days",
+    "auc_drop_mean": 0.0018,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0206,
+    "gain_rank": 14,
+    "perm_rank": 16
+   },
+   {
+    "feature": "m_days_since_last_receive",
+    "auc_drop_mean": 0.0015,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0123,
+    "gain_rank": 17,
+    "perm_rank": 17
+   },
+   {
+    "feature": "um_prior_redeem_cnt",
+    "auc_drop_mean": 0.0012,
+    "auc_drop_sd": 0.0,
+    "gain_share": 0.0178,
+    "gain_rank": 15,
+    "perm_rank": 18
+   },
+   {
+    "feature": "c_prior_redeem_cnt",
+    "auc_drop_mean": 0.001,
+    "auc_drop_sd": 0.0002,
+    "gain_share": 0.0231,
+    "gain_rank": 13,
+    "perm_rank": 19
+   },
+   {
+    "feature": "u_prior_redeem_rate",
+    "auc_drop_mean": 0.0007,
+    "auc_drop_sd": 0.0,
+    "gain_share": 0.005,
+    "gain_rank": 20,
+    "perm_rank": 20
+   },
+   {
+    "feature": "distance_missing",
+    "auc_drop_mean": 0.0001,
+    "auc_drop_sd": 0.0,
+    "gain_share": 0.0004,
+    "gain_rank": 22,
+    "perm_rank": 21
+   },
+   {
+    "feature": "is_full",
+    "auc_drop_mean": 0.0,
+    "auc_drop_sd": 0.0,
+    "gain_share": 0.0001,
+    "gain_rank": 23,
+    "perm_rank": 22
+   },
+   {
+    "feature": "u_prior_redeem_cnt",
+    "auc_drop_mean": 0.0,
+    "auc_drop_sd": 0.0,
+    "gain_share": 0.0014,
+    "gain_rank": 21,
+    "perm_rank": 23
+   }
+  ],
+  "top10": [
+   {
+    "feature": "c_prior_redeem_rate",
+    "auc_drop_mean": 0.036,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.2588,
+    "gain_rank": 1,
+    "perm_rank": 1
+   },
+   {
+    "feature": "c_prior_received",
+    "auc_drop_mean": 0.0322,
+    "auc_drop_sd": 0.0008,
+    "gain_share": 0.0802,
+    "gain_rank": 4,
+    "perm_rank": 2
+   },
+   {
+    "feature": "m_prior_received",
+    "auc_drop_mean": 0.0159,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.0459,
+    "gain_rank": 7,
+    "perm_rank": 3
+   },
+   {
+    "feature": "u_days_since_last_consume",
+    "auc_drop_mean": 0.0154,
+    "auc_drop_sd": 0.0003,
+    "gain_share": 0.1006,
+    "gain_rank": 2,
+    "perm_rank": 4
+   },
+   {
+    "feature": "Distance",
+    "auc_drop_mean": 0.0143,
+    "auc_drop_sd": 0.0006,
+    "gain_share": 0.0945,
+    "gain_rank": 3,
+    "perm_rank": 5
+   },
+   {
+    "feature": "m_prior_redeem_cnt",
+    "auc_drop_mean": 0.0105,
+    "auc_drop_sd": 0.0005,
+    "gain_share": 0.0357,
+    "gain_rank": 10,
+    "perm_rank": 6
+   },
+   {
+    "feature": "full_amt",
+    "auc_drop_mean": 0.01,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0577,
+    "gain_rank": 6,
+    "perm_rank": 7
+   },
+   {
+    "feature": "um_prior_redeem_rate",
+    "auc_drop_mean": 0.0093,
+    "auc_drop_sd": 0.0001,
+    "gain_share": 0.0702,
+    "gain_rank": 5,
+    "perm_rank": 8
+   },
+   {
+    "feature": "m_prior_redeem_rate",
+    "auc_drop_mean": 0.0091,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0451,
+    "gain_rank": 8,
+    "perm_rank": 9
+   },
+   {
+    "feature": "discount_ratio",
+    "auc_drop_mean": 0.0057,
+    "auc_drop_sd": 0.0004,
+    "gain_share": 0.0274,
+    "gain_rank": 12,
+    "perm_rank": 10
+   }
+  ],
+  "note": "置换重要性衡量对全局 AUC 的边际贡献（考虑与其他特征的相关性），与 gain 占比口径不同，不能把 gain 份额直接当独立贡献；仅在验证窗计算、单列打乱 5 次，auc_drop_sd 只反映打乱随机性，不是抽样标准误或置信区间"
+ },
+ "collinearity": {
+  "method": "全样本 1,053,282 行，23 个主特征两两 Spearman 秩相关绝对值",
+  "pairs_abs_ge_0_8": 7,
+  "pairs_abs_ge_0_7": 10,
+  "top_pairs": [
+   {
+    "a": "u_prior_consume_days",
+    "b": "u_prior_consume_cnt",
+    "abs_spearman": 0.9999
+   },
+   {
+    "a": "u_prior_redeem_cnt",
+    "b": "u_prior_redeem_rate",
+    "abs_spearman": 0.9949
+   },
+   {
+    "a": "um_prior_redeem_cnt",
+    "b": "um_prior_redeem_rate",
+    "abs_spearman": 0.9878
+   },
+   {
+    "a": "u_prior_redeem_rate",
+    "b": "um_prior_redeem_rate",
+    "abs_spearman": 0.9016
+   },
+   {
+    "a": "full_amt",
+    "b": "reduce_amt",
+    "abs_spearman": 0.8851
+   },
+   {
+    "a": "u_prior_redeem_cnt",
+    "b": "um_prior_redeem_rate",
+    "abs_spearman": 0.8821
+   },
+   {
+    "a": "c_prior_redeem_cnt",
+    "b": "c_prior_redeem_rate",
+    "abs_spearman": 0.8005
+   },
+   {
+    "a": "m_prior_received",
+    "b": "c_prior_received",
+    "abs_spearman": 0.7514
+   },
+   {
+    "a": "m_prior_received",
+    "b": "m_prior_redeem_cnt",
+    "abs_spearman": 0.7212
+   },
+   {
+    "a": "u_prior_redeem_cnt",
+    "b": "um_prior_redeem_cnt",
+    "abs_spearman": 0.7035
+   },
+   {
+    "a": "m_prior_redeem_cnt",
+    "b": "c_prior_redeem_cnt",
+    "abs_spearman": 0.6979
+   },
+   {
+    "a": "c_prior_received",
+    "b": "c_prior_redeem_cnt",
+    "abs_spearman": 0.6931
+   },
+   {
+    "a": "u_prior_redeem_rate",
+    "b": "um_prior_redeem_cnt",
+    "abs_spearman": 0.6829
+   },
+   {
+    "a": "m_prior_redeem_rate",
+    "b": "c_prior_redeem_rate",
+    "abs_spearman": 0.6627
+   },
+   {
+    "a": "m_prior_redeem_cnt",
+    "b": "m_prior_redeem_rate",
+    "abs_spearman": 0.5702
+   }
+  ],
+  "max_abs_corr_by_feature": {
+   "is_full": 0.3133,
+   "full_amt": 0.8851,
+   "reduce_amt": 0.8851,
+   "discount_ratio": 0.3992,
+   "Distance": 0.3095,
+   "distance_missing": 0.144,
+   "u_prior_received": 0.5472,
+   "u_prior_redeem_cnt": 0.9949,
+   "u_prior_redeem_rate": 0.9949,
+   "u_prior_consume_days": 0.9999,
+   "u_prior_consume_cnt": 0.9999,
+   "u_days_since_last_consume": 0.5462,
+   "u_days_since_last_receive": 0.5462,
+   "m_prior_received": 0.7514,
+   "m_prior_redeem_cnt": 0.7212,
+   "m_prior_redeem_rate": 0.6627,
+   "m_days_since_last_receive": 0.4078,
+   "c_prior_received": 0.7514,
+   "c_prior_redeem_cnt": 0.8005,
+   "c_prior_redeem_rate": 0.8005,
+   "um_prior_received": 0.5472,
+   "um_prior_redeem_cnt": 0.9878,
+   "um_prior_redeem_rate": 0.9878
+  },
+  "note": "树模型对共线不敏感，但高相关特征会分摊 gain 份额，gain 单项占比不能解读为独立因果贡献；高相关对需结合置换重要性一起看"
+ },
+ "runtime_seconds": 437.8
+}

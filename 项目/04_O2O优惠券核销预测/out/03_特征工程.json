@@ -1,0 +1,269 @@
+{
+ "rows": 1053282,
+ "train_rows": 848036,
+ "valid_rows": 205246,
+ "train_date_range": [
+  20160101,
+  20160520
+ ],
+ "valid_date_range": [
+  20160521,
+  20160615
+ ],
+ "train_positive": 46118,
+ "valid_positive": 18277,
+ "train_rate": 0.0544,
+ "valid_rate": 0.089,
+ "feature_groups": {
+  "静态券面与距离": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing"
+  ],
+  "时间": [
+   "weekday"
+  ],
+  "用户历史": [
+   "u_prior_received",
+   "u_prior_redeem_cnt",
+   "u_prior_redeem_rate",
+   "u_prior_consume_days",
+   "u_prior_consume_cnt",
+   "u_days_since_last_consume",
+   "u_days_since_last_receive"
+  ],
+  "商户历史": [
+   "m_prior_received",
+   "m_prior_redeem_cnt",
+   "m_prior_redeem_rate",
+   "m_days_since_last_receive"
+  ],
+  "券历史": [
+   "c_prior_received",
+   "c_prior_redeem_cnt",
+   "c_prior_redeem_rate"
+  ],
+  "用户×商户历史": [
+   "um_prior_received",
+   "um_prior_redeem_cnt",
+   "um_prior_redeem_rate"
+  ]
+ },
+ "ablation_configs": {
+  "A_券面距离": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing"
+  ],
+  "B_加时间(对照)": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing",
+   "weekday"
+  ],
+  "C_加用户历史": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing",
+   "u_prior_received",
+   "u_prior_redeem_cnt",
+   "u_prior_redeem_rate",
+   "u_prior_consume_days",
+   "u_prior_consume_cnt",
+   "u_days_since_last_consume",
+   "u_days_since_last_receive"
+  ],
+  "D_加商户历史": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing",
+   "u_prior_received",
+   "u_prior_redeem_cnt",
+   "u_prior_redeem_rate",
+   "u_prior_consume_days",
+   "u_prior_consume_cnt",
+   "u_days_since_last_consume",
+   "u_days_since_last_receive",
+   "m_prior_received",
+   "m_prior_redeem_cnt",
+   "m_prior_redeem_rate",
+   "m_days_since_last_receive"
+  ],
+  "E_全量主模型": [
+   "is_full",
+   "full_amt",
+   "reduce_amt",
+   "discount_ratio",
+   "Distance",
+   "distance_missing",
+   "u_prior_received",
+   "u_prior_redeem_cnt",
+   "u_prior_redeem_rate",
+   "u_prior_consume_days",
+   "u_prior_consume_cnt",
+   "u_days_since_last_consume",
+   "u_days_since_last_receive",
+   "m_prior_received",
+   "m_prior_redeem_cnt",
+   "m_prior_redeem_rate",
+   "m_days_since_last_receive",
+   "c_prior_received",
+   "c_prior_redeem_cnt",
+   "c_prior_redeem_rate",
+   "um_prior_received",
+   "um_prior_redeem_cnt",
+   "um_prior_redeem_rate"
+  ]
+ },
+ "n_features_main": 23,
+ "missing_rate": {
+  "is_full": 0.0,
+  "full_amt": 0.0316,
+  "reduce_amt": 0.0316,
+  "discount_ratio": 0.0,
+  "Distance": 0.1006,
+  "distance_missing": 0.0,
+  "u_prior_received": 0.0,
+  "u_prior_redeem_cnt": 0.0,
+  "u_prior_redeem_rate": 0.6378,
+  "u_prior_consume_days": 0.0,
+  "u_prior_consume_cnt": 0.0,
+  "u_days_since_last_consume": 0.7118,
+  "u_days_since_last_receive": 0.6378,
+  "m_prior_received": 0.0,
+  "m_prior_redeem_cnt": 0.0,
+  "m_prior_redeem_rate": 0.0157,
+  "m_days_since_last_receive": 0.0157,
+  "c_prior_received": 0.0,
+  "c_prior_redeem_cnt": 0.0,
+  "c_prior_redeem_rate": 0.1037,
+  "um_prior_received": 0.0,
+  "um_prior_redeem_cnt": 0.0,
+  "um_prior_redeem_rate": 0.8723
+ },
+ "cold_start_share": {
+  "u_prior_received_eq0": 0.6378,
+  "m_prior_received_eq0": 0.0157,
+  "c_prior_received_eq0": 0.1037,
+  "um_prior_received_eq0": 0.8723,
+  "valid_c_prior_received_eq0": 0.1486,
+  "valid_u_prior_received_eq0": 0.4076,
+  "valid_u_prior_consume_days_eq0": 0.4903
+ },
+ "feature_means": {
+  "is_full": {
+   "train": 0.9649,
+   "valid": 0.9827
+  },
+  "full_amt": {
+   "train": 89.5951,
+   "valid": 46.1118
+  },
+  "reduce_amt": {
+   "train": 11.4442,
+   "valid": 7.7429
+  },
+  "discount_ratio": {
+   "train": 0.1797,
+   "valid": 0.1904
+  },
+  "Distance": {
+   "train": 3.5315,
+   "valid": 1.9507
+  },
+  "distance_missing": {
+   "train": 0.0968,
+   "valid": 0.1164
+  },
+  "u_prior_received": {
+   "train": 0.9214,
+   "valid": 2.1778
+  },
+  "u_prior_redeem_cnt": {
+   "train": 0.0906,
+   "valid": 0.3286
+  },
+  "u_prior_redeem_rate": {
+   "train": 0.0572,
+   "valid": 0.087
+  },
+  "u_prior_consume_days": {
+   "train": 0.8882,
+   "valid": 2.7131
+  },
+  "u_prior_consume_cnt": {
+   "train": 0.9243,
+   "valid": 2.8181
+  },
+  "u_days_since_last_consume": {
+   "train": 22.8053,
+   "valid": 33.5782
+  },
+  "u_days_since_last_receive": {
+   "train": 21.5542,
+   "valid": 35.151
+  },
+  "m_prior_received": {
+   "train": 13841.2033,
+   "valid": 12462.5395
+  },
+  "m_prior_redeem_cnt": {
+   "train": 217.9464,
+   "valid": 463.9237
+  },
+  "m_prior_redeem_rate": {
+   "train": 0.0342,
+   "valid": 0.0676
+  },
+  "m_days_since_last_receive": {
+   "train": 1.7416,
+   "valid": 2.1124
+  },
+  "c_prior_received": {
+   "train": 4681.8305,
+   "valid": 3308.0336
+  },
+  "c_prior_redeem_cnt": {
+   "train": 43.2833,
+   "valid": 57.0719
+  },
+  "c_prior_redeem_rate": {
+   "train": 0.0208,
+   "valid": 0.0383
+  },
+  "um_prior_received": {
+   "train": 0.2521,
+   "valid": 0.7916
+  },
+  "um_prior_redeem_cnt": {
+   "train": 0.0609,
+   "valid": 0.2197
+  },
+  "um_prior_redeem_rate": {
+   "train": 0.1041,
+   "valid": 0.1447
+  }
+ },
+ "leakage_guards": [
+  "Date（核销日期）与 label 同源，不进特征",
+  "历史特征全部 prior-only：领券历史按 Date_received < 当前日；消费/核销事件按 Date < 当前日（allow_exact_matches=False）",
+  "不使用 User_id / Merchant_id / Coupon_id 数值作为特征（只用于实体历史聚合的键）",
+  "切分按领券日时间序，验证窗晚于训练窗"
+ ],
+ "elapsed_s": 28.7
+}

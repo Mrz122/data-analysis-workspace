@@ -1,0 +1,579 @@
+{
+ "params": {
+  "n_estimators": 400,
+  "learning_rate": 0.05,
+  "num_leaves": 63,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "random_state": 42,
+  "verbose": -1
+ },
+ "split": {
+  "train_rows": 848036,
+  "train_rate": 0.0544,
+  "train_range": [
+   20160101,
+   20160520
+  ],
+  "valid_rows": 205246,
+  "valid_rate": 0.089,
+  "valid_range": [
+   20160521,
+   20160615
+  ]
+ },
+ "ablation": [
+  {
+   "配置": "A_券面距离",
+   "n_features": 6,
+   "features": [
+    "is_full",
+    "full_amt",
+    "reduce_amt",
+    "discount_ratio",
+    "Distance",
+    "distance_missing"
+   ],
+   "auc_global": 0.649,
+   "official_group_auc_macro": 0.5414,
+   "top10_precision": 0.135,
+   "top10_lift": 1.52,
+   "top10_capture": 0.1516,
+   "top20_capture": 0.3295,
+   "train_seconds": 25.3
+  },
+  {
+   "配置": "B_加时间(对照)",
+   "n_features": 7,
+   "features": [
+    "is_full",
+    "full_amt",
+    "reduce_amt",
+    "discount_ratio",
+    "Distance",
+    "distance_missing",
+    "weekday"
+   ],
+   "auc_global": 0.6407,
+   "official_group_auc_macro": 0.5412,
+   "top10_precision": 0.1381,
+   "top10_lift": 1.55,
+   "top10_capture": 0.1551,
+   "top20_capture": 0.322,
+   "train_seconds": 21.1
+  },
+  {
+   "配置": "C_加用户历史",
+   "n_features": 13,
+   "features": [
+    "is_full",
+    "full_amt",
+    "reduce_amt",
+    "discount_ratio",
+    "Distance",
+    "distance_missing",
+    "u_prior_received",
+    "u_prior_redeem_cnt",
+    "u_prior_redeem_rate",
+    "u_prior_consume_days",
+    "u_prior_consume_cnt",
+    "u_days_since_last_consume",
+    "u_days_since_last_receive"
+   ],
+   "auc_global": 0.7454,
+   "official_group_auc_macro": 0.5974,
+   "top10_precision": 0.3024,
+   "top10_lift": 3.4,
+   "top10_capture": 0.3396,
+   "top20_capture": 0.4997,
+   "train_seconds": 22.4
+  },
+  {
+   "配置": "D_加商户历史",
+   "n_features": 17,
+   "features": [
+    "is_full",
+    "full_amt",
+    "reduce_amt",
+    "discount_ratio",
+    "Distance",
+    "distance_missing",
+    "u_prior_received",
+    "u_prior_redeem_cnt",
+    "u_prior_redeem_rate",
+    "u_prior_consume_days",
+    "u_prior_consume_cnt",
+    "u_days_since_last_consume",
+    "u_days_since_last_receive",
+    "m_prior_received",
+    "m_prior_redeem_cnt",
+    "m_prior_redeem_rate",
+    "m_days_since_last_receive"
+   ],
+   "auc_global": 0.781,
+   "official_group_auc_macro": 0.5826,
+   "top10_precision": 0.3303,
+   "top10_lift": 3.71,
+   "top10_capture": 0.3709,
+   "top20_capture": 0.5275,
+   "train_seconds": 23.8
+  },
+  {
+   "配置": "E_全量主模型",
+   "n_features": 23,
+   "features": [
+    "is_full",
+    "full_amt",
+    "reduce_amt",
+    "discount_ratio",
+    "Distance",
+    "distance_missing",
+    "u_prior_received",
+    "u_prior_redeem_cnt",
+    "u_prior_redeem_rate",
+    "u_prior_consume_days",
+    "u_prior_consume_cnt",
+    "u_days_since_last_consume",
+    "u_days_since_last_receive",
+    "m_prior_received",
+    "m_prior_redeem_cnt",
+    "m_prior_redeem_rate",
+    "m_days_since_last_receive",
+    "c_prior_received",
+    "c_prior_redeem_cnt",
+    "c_prior_redeem_rate",
+    "um_prior_received",
+    "um_prior_redeem_cnt",
+    "um_prior_redeem_rate"
+   ],
+   "auc_global": 0.8227,
+   "official_group_auc_macro": 0.5854,
+   "top10_precision": 0.3852,
+   "top10_lift": 4.33,
+   "top10_capture": 0.4326,
+   "top20_capture": 0.6225,
+   "train_seconds": 25.6
+  }
+ ],
+ "time_slices": [
+  {
+   "window": "05-21~05-31",
+   "rows": 114281,
+   "rate": 0.103,
+   "auc": 0.8365,
+   "top10_precision": 0.4345,
+   "top10_lift": 4.22
+  },
+  {
+   "window": "06-01~06-15",
+   "rows": 90965,
+   "rate": 0.0716,
+   "auc": 0.7979,
+   "top10_precision": 0.3162,
+   "top10_lift": 4.42
+  }
+ ],
+ "segments": [
+  {
+   "segment": "领券前有消费历史",
+   "rows": 104613,
+   "share": 0.5097,
+   "rate": 0.131,
+   "auc": 0.8139,
+   "top10_precision": 0.5037,
+   "top10_lift": 3.84
+  },
+  {
+   "segment": "领券前无消费历史",
+   "rows": 100633,
+   "share": 0.4903,
+   "rate": 0.0454,
+   "auc": 0.777,
+   "top10_precision": 0.1637,
+   "top10_lift": 3.6
+  },
+  {
+   "segment": "领券前有领券历史",
+   "rows": 121579,
+   "share": 0.5924,
+   "rate": 0.1102,
+   "auc": 0.8318,
+   "top10_precision": 0.4747,
+   "top10_lift": 4.31
+  },
+  {
+   "segment": "领券前无领券历史",
+   "rows": 83667,
+   "share": 0.4076,
+   "rate": 0.0584,
+   "auc": 0.7822,
+   "top10_precision": 0.2075,
+   "top10_lift": 3.55
+  },
+  {
+   "segment": "券模板有历史",
+   "rows": 174753,
+   "share": 0.8514,
+   "rate": 0.0973,
+   "auc": 0.8186,
+   "top10_precision": 0.4064,
+   "top10_lift": 4.18
+  },
+  {
+   "segment": "券模板无历史",
+   "rows": 30493,
+   "share": 0.1486,
+   "rate": 0.0417,
+   "auc": 0.8313,
+   "top10_precision": 0.206,
+   "top10_lift": 4.94
+  },
+  {
+   "segment": "距离缺失",
+   "rows": 23882,
+   "share": 0.1164,
+   "rate": 0.0942,
+   "auc": 0.8,
+   "top10_precision": 0.3593,
+   "top10_lift": 3.82
+  }
+ ],
+ "main": {
+  "n_features": 23,
+  "auc_global": 0.8227,
+  "official_group_auc": {
+   "official_group_auc_macro": 0.5854,
+   "group_auc_weighted": 0.661,
+   "group_auc_median": 0.625,
+   "group_auc_p25_p75": [
+    0.3889,
+    0.8154
+   ],
+   "n_groups_total": 5696,
+   "n_groups_used": 2722,
+   "row_cover_used_groups": 0.9034,
+   "used_group_size_median": 10.0,
+   "used_group_share_size_lt5": 0.1962,
+   "macro_groups_size_ge10": 0.6105,
+   "n_groups_size_ge10": 1404,
+   "macro_groups_pos_ge2": 0.6237,
+   "n_groups_pos_ge2": 1554,
+   "macro_groups_size_ge10_pos_ge2": 0.639,
+   "n_groups_size_ge10_pos_ge2": 1067
+  },
+  "logloss": 0.2346,
+  "score_quantiles": {
+   "0.0": 0.0003,
+   "0.25": 0.0202,
+   "0.5": 0.0528,
+   "0.75": 0.1124,
+   "0.9": 0.2162,
+   "0.99": 0.6708,
+   "1.0": 0.9942
+  },
+  "confusion_0.5": {
+   "threshold": 0.5,
+   "tp": 2965,
+   "fp": 1424,
+   "fn": 15312,
+   "tn": 185545,
+   "accuracy": 0.9185,
+   "precision": 0.6756,
+   "recall": 0.1622,
+   "f1": 0.2616
+  },
+  "threshold_precision_2x": {
+   "criterion": "precision >= 2x base_rate",
+   "threshold": 0.0664,
+   "reach_rows": 86169,
+   "reach_share": 0.4198,
+   "precision": 0.1781,
+   "lift": 2.0,
+   "recall": 0.8396
+  },
+  "topk": [
+   {
+    "top_pct": 0.05,
+    "budget_rows": 10262,
+    "precision": 0.508,
+    "lift": 5.7,
+    "capture": 0.2852,
+    "rule_distance_precision": 0.1168,
+    "rule_distance_lift": 1.31,
+    "rule_distance_capture": 0.0656
+   },
+   {
+    "top_pct": 0.1,
+    "budget_rows": 20525,
+    "precision": 0.3852,
+    "lift": 4.33,
+    "capture": 0.4326,
+    "rule_distance_precision": 0.1217,
+    "rule_distance_lift": 1.37,
+    "rule_distance_capture": 0.1366
+   },
+   {
+    "top_pct": 0.2,
+    "budget_rows": 41049,
+    "precision": 0.2772,
+    "lift": 3.11,
+    "capture": 0.6225,
+    "rule_distance_precision": 0.1243,
+    "rule_distance_lift": 1.4,
+    "rule_distance_capture": 0.2791
+   },
+   {
+    "top_pct": 0.3,
+    "budget_rows": 61574,
+    "precision": 0.2205,
+    "lift": 2.48,
+    "capture": 0.7427,
+    "rule_distance_precision": 0.125,
+    "rule_distance_lift": 1.4,
+    "rule_distance_capture": 0.421
+   },
+   {
+    "top_pct": 0.5,
+    "budget_rows": 102623,
+    "precision": 0.1578,
+    "lift": 1.77,
+    "capture": 0.8858,
+    "rule_distance_precision": 0.116,
+    "rule_distance_lift": 1.3,
+    "rule_distance_capture": 0.6515
+   }
+  ],
+  "deciles": [
+   {
+    "decile": 1,
+    "rows": 20525,
+    "score_min": 0.2163,
+    "score_max": 0.9942,
+    "avg_pred": 0.391,
+    "actual_rate": 0.3852,
+    "lift": 4.33,
+    "capture_share": 0.4326,
+    "cum_capture": 0.4326
+   },
+   {
+    "decile": 2,
+    "rows": 20525,
+    "score_min": 0.1348,
+    "score_max": 0.2162,
+    "avg_pred": 0.1692,
+    "actual_rate": 0.1692,
+    "lift": 1.9,
+    "capture_share": 0.19,
+    "cum_capture": 0.6226
+   },
+   {
+    "decile": 3,
+    "rows": 20524,
+    "score_min": 0.0953,
+    "score_max": 0.1348,
+    "avg_pred": 0.1134,
+    "actual_rate": 0.107,
+    "lift": 1.2,
+    "capture_share": 0.1202,
+    "cum_capture": 0.7427
+   },
+   {
+    "decile": 4,
+    "rows": 20525,
+    "score_min": 0.0702,
+    "score_max": 0.0953,
+    "avg_pred": 0.0822,
+    "actual_rate": 0.0729,
+    "lift": 0.82,
+    "capture_share": 0.0819,
+    "cum_capture": 0.8246
+   },
+   {
+    "decile": 5,
+    "rows": 20524,
+    "score_min": 0.0528,
+    "score_max": 0.0702,
+    "avg_pred": 0.0608,
+    "actual_rate": 0.0544,
+    "lift": 0.61,
+    "capture_share": 0.0611,
+    "cum_capture": 0.8858
+   },
+   {
+    "decile": 6,
+    "rows": 20525,
+    "score_min": 0.038,
+    "score_max": 0.0528,
+    "avg_pred": 0.0454,
+    "actual_rate": 0.0366,
+    "lift": 0.41,
+    "capture_share": 0.0411,
+    "cum_capture": 0.9269
+   },
+   {
+    "decile": 7,
+    "rows": 20524,
+    "score_min": 0.0258,
+    "score_max": 0.038,
+    "avg_pred": 0.0315,
+    "actual_rate": 0.0268,
+    "lift": 0.3,
+    "capture_share": 0.0301,
+    "cum_capture": 0.957
+   },
+   {
+    "decile": 8,
+    "rows": 20525,
+    "score_min": 0.0157,
+    "score_max": 0.0258,
+    "avg_pred": 0.0205,
+    "actual_rate": 0.0223,
+    "lift": 0.25,
+    "capture_share": 0.0251,
+    "cum_capture": 0.9821
+   },
+   {
+    "decile": 9,
+    "rows": 20524,
+    "score_min": 0.008,
+    "score_max": 0.0157,
+    "avg_pred": 0.0114,
+    "actual_rate": 0.0111,
+    "lift": 0.12,
+    "capture_share": 0.0124,
+    "cum_capture": 0.9945
+   },
+   {
+    "decile": 10,
+    "rows": 20525,
+    "score_min": 0.0003,
+    "score_max": 0.008,
+    "avg_pred": 0.0048,
+    "actual_rate": 0.0049,
+    "lift": 0.05,
+    "capture_share": 0.0055,
+    "cum_capture": 1.0
+   }
+  ],
+  "importance": [
+   {
+    "feature": "c_prior_redeem_rate",
+    "gain": 269289.8,
+    "share": 0.2588
+   },
+   {
+    "feature": "u_days_since_last_consume",
+    "gain": 104649.7,
+    "share": 0.1006
+   },
+   {
+    "feature": "Distance",
+    "gain": 98279.2,
+    "share": 0.0945
+   },
+   {
+    "feature": "c_prior_received",
+    "gain": 83479.8,
+    "share": 0.0802
+   },
+   {
+    "feature": "um_prior_redeem_rate",
+    "gain": 73010.6,
+    "share": 0.0702
+   },
+   {
+    "feature": "full_amt",
+    "gain": 60079.3,
+    "share": 0.0577
+   },
+   {
+    "feature": "m_prior_received",
+    "gain": 47794.0,
+    "share": 0.0459
+   },
+   {
+    "feature": "m_prior_redeem_rate",
+    "gain": 46885.4,
+    "share": 0.0451
+   },
+   {
+    "feature": "reduce_amt",
+    "gain": 40319.7,
+    "share": 0.0388
+   },
+   {
+    "feature": "m_prior_redeem_cnt",
+    "gain": 37124.5,
+    "share": 0.0357
+   },
+   {
+    "feature": "u_prior_consume_cnt",
+    "gain": 33172.1,
+    "share": 0.0319
+   },
+   {
+    "feature": "discount_ratio",
+    "gain": 28557.3,
+    "share": 0.0274
+   },
+   {
+    "feature": "c_prior_redeem_cnt",
+    "gain": 24046.6,
+    "share": 0.0231
+   },
+   {
+    "feature": "u_prior_consume_days",
+    "gain": 21415.6,
+    "share": 0.0206
+   },
+   {
+    "feature": "um_prior_redeem_cnt",
+    "gain": 18534.2,
+    "share": 0.0178
+   },
+   {
+    "feature": "u_days_since_last_receive",
+    "gain": 18088.9,
+    "share": 0.0174
+   },
+   {
+    "feature": "m_days_since_last_receive",
+    "gain": 12829.5,
+    "share": 0.0123
+   },
+   {
+    "feature": "um_prior_received",
+    "gain": 9159.5,
+    "share": 0.0088
+   },
+   {
+    "feature": "u_prior_received",
+    "gain": 6483.1,
+    "share": 0.0062
+   },
+   {
+    "feature": "u_prior_redeem_rate",
+    "gain": 5189.4,
+    "share": 0.005
+   },
+   {
+    "feature": "u_prior_redeem_cnt",
+    "gain": 1500.5,
+    "share": 0.0014
+   },
+   {
+    "feature": "distance_missing",
+    "gain": 385.1,
+    "share": 0.0004
+   },
+   {
+    "feature": "is_full",
+    "gain": 145.0,
+    "share": 0.0001
+   }
+  ]
+ }
+}
