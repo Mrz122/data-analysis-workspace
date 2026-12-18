@@ -145,14 +145,19 @@ def tagdict(s):
     return {m.group(1).strip(): int(m.group(2)) for m in TAG_PAT.finditer(str(s))}
 
 
-for nm, d in [("老街口", A), ("良品铺子", B)]:
+_NON_GOODS = {"食品购物金", "购物金", "兑换卡", "零食类兑换卡"}
+def _analysis(d):
+    return d[~(d["二级类目"].isin(_NON_GOODS) | d["一级类目"].isin(_NON_GOODS))
+             & ~((num(d["销售价最高"]) >= 99999) | (num(d["原价最高"]) >= 99999))]
+
+for nm, d in [("老街口", _analysis(A)), ("良品铺子", _analysis(B))]:
     tf = pd.DataFrame([tagdict(s) for s in d["评价标签"].fillna("")]).fillna(0)
     npos = tf.gt(0).sum(axis=1)
     check(f"{nm}评价标签最多标签位数", int(npos.max()), 6, 0, "§10.1 固定 6 个展示位")
     both = int(((tf["很好吃"] > 0) & (tf["口感味道好"] > 0)).sum()) if {"很好吃", "口感味道好"} <= set(tf.columns) else 0
     check(f"{nm}「很好吃」与「口感味道好」同现商品数", both, 0, 0, "§10.1 同义标签互斥，铁证")
     cov = d.loc[d["评价标签"].notna(), "30天销售额"].sum() / d["30天销售额"].sum() * 100
-    check(f"{nm}评价标签GMV覆盖率%", round(cov, 1), 98.5 if nm == "老街口" else 96.3, 0.15, "§10.1 覆盖全店顾客之声")
+    check(f"{nm}评价标签GMV覆盖率%（分析口径）", round(cov, 1), 99.3 if nm == "老街口" else 99.5, 0.15, "§10.1 覆盖全店顾客之声（408/570 口径）")
 
 # 10.2 生产日期：可解析率 + 已过期仍在售数
 def _prod_end(s):

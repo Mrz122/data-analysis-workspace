@@ -3,7 +3,7 @@
 
     <Box>
         <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32', lineHeight: 1.25 }}>
-            供应链能力决定了两种打法，互换就是拿命赌
+            供应链集中度差 4.4 倍，两种打法不能互换
         </Text>
         <Box style={{ height: 10 }} />
         <Box style={{ width: '100%', height: 1, background: '#061F32' }} />
@@ -29,8 +29,7 @@
                         { text: '良品铺子', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#061F32' } } },
                     ],
                     ['工厂数量', '12', '178'],
-                    ['覆盖省份', '2', '23'],
-                    ['覆盖城市', '1', '57'],
+                    ['金华两厂 GMV 占比', { text: '91.9%', textStyle: { bold: true } }, '—'],
                     [{ text: '工厂 CR3（GMV）', textStyle: { color: '#44546A' } }, { text: '95.0%', textStyle: { bold: true, color: '#5A0E13' } }, { text: '21.8%', textStyle: { bold: true } }],
                     [{ text: '最大单厂份额', textStyle: { color: '#44546A' } }, { text: '55.0%', textStyle: { bold: true, color: '#5A0E13' } }, { text: '10.3%', textStyle: { bold: true } }],
                     [{ text: '保质期中位', textStyle: { color: '#44546A' } }, '240 天', '180 天'],
@@ -38,7 +37,7 @@
             />
             <Box style={{ height: 14 }} />
             <Text style={{ fontSize: 15, color: '#808080', lineHeight: 1.5 }}>
-                工厂口径为商品表「厂名」字段去重；CR3 = 前三大工厂的 GMV 占本店合计。
+                工厂口径为商品表「厂名」字段去重；CR3 = 前三大工厂的 GMV 占本店合计；金华两厂＝老街口食品＋口口福。
             </Text>
         </Box>
 
@@ -73,11 +72,11 @@
             <Box style={{ height: 18 }} />
 
             <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
-                老街口 91.9% 的 GMV 来自金华两家工厂，其中一家占 55.0%。这才能支撑「一次备几百万件、压在一个 SKU 上」的量贩模式。
+                老街口 12 家工厂中，金华两家核心工厂贡献 91.9% 的 GMV，其中一家占 55.0%。这支撑了「一次备几百万件、压在一个 SKU 上」的量贩模式。
             </Text>
             <Box style={{ height: 12 }} />
             <Text style={{ fontSize: 17, color: '#44546A', lineHeight: 1.6 }}>
-                良品 178 家代工厂按品类最优产地分布，换来 19 个类目的宽度，代价是更短的保质期和更高的协同成本。
+                良品 178 家工厂支撑 19 个二级类目的宽度，代价是更短的保质期和更高的协同成本。
             </Text>
         </Box>
     </Box>
@@ -86,14 +85,14 @@
         <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
         <Box style={{ height: 12 }} />
         <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
-            含义：<span style={{ fontWeight: 'bold' }}>「大包装备货」和「多品类铺开」不是两个营销选择，是两套供应链能力的结果。</span>让老街口去做 19 个类目、或让良品去做 1kg 量贩装，都是拿供应链去赌。
+            含义：<span style={{ fontWeight: 'bold' }}>「大包装备货」和「多品类铺开」不是两个营销选择，是两套供应链能力的结果。</span>互换打法缺乏供应链前提。
         </Text>
     </Box>
 
     <Box style={{ position: 'absolute', left: 60, right: 60, top: 670 }}>
         <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontSize: 14, color: '#808080' }}>
-                Source：商品表「生产厂家 / 厂址」字段；城市与省份按厂址解析，未知厂址不计入城市数
+                Source：商品表「厂名 / 厂址」字段；工厂口径按「厂名」去重；省份 / 城市字段与厂址不一致，本页不使用
             </Text>
             <Text style={{ fontSize: 14, color: '#808080' }}>09</Text>
         </Box>
