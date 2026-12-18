@@ -1,8 +1,8 @@
 # 01_SQL_MySQL · MySQL 8.0 版清洗与 RFM 分层
 
-对应简历里“用 MySQL 执行数据清洗 / SQL 窗口函数 / 存储过程”的取数链路。口径与 Python 主线（`01_数据准备/s2_清洗与宽表.py`、`02_RFM分群/s3_RFM.py`）逐条对齐；**数字真值源仍是 `out/*.json`**，本目录用于 MySQL 环境复跑与面试演示。
+本目录提供 MySQL 8.0 版数据清洗、窗口函数与存储过程实现，口径与 Python 流程（`01_数据准备/s2_清洗与宽表.py`、`02_RFM分群/s3_RFM.py`）逐条对齐；关键数字以 `out/*.json` 为准，本目录用于 MySQL 环境复跑与 SQL 实现审阅。
 
-> 状态说明：仓库作者本机只有 MySQL 5.7（无窗口函数、无客户端），本目录 SQL **未在仓库内固化执行日志**。在 MySQL 8.0+ 上执行后，用 `06_queries_business.sql` 的 Q1–Q9 对照注释里的期望值（即 `out/03_RFM.json`、`out/02_清洗日志.json`）核验；若不一致，以 `out/*.json` 为准并回改 SQL。
+> 状态说明：本机为 MySQL 5.7（无窗口函数、无客户端），因此本目录 SQL 未在仓库内固化执行日志。在 MySQL 8.0+ 上执行后，用 `06_queries_business.sql` 的 Q1–Q9 对照注释中的期望值（与 `out/03_RFM.json`、`out/02_清洗日志.json` 对齐）核验；若不一致，以 `out/*.json` 为准并修正 SQL。
 
 ## 文件与执行顺序
 
