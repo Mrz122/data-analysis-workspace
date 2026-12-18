@@ -6,7 +6,7 @@
 这个脚本只是把结果抓下来做留档与核对，不参与计算。
 
 运行：python 04_run_reports.py
-产出：../07_报告/output/sql/R01_xxx.csv ... R10_xxx.csv + 执行日志
+产出：../02_报告/output/sql/R01_xxx.csv ... R10_xxx.csv + 执行日志
 """
 import os
 import re
@@ -18,7 +18,7 @@ import pymysql
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SQLF = os.path.join(HERE, '03_reports_mysql.sql')
-OUTD = os.path.join(ROOT, '07_报告', 'output', 'sql')
+OUTD = os.path.join(ROOT, '02_报告', 'output', 'sql')
 os.makedirs(OUTD, exist_ok=True)
 
 MYSQL = dict(host=os.environ.get('MYSQL_HOST', '127.0.0.1'), port=int(os.environ.get('MYSQL_PORT', '3306')),

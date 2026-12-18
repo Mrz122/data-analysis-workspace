@@ -103,8 +103,8 @@
 ## 6. 文件
 
 ```
-00_月度工作划分与验证方案.md   M1–M4 开发期分阶段目标与产出 + M5 线上验证方案
-02_Python分析/
+00_方案文档/月度工作划分与验证方案.md   M1–M4 开发期分阶段目标与产出 + M5 线上验证方案
+01_Python分析/
   01_clean_analyze.py        清洗 + 全部汇总，输出 report.json
   02_lift_sensitivity.py     段×品类 lift、两比例 z 检验、BH 校正、Wilson 区间、月龄 ±1 敏感性
   out/
@@ -121,14 +121,14 @@
     monthly_qty.csv          月度订单（行 / 件数）
     lift_summary.json        显著格计数、Top lift、稳健性结论、月度实测值
     report.json              全部关键指标
-04_结论与建议/
+03_结论与建议/
   01_分析结论.md             结论、边界与不可外推项
 ```
 
 ## 7. 复现
 
 ```bash
-python 02_Python分析/01_clean_analyze.py
-python 02_Python分析/02_lift_sensitivity.py
+python 01_Python分析/01_clean_analyze.py
+python 01_Python分析/02_lift_sensitivity.py
 ```
 第一个脚本只读 `data/` 下两个原始文件，不改原文件；第二个脚本读取 `out/` 下清洗件，不回写原始数据。

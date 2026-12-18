@@ -18,7 +18,7 @@ TEST = RAW / "ccf_offline_stage1_test_revised.csv"
 
 OUT = PROJ / "out"
 DATA = OUT / "data"
-FIG = PROJ / "09_可视化" / "figs"
+FIG = PROJ / "08_可视化" / "figs"
 for _d in (OUT, DATA, FIG):
     _d.mkdir(parents=True, exist_ok=True)
 

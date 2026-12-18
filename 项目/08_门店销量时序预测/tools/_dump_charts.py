@@ -4,7 +4,7 @@ import json, re, sys, io
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CARD_DIR = ROOT / "12_交互可视化"
+CARD_DIR = ROOT / "11_交互可视化"
 
 for arg in sys.argv[1:]:
     prefix = "p8s" + arg.replace("s", "")

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """HomeCredit —— 在时间外推 holdout 上复验统计建模结论
 
-背景：09_统计建模 的报告与图表基于开发集五折 OOF，从未触碰由 `_p3_const.N_RECENT`
+背景：04_统计建模 的报告与图表基于开发集五折 OOF，从未触碰由 `_p3_const.N_RECENT`
       划出的时间外推 holdout。本脚本补这一步。
 
 重要：该 holdout 在本脚本编写（2026-11-15）前已被消耗 2 次（optuna 参数确认、
@@ -128,7 +128,7 @@ def boot_auc_se(yy, s, B=500, seed=SEED):
 
 
 # ---------------------------------------------------------------- WOE 工具
-# 与 09_统计建模/stat_model_p3.py 完全一致（good/bad 方向、缺失单独成类、不外溢）
+# 与 04_统计建模/stat_model_p3.py 完全一致（good/bad 方向、缺失单独成类、不外溢）
 def bin_numeric(x_tr, k=10):
     v = x_tr.dropna()
     edges = np.unique(np.nanquantile(v, np.linspace(0, 1, k + 1)))

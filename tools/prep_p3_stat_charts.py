@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 09_统计建模/_src 的统计结果整理成 dsh-smart-charts 能吃的宽表。"""
+"""把 04_统计建模/_src 的统计结果整理成 dsh-smart-charts 能吃的宽表。"""
 import numpy as np
 import pandas as pd
 

@@ -1,0 +1,11 @@
+# 项目 10 · 天猫复购预测与触达预算
+# 运行环境：Python 3.14（CPython 3.14.3，Windows）；脚本以 3.14 编译执行
+# 安装：python -m pip install -r requirements.txt
+# 说明：与仓库内其他项目一致采用版本下限；技术栈按代码实际 import 生成，非环境全量快照
+lightgbm>=4.6
+matplotlib>=3.10
+numpy>=2.4
+pandas>=2.3
+pyarrow>=24.0
+scikit-learn>=1.8
+scipy>=1.17
