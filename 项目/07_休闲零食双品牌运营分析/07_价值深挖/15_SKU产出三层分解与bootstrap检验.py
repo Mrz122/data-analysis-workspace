@@ -183,6 +183,46 @@ layers.append(("L2 同价格带内（两店均可比的价格档合并）", boot
 breadth_detail, Ab, Bb = matched_bands(A, B, "货宽档", BREADTH_LABELS)
 layers.append(("L3 同货宽分档内（两店均可比的货宽档合并）", boot_compare(Ab, Bb)))
 
+
+# ---------------- 4.1 分层标准化 bootstrap（对 L2/L3 pooled 合并样本的补强）
+# pooled 合并样本仍可能因两店在各档内的样本构成不同而受混杂；这里先在每个可比档内
+# 计算中位产出比，再取各档比值的加权几何平均（权重=档内两店样本量之和），
+# bootstrap 在每个档内分别重抽样后重算，得到 95% CI。
+def strat_boot(pairs: list) -> dict:
+    xs = [np.asarray(x, dtype=float) for x, _ in pairs]
+    ys = [np.asarray(y, dtype=float) for _, y in pairs]
+    wts = np.array([len(x) + len(y) for x, y in zip(xs, ys)], dtype=float)
+
+    def stat(xs_, ys_):
+        ratios = np.array([np.median(y) / np.median(x) for x, y in zip(xs_, ys_)])
+        logr = np.log(ratios)
+        return ratios, float(np.exp((wts * logr).sum() / wts.sum())), float(np.exp(logr.mean()))
+
+    ratios, gm_w, gm_e = stat(xs, ys)
+    bw, be = np.empty(N_BOOT), np.empty(N_BOOT)
+    for i in range(N_BOOT):
+        bx = [RNG.choice(x, len(x), replace=True) for x in xs]
+        by = [RNG.choice(y, len(y), replace=True) for y in ys]
+        _, bw[i], be[i] = stat(bx, by)
+    lo_w, hi_w = np.percentile(bw, [2.5, 97.5])
+    lo_e, hi_e = np.percentile(be, [2.5, 97.5])
+    return {
+        "n_bands": len(pairs), "n_A": int(sum(len(x) for x in xs)), "n_B": int(sum(len(y) for y in ys)),
+        "档内倍数": ratios,
+        "倍数_加权": gm_w, "CI_lo_加权": float(lo_w), "CI_hi_加权": float(hi_w), "显著>1_加权": bool(lo_w > 1),
+        "倍数_等权": gm_e, "CI_lo_等权": float(lo_e), "CI_hi_等权": float(hi_e), "显著>1_等权": bool(lo_e > 1),
+    }
+
+
+price_pairs = [(A.loc[A["价格带"] == r["档"], "30天销售额"].values,
+                B.loc[B["价格带"] == r["档"], "30天销售额"].values)
+               for r in price_detail if r["可比"]]
+breadth_pairs = [(A.loc[A["货宽档"] == r["档"], "30天销售额"].values,
+                  B.loc[B["货宽档"] == r["档"], "30天销售额"].values)
+                 for r in breadth_detail if r["可比"]]
+sp = strat_boot(price_pairs)
+sb = strat_boot(breadth_pairs)
+
 # ---------------------------------------------------------------- 5. 捆绑装价值型拆分（复核块13 口径）
 def value_split(d: pd.DataFrame) -> dict:
     # 与块13 同口径：仅留有成交记录的商品；件单价 = 销售额/销量
@@ -241,6 +281,26 @@ for detail, tag in [(price_detail, "价格带(元/100g)"), (breadth_detail, "货
 band_df = pd.DataFrame(band_rows)
 
 summary_df.to_csv(HERE / "15_三层分解结果.csv", index=False, encoding="utf-8-sig")
+strat_df = pd.DataFrame([
+    {"分层": "价格带分层标准化（元/100g）", "可比档数": sp["n_bands"],
+     "档内显著>1档数": int(sum(r.get("显著>1", False) for r in price_detail)),
+     "n_A(老街口)": sp["n_A"], "n_B(良品铺子)": sp["n_B"],
+     "倍数_样本量加权": round(sp["倍数_加权"], 2),
+     "CI_lo_加权": round(sp["CI_lo_加权"], 2), "CI_hi_加权": round(sp["CI_hi_加权"], 2),
+     "显著>1_加权": "是" if sp["显著>1_加权"] else "否",
+     "倍数_等权": round(sp["倍数_等权"], 2),
+     "CI_lo_等权": round(sp["CI_lo_等权"], 2), "CI_hi_等权": round(sp["CI_hi_等权"], 2)},
+    {"分层": "货宽分层标准化（品类内SKU数）", "可比档数": sb["n_bands"],
+     "档内显著>1档数": int(sum(r.get("显著>1", False) for r in breadth_detail)),
+     "n_A(老街口)": sb["n_A"], "n_B(良品铺子)": sb["n_B"],
+     "倍数_样本量加权": round(sb["倍数_加权"], 2),
+     "CI_lo_加权": round(sb["CI_lo_加权"], 2), "CI_hi_加权": round(sb["CI_hi_加权"], 2),
+     "显著>1_加权": "是" if sb["显著>1_加权"] else "否",
+     "倍数_等权": round(sb["倍数_等权"], 2),
+     "CI_lo_等权": round(sb["CI_lo_等权"], 2), "CI_hi_等权": round(sb["CI_hi_等权"], 2)},
+])
+strat_df.to_csv(HERE / "15_分层标准化结果.csv", index=False, encoding="utf-8-sig")
+
 band_df.to_csv(HERE / "15_分层明细.csv", index=False, encoding="utf-8-sig")
 bundle_df.to_csv(HERE / "15_捆绑装规则命中.csv", index=False, encoding="utf-8-sig")
 edge_df.to_csv(HERE / "15_捆绑装边缘样本.csv", index=False, encoding="utf-8-sig")
@@ -292,6 +352,24 @@ for name, r in layers:
       f"{'**仍显著大于 1**' if r['显著>1'] else '**不显著大于 1**'}。")
 w("")
 
+w("### 2.1 分层标准化（对 L2/L3 合并样本的补强）")
+w("")
+w("L2/L3 是「把两店均可比的档合并后整体比中位数」。合并样本仍可能因为两店在各档内的构成不同而受混杂，"
+  "所以这里再补一个更严格的对照：**先在每个可比档内算中位产出比，再对各档比值取加权几何平均**"
+  "（权重 = 该档两店样本量之和；等权结果作为敏感性参考），bootstrap 在档内分别重抽样 2000 次。")
+w("")
+w(_md(strat_df, ",.2f"))
+w("")
+w(f"- 价格带：{sp['n_bands']} 个可比档中有 {int(sum(r.get('显著>1', False) for r in price_detail))} 个档内显著 >1；"
+  f"分层标准化倍数 {sp['倍数_加权']:.2f}（95% CI {sp['CI_lo_加权']:.2f}–{sp['CI_hi_加权']:.2f}），"
+  f"等权敏感性 {sp['倍数_等权']:.2f}（95% CI {sp['CI_lo_等权']:.2f}–{sp['CI_hi_等权']:.2f}）。")
+w(f"- 货宽：{sb['n_bands']} 个可比档中有 {int(sum(r.get('显著>1', False) for r in breadth_detail))} 个档内显著 >1；"
+  f"分层标准化倍数 {sb['倍数_加权']:.2f}（95% CI {sb['CI_lo_加权']:.2f}–{sb['CI_hi_加权']:.2f}），"
+  f"等权敏感性 {sb['倍数_等权']:.2f}（95% CI {sb['CI_lo_等权']:.2f}–{sb['CI_hi_等权']:.2f}）。")
+w("> 口径边界：这是「档内对照」的加权合成，不是因果估计；分档本身仍有粗粒度（每档宽度不等），"
+  "档内还可能残留规格/类目构成差异。")
+w("")
+
 w("## 三 分层明细")
 w("")
 w("### 3.1 价格带分层（元/100g，沿用块3 业务分档）")
@@ -312,6 +390,11 @@ w("> 判据：捆绑装中件单价高于本店单品中位数的为价值型，
 w("")
 w(_md(val_df, ",.1f"))
 w("")
+w("> 口径注：价值型拆分的 GMV 分母与 SKU 基数是**有成交记录的商品**（老街口 393 / 良品 569，"
+  "过滤 近30天付款>0、30天销量>0、30天销售额>0），因此老街口捆绑装为 99 个；"
+  "而第一节「捆绑装规则命中」是全量分析口径（408 / 570），命中 104 / 93 个。"
+  "两者差值来自无成交或缺付款人数字段，引用时须注明选用的是哪套分母。")
+w("")
 
 w("## 五 原矛盾句复核：良品铺子月销低于 1 万元的 SKU")
 w("")
@@ -331,12 +414,17 @@ w(f"2. **剥离捆绑装后倍数没有收窄，反而略升**：剔除捆绑装
   f"{l1['倍数_B/A']:.2f} 倍（95% CI {l1['倍数CI_lo']:.2f}–{l1['倍数CI_hi']:.2f}），"
   f"仍显著大于 1。说明「良品靠礼包拉高单产」不是 16.7 倍的来源——即使只看单品，"
   f"差距依然成立。")
-w(f"3. **同价格带内倍数基本不变**：在两店均可比的价格档合并样本上为 "
-  f"{l2['倍数_B/A']:.2f} 倍（95% CI {l2['倍数CI_lo']:.2f}–{l2['倍数CI_hi']:.2f}），"
-  f"仍显著大于 1，价格结构差异不能解释该倍数。")
-w(f"4. **同货宽分档内倍数不变**：三个货宽档两店均有足够样本，合并样本上为 "
-  f"{l3['倍数_B/A']:.2f} 倍（95% CI {l3['倍数CI_lo']:.2f}–{l3['倍数CI_hi']:.2f}），"
-  f"仍显著大于 1，类目铺开程度的差异不能解释该倍数。")
+w(f"3. **同价格带内倍数基本不变**：两店均可比的价格档合并样本上为 "
+  f"{l2['倍数_B/A']:.2f} 倍（95% CI {l2['倍数CI_lo']:.2f}–{l2['倍数CI_hi']:.2f}）；"
+  f"改用更严格的分层标准化（先档内算比值、再按样本量加权几何平均）为 "
+  f"{sp['倍数_加权']:.2f} 倍（95% CI {sp['CI_lo_加权']:.2f}–{sp['CI_hi_加权']:.2f}，等权 {sp['倍数_等权']:.2f}），"
+  f"{sp['n_bands']} 个可比档中有 {int(sum(r.get('显著>1', False) for r in price_detail))} 个档内显著 >1。"
+  f"价格结构差异不能解释该倍数；但 pooled 合并样本仍受档内构成影响，对外优先引用分层标准化结果。")
+w(f"4. **同货宽分档内倍数不变**：{sb['n_bands']} 个货宽档两店均有足够样本，合并样本上为 "
+  f"{l3['倍数_B/A']:.2f} 倍（95% CI {l3['倍数CI_lo']:.2f}–{l3['倍数CI_hi']:.2f}）；"
+  f"分层标准化为 {sb['倍数_加权']:.2f} 倍（95% CI {sb['CI_lo_加权']:.2f}–{sb['CI_hi_加权']:.2f}，等权 {sb['倍数_等权']:.2f}），"
+  f"{sb['n_bands']} 个档中有 {int(sum(r.get('显著>1', False) for r in breadth_detail))} 个档内显著 >1。"
+  f"类目铺开程度的差异不能解释该倍数。")
 w("")
 w("**结论处置**：")
 w("")

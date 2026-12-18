@@ -21,7 +21,7 @@
         <Box style={{ height: 26 }} />
 
         <Text style={{ fontSize: 24, color: '#44546A', lineHeight: 1.5 }}>
-            基于双品牌截面数据与 4,000 条评价的对标分析
+            基于双品牌线上旗舰店截面数据与 4,000 条评价的对标分析
         </Text>
     </Box>
 
@@ -39,7 +39,7 @@
             <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>
                 978 个在架商品
                 <br />
-                25 个二级类目
+                19 个二级类目
             </Text>
         </Box>
     </Box>

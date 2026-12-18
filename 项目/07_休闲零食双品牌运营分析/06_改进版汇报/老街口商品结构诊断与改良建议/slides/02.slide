@@ -64,22 +64,10 @@
             <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>建议</Text>
             <Box style={{ height: 10 }} />
             <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
-                三条可证伪的动作，与 90 天推进节奏
+                三条可验证的经营动作与判定阈值
             </Text>
             <Box style={{ height: 12 }} />
-            <Text style={{ fontSize: 14, color: '#808080' }}>P 18 – 19</Text>
-        </Box>
-
-        <Box style={{ width: 340, height: 200, flexDirection: 'column' }}>
-            <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#99BDED', lineHeight: 1.1 }}>06</Text>
-            <Box style={{ height: 10 }} />
-            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>复核</Text>
-            <Box style={{ height: 10 }} />
-            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.5 }}>
-                对原汇报材料的 6 处口径复核与复算路径
-            </Text>
-            <Box style={{ height: 12 }} />
-            <Text style={{ fontSize: 14, color: '#808080' }}>P 21 – 22</Text>
+            <Text style={{ fontSize: 14, color: '#808080' }}>P 18</Text>
         </Box>
     </Box>
 </Slide>

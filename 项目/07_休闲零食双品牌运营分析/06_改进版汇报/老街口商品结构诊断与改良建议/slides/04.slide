@@ -40,11 +40,11 @@
             <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>解法</Text>
             <Box style={{ height: 12 }} />
             <Text style={{ fontSize: 19, color: '#44546A', lineHeight: 1.6 }}>
-                不提「扩品类做差异化」。先做三件不动供应链的事：把比价口径统一到元/100g；把品控指标从好评率换成追评缺陷提及率；清掉低销高库的 96 个 SKU——它们占 23.5% 货架、39.0% 库存金额，只贡献 1.1% 销售额。
+                不提「扩品类做差异化」。先做三件可在 90 天内验证的事：临期商品按生产日期分层处理；详情页批次信息 48 小时内更新；上架 3～5 个价值型组合装测试客单提升。
             </Text>
             <Box style={{ height: 18 }} />
-            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#061F32', lineHeight: 1.1 }}>39.0%</Text>
-            <Text style={{ fontSize: 15, color: '#808080' }}>库存金额，对应 1.1% 销售额</Text>
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#061F32', lineHeight: 1.1 }}>+18.0pp</Text>
+            <Text style={{ fontSize: 15, color: '#808080' }}>临期库存占比 − GMV 占比（老街口）</Text>
         </Box>
     </Box>
 
@@ -52,7 +52,7 @@
         <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
         <Box style={{ height: 16 }} />
         <Text style={{ fontSize: 20, color: '#061F32', lineHeight: 1.5 }}>
-            所以第一优先不是「再长一条腿」，而是<span style={{ fontWeight: 'bold' }}>先让现有这条腿的单位产出提高</span>——口径、品控、库存三件事，都不需要新的供应商。
+            所以第一优先不是「再长一条腿」，而是<span style={{ fontWeight: 'bold' }}>先提高现有这条腿的单位产出</span>——先处理临期错配、补齐批次信息、验证组合装。
         </Text>
     </Box>
 

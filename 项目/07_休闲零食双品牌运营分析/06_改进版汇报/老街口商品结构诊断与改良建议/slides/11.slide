@@ -83,7 +83,7 @@
         <Box style={{ width: '100%', height: 1, background: '#E7E6E6' }} />
         <Box style={{ height: 12 }} />
         <Text style={{ fontSize: 18, color: '#061F32', lineHeight: 1.4 }}>
-            口径限定：<span style={{ fontWeight: 'bold' }}>这是单 SKU 口径，不是人效或坪效</span>，受客单价与类目宽度影响。全店中位差 16.7 倍会被类目结构污染，对外引用优先用逐类目倍数。
+            口径限定：<span style={{ fontWeight: 'bold' }}>这是单 SKU 口径，不是人效或坪效</span>，受客单价与类目宽度影响；对外优先引用价格带 / 货宽分层标准化结果（18.51 / 17.69 倍）。
         </Text>
     </Box>
 
