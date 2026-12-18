@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动存量客户画像与权益投放名单｜项目6</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; background:#f6f6f4; color:#1a1a1a;
+  font-family:-apple-system,Microsoft YaHei,sans-serif; font-size:15px; line-height:1.78; }
+.wrap { max-width:920px; margin:0 auto; padding:0 26px 80px; }
+header { padding:52px 0 30px; border-bottom:3px solid #1a1a1a; }
+h1 { font-size:30px; line-height:1.35; margin:0 0 14px; letter-spacing:-0.4px; }
+.sub { color:#5f5f5f; font-size:13.5px; line-height:1.9; }
+.lead { background:#fff; border-left:4px solid #8a6100; padding:18px 22px; margin:26px 0 0;
+  font-size:15.5px; }
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:30px 0 0; }
+.kpi { background:#fff; padding:16px 14px; border-top:3px solid #1a5fb4; }
+.kpi b { display:block; font-size:22px; line-height:1.2; letter-spacing:-0.5px; }
+.kpi span { font-size:11.5px; color:#5f5f5f; }
+h2 { font-size:20px; margin:56px 0 6px; padding-top:22px; border-top:1px solid #d8d8d8;
+  display:flex; align-items:baseline; gap:10px; }
+h2 .num { font-size:12px; color:#8a6100; font-weight:700; letter-spacing:1px; }
+h3 { font-size:15.5px; margin:30px 0 8px; }
+p { margin:12px 0; }
+.fig { background:#fff; padding:20px 18px 12px; margin:22px 0; }
+.fig svg { width:100%; height:auto; display:block; }
+.cap { font-size:13px; color:#4a4a4a; line-height:1.85; margin-top:12px;
+  padding-top:10px; border-top:1px dashed #dcdcdc; }
+.cap b { color:#1a1a1a; }
+table { width:100%; border-collapse:collapse; font-size:13px; margin:16px 0; background:#fff; }
+th { background:#1a1a1a; color:#fff; font-weight:600; text-align:left; padding:8px 10px; font-size:12px; }
+td { padding:7px 10px; border-bottom:1px solid #ececec; }
+tr:nth-child(even) td { background:#fafafa; }
+.num-c { text-align:right; font-variant-numeric:tabular-nums; }
+.box { background:#fff; border:1px solid #e2e2e2; border-left:4px solid #1a5fb4;
+  padding:14px 18px; margin:20px 0; font-size:14px; }
+.box.warn { border-left-color:#b3261e; }
+.box.ok { border-left-color:#1b6e3c; }
+.box .t { font-weight:700; font-size:13px; letter-spacing:0.3px; margin-bottom:6px; }
+.tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:2px;
+  background:#ececec; color:#3a3a3a; margin-right:5px; }
+.mono { font-variant-numeric:tabular-nums; }
+footer { margin-top:60px; padding-top:20px; border-top:1px solid #d8d8d8;
+  font-size:12.5px; color:#6a6a6a; line-height:1.9; }
+ul { margin:10px 0; padding-left:22px; }
+li { margin:6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>移动存量客户画像与权益投放名单</h1>
+<div class="sub">
+中国移动福建公司 2018 年某月脱敏样本（DataFountain / DCIC 2019 公开赛题数据）｜
+训练 49,976 人 × 30 字段（含信用分），测试 49,958 人 × 29 字段（无标签）｜
+首屏指标 = 链 B 报告主口径（独立测试批 49,958 行 · 18 特征主种子单模 XGBoost）；正文 01–12 章为 pipeline 链 A 方法全流程（24 特征 · 训练批 5 折 OOF / 样本内口径），不作为报告主指标引用
+</div>
+<div class="lead">
+<b>口径先说清：</b>报告主口径数字是<b>链 B</b>——独立测试批 18 特征主种子单模（训练批 5 折定轮数后全量训练），
+AUC <b>0.7435</b>；按这个分数取 Top 1% 命中 <b>74.60%</b>、
+Top 5% 命中 <b>62.29%</b>（测试批基准 24.66%，Lift 2.53×）。
+按人均 3 元触达成本折算，单个目标客成本 Top 1% <b>4.02 元</b>、
+Top 5% <b>4.82 元</b>、默认 Top 10% <b>5.38 元</b>。
+完整 Top-K 决策表见第 00 章，明细见 <span class="mono">02_报告/19_TOP_K成本曲线与投放搭配.md</span>。
+两组口径不混引：01–12 章保留 pipeline 链 A（24 特征 · 5 折 OOF / 样本内）的完整方法叙述，
+其中的 0.7392 / 61.37% / 4.89 元是链 A 内部口径，只用于说明方法、不对标链 B。
+<br><br>
+<b>报告覆盖：</b>首屏与第 00 章为报告主口径；第 01–12 章覆盖数据与异常值（01）、五维画像聚类（02）、自造标签（03）、
+分组消融（04）、七类算法对照（05–06）、名单与成本（07）、规则卡（08）、权益与预算（09）、
+双轨异常识别（10）、MySQL 星型仓与 10 张报表（11）、监控与边界（12）。
+</div>
+<div class="kpis">
+  <div class="kpi"><b>0.7435</b><span>链 B 测试批 AUC（18f XGBoost）</span></div>
+  <div class="kpi"><b>62.29%</b><span>链 B Top 5% 名单命中率</span></div>
+  <div class="kpi"><b>2.53×</b><span>链 B Top 5% Lift</span></div>
+  <div class="kpi"><b>4.82</b><span>链 B Top 5% 单个目标客成本（元）</span></div>
+  <div class="kpi"><b>155 万</b><span>MySQL 仓行数（7 表 / 10 报表）</span></div>
+</div>
+<div class="sub" style="margin-top:8px">
+↑ 前 4 个模型指标为链 B 报告主口径（独立测试批 49,958 行）；第 01–12 章为链 A 方法过程口径。
+</div>
+</header>
+
+<h2><span class="num">00</span>主口径（报告主口径数字）：独立测试批 49,958 行上的链 B</h2>
+
+<p>项目历史上有三条建模链路：链 A（pipeline 24 特征、训练批 5 折 OOF）、链 B（08–10 的 18 特征主种子单模，
+独立测试批）、链 C（线上 24 特征 HistGBDT + isotonic，补充实验）。三者特征数、种子、训练口径与评估批不同，
+<b>不能直接横比</b>；逐项差异见 <span class="mono">06_主口径/README.md</span> 与
+<span class="mono">06_主口径/_输出/主口径表.csv</span>。报告统一引用链 B。</p>
+
+<table>
+<tr><th>链 B · 独立测试批口径</th><th class="num-c">数值</th><th>说明</th></tr>
+<tr><td>评估批</td><td class="num-c">49,958</td><td>冻结测试批（剔除 ≥91 岁兜底值后）；正例 12,319（24.66%）</td></tr>
+<tr><td>AUC</td><td class="num-c"><b>0.7435</b></td><td>18 特征 · 主种子 20261029 · XGBoost（轮数取训练批 CV 中位数）</td></tr>
+<tr><td>AP / KS</td><td class="num-c">0.4767 / 0.3583</td><td>测试批未参与特征构造 / 筛选 / 调参 / 选种子</td></tr>
+<tr><td>Top 1% 命中</td><td class="num-c"><b>74.60%</b></td><td>500 人；Lift 3.03×；单目标客成本 4.02 元</td></tr>
+<tr><td>Top 5% 命中</td><td class="num-c"><b>62.29%</b></td><td>2,498 人；Lift 2.53×；单目标客成本 4.82 元</td></tr>
+<tr><td>Top 10% 命中</td><td class="num-c">55.76%</td><td>4,996 人；Lift 2.26×；默认推荐宽度，单目标客成本 5.38 元</td></tr>
+</table>
+
+<table>
+<tr><th>名单宽度</th><th class="num-c">命中率</th><th class="num-c">Lift</th><th class="num-c">覆盖目标客</th><th class="num-c">单个目标客成本</th><th class="num-c">需要 R/C ≥</th></tr>
+<tr><td>前 1%</td><td class="num-c">74.60%</td><td class="num-c">3.03×</td><td class="num-c">3.0%</td><td class="num-c">4.02 元</td><td class="num-c">1.34</td></tr><tr><td>前 5%</td><td class="num-c">62.29%</td><td class="num-c">2.53×</td><td class="num-c">12.6%</td><td class="num-c">4.82 元</td><td class="num-c">1.61</td></tr><tr><td><b>前 10%（默认）</b></td><td class="num-c">55.76%</td><td class="num-c">2.26×</td><td class="num-c">22.6%</td><td class="num-c">5.38 元</td><td class="num-c">1.79</td></tr><tr><td>前 20%</td><td class="num-c">49.45%</td><td class="num-c">2.01×</td><td class="num-c">40.1%</td><td class="num-c">6.07 元</td><td class="num-c">2.02</td></tr><tr><td>前 30%</td><td class="num-c">44.97%</td><td class="num-c">1.82×</td><td class="num-c">54.7%</td><td class="num-c">6.67 元</td><td class="num-c">2.22</td></tr><tr><td>前 50%</td><td class="num-c">37.85%</td><td class="num-c">1.53×</td><td class="num-c">76.7%</td><td class="num-c">7.93 元</td><td class="num-c">2.64</td></tr>
+</table>
+
+<div class="box ok">
+<div class="t">怎么用这张表</div>
+<b>默认投前 10%</b>（5.38 元/目标客、覆盖 22.6% 目标客、R/C ≥ 1.79 才不亏）；预算紧取前 5%（4.82 元、覆盖 12.6%）；
+<b>硬上限前 50%</b>（7.93 元、覆盖 76.7%）；超过 50% 后尾部 5% 命中仅 2.0%（是随机的约 1/12），不应再铺。
+触达成本按人均 3 元假设，数据无营销响应标签，因此只报成本与盈亏平衡门槛，不报 ROI。
+本章与 19 号报告同源（<span class="mono">19_topk_tables.json</span>），第 07 章的样本内成本表只作链 A 方法演示。
+</div>
+
+<h2><span class="num">01</span>这份数据是什么：一个月快照，以及它做不了什么</h2>
+
+<p>数据来自中国移动福建公司 2018 年某月的脱敏样本，49,976 条训练记录、30 个字段，
+<b>零缺失、零重复 ID</b>。字段分五组：身份（实名、年龄、大学生、黑名单、4G 不健康、网龄）、
+消费（近 6 个月平均消费、当月账单、缴费金额、账户余额）、履约（缴费距今月数、是否欠费、话费敏感度）、
+社交（当月通话交往圈人数）、行为（7 类 App 使用次数 + 6 个本地线下消费场景）。</p>
+
+<p>六个线下场景带着很强的地域印记：<span class="tag">福州仓山万达</span>
+<span class="tag">福州山姆会员店</span><span class="tag">看电影</span>
+<span class="tag">景点游览</span><span class="tag">体育场馆消费</span>
+<span class="tag">是否经常逛商场</span>。这正是运营商「位置 + 消费能力」画像业务的原始形态。</p>
+
+<div class="box warn">
+<div class="t">先划边界：这份数据只能回答横截面的问题</div>
+单月快照、没有时间轴、没有营销响应标签。所以：<b>不做趋势</b>、<b>不做流失预测</b>、
+<b>不提客户生命周期</b>、<b>不算 ROI</b>。它能做的是「这个月，谁值得投、投什么、投多少」——
+这也正是运营商市场线最常问的问题。
+</div>
+
+<h3>异常值：分两种处置，不是一律删也不是一律留</h3>
+<table>
+<tr><th>异常</th><th class="num-c">人数</th><th class="num-c">占比</th><th>处理方式与理由</th></tr>
+<tr><td>年龄 = 0</td><td class="num-c">290</td><td class="num-c">0.58%</td><td>实名信息缺失，不是婴儿 → <b>置空 + 标记列</b>，中位数回填</td></tr>
+<tr><td>年龄 1–15</td><td class="num-c">30</td><td class="num-c">0.06%</td><td>登记错误 / 儿童手表卡（网龄均值仅 8.2 月）→ 同处置</td></tr>
+<tr><td>年龄 ≥ 91</td><td class="num-c">24</td><td class="num-c">0.05%</td><td>上游兜底值 → <b>整行剔除</b>（判据见下方）</td></tr>
+<tr><td>账户余额 &gt; 1000 元</td><td class="num-c">226</td><td class="num-c">0.45%</td><td>最大 49,040 元 → 只 log1p 压缩，不删</td></tr>
+<tr><td>商场次数 = 92</td><td class="num-c">2,432</td><td class="num-c">4.87%</td><td>92 = 3 个月 × 约 30 天，<b>是上限截断</b>，不是真的天天去</td></tr>
+<tr><td>最近缴费金额 = 0</td><td class="num-c">14,738</td><td class="num-c">29.49%</td><td>预存扣费用户，不是没交钱 → 保留并单独派生「缴费覆盖比」</td></tr>
+</table>
+<p>0 岁与 1–15 岁是<b>哨兵值</b>——上游不知道这个客户多大，于是填了 0 或最小合法值。
+它们的正确身份是「缺失」，不是「一个很小的年龄」。所以按缺失处理：原始值置空，
+用 16–90 岁的中位数填回，但另外留一列「年龄异常」标记一起入模，让模型自己决定信不信。
+<b>删掉才是错的</b>：这些人恰好是营销最难触达的一群，把整群丢掉等于把问题藏起来。</p>
+<p>≥91 岁不一样，它不是缺失，是<b>假的</b>。三个独立证据：其一，81–90 岁逐岁人数
+25/9/13/14/4/5/2/6/2/2 平滑递减，91 之后训练批几乎全空，衰减律在这里断掉；
+其二，108 岁一个值上堆了 20 人（测试批 33 人），而按七普比例 5 万人中 ≥100 岁期望只有 4.2 人；
+其三，这 24 人的行为跟高龄完全相反——ARPU 128 元、通话圈 81 人，
+而 81–90 岁真实老人组只有 47 元、19.5 人，91 岁不可能比 81 岁活跃 4 倍。
+所以剔除，但 <b>81–90 岁那 82 人必须留</b>：他们低消费、小社交圈，行为自洽，是真实的老年客户。</p>
+
+<h2><span class="num">02</span>五维画像：五个客群，谁值得投、谁够得着</h2>
+
+<p>先看五个维度各自的形态，再决定聚类用什么。这一步的意义在于排掉没有区分度的字段：
+实名核实通过率 99.02%、大学生占比 0.37%、飞机出行 1.37%——这些做画像描述可以，
+做聚类会直接把结果拉成「有没有这类行为」两群。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="156" y="24.8" width="205.1" height="26.4" fill="#1a5fb4" opacity="0.86" rx="2"/><text x="148" y="43.8" text-anchor="end" font-size="11" fill="#1a1a1a">低价值·纯语音存量</text><text x="369.1" y="43.8" font-size="10.5" fill="#5f5f5f">7,523 人 · 活跃 5.1%</text><rect x="156" y="68.8" width="211.4" height="26.4" fill="#1a5fb4" opacity="0.86" rx="2"/><text x="148" y="87.8" text-anchor="end" font-size="11" fill="#1a1a1a">中价值·纯语音存量</text><text x="375.4" y="87.8" font-size="10.5" fill="#5f5f5f">7,756 人 · 活跃 13.0%</text><rect x="156" y="112.8" width="257.9" height="26.4" fill="#b3261e" opacity="0.86" rx="2"/><text x="148" y="131.8" text-anchor="end" font-size="11" fill="#1a1a1a">中价值·轻度线上</text><text x="421.9" y="131.8" font-size="10.5" fill="#5f5f5f">9,461 人 · 活跃 16.1%</text><rect x="156" y="156.8" width="374.0" height="26.4" fill="#b3261e" opacity="0.86" rx="2"/><text x="148" y="175.8" text-anchor="end" font-size="11" fill="#1a1a1a">中价值·数字原生新客</text><text x="538.0" y="175.8" font-size="10.5" fill="#5f5f5f">13,719 人 · 活跃 30.4%</text><rect x="156" y="200.8" width="314.0" height="26.4" fill="#b3261e" opacity="0.86" rx="2"/><text x="148" y="219.8" text-anchor="end" font-size="11" fill="#1a1a1a">高价值·线下商圈常客</text><text x="478.0" y="219.8" font-size="10.5" fill="#5f5f5f">11,517 人 · 活跃 43.8%</text><text x="156" y="258" font-size="11" fill="#5f5f5f">条形长度＝客户数（合计 49,976）　红色＝活跃率高于中位数</text></svg>
+<div class="cap"><b>图 1｜五个客群。</b>条形长度是人数，标注是线下活跃率。
+最高的「高价值·线下商圈常客」活跃率 43.8%，
+最低的「低价值·纯语音存量」只有 5.1%，极差
+38.7pp——<b>群是有信号的</b>。
+但最高的群也只有四成活跃，靠群投等于把六成预算投给不活跃的人。</div>
+</div>
+
+<p>选 k=5 的过程值得说清楚：轮廓系数在 k=2 时最高（0.264），
+数学上最优。但轮廓系数衡量的是「分得开」，不是「有用」——2 群只能回答「投还是不投」，
+回答不了「投什么」。所以改按三条业务判据选：最小群不低于 8%、群间活跃率极差要大、
+每个群能对应一种可区分的权益品类。</p>
+
+<table>
+<tr><th>k</th><th class="num-c">最小群占比</th><th class="num-c">活跃率极差</th><th class="num-c">轮廓系数</th></tr>
+<tr><td>3</td><td class="num-c">30.0%</td><td class="num-c">31.2pp</td><td class="num-c">0.1569</td></tr><tr><td>4</td><td class="num-c">18.0%</td><td class="num-c">38.8pp</td><td class="num-c">0.1378</td></tr><tr><td>5</td><td class="num-c">15.1%</td><td class="num-c">38.7pp</td><td class="num-c">0.1265</td></tr><tr><td>6</td><td class="num-c">14.3%</td><td class="num-c">39.3pp</td><td class="num-c">0.1160</td></tr>
+</table>
+
+<table>
+<tr><th>客群</th><th class="num-c">人数</th><th class="num-c">月均消费</th><th class="num-c">网龄</th>
+<th class="num-c">商场/月</th><th class="num-c">金融APP</th><th class="num-c">APP可触达</th>
+<th class="num-c">信用分</th><th class="num-c">活跃率</th></tr>
+<tr><td>高价值·线下商圈常客</td><td class="num-c">11,517</td><td class="num-c">141</td><td class="num-c">144</td><td class="num-c">38</td><td class="num-c">787</td><td class="num-c">100%</td><td class="num-c">657</td><td class="num-c"><b>43.8%</b></td></tr><tr><td>中价值·数字原生新客</td><td class="num-c">13,719</td><td class="num-c">110</td><td class="num-c">53</td><td class="num-c">11</td><td class="num-c">1064</td><td class="num-c">100%</td><td class="num-c">623</td><td class="num-c"><b>30.4%</b></td></tr><tr><td>中价值·轻度线上</td><td class="num-c">9,461</td><td class="num-c">57</td><td class="num-c">98</td><td class="num-c">4</td><td class="num-c">291</td><td class="num-c">100%</td><td class="num-c">618</td><td class="num-c"><b>16.1%</b></td></tr><tr><td>中价值·纯语音存量</td><td class="num-c">7,756</td><td class="num-c">89</td><td class="num-c">114</td><td class="num-c">4</td><td class="num-c">1</td><td class="num-c">80%</td><td class="num-c">628</td><td class="num-c"><b>13.0%</b></td></tr><tr><td>低价值·纯语音存量</td><td class="num-c">7,523</td><td class="num-c">28</td><td class="num-c">77</td><td class="num-c">1</td><td class="num-c">0</td><td class="num-c">51%</td><td class="num-c">569</td><td class="num-c"><b>5.1%</b></td></tr>
+</table>
+
+<p>有两个群值得单独说：</p>
+<ul>
+<li><b>「中价值·纯语音存量」</b>：月均消费 89 元左右，
+不算低，但金融理财 App 一个月只用 1 次、网购 5 次——<b>这群人几乎不碰数据业务</b>。
+给它们推 App 内的权益券等于白投，只能走短信或外呼。</li>
+<li><b>「低价值·纯语音存量」</b>：APP 可触达率只有
+51.3%，
+一半人连线上触达都做不到。这群人不该配正价权益。</li>
+</ul>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="60" y1="216.0" x2="548" y2="216.0" stroke="#ededed"/><text x="54" y="220.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">0%</text><line x1="60" y1="151.3" x2="548" y2="151.3" stroke="#ededed"/><text x="54" y="155.3" text-anchor="end" font-size="9.5" fill="#8b8b8b">20%</text><line x1="60" y1="86.7" x2="548" y2="86.7" stroke="#ededed"/><text x="54" y="90.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">39%</text><line x1="60" y1="22.0" x2="548" y2="22.0" stroke="#ededed"/><text x="54" y="26.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">59%</text><text x="60.0" y="232" text-anchor="middle" font-size="9.5" fill="#8b8b8b">0%</text><text x="182.0" y="232" text-anchor="middle" font-size="9.5" fill="#8b8b8b">25%</text><text x="304.0" y="232" text-anchor="middle" font-size="9.5" fill="#8b8b8b">50%</text><text x="426.0" y="232" text-anchor="middle" font-size="9.5" fill="#8b8b8b">75%</text><text x="548.0" y="232" text-anchor="middle" font-size="9.5" fill="#8b8b8b">100%</text><line x1="60" y1="216" x2="548" y2="216" stroke="#333"/><line x1="60" y1="22" x2="60" y2="216" stroke="#333"/><circle cx="548.0" cy="72.3" r="7" fill="#1a5fb4" opacity="0.75"/><text x="535.0" y="76.3" text-anchor="end" font-size="9.5" fill="#3a3a3a">高价值·线下商圈常客</text><circle cx="548.0" cy="116.3" r="7" fill="#1a5fb4" opacity="0.75"/><text x="535.0" y="120.3" text-anchor="end" font-size="9.5" fill="#3a3a3a">中价值·数字原生新客</text><circle cx="548.0" cy="163.2" r="7" fill="#1a5fb4" opacity="0.75"/><text x="535.0" y="167.2" text-anchor="end" font-size="9.5" fill="#3a3a3a">中价值·轻度线上</text><circle cx="448.0" cy="173.3" r="7" fill="#b3261e" opacity="0.75"/><text x="435.0" y="177.3" text-anchor="end" font-size="9.5" fill="#3a3a3a">中价值·纯语音存量</text><circle cx="310.3" cy="199.3" r="7" fill="#b3261e" opacity="0.75"/><text x="310.3" y="186.3" text-anchor="middle" font-size="9.5" fill="#3a3a3a">低价值·纯语音存量</text><text x="340" y="258" text-anchor="middle" font-size="10.5" fill="#5f5f5f">横轴＝APP 可触达率（网购/视频/理财任一有用过），纵轴＝线下活跃率。红色＝可触达率低于 80%</text></svg>
+<div class="cap"><b>图 2｜活跃率 vs 可触达率。</b>「投给谁」和「怎么触达」是两个独立问题。
+右上角的群既活跃又可线上触达，是权益首选；靠左下的那个群两头都不占，只能低价维系。
+中间那两个纯语音群，活跃率不算最低，但线上触达不到——<b>渠道选错，名单再准也投不出去</b>。</div>
+</div>
+
+<h2><span class="num">03</span>标签：把「线下消费倾向」做成可算的东西</h2>
+
+<p>六个线下场景的正例率差异很大：景点游览 47.44%、体育场馆 37.41%、常逛商场 32.95%、
+看电影 24.23%、仓山万达 3.87%、山姆会员店 2.71%。把一个月内命中的场景个数加起来，
+得到一个 0–6 的「线下消费广度」，分布如下：</p>
+
+<table>
+<tr><th>命中场景数</th><th class="num-c">人数</th><th class="num-c">占比</th><th>解读</th></tr>
+<tr><td>0 个</td><td class="num-c">15,546</td><td class="num-c">31.09%</td><td>纯线上或纯居家的沉默客群</td></tr>
+<tr><td>1 个</td><td class="num-c">12,176</td><td class="num-c">24.35%</td><td>偶尔出门</td></tr>
+<tr><td>2 个</td><td class="num-c">10,150</td><td class="num-c">20.30%</td><td>轻度活跃</td></tr>
+<tr><td>3 个</td><td class="num-c">7,664</td><td class="num-c">15.33%</td><td>活跃（标签从这里起算正例）</td></tr>
+<tr><td>4 个</td><td class="num-c">3,595</td><td class="num-c">7.19%</td><td>高度活跃</td></tr>
+<tr><td>5 个</td><td class="num-c">755</td><td class="num-c">1.51%</td><td>几乎全场景覆盖</td></tr>
+<tr><td>6 个</td><td class="num-c">114</td><td class="num-c">0.23%</td><td>极端活跃，占比极小</td></tr>
+</table>
+
+<p><b>为什么切在 ≥3：</b>不选「是否到过山姆」（2.71%）——正例太稀，模型学出来只会说「不是」，
+业务也拿不到足够名单；不选「景点游览」（47.44%）——接近对半，区分不出谁是谁。
+≥3 的正例率 24.25%，既能让模型学，也能让业务投。
+但切点是人选的，所以下文的名单能力会在 ≥2 和 ≥4 两个切点下各验一遍。</p>
+
+<div class="box">
+<div class="t">口径提醒：特征和标签不同期</div>
+特征里的「近三个月月均商场出现次数」是<b>三个月均值</b>，而标签的六个场景都是<b>当月是否</b>。
+所以模型学的是「这个人长期是不是线下活跃型」，不是「这个月到底去没去」。
+业务上要的正是前者（配权益看长期倾向），但必须点明——否则看到名单第一名
+「商场月均 76 次、当月广度只有 1」会被当成算错。
+</div>
+
+<h2><span class="num">04</span>消融：钱在行为里，不在账单里</h2>
+
+<p>这是全项目最重要的一张图。把特征分组拆开逐层加，看 AUC 到底被什么推动：</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 244" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="200" y="25.3" width="270.6" height="20.2" fill="#1a5fb4" opacity="0.9" rx="2"/><text x="192" y="40.2" text-anchor="end" font-size="10.5" fill="#1a1a1a">仅 APP 行为</text><text x="477.6" y="40.2" font-size="10.5" fill="#5f5f5f">0.6991　7 字段</text><rect x="200" y="60.1" width="237.8" height="20.2" fill="#1a5fb4" opacity="0.9" rx="2"/><text x="192" y="75.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">仅通信侧</text><text x="444.8" y="75.0" font-size="10.5" fill="#5f5f5f">0.6871　11 字段</text><rect x="200" y="94.9" width="374.9" height="20.2" fill="#1a5fb4" opacity="0.9" rx="2"/><text x="192" y="109.8" text-anchor="end" font-size="10.5" fill="#1a1a1a">通信 + APP</text><text x="581.9" y="109.8" font-size="10.5" fill="#5f5f5f">0.7373　18 字段</text><rect x="200" y="129.7" width="373.0" height="20.2" fill="#1a5fb4" opacity="0.9" rx="2"/><text x="192" y="144.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">通信 + APP + 派生</text><text x="580.0" y="144.6" font-size="10.5" fill="#5f5f5f">0.7366　24 字段</text><rect x="200" y="164.5" width="388.0" height="20.2" fill="#8a6100" opacity="0.9" rx="2"/><text x="192" y="179.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">通信 + APP + 派生 + 两个消费金额</text><text x="595.0" y="179.4" font-size="10.5" fill="#5f5f5f">0.7421　26 字段</text><text x="340" y="232" text-anchor="middle" font-size="10.5" fill="#5f5f5f">5 折交叉验证 AUC（横轴自 0.60 起）；末行加消费金额只涨 +0.0055</text></svg>
+<div class="cap"><b>图 3｜特征分组消融。</b>APP 行为单独 0.6991，通信侧单独 0.6871，
+合起来 0.7373——<b>合并增益 +0.0382</b>，两组互补不冗余：
+只看话费账单、或只看用哪个 App，都只能看到客户的一半。
+最后两行是关键：再加月均消费与当月账单，AUC 只从 0.7366 涨到 0.7421，
+<b>增量 +0.0055</b>。</div>
+</div>
+
+<div class="box ok">
+<div class="t">这条结论的业务含义</div>
+账单金额是<b>结果</b>，行为是<b>过程</b>。过程可以提前拿到、可以干预、不会缺失；
+结果只能事后核对，还经常滞后。所以：<b>不要把「用消费金额预测消费」当成画像能力</b>——
+那只是把同一件事换个说法。真正能用于营销动作的，是行为侧的字段。
+</div>
+
+<p>还有一条要如实说：6 个派生比率特征（消费波动、余额可撑月数、缴费覆盖比、APP 总次数、
+APP 广度、社交密度）对 AUC 的增量是 <b>-0.0007</b>——<b>不只没提分，这次甚至是负的</b>，
+但它们在特征重要性里合计占 39.4%。
+这不矛盾：派生特征是原始字段的确定性函数，树模型本来就能拟合出同样的切分；
+多喂 6 个高度相关的列，只是让每次分裂的候选变多、实际被选中的原始字段变少，
+轻微扰动就足以让 AUC 掉千分之几。
+<b>重要性高说明它们承接了分裂，增量低（甚至为负）说明信息本来就在原字段里</b>。
+所以派生特征的价值在「可解释」（「余额能撑几个月」比「余额 114 元」好讲），不在「提分」。
+把这句话反过来读就是判据：<b>如果一个派生特征既没提分、又讲不出业务含义，它就该删</b>。</p>
+
+<h2><span class="num">05</span>模型：七类方法跑完，梯度提升树只赢 0.0178</h2>
+
+<p>需求侧方法清单里的七类全部跑了一遍——同一套 24 个特征、同样 5 折 OOF，
+连原本没打算用的 SVM 和神经网络也补齐了。结果比"选最强模型"更有价值：
+<b>逻辑回归只比最好的低 0.0178</b>。</p>
+
+<table>
+<tr><th>模型</th><th class="num-c">AUC</th><th class="num-c">AP</th><th class="num-c">KS</th><th class="num-c">5 折耗时</th><th>备注</th></tr>
+<tr><td>XGBoost</td><td class="num-c">0.7392</td><td class="num-c">0.4662</td><td class="num-c">0.3524</td><td class="num-c">6.1s</td><td>—</td></tr><tr><td>LightGBM</td><td class="num-c">0.7366</td><td class="num-c">0.4623</td><td class="num-c">0.3515</td><td class="num-c">4.5s</td><td>—</td></tr><tr><td>神经网络 MLP 64-32</td><td class="num-c">0.7309</td><td class="num-c">0.4476</td><td class="num-c">0.3446</td><td class="num-c">19.5s</td><td>标准化后训练</td></tr><tr><td>决策树 depth6</td><td class="num-c">0.7221</td><td class="num-c">0.4388</td><td class="num-c">0.3322</td><td class="num-c">1.4s</td><td>—</td></tr><tr><td>Logistic 回归</td><td class="num-c">0.7214</td><td class="num-c">0.4294</td><td class="num-c">0.3230</td><td class="num-c">0.3s</td><td>—</td></tr><tr><td>朴素贝叶斯</td><td class="num-c">0.6721</td><td class="num-c">0.3704</td><td class="num-c">0.2488</td><td class="num-c">0.3s</td><td>—</td></tr><tr><td>SVM (RBF)</td><td class="num-c">0.6561</td><td class="num-c">0.3933</td><td class="num-c">0.2688</td><td class="num-c">66.3s</td><td>抽样8k训练</td></tr>
+</table>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="152" y="24.8" width="99.1" height="17.3" fill="#b3261e" opacity="0.85" rx="2"/><text x="144" y="37.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">SVM (RBF)</text><text x="258.1" y="37.4" font-size="10.5" fill="#b3261e" font-weight="600">0.6561</text><text x="674" y="37.4" text-anchor="end" font-size="9.5" fill="#8b8b8b">66s</text><rect x="152" y="55.6" width="151.9" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="68.3" text-anchor="end" font-size="10.5" fill="#1a1a1a">朴素贝叶斯</text><text x="310.9" y="68.3" font-size="10.5" fill="#0f6f6f" font-weight="600">0.6721</text><text x="674" y="68.3" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="86.5" width="314.8" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="99.1" text-anchor="end" font-size="10.5" fill="#1a1a1a">Logistic 回归</text><text x="473.8" y="99.1" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7214</text><text x="674" y="99.1" text-anchor="end" font-size="9.5" fill="#8b8b8b"><1s</text><rect x="152" y="117.4" width="317.1" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="130.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">决策树 depth6</text><text x="476.1" y="130.0" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7221</text><text x="674" y="130.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">1s</text><rect x="152" y="148.2" width="346.2" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="160.9" text-anchor="end" font-size="10.5" fill="#1a1a1a">神经网络 MLP 64-32</text><text x="505.2" y="160.9" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7309</text><text x="674" y="160.9" text-anchor="end" font-size="9.5" fill="#8b8b8b">20s</text><rect x="152" y="179.1" width="365.0" height="17.3" fill="#0f6f6f" opacity="0.8" rx="2"/><text x="144" y="191.7" text-anchor="end" font-size="10.5" fill="#1a1a1a">LightGBM</text><text x="524.0" y="191.7" font-size="10.5" fill="#0f6f6f" font-weight="600">0.7366</text><text x="674" y="191.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">4s</text><rect x="152" y="209.9" width="373.6" height="17.3" fill="#1a5fb4" opacity="1.0" rx="2"/><text x="144" y="222.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">XGBoost</text><text x="532.6" y="222.6" font-size="10.5" fill="#1a5fb4" font-weight="600">0.7392</text><text x="674" y="222.6" text-anchor="end" font-size="9.5" fill="#8b8b8b">6s</text><line x1="152" y1="234" x2="552" y2="234" stroke="#333"/><text x="674" y="12" text-anchor="end" font-size="9.5" fill="#8b8b8b">训练耗时（5 折）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">7 类方法同口径 5 折 OOF AUC（横轴自 0.63 起）；SVM 为抽样 8000 训练</text></svg>
+<div class="cap"><b>图 4｜七类方法同口径对照。</b>横轴自 0.63 起画，
+避免把 0.02 的差距看成断崖。最右一列是 5 折总耗时：SVM 抽了 8000 行训练仍要
+66 秒，
+是 LightGBM（4 秒）的
+15 倍，
+AUC 还低 0.0831。</div>
+</div>
+
+<p>这个结果对业务是好消息：<b>信号主要是单调可加的，不是复杂交互</b>，
+所以解释成本低，也不必为 1–2pp 的 AUC 上黑箱。第 08 章直接拿这条去验证「规则能不能替代模型」。</p>
+
+<div class="box">
+<div class="t">需求侧还列了 CNN / LSTM / ARMA，为什么没做</div>
+这三类都需要<b>序列结构</b>：CNN 要空间局部性，LSTM 与 ARMA 要时间步。
+本项目的数据是<b>单月横截面快照</b>——一个客户一行，没有时间轴，也没有可卷积的相邻关系。<br>
+把 7 类 APP 次数当成「7 个时间步」喂给 LSTM 也能跑出数，但那个数没有任何业务含义，
+属于为对齐关键词硬凑。<b>所以不做，并在这里明写边界</b>——
+跑一个说不清含义的模型，不如明确写清「本数据不具备该结构」这一方法边界。
+</div>
+
+<h3>朴素贝叶斯最差，但不是因为共线</h3>
+<p>七个里最差的是朴素贝叶斯 0.6721，比最好的低
+0.0671。第一反应会归因为"特征高度相关、
+独立假设不成立"，但实测<b>特征两两相关系数绝对值中位数只有 0.016</b>、
+最大 0.320——这批行为指标彼此基本独立，那条解释不成立。</p>
+<p>真正的原因是<b>对数似然的形状假设</b>：GaussianNB 假定每一维在类别内服从正态，
+而这批 APP 次数是零膨胀长尾（中位几十、P80 上千），标准化之后照样不是钟形。
+验证很简单：同一份特征先 log1p 再喂给同一个模型，AUC 从 0.6721
+升到 0.7104。这个区别很实用——前者要换模型，后者只要换特征变换。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="156" y="18.3" width="308.0" height="12.8" fill="#8a6100" opacity="0.88" rx="2"/><text x="148" y="27.8" text-anchor="end" font-size="10.5" fill="#1a1a1a">APP总次数</text><text x="470.0" y="27.8" font-size="10" fill="#5f5f5f">6.6%</text><rect x="156" y="39.7" width="333.2" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="49.2" text-anchor="end" font-size="10.5" fill="#1a1a1a">年龄_修正</text><text x="495.2" y="49.2" font-size="10" fill="#5f5f5f">7.1%</text><rect x="156" y="61.1" width="334.6" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="70.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">当月视频播放类应用使用次数</text><text x="496.6" y="70.6" font-size="10" fill="#5f5f5f">7.2%</text><rect x="156" y="82.5" width="352.0" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="92.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">当月通话交往圈人数</text><text x="514.0" y="92.0" font-size="10" fill="#5f5f5f">7.5%</text><rect x="156" y="103.9" width="367.9" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="113.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">当月网购类应用使用次数</text><text x="529.9" y="113.4" font-size="10" fill="#5f5f5f">7.9%</text><rect x="156" y="125.3" width="367.9" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="134.8" text-anchor="end" font-size="10.5" fill="#1a1a1a">当月金融理财类应用使用总次数</text><text x="529.9" y="134.8" font-size="10" fill="#5f5f5f">7.9%</text><rect x="156" y="146.7" width="379.1" height="12.8" fill="#8a6100" opacity="0.88" rx="2"/><text x="148" y="156.2" text-anchor="end" font-size="10.5" fill="#1a1a1a">社交密度</text><text x="541.1" y="156.2" font-size="10" fill="#5f5f5f">8.1%</text><rect x="156" y="168.1" width="398.8" height="12.8" fill="#8a6100" opacity="0.88" rx="2"/><text x="148" y="177.6" text-anchor="end" font-size="10.5" fill="#1a1a1a">消费波动</text><text x="560.8" y="177.6" font-size="10" fill="#5f5f5f">8.5%</text><rect x="156" y="189.5" width="405.8" height="12.8" fill="#8a6100" opacity="0.88" rx="2"/><text x="148" y="199.0" text-anchor="end" font-size="10.5" fill="#1a1a1a">余额可撑月数</text><text x="567.8" y="199.0" font-size="10" fill="#5f5f5f">8.7%</text><rect x="156" y="210.9" width="454.0" height="12.8" fill="#1a5fb4" opacity="0.88" rx="2"/><text x="148" y="220.4" text-anchor="end" font-size="10.5" fill="#1a1a1a">用户网龄（月）</text><text x="616.0" y="220.4" font-size="10" fill="#5f5f5f">9.7%</text><text x="156" y="252" font-size="10.5" fill="#5f5f5f">LightGBM 分裂增益占比 Top 10（合计 79.1%）；深金色＝派生特征</text></svg>
+<div class="cap"><b>图 5｜LightGBM 特征重要性。</b>排第一的不是消费金额，是
+<b>用户网龄（月）</b>（9.7%）。前 10 个特征合计占
+79.1%，没有单一字段吃掉大半信号——
+这是典型的<b>弱信号叠加</b>问题，不靠某个银弹字段，只能靠名单规模换命中率。</div>
+</div>
+
+<h3>单变量排序 ≠ 多变量重要性</h3>
+<p>单变量 AUC 最高的是「当月金融理财类应用使用总次数」（0.6872），
+但它在多变量重要性里只排第 6。
+这不是矛盾——它的信息被「通话圈人数 + 网龄」几个字段分摊了。
+结论是：<b>单因子排序不能直接当名单依据，但可以当硬规则</b>，下面会验证。</p>
+
+<h2><span class="num">06</span>单因子：两条干净的曲线和一条反直觉的曲线</h2>
+
+<div class="fig">
+<svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="46" y1="200.0" x2="316" y2="200.0" stroke="#ededed"/><text x="40" y="204.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">0%</text><line x1="46" y1="145.3" x2="316" y2="145.3" stroke="#ededed"/><text x="40" y="149.3" text-anchor="end" font-size="9.5" fill="#8b8b8b">18%</text><line x1="46" y1="90.7" x2="316" y2="90.7" stroke="#ededed"/><text x="40" y="94.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">35%</text><line x1="46" y1="36.0" x2="316" y2="36.0" stroke="#ededed"/><text x="40" y="40.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">53%</text><line x1="46" y1="200" x2="316" y2="200" stroke="#333"/><polyline points="73.0,176.7 127.0,149.7 181.0,123.8 235.0,97.8 289.0,73.8" fill="none" stroke="#1a5fb4" stroke-width="2.2"/><circle cx="73.0" cy="176.7" r="3" fill="#1a5fb4"/><text x="73.0" y="168.7" text-anchor="middle" font-size="9" fill="#1a5fb4">7.5</text><circle cx="127.0" cy="149.7" r="3" fill="#1a5fb4"/><text x="127.0" y="141.7" text-anchor="middle" font-size="9" fill="#1a5fb4">16.2</text><circle cx="181.0" cy="123.8" r="3" fill="#1a5fb4"/><text x="181.0" y="115.8" text-anchor="middle" font-size="9" fill="#1a5fb4">24.5</text><circle cx="235.0" cy="97.8" r="3" fill="#1a5fb4"/><text x="235.0" y="89.8" text-anchor="middle" font-size="9" fill="#1a5fb4">32.8</text><circle cx="289.0" cy="73.8" r="3" fill="#1a5fb4"/><text x="289.0" y="65.8" text-anchor="middle" font-size="9" fill="#1a5fb4">40.5</text><text x="73.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">第1档</text><text x="127.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">第2档</text><text x="181.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">第3档</text><text x="235.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">第4档</text><text x="289.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">第5档</text><text x="181" y="20" text-anchor="middle" font-size="11" fill="#1a5fb4" font-weight="600">金融理财 APP 次数：单调上升</text><text x="181" y="234" text-anchor="middle" font-size="9.5" fill="#5f5f5f">五等分档（次数含后台调用，只看排序）</text><line x1="396" y1="200.0" x2="666" y2="200.0" stroke="#ededed"/><text x="390" y="204.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">0%</text><line x1="396" y1="145.3" x2="666" y2="145.3" stroke="#ededed"/><text x="390" y="149.3" text-anchor="end" font-size="9.5" fill="#8b8b8b">13%</text><line x1="396" y1="90.7" x2="666" y2="90.7" stroke="#ededed"/><text x="390" y="94.7" text-anchor="end" font-size="9.5" fill="#8b8b8b">25%</text><line x1="396" y1="36.0" x2="666" y2="36.0" stroke="#ededed"/><text x="390" y="40.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">38%</text><line x1="396" y1="200" x2="666" y2="200" stroke="#333"/><polyline points="423.0,73.8 477.0,80.5 531.0,90.8 585.0,101.5 639.0,112.8" fill="none" stroke="#b3261e" stroke-width="2.2"/><circle cx="423.0" cy="73.8" r="3" fill="#b3261e"/><text x="423.0" y="65.8" text-anchor="middle" font-size="9" fill="#b3261e">29.2</text><circle cx="477.0" cy="80.5" r="3" fill="#b3261e"/><text x="477.0" y="72.5" text-anchor="middle" font-size="9" fill="#b3261e">27.6</text><circle cx="531.0" cy="90.8" r="3" fill="#b3261e"/><text x="531.0" y="82.8" text-anchor="middle" font-size="9" fill="#b3261e">25.3</text><circle cx="585.0" cy="101.5" r="3" fill="#b3261e"/><text x="585.0" y="93.5" text-anchor="middle" font-size="9" fill="#b3261e">22.8</text><circle cx="639.0" cy="112.8" r="3" fill="#b3261e"/><text x="639.0" y="104.8" text-anchor="middle" font-size="9" fill="#b3261e">20.2</text><text x="423.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">1级(最敏感)</text><text x="477.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">2级</text><text x="531.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">3级</text><text x="585.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">4级</text><text x="639.0" y="215" text-anchor="middle" font-size="9" fill="#5f5f5f">5级</text><text x="531" y="20" text-anchor="middle" font-size="11" fill="#b3261e" font-weight="600">话费敏感度：反向</text><text x="531" y="234" text-anchor="middle" font-size="9.5" fill="#5f5f5f">1 级＝最敏感</text></svg>
+<div class="cap"><b>图 6｜左：金融理财 App 次数，单调上升</b>，从 7.48% 到
+40.53%，差 33.05pp，
+是最干净的一条，可以直接当硬门槛。
+<b>右：话费敏感度，反向</b>——1级(最敏感) 活跃率最高
+（29.17%），5级 最低
+（20.16%）。</div>
+</div>
+
+<div class="box warn">
+<div class="t">话费敏感度这条方向是反的，别解读错</div>
+直觉是「对价格敏感的客户要少给优惠，否则越给越依赖」。数据是反的：
+<b>越敏感（1 级）的人线下消费越活跃</b>。业务含义是——这类人对价格信号天然有反应，
+恰恰是优惠券最该投的对象。但注意：这是<b>相关性</b>，不是「发券就能提升消费」的因果，
+后者需要 A/B 实验，这份数据给不了。
+</div>
+
+<p>另外报一条渠道事实：「金融理财 App 使用次数」的绝对值大得不像人手点击
+（中位 291 次、P80 1,473 次），大概率含了 App 后台调用与接口请求。
+所以<b>只看排序和相对差异，不解释绝对值</b>，不据此推算「客户平均每月使用理财 App 的次数」。</p>
+
+<h2><span class="num">07</span>名单：命中率、覆盖，以及「捞一个人要多少钱」</h2>
+
+<div class="box warn">
+<div class="t">本章是链 A 内部口径（训练批样本内 / 5 折 OOF），不是报告主指标</div>
+图 7、图 8 与下面两张表来自 <span class="mono">08_名单命中.csv</span> / <span class="mono">10_触达成本.csv</span>
+（pipeline 链 A 训练批全量打分，样本内口径），只用于演示「名单宽度 ↔ 成本」的分析方法。
+报告统一引用第 00 章与 <span class="mono">19_TOP_K成本曲线与投放搭配.md</span> 的独立测试批链 B 口径：
+Top 1% 命中 74.60% / 4.02 元、Top 5% 62.29% / 4.82 元、
+Top 10% 55.76% / 5.38 元。
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="58" y1="216.0" x2="618" y2="216.0" stroke="#ededed"/><text x="52" y="220.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">0.0</text><line x1="58" y1="152.0" x2="618" y2="152.0" stroke="#ededed"/><text x="52" y="156.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">1.2</text><line x1="58" y1="88.0" x2="618" y2="88.0" stroke="#ededed"/><text x="52" y="92.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">2.4</text><line x1="58" y1="24.0" x2="618" y2="24.0" stroke="#ededed"/><text x="52" y="28.0" text-anchor="end" font-size="9.5" fill="#1a5fb4">3.6</text><text x="624" y="220.0" font-size="9.5" fill="#8a6100">0%</text><text x="624" y="156.0" font-size="9.5" fill="#8a6100">33%</text><text x="624" y="92.0" font-size="9.5" fill="#8a6100">67%</text><text x="624" y="28.0" font-size="9.5" fill="#8a6100">100%</text><line x1="58" y1="216" x2="618" y2="216" stroke="#333"/><polyline points="104.7,62.4 198.0,82.9 291.3,96.6 384.7,111.3 478.0,121.3 571.3,136.0" fill="none" stroke="#1a5fb4" stroke-width="2.2"/><polyline points="104.7,210.4 198.0,191.8 291.3,172.4 384.7,139.8 478.0,112.5 571.3,70.1" fill="none" stroke="#8a6100" stroke-width="2.2" stroke-dasharray="5,3"/><circle cx="104.7" cy="62.4" r="3" fill="#1a5fb4"/><circle cx="198.0" cy="82.9" r="3" fill="#1a5fb4"/><circle cx="291.3" cy="96.6" r="3" fill="#1a5fb4"/><circle cx="384.7" cy="111.3" r="3" fill="#1a5fb4"/><circle cx="478.0" cy="121.3" r="3" fill="#1a5fb4"/><circle cx="571.3" cy="136.0" r="3" fill="#1a5fb4"/><circle cx="104.7" cy="210.4" r="2.6" fill="#8a6100"/><circle cx="198.0" cy="191.8" r="2.6" fill="#8a6100"/><circle cx="291.3" cy="172.4" r="2.6" fill="#8a6100"/><circle cx="384.7" cy="139.8" r="2.6" fill="#8a6100"/><circle cx="478.0" cy="112.5" r="2.6" fill="#8a6100"/><circle cx="571.3" cy="70.1" r="2.6" fill="#8a6100"/><text x="104.7" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 1%</text><text x="198.0" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 5%</text><text x="291.3" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 10%</text><text x="384.7" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 20%</text><text x="478.0" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 30%</text><text x="571.3" y="232" text-anchor="middle" font-size="10" fill="#5f5f5f">Top 50%</text><text x="58" y="16" font-size="10.5" fill="#1a5fb4">Lift（左轴）</text><text x="618" y="16" text-anchor="end" font-size="10.5" fill="#8a6100">覆盖率（右轴）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">随机投的期望命中率 24.25%</text></svg>
+<div class="cap"><b>图 7｜Lift 与覆盖的取舍。</b>Top 1% 的 Lift 是 2.92×，
+但只覆盖 2.9% 的目标客；放到 Top 30%，Lift 掉到 1.80×，
+覆盖升到 53.9%。这两条线永远反向——<b>精确度和覆盖率不可兼得</b>，
+名单规模本质上是在这两者之间选一个点。</div>
+</div>
+
+<table>
+<tr><th>名单</th><th class="num-c">人数</th><th class="num-c">命中率</th><th class="num-c">Lift</th><th class="num-c">覆盖率</th></tr>
+<tr><td>Top 1%</td><td class="num-c">499</td><td class="num-c">70.74%</td><td class="num-c">2.92×</td><td class="num-c">2.9%</td></tr><tr><td>Top 5%</td><td class="num-c">2,498</td><td class="num-c">61.37%</td><td class="num-c">2.53×</td><td class="num-c">12.6%</td></tr><tr><td>Top 10%</td><td class="num-c">4,997</td><td class="num-c">55.09%</td><td class="num-c">2.27×</td><td class="num-c">22.7%</td></tr><tr><td>Top 20%</td><td class="num-c">9,995</td><td class="num-c">48.17%</td><td class="num-c">1.99×</td><td class="num-c">39.7%</td></tr><tr><td>Top 30%</td><td class="num-c">14,992</td><td class="num-c">43.59%</td><td class="num-c">1.80×</td><td class="num-c">53.9%</td></tr><tr><td>Top 50%</td><td class="num-c">24,988</td><td class="num-c">36.85%</td><td class="num-c">1.52×</td><td class="num-c">76.0%</td></tr>
+</table>
+
+<p>切点敏感性：把「活跃」的定义从 ≥2 换到 ≥4，Top 10% 的 Lift 落在
+1.77×–2.82× 之间。排序能力不依赖我挑的那个切点，
+这一点必须主动报，否则别人会怀疑命中率是挑切点挑出来的。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="62" y1="202.0" x2="660" y2="202.0" stroke="#ededed"/><text x="56" y="206.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">3.6</text><line x1="62" y1="142.0" x2="660" y2="142.0" stroke="#ededed"/><text x="56" y="146.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">4.9</text><line x1="62" y1="82.0" x2="660" y2="82.0" stroke="#ededed"/><text x="56" y="86.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">6.2</text><line x1="62" y1="22.0" x2="660" y2="22.0" stroke="#ededed"/><text x="56" y="26.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">7.6</text><rect x="94.3" y="173.1" width="55.0" height="28.9" fill="#0f6f6f" opacity="0.85" rx="2"/><text x="121.8" y="167.1" text-anchor="middle" font-size="10" fill="#0f6f6f" font-weight="600">4.24</text><text x="121.8" y="218.0" text-anchor="middle" font-size="9.5" fill="#5f5f5f">Top 1%</text><text x="121.8" y="232.0" text-anchor="middle" font-size="9" fill="#8b8b8b">353 人</text><rect x="213.9" y="143.6" width="55.0" height="58.4" fill="#0f6f6f" opacity="0.85" rx="2"/><text x="241.4" y="137.6" text-anchor="middle" font-size="10" fill="#0f6f6f" font-weight="600">4.89</text><text x="241.4" y="218.0" text-anchor="middle" font-size="9.5" fill="#5f5f5f">Top 5%</text><text x="241.4" y="232.0" text-anchor="middle" font-size="9" fill="#8b8b8b">1,533 人</text><rect x="333.5" y="118.2" width="55.0" height="83.8" fill="#0f6f6f" opacity="0.85" rx="2"/><text x="361.0" y="112.2" text-anchor="middle" font-size="10" fill="#0f6f6f" font-weight="600">5.45</text><text x="361.0" y="218.0" text-anchor="middle" font-size="9.5" fill="#5f5f5f">Top 10%</text><text x="361.0" y="232.0" text-anchor="middle" font-size="9" fill="#8b8b8b">2,753 人</text><rect x="453.1" y="82.8" width="55.0" height="119.2" fill="#0f6f6f" opacity="0.85" rx="2"/><text x="480.6" y="76.8" text-anchor="middle" font-size="10" fill="#0f6f6f" font-weight="600">6.23</text><text x="480.6" y="218.0" text-anchor="middle" font-size="9.5" fill="#5f5f5f">Top 20%</text><text x="480.6" y="232.0" text-anchor="middle" font-size="9" fill="#8b8b8b">4,815 人</text><rect x="572.7" y="53.2" width="55.0" height="148.8" fill="#0f6f6f" opacity="0.85" rx="2"/><text x="600.2" y="47.2" text-anchor="middle" font-size="10" fill="#0f6f6f" font-weight="600">6.88</text><text x="600.2" y="218.0" text-anchor="middle" font-size="9.5" fill="#5f5f5f">Top 30%</text><text x="600.2" y="232.0" text-anchor="middle" font-size="9" fill="#8b8b8b">6,535 人</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">单个目标客的触达成本（元，单次触达按 3 元计）；下方小字＝命中人数</text></svg>
+<div class="cap"><b>图 8｜单个目标客的触达成本。</b>名单从 Top 1% 放到 Top 30%，
+单位成本从 4.24 元<b>升</b>到 6.88 元。
+原因很直接：名单扩大 30 倍，命中的目标客只从 353 涨到 6,535（19 倍），
+分母涨得比分子慢。</div>
+</div>
+
+<div class="box">
+<div class="t">为什么这里只报成本、不报 ROI</div>
+这份数据<b>没有营销响应标签</b>——没有「投了之后买没买」。任何 ROI 数字都要靠假设
+（响应率多少、客单价多少、留存几个月），假设一换结论就翻，那不是分析，是编。
+能算的是<b>单个目标客的触达成本</b>，把这个数交给业务方，让他们拿自己的权益成本去比——
+这才是诚实的分工。
+</div>
+
+<p>那规则能不能替代模型？用「金融理财次数 ≥ P80（1,473 次）」做单规则，名单
+20.0%、命中率 40.52%；
+同等规模下模型 Top 20% 的命中率是 48.17%，
+<b>高 7.65pp</b>。规则不是没用，是漏掉了
+「理财用得少但线下照样活跃」的人——比如纯线下消费、根本不装理财 App 的客群。</p>
+
+<h2><span class="num">08</span>规则卡：3 条条件拿到模型
+75% 的效果，覆盖缩到单条规则的一半</h2>
+
+<p>模型给出的是分数，但业务拿到分数后照样要问「那我到底圈谁」。一张深度 3 的决策树能把模型
+学到的边界翻译成人能读、能改、能解释的 IF-THEN——这才是能交给策略运营师的东西。
+模型分数他们改不了，规则他们能改阈值、能加条件、能对客户解释。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="62" y1="236.0" x2="548" y2="236.0" stroke="#ededed"/><text x="56" y="240.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">15%</text><line x1="62" y1="183.5" x2="548" y2="183.5" stroke="#ededed"/><text x="56" y="187.5" text-anchor="end" font-size="9.5" fill="#8b8b8b">30%</text><line x1="62" y1="131.0" x2="548" y2="131.0" stroke="#ededed"/><text x="56" y="135.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">45%</text><line x1="62" y1="78.5" x2="548" y2="78.5" stroke="#ededed"/><text x="56" y="82.5" text-anchor="end" font-size="9.5" fill="#8b8b8b">60%</text><line x1="62" y1="26.0" x2="548" y2="26.0" stroke="#ededed"/><text x="56" y="30.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">75%</text><line x1="62" y1="203.6" x2="548" y2="203.6" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="6,4"/><text x="544" y="198.6" text-anchor="end" font-size="9.5" fill="#b3261e">随机投基线 24.25%</text><circle cx="98.9" cy="62.5" r="11.3" fill="#0f6f6f" opacity="0.35"/><circle cx="98.9" cy="62.5" r="3" fill="#0f6f6f"/><text x="113.2" y="66.5" font-size="9.5" fill="#3d3d3d">C7 64.6%</text><circle cx="81.8" cy="117.6" r="10.2" fill="#0f6f6f" opacity="0.35"/><circle cx="81.8" cy="117.6" r="3" fill="#0f6f6f"/><text x="95.0" y="121.6" font-size="9.5" fill="#3d3d3d">C8 48.8%</text><circle cx="397.2" cy="150.8" r="20.0" fill="#0f6f6f" opacity="0.35"/><circle cx="397.2" cy="150.8" r="3" fill="#0f6f6f"/><text x="420.2" y="154.8" font-size="9.5" fill="#3d3d3d">C1 39.3%</text><circle cx="146.5" cy="187.7" r="13.5" fill="#0f6f6f" opacity="0.35"/><circle cx="146.5" cy="187.7" r="3" fill="#0f6f6f"/><text x="163.0" y="191.7" font-size="9.5" fill="#3d3d3d">C5 28.8%</text><line x1="62" y1="236" x2="548" y2="236" stroke="#333"/><text x="340" y="266" text-anchor="middle" font-size="10.5" fill="#5f5f5f">横轴＝该条规则的覆盖率（%），纵轴＝命中率；气泡大小＝覆盖人数</text><text x="340" y="282" text-anchor="middle" font-size="10.5" fill="#5f5f5f">深度 3 的 CART 叶子规则，4 条全部高于随机投基线 24.25%</text></svg>
+<div class="cap"><b>图 9｜规则卡。</b>四个气泡是深度 3 决策树的四片叶子，红色虚线是随机投的基线
+24.25%。气泡越靠上越准、越靠右覆盖越广、越大覆盖越多。
+最高的那条 <b>C7（64.6%）</b>
+覆盖只有 2.8%，主战场其实是
+<b>C1</b>——
+25.4% 覆盖、
+39.34% 命中。</div>
+</div>
+
+<p>但只比命中率是不公平的——规则卡只覆盖 10.7%，
+拿它去比模型 Top 20% 是耍赖。所以额外算了一档「模型取同样人数」：</p>
+
+<table>
+<tr><th>方案</th><th class="num-c">名单人数</th><th class="num-c">名单占比</th><th class="num-c">命中率</th></tr>
+<tr><td>单规则（金融理财≥P80）</td><td class="num-c">9,999</td><td class="num-c">20.0%</td><td class="num-c">40.52%</td></tr><tr><td>规则卡（3 条）</td><td class="num-c">5,358</td><td class="num-c">10.7%</td><td class="num-c">40.91%</td></tr><tr><td>模型（同人数，公平口径）</td><td class="num-c">5,358</td><td class="num-c">10.7%</td><td class="num-c">54.42%</td></tr><tr><td>模型 Top20%</td><td class="num-c">9,995</td><td class="num-c">20.0%</td><td class="num-c">48.17%</td></tr>
+</table>
+
+<p>同覆盖口径下（10.7%），模型是
+54.42%，规则卡是
+40.91%，<b>差
+13.51pp</b>。
+规则卡拿到了模型同人数下
+75% 的效果。</p>
+
+<p>而和单规则比，结论更有意思：单规则用 20.0% 的覆盖拿到
+40.52%，规则卡用 10.7% 的覆盖拿到
+40.91%——<b>命中率几乎一样，触达量少了一半</b>。
+这才是规则卡的真实价值：不是更准，是同等效果下更便宜。</p>
+
+<table>
+<tr><th>ID</th><th>条件</th><th class="num-c">覆盖</th><th class="num-c">命中率</th>
+<th class="num-c">Lift</th><th class="num-c">单价</th><th>建议动作</th></tr>
+<tr><td>C7</td><td style="font-size:11.5px">当月金融理财类应用使用总次数 &gt; 186.5 且 当月通话交往圈人数 &gt; 40.5 且 当月火车类应用使用次数 &gt; 0.5</td><td class="num-c">2.8%</td><td class="num-c">64.57%</td><td class="num-c">2.66</td><td class="num-c">8</td><td>商圈联名券 + 视频会员（高价值权益）</td></tr><tr><td>C8</td><td style="font-size:11.5px">当月金融理财类应用使用总次数 &gt; 186.5 且 当月通话交往圈人数 &lt;= 40.5 且 当月火车类应用使用次数 &gt; 0.5</td><td class="num-c">1.5%</td><td class="num-c">48.84%</td><td class="num-c">2.01</td><td class="num-c">8</td><td>商圈联名券 + 视频会员（高价值权益）</td></tr><tr><td>C1</td><td style="font-size:11.5px">当月金融理财类应用使用总次数 &gt; 186.5 且 当月通话交往圈人数 &gt; 40.5 且 当月火车类应用使用次数 &lt;= 0.5</td><td class="num-c">25.4%</td><td class="num-c">39.34%</td><td class="num-c">1.62</td><td class="num-c">5</td><td>影院/景点票券（中价权益）</td></tr><tr><td>C5</td><td style="font-size:11.5px">当月金融理财类应用使用总次数 &lt;= 186.5 且 当月通话交往圈人数 &gt; 45.5 且 APP总次数 &gt; 5.0</td><td class="num-c">6.4%</td><td class="num-c">28.81%</td><td class="num-c">1.19</td><td class="num-c">3</td><td>流量加餐（低价权益）</td></tr>
+</table>
+
+<div class="box">
+<div class="t">落地建议：日常跑规则卡，模型只用来定阈值</div>
+规则卡可解释、可审计、不依赖模型服务、阈值随时能改；模型在同一人数下还是高
+13.51pp，
+但那 13pp 靠的是 24 个特征的联合切分，深度 3 的规则表达不了——
+这是结构上限，不是实现问题。<br>
+所以分工是：<b>规则卡负责日常执行，模型负责季度校准（重算规则的阈值和组合）</b>。
+</div>
+
+<h2><span class="num">09</span>策略：从「要不要投」变成「投什么、怎么投」</h2>
+
+<div class="fig">
+<svg viewBox="0 0 680 292" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><text x="176" y="30" text-anchor="middle" font-size="11" fill="#1a1a1a">信用分 低(&lt;607)</text><text x="344" y="30" text-anchor="middle" font-size="11" fill="#1a1a1a">信用分 中(607-642)</text><text x="512" y="30" text-anchor="middle" font-size="11" fill="#1a1a1a">信用分 高(&gt;642)</text><text x="82" y="69" text-anchor="end" font-size="11" fill="#1a1a1a">R5最高</text><rect x="92" y="44" width="164" height="38" fill="rgb(55,115,189)" rx="3"/><text x="176" y="62" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">44.5%</text><text x="176" y="76" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">1,184 人</text><rect x="260" y="44" width="164" height="38" fill="rgb(55,115,189)" rx="3"/><text x="344" y="62" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">44.4%</text><text x="344" y="76" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">3,114 人</text><rect x="428" y="44" width="164" height="38" fill="rgb(26,95,180)" rx="3"/><text x="512" y="62" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">51.0%</text><text x="512" y="76" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">5,697 人</text><text x="82" y="111" text-anchor="end" font-size="11" fill="#1a1a1a">R4高</text><rect x="92" y="86" width="164" height="38" fill="rgb(119,160,210)" rx="3"/><text x="176" y="104" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">30.2%</text><text x="176" y="118" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">1,635 人</text><rect x="260" y="86" width="164" height="38" fill="rgb(118,159,210)" rx="3"/><text x="344" y="104" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">30.3%</text><text x="344" y="118" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">3,734 人</text><rect x="428" y="86" width="164" height="38" fill="rgb(98,145,203)" rx="3"/><text x="512" y="104" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="600">34.8%</text><text x="512" y="118" text-anchor="middle" font-size="9" fill="#ffffff" opacity="0.9">4,626 人</text><text x="82" y="153" text-anchor="end" font-size="11" fill="#1a1a1a">R3中</text><rect x="92" y="128" width="164" height="38" fill="rgb(162,190,224)" rx="3"/><text x="176" y="146" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">20.5%</text><text x="176" y="160" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">2,705 人</text><rect x="260" y="128" width="164" height="38" fill="rgb(166,193,226)" rx="3"/><text x="344" y="146" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">19.6%</text><text x="344" y="160" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">4,035 人</text><rect x="428" y="128" width="164" height="38" fill="rgb(147,179,219)" rx="3"/><text x="512" y="146" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">24.0%</text><text x="512" y="160" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">3,255 人</text><text x="82" y="195" text-anchor="end" font-size="11" fill="#1a1a1a">R2低</text><rect x="92" y="170" width="164" height="38" fill="rgb(200,216,237)" rx="3"/><text x="176" y="188" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">12.2%</text><text x="176" y="202" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">4,029 人</text><rect x="260" y="170" width="164" height="38" fill="rgb(196,214,235)" rx="3"/><text x="344" y="188" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">13.0%</text><text x="344" y="202" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">3,987 人</text><rect x="428" y="170" width="164" height="38" fill="rgb(172,197,228)" rx="3"/><text x="512" y="188" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">18.3%</text><text x="512" y="202" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">1,979 人</text><text x="82" y="237" text-anchor="end" font-size="11" fill="#1a1a1a">R1最低</text><rect x="92" y="212" width="164" height="38" fill="rgb(232,239,247)" rx="3"/><text x="176" y="230" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">4.9%</text><text x="176" y="244" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">7,131 人</text><rect x="260" y="212" width="164" height="38" fill="rgb(222,232,244)" rx="3"/><text x="344" y="230" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">7.3%</text><text x="344" y="244" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">2,304 人</text><rect x="428" y="212" width="164" height="38" fill="rgb(210,224,240)" rx="3"/><text x="512" y="230" text-anchor="middle" font-size="11.5" fill="#1a1a1a" font-weight="600">9.8%</text><text x="512" y="244" text-anchor="middle" font-size="9" fill="#1a1a1a" opacity="0.9">561 人</text><text x="92" y="278" font-size="10.5" fill="#5f5f5f">格内：线下活跃率 / 人数。颜色越深＝活跃率越高（最高 51.0%）。行＝模型分数档，列＝信用分档。</text></svg>
+<div class="cap"><b>图 10｜分数 × 信用的 5×3 矩阵。</b>行是模型分数档，列是信用分档，格内是线下活跃率与人数。
+活跃率从最底一行（4.9%）到最顶一行（51.0%），
+两个方向都单调——<b>模型分数和信用分在这里是两把不同的尺子，恰好能交叉定位</b>。</div>
+</div>
+
+<p>按活跃率 ≥35% 划一条线，命中 9,995 人（20.0%）作为权益主战场，
+其余 80.0% 只做低成本维系。再叠加 APP 可触达率，得到具体的权益与渠道建议：</p>
+
+<table>
+<tr><th>分数档</th><th>信用档</th><th class="num-c">人数</th><th class="num-c">活跃率</th>
+<th class="num-c">APP可触达</th><th>建议</th></tr>
+<tr><td>R1最低</td><td>低(&lt;607)</td><td class="num-c">7,131</td><td class="num-c">4.9%</td><td class="num-c">50%</td><td>不做线上权益 → 短信/外呼推语音包</td></tr><tr><td>R1最低</td><td>中(607-642)</td><td class="num-c">2,304</td><td class="num-c">7.3%</td><td class="num-c">67%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R1最低</td><td>高(&gt;642)</td><td class="num-c">561</td><td class="num-c">9.8%</td><td class="num-c">70%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R2低</td><td>低(&lt;607)</td><td class="num-c">4,029</td><td class="num-c">12.2%</td><td class="num-c">95%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R2低</td><td>中(607-642)</td><td class="num-c">3,987</td><td class="num-c">13.0%</td><td class="num-c">95%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R2低</td><td>高(&gt;642)</td><td class="num-c">1,979</td><td class="num-c">18.3%</td><td class="num-c">93%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R3中</td><td>低(&lt;607)</td><td class="num-c">2,705</td><td class="num-c">20.5%</td><td class="num-c">99%</td><td>理财体验金 + 流量加餐</td></tr><tr><td>R3中</td><td>中(607-642)</td><td class="num-c">4,035</td><td class="num-c">19.6%</td><td class="num-c">98%</td><td>低成本维系，不投正价权益</td></tr><tr><td>R3中</td><td>高(&gt;642)</td><td class="num-c">3,255</td><td class="num-c">24.0%</td><td class="num-c">98%</td><td>理财体验金 + 流量加餐</td></tr><tr><td>R4高</td><td>低(&lt;607)</td><td class="num-c">1,635</td><td class="num-c">30.2%</td><td class="num-c">99%</td><td>理财体验金 + 流量加餐</td></tr><tr><td>R4高</td><td>中(607-642)</td><td class="num-c">3,734</td><td class="num-c">30.3%</td><td class="num-c">100%</td><td>理财体验金 + 流量加餐</td></tr><tr><td>R4高</td><td>高(&gt;642)</td><td class="num-c">4,626</td><td class="num-c">34.8%</td><td class="num-c">100%</td><td>理财体验金 + 流量加餐</td></tr><tr><td>R5最高</td><td>低(&lt;607)</td><td class="num-c">1,184</td><td class="num-c">44.5%</td><td class="num-c">100%</td><td>商圈联名券（山姆/万达）+ 视频会员</td></tr><tr><td>R5最高</td><td>中(607-642)</td><td class="num-c">3,114</td><td class="num-c">44.4%</td><td class="num-c">100%</td><td>商圈联名券（山姆/万达）+ 视频会员</td></tr><tr><td>R5最高</td><td>高(&gt;642)</td><td class="num-c">5,697</td><td class="num-c">51.0%</td><td class="num-c">100%</td><td>商圈联名券（山姆/万达）+ 视频会员</td></tr>
+</table>
+
+<h3>钱怎么分：预算约束下的贪心分配，以及一个失败方案</h3>
+
+<p>上面的矩阵回答「谁值得投」，还没回答「一笔固定的钱该怎么分」。做法是把客群 × 权益切成格子，
+每格算「每花一元能命中几个目标客」，按效率降序填预算，最后一格按钱切，不按人切。
+两个方案在同预算下对比：统一 3 元低价权益 + 按模型分排序，vs 分客群给不同价位权益。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><line x1="66" y1="228.0" x2="548" y2="228.0" stroke="#ededed"/><text x="60" y="232.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">0</text><line x1="66" y1="187.2" x2="548" y2="187.2" stroke="#ededed"/><text x="60" y="191.2" text-anchor="end" font-size="9.5" fill="#8b8b8b">3,000</text><line x1="66" y1="146.4" x2="548" y2="146.4" stroke="#ededed"/><text x="60" y="150.4" text-anchor="end" font-size="9.5" fill="#8b8b8b">6,000</text><line x1="66" y1="105.6" x2="548" y2="105.6" stroke="#ededed"/><text x="60" y="109.6" text-anchor="end" font-size="9.5" fill="#8b8b8b">9,000</text><line x1="66" y1="64.8" x2="548" y2="64.8" stroke="#ededed"/><text x="60" y="68.8" text-anchor="end" font-size="9.5" fill="#8b8b8b">12,000</text><line x1="66" y1="24.0" x2="548" y2="24.0" stroke="#ededed"/><text x="60" y="28.0" text-anchor="end" font-size="9.5" fill="#8b8b8b">15,000</text><polyline points="96.3,201.2 126.6,180.2 156.9,162.5 217.6,131.8 308.5,97.9 429.8,71.0 520.7,63.2" fill="none" stroke="#1a5fb4" stroke-width="2.2"/><circle cx="96.3" cy="201.2" r="3" fill="#1a5fb4"/><circle cx="126.6" cy="180.2" r="3" fill="#1a5fb4"/><circle cx="156.9" cy="162.5" r="3" fill="#1a5fb4"/><circle cx="217.6" cy="131.8" r="3" fill="#1a5fb4"/><circle cx="308.5" cy="97.9" r="3" fill="#1a5fb4"/><circle cx="429.8" cy="71.0" r="3" fill="#1a5fb4"/><circle cx="520.7" cy="63.2" r="3" fill="#1a5fb4"/><polyline points="96.3,215.0 126.6,202.4 156.9,192.3 217.6,174.4 308.5,148.2 429.8,118.5 520.7,99.0" fill="none" stroke="#8a6100" stroke-width="2.2" stroke-dasharray="5,3"/><circle cx="96.3" cy="215.0" r="3" fill="#8a6100"/><circle cx="126.6" cy="202.4" r="3" fill="#8a6100"/><circle cx="156.9" cy="192.3" r="3" fill="#8a6100"/><circle cx="217.6" cy="174.4" r="3" fill="#8a6100"/><circle cx="308.5" cy="148.2" r="3" fill="#8a6100"/><circle cx="429.8" cy="118.5" r="3" fill="#8a6100"/><circle cx="520.7" cy="99.0" r="3" fill="#8a6100"/><text x="96.3" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">1</text><text x="126.6" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">2</text><text x="156.9" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">3</text><text x="217.6" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">5</text><text x="308.5" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">8</text><text x="429.8" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">12</text><text x="520.7" y="244" text-anchor="middle" font-size="9.5" fill="#5f5f5f">15</text><line x1="66" y1="228" x2="548" y2="228" stroke="#333"/><text x="340" y="262" text-anchor="middle" font-size="10.5" fill="#5f5f5f">横轴＝预算（万元），纵轴＝命中的目标客数</text><line x1="66" y1="278" x2="88" y2="278" stroke="#1a5fb4" stroke-width="2.2"/><circle cx="77" cy="278" r="3" fill="#1a5fb4"/><text x="96" y="282" font-size="10.5" fill="#1a5fb4">统一 3 元/人（按模型分排序）</text><line x1="66" y1="300" x2="88" y2="300" stroke="#8a6100" stroke-width="2.2" stroke-dasharray="5,3"/><circle cx="77" cy="300" r="3" fill="#8a6100"/><text x="96" y="304" font-size="10.5" fill="#8a6100">分客群差异化成本（按每元效率排序）</text></svg>
+<div class="cap"><b>图 11｜同预算下两个投放方案的命中数。</b>实线是统一低价方案，虚线是分客群差异化成本方案。
+任何预算下实线都在上方，但<b>相对差距随预算放大而收窄</b>：1 万元预算时差
+51.6%，15 万元时只差 21.7%
+——预算越紧，方案选错越伤。</div>
+</div>
+
+<p>5 万元预算下，统一方案触达 16,666 人、命中 7,073 人，
+名单命中率 <b>42.44%</b>；
+分客群方案触达 9,533 人、命中 3,940 人，
+<b>名单命中率反而更高</b>（41.33%）——
+因为贵的权益只配给了活跃客群。但<b>每万元只换回 788 个目标客，
+是统一方案（1,415 个）的 0.56 倍</b>：
+单客触达成本从 3.00 元抬到 5.24 元，触达量腰斩，
+总命中反而少 3,132 人（-44.3%）。</p>
+
+<p>这里要分清两个指标，它们方向相反、很容易混着说：<b>名单命中率</b>衡量「被触达的人里有几个是目标客」，
+分客群更高；<b>每万元命中数</b>衡量「这笔钱总共换回几个目标客」，统一方案更高。
+对一个预算受限的营销部门，该看的是后者。</p>
+
+<div class="box warn">
+<div class="t">这个负结果比正结果有用：「贵权益给贵客群」有前提</div>
+前提是<b>高价权益带来的转化率提升，能盖过单客成本的上浮</b>。本项目没有响应标签，
+既算不出转化率、也算不出 ROI，所以<b>这个前提无法验证</b>——不能因为「看起来更精细」就采纳它。<br>
+在拿到响应数据之前，正确做法是<b>统一低价权益 + 按模型分排序</b>：把预算花在覆盖更多目标客上，
+而不是花在给少数人更贵的权益上。
+</div>
+
+<div class="box warn">
+<div class="t">最关键的一条：信用分不能当营销名单用</div>
+信用分与月均消费的 Pearson r = <b>0.49</b>（确实反映消费能力），
+但与线下活跃的 Spearman ρ 只有 <b>0.22</b>。
+<b>高信用不等于高活跃</b>：一个按时交费、从不欠费的人，完全可能整月不出门。
+这也是这个项目为什么没有去建模信用分——那是另一个问题。
+投营销名单需要的是「活跃倾向」，不是「还款意愿」。
+</div>
+
+<h2><span class="num">10</span>异常识别：双轨交叉，以及无监督异常分为什么不能当反欺诈用</h2>
+
+<p>需求侧点名「反欺诈模型、各类风险识别评估模型」。这份数据<b>没有欺诈/套利标签</b>，
+有监督反欺诈无从训练——硬训就是自己编标签。可行的路径是双轨并行：</p>
+
+<ul>
+<li><b>规则轨</b>——8 条业务已知的异常信号：实名未通过、黑名单、当前欠费、4G 不健康、
+最近缴费为 0、年龄异常、余额为 0、通话圈为 0。单条命中说明不了什么，<b>同时踩 2 条以上</b>才进候选池。</li>
+<li><b>无监督轨</b>——IsolationForest 在 7 个消费与行为维度上找联合分布的稀疏区，
+contamination 设 3%，标记 1,500 人。</li>
+</ul>
+
+<p>两条轨的语义完全不同：规则轨是「业务认定有问题」，无监督轨只是「数据形态少见」。
+所以只看交集——同时被两条轨点名 <b>202 人</b>
+（占全体 0.4%），这批人进人工核查队列，而不是模型直接拒。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Microsoft YaHei,sans-serif" role="img"><rect x="74.2" y="161.0" width="24.5" height="57.0" fill="#1a5fb4" opacity="0.82" rx="2"/><text x="86.5" y="156.0" text-anchor="middle" font-size="9.5" fill="#1a5fb4">13.1</text><text x="86.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A1</text><rect x="123.2" y="121.0" width="24.5" height="97.0" fill="#1a5fb4" opacity="0.82" rx="2"/><text x="135.5" y="116.0" text-anchor="middle" font-size="9.5" fill="#1a5fb4">22.3</text><text x="135.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A2</text><rect x="172.2" y="114.9" width="24.5" height="103.1" fill="#1a5fb4" opacity="0.82" rx="2"/><text x="184.5" y="109.9" text-anchor="middle" font-size="9.5" fill="#1a5fb4">23.7</text><text x="184.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A3</text><rect x="221.2" y="104.0" width="24.5" height="114.0" fill="#1a5fb4" opacity="0.82" rx="2"/><text x="233.5" y="99.0" text-anchor="middle" font-size="9.5" fill="#1a5fb4">26.2</text><text x="233.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A4</text><rect x="270.2" y="61.3" width="24.5" height="156.7" fill="#1a5fb4" opacity="0.82" rx="2"/><text x="282.5" y="56.3" text-anchor="middle" font-size="9.5" fill="#1a5fb4">36.0</text><text x="282.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A5</text><line x1="62" y1="218" x2="307.0" y2="218" stroke="#333"/><text x="62" y="20" font-size="10.5" fill="#1a5fb4">活跃率 %</text><rect x="381.2" y="128.7" width="24.5" height="89.3" fill="#8a6100" opacity="0.82" rx="2"/><text x="393.5" y="123.7" text-anchor="middle" font-size="9.5" fill="#8a6100">80</text><text x="393.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A1</text><rect x="430.2" y="122.2" width="24.5" height="95.8" fill="#8a6100" opacity="0.82" rx="2"/><text x="442.5" y="117.2" text-anchor="middle" font-size="9.5" fill="#8a6100">86</text><text x="442.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A2</text><rect x="479.2" y="128.4" width="24.5" height="89.6" fill="#8a6100" opacity="0.82" rx="2"/><text x="491.5" y="123.4" text-anchor="middle" font-size="9.5" fill="#8a6100">80</text><text x="491.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A3</text><rect x="528.2" y="116.2" width="24.5" height="101.8" fill="#8a6100" opacity="0.82" rx="2"/><text x="540.5" y="111.2" text-anchor="middle" font-size="9.5" fill="#8a6100">91</text><text x="540.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A4</text><rect x="577.2" y="61.3" width="24.5" height="156.7" fill="#8a6100" opacity="0.82" rx="2"/><text x="589.5" y="56.3" text-anchor="middle" font-size="9.5" fill="#8a6100">141</text><text x="589.5" y="233.0" text-anchor="middle" font-size="9" fill="#5f5f5f">A5</text><line x1="369.0" y1="218" x2="614.0" y2="218" stroke="#333"/><text x="369.0" y="20" font-size="10.5" fill="#8a6100">月均消费中位（元）</text><text x="340" y="260" text-anchor="middle" font-size="10.5" fill="#5f5f5f">按无监督异常分五等分：活跃率逐档上升，最高档消费额是其余四档中位的 1.7 倍</text></svg>
+<div class="cap"><b>图 12｜按无监督异常分五等分的人群画像。</b>左栏活跃率逐档上升（13.1%→36.0%）；
+右栏消费额只有最高档跳升到 141 元，中间三档在
+80–91 元之间基本持平。
+这不是画错了，而是异常分在这类长尾行为数据上的真实行为。</div>
+</div>
+
+<div class="box warn">
+<div class="t">负结果：异常分捞出来的是「高价值客户」，不是「风险客户」</div>
+A5 档（异常分最高）月均消费 <b>141 元</b>、
+活跃率 <b>36.0%</b>、通话圈中位 <b>72 人</b>、
+网龄中位 <b>132 月</b>；
+A1 档分别是 80 元、13.1%、
+26 人、85 月。
+<b>方向是反的</b>：从高往低排，最先捞出来的是最值钱的客户。<br>
+原因不复杂——IsolationForest 找的是联合分布的稀疏区，而消费额、通话圈、APP 用量同时都高的人，
+恰好就落在长尾尾部。<b>这不是算法错了，是「离群」和「欺诈」本来就是两件事。</b>
+</div>
+
+<p>由此得出一条必须写清的边界：<b>「异常检测 = 反欺诈」在长尾行为数据上不成立</b>。
+异常分能做的只有给人工核查排优先级；而在本数据上连排序方向都得反过来用。
+真正可交付的是那份 <b>202 人</b>的交集名单——
+<a href="#">22_风险核查名单.csv</a>，动作写的是「先核实实名/欠费，再判是否营销触达」，
+不写「拒绝」。反欺诈的正确形态是<b>筛候选、交人工判定</b>，不是模型自动处置。</p>
+
+<h2><span class="num">11</span>数据仓库：7 张表装下 155 万行，报表里还挖出 4 条 pandas 没看见的结论</h2>
+
+<p>前面的分析全在 pandas 里跑。但真实生产交付的不是 notebook——数据在数仓里，分析要写成 SQL，
+报表要能被别人反复取。<b>所以另起了一个 MySQL 5.7 库</b>（<span class="mono">01_SQL_MySQL/</span>），
+建星型模型、装载原始数据、再写 10 张业务报表，全部在 5.7.36 上真实执行过。</p>
+
+<table>
+<tr><th>表</th><th>类型</th><th>粒度（一行代表什么）</th><th class="num-c">行数</th></tr>
+<tr><td>dim_customer</td><td>维度</td><td>一个客户</td><td class="num-c">99,934</td></tr>
+<tr><td>dim_app</td><td>维度</td><td>一个 App 类别</td><td class="num-c">7</td></tr>
+<tr><td>dim_scene</td><td>维度</td><td>一个线下场景</td><td class="num-c">6</td></tr>
+<tr><td>fact_billing_month</td><td>事实</td><td>客户 × 月</td><td class="num-c">99,934</td></tr>
+<tr><td>fact_app_usage</td><td>事实</td><td>客户 × 月 × App</td><td class="num-c">699,538</td></tr>
+<tr><td>fact_offline_scene</td><td>事实</td><td>客户 × 月 × 场景</td><td class="num-c">599,604</td></tr>
+<tr><td>result_score</td><td>结果</td><td>客户（模型分数回灌，仅训练批）</td><td class="num-c">49,976</td></tr>
+</table>
+
+<p><b>最关键的一个建模决策是「一行多列」改成「长表」。</b>原始表里 7 类 APP 是 7 个并列字段、
+6 个场景是 6 个并列字段，直接搬进仓库最省事，但那样每加一个 APP 就要 <span class="mono">ALTER TABLE</span>。
+改成 <span class="mono">(客户, 月, App)</span> 和 <span class="mono">(客户, 月, 场景)</span> 两张长表之后，<b>新增 App 只是多插行，表结构不动</b>——
+这也是为什么把两列展开成两张长表之后，全库 155 万行只需要 3 组主键就够，
+而不是给每个 App、每个场景各开一列。</p>
+
+<h3>10 张报表里，4 条结论是 pandas 阶段没直接看到的</h3>
+
+<table>
+<tr><th>发现</th><th>数字</th><th>业务含义</th></tr>
+<tr><td>万达与山姆的关联极强</td>
+<td>Lift <b>8.44</b>，到过万达的人有
+22.9% 也到过山姆</td>
+<td>但同现只有 443 人（0.89%），
+<b>高关联、低覆盖</b>——适合做小而精的联名权益，不适合铺量</td></tr>
+<tr><td>欠费客户更贵</td>
+<td>欠费 130 元 vs
+正常 97 元；
+黑名单率 11.5% vs
+4.5%</td>
+<td><b>欠费与「低价值」不重合</b>——这批人 ARPU 更高、活跃率也更高
+（31.2% vs
+23.9%），
+真正的风险信号在合规维度（黑名单率高
+2.6 倍），不在消费能力维度</td></tr>
+<tr><td>网龄是隐性资产</td>
+<td>10 年以上活跃率 27.9%，不足 1 年 19.6%；
+通话圈 64 人 vs 23 人</td>
+<td>网龄同时抬高「社交半径」和「线下活跃」，所以它在特征重要性里排第一——
+更像是代理了这两件事，而不是网龄本身有解释力<br>
+<span style="color:#8a6100">注意这是横截面相关：网龄长的人当年就更活跃，还是活跃的人留存更久，这份数据分不出来</span></td></tr>
+<tr><td>话费敏感度在低消费档更陡</td>
+<td>30 元以下档：最敏感（1 级）活跃率
+11.56%，最不敏感（5 级）7.03%</td>
+<td>同一方向上，低消费档的落差比高消费档更大——
+敏感度不只是价格标签，它同时标记了一种消费方式</td></tr>
+</table>
+
+<div class="box warn">
+<div class="t">MySQL 5.7 的三个真实限制，以及怎么绕过去</div>
+<b>① 没有窗口函数</b>（RANK / NTILE 都没有）。最初用变量 <span class="mono">@rn</span> 模拟排名，
+结果在派生表里只求值一次、整列同值，还叠加了 1054 列名解析错误。
+→ 放弃排名，改用<b>业务价位分档</b>（30/60/100/150 元），问题消失，而且 8.0 上也不必改写。<br>
+<b>② 相关子查询算排名跑不动</b>。3000 人 × 5 万行的比较量级直接 45 秒超时。
+→ 业务只要名单不要名次，改成 <span class="mono">ORDER BY ... LIMIT</span>。<br>
+<b>③ 60 万行原表自连接做关联分析会超时</b>。
+→ 改成<b>先聚合出场景对、再 join 预聚合的边际渗透率</b>，降到 21.7 秒。
+</div>
+
+<p>这一章的适用范围明确：<b>表结构按本项目 30 个字段设计</b>，更换数据源需调整 DDL，不属于通用数据仓库建设。本项目的实际产出为：在 MySQL 5.7 上完成星型模型搭建、写入 155 万行数据，并将 10 张业务报表实现为可重复执行的 SQL。</p>
+
+<h2><span class="num">12</span>监控与边界</h2>
+
+<h3>换一批客户，画像还稳吗</h3>
+<p>测试集 49,958 条没有标签（是竞赛切分），但特征齐全，正好检验协变量漂移。
+7 个关键字段的 PSI 最大只有 <b>0.0006</b>（用户网龄（月））。</p>
+
+<div class="box warn">
+<div class="t">这个数小到反常，正好说明一件事</div>
+PSI 0.0006 说明训练集和测试集<b>是同一次随机切分</b>，不是按时间切的。
+所以这组 PSI 只能证明代码没写错、两批是同一拨人，<b>不能证明「下个月的客户画像还稳」</b>——
+那需要真实的下月数据，这份数据给不了。这是边界，不是结论。
+</div>
+
+<p>名单稳定性用两次独立半样本各取 Top f% 看重合率：Top 1% 重合
+45.4%，Top 5% 49.1%，
+Top 10% 50.4%。样本减半后重合率仍有这个水平，
+说明名单主要靠一批「特征极端」的客户撑住，不是靠随机波动。
+线上建议用 Top 5%–10%：命中率够，名单也不会一天一变。</p>
+
+<h3>适用范围与边界</h3>
+<ul>
+<li><b>不计算 ROI。</b>没有营销响应标签，无法计算投放后收益，仅计算触达成本。</li>
+<li><b>不做趋势判断与流失预测。</b>数据为单月横截面，无时间轴。</li>
+<li><b>标签为代理指标，不代表运营商营销目标。</b>「线下广度 ≥3」是基于数据构造的代理标签。</li>
+<li><b>不代表全国范围。</b>2018 年福建移动一家公司的脱敏样本，本地商户（万达、山姆）均为福州门店。</li>
+<li><b>不属于信用评分建模。</b>信用分为数据已有字段，本项目仅作为分层维度。</li>
+<li><b>不做因果推断。</b>所有因子结论均为相关性，因果判断需要 A/B 实验。</li>
+<li><b>不属于反欺诈模型。</b>无欺诈标签，项目采用规则轨与无监督轨做候选筛选，最终判定依赖人工。</li>
+<li><b>不属于通用数据仓库建设。</b>MySQL 仓面向本项目 30 个字段设计（7 表 / 155 万行 / 504 MB），更换数据源需调整 DDL。</li>
+<li><b>不声称分客群差异化投放更优。</b>本数据上其总命中较少
+3,132 人，且缺少响应标签，无法验证转化率提升能否覆盖成本上升。</li>
+</ul>
+
+<footer>
+数据：中国移动福建公司 2018 年某月脱敏样本（DataFountain / DCIC 2019 赛题公开数据）｜
+训练 49,976 × 30，测试 49,958 × 29 ｜
+代码：<span class="mono">pipeline.py</span>（S0–S12 十三段，约 148 秒）｜
+MySQL 仓：<span class="mono">01_SQL_MySQL/</span>（7 表 / 155 万行 / 504 MB，10 张业务报表）｜
+中间结果：<span class="mono">02_报告/output/</span> 下 31 个产物 ｜
+所有图表与文案由 <span class="mono">build_report.py</span> 从中间结果自动生成，无硬编码数字 ｜
+首屏与第 00 章来自 <span class="mono">06_主口径/_输出/主口径表.csv</span>、<span class="mono">03_特征工程/_输出/04_holdout.csv</span>、<span class="mono">19_topk_tables.json</span>；01–12 章来自 <span class="mono">pipeline.py</span>。
+</footer>
+
+</div>
+</body>
+</html>

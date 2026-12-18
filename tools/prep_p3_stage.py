@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """为信贷专题补 EDA / 预处理 / 特征 / 评估 四段链路的数据（全部从真实产物算，不手写数字）。
 
-输出到 项目3_.../08_交互可视化/_src/stage_*.csv
+输出到 项目3_.../03_交互可视化/_src/stage_*.csv
 """
 import json
 import re

@@ -30,14 +30,14 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, '07_报告', 'output')
+OUT = os.path.join(ROOT, '02_报告', 'output')
 CHK = os.path.join(HERE, '_输出')
 os.makedirs(CHK, exist_ok=True)
 
 sys.path.insert(0, HERE)
 import contract as C  # noqa: E402
 
-PIPE = os.path.join(ROOT, 'pipeline.py')
+PIPE = os.path.join(ROOT, '09_主流水线', 'pipeline.py')
 
 
 # ------------------------------------------------------------------ 结果收集

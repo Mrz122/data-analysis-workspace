@@ -11,8 +11,8 @@ PROJ = pathlib.Path(__file__).resolve().parents[1]
 HC_DIR = PROJ / "项目/90_其他分析项目/算法研究/03_复现_HomeCredit"
 HC_OUT = HC_DIR / "output"
 P3_DOC = PROJ / "项目/03_HomeCredit信贷违约预测"
-SRC_08 = P3_DOC / "08_交互可视化/_src"
-SRC_09 = P3_DOC / "09_统计建模/_src"
+SRC_08 = P3_DOC / "03_交互可视化/_src"
+SRC_09 = P3_DOC / "04_统计建模/_src"
 
 # 评估集口径：按 DAYS_ID_PUBLISH 降序剔除最近 N 个申请，作时间外推 holdout
 N_RECENT = 5000

@@ -3,8 +3,8 @@
 set -u
 PY="D:/Project/AppRedirect/workbuddy/binaries/python/envs/smartcharts/Scripts/python.exe"
 CLI="D:/db/简历/数据分析/tools/dsh-smart-charts/skills/smart-charts/scripts/cli.py"
-SRC="D:/db/简历/数据分析/项目/03_HomeCredit信贷违约预测/09_统计建模/_src"
-OUT="D:/db/简历/数据分析/项目/03_HomeCredit信贷违约预测/09_统计建模"
+SRC="D:/db/简历/数据分析/项目/03_HomeCredit信贷违约预测/04_统计建模/_src"
+OUT="D:/db/简历/数据分析/项目/03_HomeCredit信贷违约预测/04_统计建模"
 
 run() { echo "===== $1 ====="; "$PY" "$CLI" "$2" "${@:3}" --output-dir "$OUT" 2>&1 | tail -c 900; echo; }
 

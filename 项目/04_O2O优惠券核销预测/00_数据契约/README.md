@@ -100,9 +100,9 @@ python 04_模型构建/s4_基线.py          # → out/04_基线.json
 python 04_模型构建/s5_建模.py          # → out/05_模型评估.json + out/data/valid_scores.parquet
 python 04_模型构建/s5b_稳健性与诊断.py # → out/10_稳健性与诊断.json（需先跑 s5）
 python 05_投放策略/s6_投放策略.py      # → out/06_投放策略.json
-python 09_可视化/s7_图表.py            # → 09_可视化/figs/ 图 01–10
+python 08_可视化/s7_图表.py            # → 08_可视化/figs/ 图 01–10
 python 04_模型构建/s8_测试集打分.py    # → out/07_测试集打分.json + out/data/submission_o2o.csv
-python 09_可视化/s7b_补充图表.py       # → 09_可视化/figs/ 图 11–13
+python 08_可视化/s7b_补充图表.py       # → 08_可视化/figs/ 图 11–13
 ```
 
 补充说明：`s2c` 读取 `out/02_业务分析.json` 的 online 汇总，需先运行 `s2`；`s2d` 读取特征宽表，需先运行 `s3`；`s5b` 依赖 `out/05`、`valid_scores.parquet`、`lgbm_main.pkl`，需先运行 `s5`；`s2b`/`s2c` 输出分别为 `out/08`、`out/09`，与 `s8_测试集打分.py` 的 `out/07` 互不覆盖。

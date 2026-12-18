@@ -26,7 +26,7 @@ import pymysql
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DATA_TR = os.path.join(ROOT, '00_数据', 'mobile_fujian_train.csv')
+DATA_TR = os.path.join(ROOT, 'data', 'mobile_fujian_train.csv')
 
 MYSQL = dict(host=os.environ.get('MYSQL_HOST', '127.0.0.1'), port=int(os.environ.get('MYSQL_PORT', '3306')),
              user=os.environ.get('MYSQL_USER', 'root'), password=os.environ.get('MYSQL_PASSWORD', ''),

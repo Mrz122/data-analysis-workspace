@@ -7,7 +7,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CORE = os.path.join(ROOT, '02_Python分析')
-DATA = os.path.join(ROOT, '数据与图表')
+DATA = os.path.join(ROOT, '00_数据与图表')
 DB = os.path.join(HERE, 'ecom_user.db')
 
 # 1) 读取两个原始数据源

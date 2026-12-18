@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""重建 12_交互可视化/项目8_结果看板.html —— 看板数据层
+"""重建 11_交互可视化/项目8_结果看板.html —— 看板数据层
 
 看板里有 17 张图（id = c_daily / c_seq / ...），全部由 `out/*.csv` 派生。
 本脚本做两件事：
@@ -30,7 +30,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
-DASH = ROOT / "12_交互可视化" / "项目8_结果看板.html"
+DASH = ROOT / "11_交互可视化" / "项目8_结果看板.html"
 
 OPTS_RE = re.compile(r"(var OPTS = )(\{.*?\})(;\s*\nObject\.keys)", re.S)
 

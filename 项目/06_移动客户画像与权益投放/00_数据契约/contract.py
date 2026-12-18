@@ -31,7 +31,7 @@ UPDATED = '2026-10-30'
 # 不能当"时效外验证集"。因此结论仅在当前分布内有效，不宣称"模型可上线"。
 BATCHES = {
     'train': {
-        'file': '00_数据/mobile_fujian_train.csv',
+        'file': 'data/mobile_fujian_train.csv',
         'rows': 50000,
         'rows_after_filter': 49976,
         'cols': 30,
@@ -39,7 +39,7 @@ BATCHES = {
         'has_credit': True,
     },
     'test': {
-        'file': '00_数据/mobile_fujian_test.csv',
+        'file': 'data/mobile_fujian_test.csv',
         'rows': 50000,
         'rows_after_filter': 49958,
         'cols': 29,

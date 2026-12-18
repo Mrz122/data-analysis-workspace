@@ -28,11 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, '00_数据契约'))
 import contract as C  # noqa: E402  行过滤/年龄区间一律从契约读，不在本文件重写一遍
-DATA_TR = os.path.join(ROOT, '00_数据', 'mobile_fujian_train.csv')
-DATA_TE = os.path.join(ROOT, '00_数据', 'mobile_fujian_test.csv')
+DATA_TR = os.path.join(ROOT, 'data', 'mobile_fujian_train.csv')
+DATA_TE = os.path.join(ROOT, 'data', 'mobile_fujian_test.csv')
 DDL = os.path.join(HERE, '01_ddl_mysql.sql')
-SCORE_FULL = os.path.join(ROOT, '07_报告', 'output', '16_全量打分.csv')
-SCORE_TOP5 = os.path.join(ROOT, '07_报告', 'output', '15_交付名单_top5.csv')
+SCORE_FULL = os.path.join(ROOT, '02_报告', 'output', '16_全量打分.csv')
+SCORE_TOP5 = os.path.join(ROOT, '02_报告', 'output', '15_交付名单_top5.csv')
 
 MYSQL = dict(host=os.environ.get('MYSQL_HOST', '127.0.0.1'), port=int(os.environ.get('MYSQL_PORT', '3306')),
              user=os.environ.get('MYSQL_USER', 'root'), password=os.environ.get('MYSQL_PASSWORD', ''),

@@ -6,7 +6,7 @@ import shutil
 
 PROJ = pathlib.Path(__file__).resolve().parents[1]  # tools/ 的上级＝项目根
 SRC = PROJ / "项目/90_其他分析项目/算法研究/03_复现_HomeCredit/output"
-DST = PROJ / "项目/03_HomeCredit信贷违约预测/08_交互可视化/_src"
+DST = PROJ / "项目/03_HomeCredit信贷违约预测/03_交互可视化/_src"
 DST.mkdir(parents=True, exist_ok=True)
 
 # 1) 特征工程迭代链（数字全部来自 feature_batch_auc.txt / p1_batch_auc.txt /
