@@ -12,8 +12,8 @@
 | 数据 | Synerise 5% 用户抽样（确定性取模 `client_id % 20 == 0`，保留命中用户全部行为）；2022-06-23 至 2022-11-09 共 140 天；933,816 用户、8,267,176 条事件；37,082 名购买用户；许可 CC BY-NC 4.0 |
 | 核心方法 | 11 项明细-汇总对账 + 商品类重复键审计与去重敏感性 → 行为覆盖规模（非嵌套）/严格顺序漏斗/行为次数三口径 + 购买路径互斥拆解与路径画像二级聚合 → 首次观测 cohort 回访加权/不加权、左截断敏感性、首日事件数分层 + 窗口内首次购买后累计复购 → 价格分桶代理口径 RFM 分群结构/户均贡献与 Lorenz 集中度 → 类目商品四象限阈值敏感性/覆盖率/价格带双口径 → 内部固定切分与严格时间外验证（OOT）双验证、AUC/PR-AUC/Top-k/Brier/ECE/配对 bootstrap/置换重要性/去重敏感性/OOT 十分位与特征窗行为分组 → 加购访问强度分层与成熟首购 14 天代理基线/MDE 测算 |
 | 关键结果 | 商品类显式行为存在 21,556 个重复组、24,506 条额外重复行（5.20%）；宽口径非嵌套覆盖：浏览 921,412 / 加购 94,262 / 购买 37,082，不可计算阶段转化率；严格顺序购买 20,658（2.24%），无浏览无加购直接购买 10,919（29.45%）；路径画像显示严格路径/直接购买/购买早于加购的复购买家占比为 50.4%/40.0%/81.5%；加购用户窗口购买率随访问强度从 8.15% 升至 45.46%，成熟首购 14 天代理基线从 6.63% 升至 38.58%；首日仅 1 条事件用户占 58.27%，D1 回访 3.49% vs 首日 10 条+ 的 16.18%；首次观测后回访加权 D1 5.86%、D30 1.20%；窗口内首次购买后 30 天累计复购 13.84%；内部验证 HGB AUC 0.8963、PR-AUC 0.2040、Top10% 精确率 6.22%/召回率 74.28%，相对 LR 的 AUC 差 bootstrap 显著但 PR-AUC 差置信区间跨 0；OOT 测试集 HGB AUC 0.8290、PR-AUC 0.1910，整体 AUC 高于三个特征窗行为组内 AUC（0.669-0.703），无购买无加购冷启动组占测试集 89.52%、Top10% 精确率仅 2.73%，有购买组占 3.66%、Top10% 精确率 45.80% |
-| 技术栈 | Python 3.12（pandas / numpy / matplotlib / scikit-learn / scipy / SQLite / Jupyter Notebook） |
-| 状态 | 维护中；关键数字来源 `out/metrics.json`，图表来源 `02_可视化/figs/` |
+| 技术栈 | Python 3.12（pandas / numpy / matplotlib / seaborn / pyecharts / scikit-learn / scipy / SQLite / Jupyter Notebook） |
+| 状态 | 维护中；关键数字来源 `out/metrics.json`，静态图来源 `02_可视化/figs/`，交互图内嵌于 Notebook 与 HTML |
 | 边界 | 5% 确定性取模抽样、2022 年历史日志；`price_bucket` 是 0–99 价格分桶，不是货币金额；无渠道、曝光、订单号、利润、优惠券、触达与会话 ID；留存/首购受左截断影响；预测为窗口级倾向排序，不是滚动外推或增量收益 |
 
 ## 一、项目目标
@@ -139,9 +139,9 @@
 | 预测（OOT） | 训练 229,916 / 测试 243,482（正样本率 1.68%）；HGB AUC 0.8290 / PR-AUC 0.1910；LR AUC 0.8123 / PR-AUC 0.2012；HGB 最高十分位预测 8.18% vs 实际 10.07% |
 | OOT 特征窗行为分组 | 无购买无加购 217,976（89.52%），HGB 组内 AUC 0.695 / Top10% 精确率 2.73%；无购买有加购 16,582（6.81%），0.703 / 10.13%；有购买 8,924（3.66%），0.669 / 45.80%；LR 暖组 PR-AUC 更高 |
 | 实验测算 | 高互动加购未购 45,041；代理基线 22.46%；每组 5,000 / 10,000 / 22,520 时 MDE 2.38 / 1.67 / 1.11pp；10 次以上各层 MDE 1.06-1.29pp |
-| 交付产物 | notebook 1 个（36 单元 / 15 代码 / 21 Markdown）、HTML 版 1 份、12 张 PNG 图、`out/metrics.json`、数据契约与 README |
+| 交付产物 | notebook 1 个（36 单元 / 15 代码 / 21 Markdown）、HTML 版 1 份、12 张 Seaborn 高分辨率 PNG 图、12 组 Pyecharts 交互图、`out/metrics.json`、数据契约与 README |
 
-**图表清单（`02_可视化/figs/`）**：`01_duplicate_audit` 重复审计、`02_daily_trend` 日趋势与口径、`03_buyer_paths` 购买路径与画像、`04_cart_pool` 加购访问强度与实验基线、`05_retention` cohort 回访与首日分层、`06_segments` 分群结构与 Lorenz、`07_category_quadrant` 类目四象限、`08_category_diagnostics` 阈值/商品覆盖/价格带双口径、`09_model_deciles` 内部与 OOT 十分位校准、`10_model_comparison` PR-AUC 对比与 OOT Top-k、`11_feature_importance` 置换重要性、`12_model_subgroups` OOT 行为分组。
+**图表清单（`02_可视化/figs/`）**：`01_duplicate_audit` 重复审计、`02_daily_trend` 日趋势与口径、`03_buyer_paths` 购买路径与画像、`04_cart_pool` 加购访问强度与实验基线、`05_retention` cohort 回访与首日分层、`06_segments` 分群结构与 Lorenz、`07_category_quadrant` 类目四象限、`08_category_diagnostics` 阈值/商品覆盖/价格带双口径、`09_model_deciles` 内部与 OOT 十分位校准、`10_model_comparison` PR-AUC 对比与 OOT Top-k、`11_feature_importance` 置换重要性、`12_model_subgroups` OOT 行为分组。每张图同时提供 Seaborn 静态 PNG（200 DPI）与 Pyecharts 交互版本（12 组仪表板共 24 个交互图表），交互图数值标签与悬停提示统一保留两位有效数字，整数计数保留精确值。
 
 ## 四、关键口径（详见 `00_数据契约/README.md`）
 
@@ -161,23 +161,26 @@
 ├── README.md                         项目目标、结果、口径与复现入口
 ├── 00_数据契约/README.md              数据源、表结构、指标定义与边界
 ├── 01_分析过程/
+│   ├── assets/echarts.min.js         ECharts 6 本地脚本（内联到交互图输出，离线可用）
 │   ├── Synerise用户行为分析.ipynb      主分析 notebook（36 单元：15 代码 / 21 Markdown）
-│   └── Synerise用户行为分析.html        HTML 导出（含全部代码输出与 12 张图表）
-├── 02_可视化/figs/                     notebook 输出的 12 张图表
+│   └── Synerise用户行为分析.html        HTML 导出（含全部代码输出、12 张静态图与 12 组交互图）
+├── 02_可视化/figs/                     notebook 输出的 12 张 Seaborn 高分辨率图表
 ├── out/metrics.json                   本次运行的指标真值源
-└── data/synerise_behavior.db          本地数据库（约 1.07 GB，不入库）
+├── data/synerise_behavior.db          本地数据库（约 1.07 GB，不入库）
+└── requirements.txt                   Python 依赖清单
 ```
 
 ## 六、复现顺序
 
-环境：Python 3.12；依赖 `pandas`、`numpy`、`matplotlib`、`scikit-learn`、`scipy` 以及 Jupyter Notebook / nbclient。数据库文件放到项目内 `data/synerise_behavior.db`（不入库），也可用环境变量 `SYNERISE_DB` 指向已有数据库。notebook 从当前工作目录向上查找项目根，不写本机绝对路径。
+环境：Python 3.12；依赖 `pandas`、`numpy`、`matplotlib`、`seaborn`、`pyecharts`、`scikit-learn`、`scipy`、Jupyter Notebook / nbclient（版本见 `requirements.txt`）。数据库文件放到项目内 `data/synerise_behavior.db`（不入库），也可用环境变量 `SYNERISE_DB` 指向已有数据库。交互图使用的 ECharts 脚本位于 `01_分析过程/assets/echarts.min.js`，执行时会内联进 Notebook 输出，因此导出的 HTML 可离线打开；notebook 从当前工作目录向上查找项目根，不写本机绝对路径。
 
 在 Jupyter 中打开 `01_分析过程/Synerise用户行为分析.ipynb`，选择 Python 3 kernel 后从头运行全部单元；或在 `01_分析过程/` 下以无头方式执行 notebook。Windows 控制台建议设置 `PYTHONUTF8=1` 与 `PYTHONIOENCODING=utf-8`，避免 `scikit-learn` 估算器 HTML 预览的 GBK 解码问题。Notebook 会：
 
 1. 校验数据库文件与 11 项汇总对账断言，并审计商品类显式行为重复与去重敏感性；
 2. 读取 `user_behavior` 三列明细到 Pandas，完成覆盖规模/严格漏斗、路径画像、加购访问强度分层与 MDE、留存/首日分层、分群与 Lorenz、类目诊断、内部与 OOT 建模及行为分组；
-3. 将 12 张图保存到 `02_可视化/figs/`，将指标写入 `out/metrics.json`；
-4. 全量运行约 2 分钟（读取 826 万行明细约 10 秒，重复审计约 3 秒，模型 bootstrap/置换重要性/OOT 占主要耗时）。
+3. 将 12 张 Seaborn 图保存到 `02_可视化/figs/`，将 12 组 Pyecharts 交互图嵌入输出（悬停查看明细，支持图例筛选、缩放/还原与保存 PNG），将指标写入 `out/metrics.json`；
+4. 用 `python -m jupyter nbconvert --to html "Synerise用户行为分析.ipynb" --output "Synerise用户行为分析.html"` 导出单文件 HTML；
+5. 全量运行约 2 分钟（读取 826 万行明细约 10 秒，重复审计约 3 秒，模型 bootstrap/置换重要性/OOT 占主要耗时）。
 
 ## 七、分析边界
 
