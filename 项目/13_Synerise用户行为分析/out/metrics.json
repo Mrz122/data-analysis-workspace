@@ -286,7 +286,184 @@
     "cart_not_buy": 71000,
     "high_engagement_cart_not_buy": 45041,
     "remove_users": 27683,
-    "remove_buyers": 10693
+    "remove_buyers": 10693,
+    "buyer_path_profiles": [
+      {
+        "购买路径": "浏览→加购→购买",
+        "buyers": 20658,
+        "repeat_share": 0.504,
+        "avg_buy_cnt": 2.584,
+        "avg_active_days": 7.378,
+        "avg_page_visits": 75.468,
+        "avg_cart_cnt": 5.282,
+        "avg_proxy": 132.406
+      },
+      {
+        "购买路径": "无浏览无加购直接购买",
+        "buyers": 10919,
+        "repeat_share": 0.4,
+        "avg_buy_cnt": 1.764,
+        "avg_active_days": 1.163,
+        "avg_page_visits": 0.0,
+        "avg_cart_cnt": 0.0,
+        "avg_proxy": 93.887
+      },
+      {
+        "购买路径": "浏览后直接购买（无加购）",
+        "buyers": 2213,
+        "repeat_share": 0.343,
+        "avg_buy_cnt": 1.551,
+        "avg_active_days": 3.289,
+        "avg_page_visits": 19.153,
+        "avg_cart_cnt": 0.0,
+        "avg_proxy": 88.432
+      },
+      {
+        "购买路径": "购买早于首次加购",
+        "buyers": 2048,
+        "repeat_share": 0.815,
+        "avg_buy_cnt": 4.485,
+        "avg_active_days": 9.889,
+        "avg_page_visits": 88.505,
+        "avg_cart_cnt": 6.086,
+        "avg_proxy": 225.739
+      },
+      {
+        "购买路径": "购买早于首次浏览",
+        "buyers": 844,
+        "repeat_share": 0.501,
+        "avg_buy_cnt": 2.288,
+        "avg_active_days": 5.313,
+        "avg_page_visits": 27.219,
+        "avg_cart_cnt": 1.348,
+        "avg_proxy": 122.806
+      },
+      {
+        "购买路径": "先加购后浏览再购买",
+        "buyers": 282,
+        "repeat_share": 0.652,
+        "avg_buy_cnt": 4.135,
+        "avg_active_days": 13.443,
+        "avg_page_visits": 118.28,
+        "avg_cart_cnt": 13.351,
+        "avg_proxy": 191.745
+      },
+      {
+        "购买路径": "仅加购后购买（无浏览）",
+        "buyers": 118,
+        "repeat_share": 0.568,
+        "avg_buy_cnt": 2.619,
+        "avg_active_days": 2.136,
+        "avg_page_visits": 0.0,
+        "avg_cart_cnt": 1.737,
+        "avg_proxy": 151.178
+      }
+    ]
+  },
+  "business_experiment": {
+    "pool": "加购未购且页面访问>=10（高互动加购未购）",
+    "pool_users": 45041,
+    "split_50_50_per_arm": 22520,
+    "proxy_baseline_scope": "窗口内首次加购且观察满14天的用户，14天内发生购买的比例；不是高互动加购未购池的直接基线，试点前需复核",
+    "proxy_mature_first_cart_users": 85041,
+    "proxy_purchase_users_14d": 19101,
+    "proxy_baseline_14d_purchase": 0.22460930609941088,
+    "mde_table": [
+      {
+        "每组样本量": 5000,
+        "MDE(百分点, α=0.05双侧, power=0.80)": 2.38,
+        "相对提升": "10.6%"
+      },
+      {
+        "每组样本量": 10000,
+        "MDE(百分点, α=0.05双侧, power=0.80)": 1.67,
+        "相对提升": "7.5%"
+      },
+      {
+        "每组样本量": 22520,
+        "MDE(百分点, α=0.05双侧, power=0.80)": 1.11,
+        "相对提升": "4.9%"
+      }
+    ],
+    "cart_page_tiers": [
+      {
+        "page_tier": "0-4次",
+        "cart_users": 12224,
+        "buy_users": 996,
+        "not_buy": 11228,
+        "buy_rate": 0.0815
+      },
+      {
+        "page_tier": "5-9次",
+        "cart_users": 16701,
+        "buy_users": 1970,
+        "not_buy": 14731,
+        "buy_rate": 0.118
+      },
+      {
+        "page_tier": "10-19次",
+        "cart_users": 21685,
+        "buy_users": 4425,
+        "not_buy": 17260,
+        "buy_rate": 0.2041
+      },
+      {
+        "page_tier": "20-49次",
+        "cart_users": 24549,
+        "buy_users": 7186,
+        "not_buy": 17363,
+        "buy_rate": 0.2927
+      },
+      {
+        "page_tier": "50次+",
+        "cart_users": 19103,
+        "buy_users": 8685,
+        "not_buy": 10418,
+        "buy_rate": 0.4546
+      }
+    ],
+    "proxy_baseline_by_page_tier": [
+      {
+        "page_tier": "0-4次",
+        "mature_users": 10907,
+        "purchase_users_14d": 723,
+        "baseline_14d": 0.0663,
+        "mde_at_22520_pp": 0.67
+      },
+      {
+        "page_tier": "5-9次",
+        "mature_users": 14795,
+        "purchase_users_14d": 1717,
+        "baseline_14d": 0.1161,
+        "mde_at_22520_pp": 0.86
+      },
+      {
+        "page_tier": "10-19次",
+        "mature_users": 19256,
+        "purchase_users_14d": 3797,
+        "baseline_14d": 0.1972,
+        "mde_at_22520_pp": 1.06
+      },
+      {
+        "page_tier": "20-49次",
+        "mature_users": 22231,
+        "purchase_users_14d": 5977,
+        "baseline_14d": 0.2689,
+        "mde_at_22520_pp": 1.18
+      },
+      {
+        "page_tier": "50次+",
+        "mature_users": 17852,
+        "purchase_users_14d": 6887,
+        "baseline_14d": 0.3858,
+        "mde_at_22520_pp": 1.29
+      }
+    ],
+    "proxy_baseline_14d_high_engagement_range": [
+      0.1972,
+      0.3858
+    ],
+    "assumptions": "两独立比例整体 z 检验近似，α=0.05 双侧，power=0.80，50/50 分流"
   },
   "time": {
     "daily_buyer_rate_mean": 0.027449999999999995,
@@ -406,7 +583,50 @@
       "D7": 0.0528,
       "D14": 0.0461,
       "D30": 0.0271
-    }
+    },
+    "first_day_event_tier_scope": "排除前7天cohort后按首次观测日事件数分层；首次观测后回访",
+    "first_day_event_tier": [
+      {
+        "首次观测日事件数": "1条",
+        "用户数": 508319,
+        "D1回访率": 0.0349,
+        "D1可观察用户数": 504681,
+        "D7回访率": 0.0152,
+        "D7可观察用户数": 483739,
+        "D30回访率": 0.0085,
+        "D30可观察用户数": 401877
+      },
+      {
+        "首次观测日事件数": "2-4条",
+        "用户数": 219830,
+        "D1回访率": 0.0647,
+        "D1可观察用户数": 218278,
+        "D7回访率": 0.023,
+        "D7可观察用户数": 208707,
+        "D30回访率": 0.0117,
+        "D30可观察用户数": 169837
+      },
+      {
+        "首次观测日事件数": "5-9条",
+        "用户数": 80640,
+        "D1回访率": 0.0961,
+        "D1可观察用户数": 80003,
+        "D7回访率": 0.0325,
+        "D7可观察用户数": 76537,
+        "D30回访率": 0.0154,
+        "D30可观察用户数": 62967
+      },
+      {
+        "首次观测日事件数": "10条+",
+        "用户数": 63455,
+        "D1回访率": 0.1618,
+        "D1可观察用户数": 62935,
+        "D7回访率": 0.0511,
+        "D7可观察用户数": 60301,
+        "D30回访率": 0.0225,
+        "D30可观察用户数": 50312
+      }
+    ]
   },
   "repeat_purchase": [
     {
@@ -465,6 +685,8 @@
         "users": 12717,
         "buy_cnt": 12717,
         "proxy": 740472,
+        "avg_buy_cnt": 1.0,
+        "avg_proxy": 58.23,
         "user_share": 0.3429,
         "buy_share": 0.1434,
         "proxy_share": 0.1612
@@ -474,6 +696,8 @@
         "users": 7365,
         "buy_cnt": 36982,
         "proxy": 1888098,
+        "avg_buy_cnt": 5.02,
+        "avg_proxy": 256.36,
         "user_share": 0.1986,
         "buy_share": 0.4171,
         "proxy_share": 0.411
@@ -483,6 +707,8 @@
         "users": 6651,
         "buy_cnt": 23109,
         "proxy": 1310764,
+        "avg_buy_cnt": 3.47,
+        "avg_proxy": 197.08,
         "user_share": 0.1794,
         "buy_share": 0.2606,
         "proxy_share": 0.2853
@@ -492,6 +718,8 @@
         "users": 5641,
         "buy_cnt": 5641,
         "proxy": 333749,
+        "avg_buy_cnt": 1.0,
+        "avg_proxy": 59.16,
         "user_share": 0.1521,
         "buy_share": 0.0636,
         "proxy_share": 0.0726
@@ -501,6 +729,8 @@
         "users": 2261,
         "buy_cnt": 5326,
         "proxy": 139573,
+        "avg_buy_cnt": 2.36,
+        "avg_proxy": 61.73,
         "user_share": 0.061,
         "buy_share": 0.0601,
         "proxy_share": 0.0304
@@ -510,6 +740,8 @@
         "users": 1607,
         "buy_cnt": 4053,
         "proxy": 99390,
+        "avg_buy_cnt": 2.52,
+        "avg_proxy": 61.85,
         "user_share": 0.0433,
         "buy_share": 0.0457,
         "proxy_share": 0.0216
@@ -519,6 +751,8 @@
         "users": 619,
         "buy_cnt": 619,
         "proxy": 60381,
+        "avg_buy_cnt": 1.0,
+        "avg_proxy": 97.55,
         "user_share": 0.0167,
         "buy_share": 0.007,
         "proxy_share": 0.0131
@@ -528,6 +762,8 @@
         "users": 221,
         "buy_cnt": 221,
         "proxy": 21550,
+        "avg_buy_cnt": 1.0,
+        "avg_proxy": 97.51,
         "user_share": 0.006,
         "buy_share": 0.0025,
         "proxy_share": 0.0047
@@ -649,37 +885,67 @@
       {
         "price_band": "0-19",
         "skus": 30942,
+        "events": 99523,
         "buy_events": 15300,
+        "interaction_users": 49590,
+        "buyers": 12691,
         "avg_conversion_rate": 0.2502,
-        "buyers": 12691
+        "event_weighted_conv": 0.1537,
+        "user_weighted_conv": 0.2559,
+        "buy_event_share": 0.1726,
+        "skus_share": 0.1964
       },
       {
         "price_band": "20-39",
         "skus": 34544,
+        "events": 93541,
         "buy_events": 17402,
+        "interaction_users": 51097,
+        "buyers": 13921,
         "avg_conversion_rate": 0.2644,
-        "buyers": 13921
+        "event_weighted_conv": 0.186,
+        "user_weighted_conv": 0.2724,
+        "buy_event_share": 0.1963,
+        "skus_share": 0.2193
       },
       {
         "price_band": "40-59",
         "skus": 32827,
+        "events": 90347,
         "buy_events": 18306,
+        "interaction_users": 50858,
+        "buyers": 14645,
         "avg_conversion_rate": 0.2814,
-        "buyers": 14645
+        "event_weighted_conv": 0.2026,
+        "user_weighted_conv": 0.288,
+        "buy_event_share": 0.2065,
+        "skus_share": 0.2084
       },
       {
         "price_band": "60-79",
         "skus": 29880,
+        "events": 92869,
         "buy_events": 21055,
+        "interaction_users": 52622,
+        "buyers": 16568,
         "avg_conversion_rate": 0.2983,
-        "buyers": 16568
+        "event_weighted_conv": 0.2267,
+        "user_weighted_conv": 0.3148,
+        "buy_event_share": 0.2375,
+        "skus_share": 0.1897
       },
       {
         "price_band": "80-99",
         "skus": 29320,
+        "events": 94978,
         "buy_events": 16605,
+        "interaction_users": 52926,
+        "buyers": 12190,
         "avg_conversion_rate": 0.2224,
-        "buyers": 12190
+        "event_weighted_conv": 0.1748,
+        "user_weighted_conv": 0.2303,
+        "buy_event_share": 0.1873,
+        "skus_share": 0.1861
       }
     ]
   },
@@ -1134,34 +1400,143 @@
           "召回率": 0.7918,
           "Lift": 2.64
         }
+      ],
+      "deciles": [
+        {
+          "十分位": 1,
+          "样本数": 26974,
+          "预测购买率": 0.0034,
+          "实际购买率": 0.0043
+        },
+        {
+          "十分位": 2,
+          "样本数": 29118,
+          "预测购买率": 0.0036,
+          "实际购买率": 0.0033
+        },
+        {
+          "十分位": 3,
+          "样本数": 17986,
+          "预测购买率": 0.0037,
+          "实际购买率": 0.0035
+        },
+        {
+          "十分位": 4,
+          "样本数": 27059,
+          "预测购买率": 0.004,
+          "实际购买率": 0.0046
+        },
+        {
+          "十分位": 5,
+          "样本数": 20624,
+          "预测购买率": 0.0047,
+          "实际购买率": 0.0053
+        },
+        {
+          "十分位": 6,
+          "样本数": 26171,
+          "预测购买率": 0.0058,
+          "实际购买率": 0.0057
+        },
+        {
+          "十分位": 7,
+          "样本数": 22652,
+          "预测购买率": 0.0067,
+          "实际购买率": 0.0086
+        },
+        {
+          "十分位": 8,
+          "样本数": 24297,
+          "预测购买率": 0.0088,
+          "实际购买率": 0.0126
+        },
+        {
+          "十分位": 9,
+          "样本数": 24252,
+          "预测购买率": 0.014,
+          "实际购买率": 0.0197
+        },
+        {
+          "十分位": 10,
+          "样本数": 24349,
+          "预测购买率": 0.0818,
+          "实际购买率": 0.1007
+        }
+      ],
+      "subgroups": [
+        {
+          "模型": "LogisticRegression",
+          "特征窗行为分组": "无购买无加购",
+          "用户数": 217976,
+          "正样本数": 1760,
+          "正样本率": 0.0081,
+          "AUC": 0.6648,
+          "PR_AUC": 0.0228,
+          "Top10%精确率": 0.0276,
+          "Top10%召回率": 0.342,
+          "Top10%Lift": 3.42
+        },
+        {
+          "模型": "LogisticRegression",
+          "特征窗行为分组": "无购买有加购",
+          "用户数": 16582,
+          "正样本数": 653,
+          "正样本率": 0.0394,
+          "AUC": 0.729,
+          "PR_AUC": 0.1152,
+          "Top10%精确率": 0.1187,
+          "Top10%召回率": 0.3017,
+          "Top10%Lift": 3.02
+        },
+        {
+          "模型": "LogisticRegression",
+          "特征窗行为分组": "有购买",
+          "用户数": 8924,
+          "正样本数": 1675,
+          "正样本率": 0.1877,
+          "AUC": 0.7049,
+          "PR_AUC": 0.3851,
+          "Top10%精确率": 0.4782,
+          "Top10%召回率": 0.2549,
+          "Top10%Lift": 2.55
+        },
+        {
+          "模型": "HistGradientBoosting",
+          "特征窗行为分组": "无购买无加购",
+          "用户数": 217976,
+          "正样本数": 1760,
+          "正样本率": 0.0081,
+          "AUC": 0.6951,
+          "PR_AUC": 0.0242,
+          "Top10%精确率": 0.0273,
+          "Top10%召回率": 0.3386,
+          "Top10%Lift": 3.39
+        },
+        {
+          "模型": "HistGradientBoosting",
+          "特征窗行为分组": "无购买有加购",
+          "用户数": 16582,
+          "正样本数": 653,
+          "正样本率": 0.0394,
+          "AUC": 0.7028,
+          "PR_AUC": 0.0831,
+          "Top10%精确率": 0.1013,
+          "Top10%召回率": 0.2573,
+          "Top10%Lift": 2.57
+        },
+        {
+          "模型": "HistGradientBoosting",
+          "特征窗行为分组": "有购买",
+          "用户数": 8924,
+          "正样本数": 1675,
+          "正样本率": 0.1877,
+          "AUC": 0.6694,
+          "PR_AUC": 0.3551,
+          "Top10%精确率": 0.458,
+          "Top10%召回率": 0.2442,
+          "Top10%Lift": 2.44
+        }
       ]
     }
-  },
-  "business_experiment": {
-    "pool": "加购未购且页面访问>=10（高互动加购未购）",
-    "pool_users": 45041,
-    "split_50_50_per_arm": 22520,
-    "proxy_baseline_scope": "窗口内首次加购且观察满14天的用户，14天内发生购买的比例；不是高互动加购未购池的直接基线，试点前需复核",
-    "proxy_mature_first_cart_users": 85041,
-    "proxy_purchase_users_14d": 19101,
-    "proxy_baseline_14d_purchase": 0.22460930609941088,
-    "mde_table": [
-      {
-        "每组样本量": 5000,
-        "MDE(百分点, α=0.05双侧, power=0.80)": 2.38,
-        "相对提升": "10.6%"
-      },
-      {
-        "每组样本量": 10000,
-        "MDE(百分点, α=0.05双侧, power=0.80)": 1.67,
-        "相对提升": "7.5%"
-      },
-      {
-        "每组样本量": 22520,
-        "MDE(百分点, α=0.05双侧, power=0.80)": 1.11,
-        "相对提升": "4.9%"
-      }
-    ],
-    "assumptions": "两独立比例整体 z 检验近似，α=0.05 双侧，power=0.80，50/50 分流"
   }
 }
