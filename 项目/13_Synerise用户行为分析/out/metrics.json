@@ -101,6 +101,24 @@
     "item_total": 157513,
     "page_visit_note": "同一(client_id, ts, url_id)可能同秒重复访问，无法区分真实重复与日志重复；主口径保留原始日志"
   },
+  "time": {
+    "daily_buyer_rate_mean": 0.027449999999999995,
+    "peak_day": {
+      "date": "2022-11-06",
+      "total_events": 91560,
+      "uv": 18901,
+      "buyers": 493
+    },
+    "peak_hour": {
+      "hour": 19,
+      "total_events": 575197,
+      "uv": 121973
+    },
+    "max_buyer_rate_hour": {
+      "hour": 9,
+      "buyer_rate": 0.0302
+    }
+  },
   "funnel": {
     "scope_note": "窗口级用户行为关系；无 session ID；覆盖规模口径为行为覆盖规模，非嵌套漏斗；严格顺序才是嵌套漏斗",
     "coverage": [
@@ -464,24 +482,6 @@
       0.3858
     ],
     "assumptions": "两独立比例整体 z 检验近似，α=0.05 双侧，power=0.80，50/50 分流"
-  },
-  "time": {
-    "daily_buyer_rate_mean": 0.027449999999999995,
-    "peak_day": {
-      "date": "2022-11-06",
-      "total_events": 91560,
-      "uv": 18901,
-      "buyers": 493
-    },
-    "peak_hour": {
-      "hour": 19,
-      "total_events": 575197,
-      "uv": 121973
-    },
-    "max_buyer_rate_hour": {
-      "hour": 9,
-      "buyer_rate": 0.0302
-    }
   },
   "retention": {
     "definition": "首次观测后回访率（first-observed cohort retention）；受左截断影响，不等同于新用户激活留存",

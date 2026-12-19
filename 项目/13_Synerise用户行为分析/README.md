@@ -89,8 +89,8 @@
 | LogisticRegression | 0.8746 | 0.2071 | 6.10% | 72.82% | 7.28 |
 | HistGradientBoosting | 0.8963 | 0.2040 | 6.22% | 74.28% | 7.43 |
 
-- **模型对比与图表**：HGB 与逻辑回归各有优劣，不能只凭 AUC 定胜负（图 10）。300 次配对 bootstrap，HGB−LR 的 AUC 差 0.0219（95% CI 0.0165~0.0283，P(差>0)=1.000），PR-AUC 差 −0.0031（95% CI −0.0142~0.0107，P(差>0)=0.297），跨 0。Top1%/Top5% LR 精确率更高（27.20%/10.63% vs HGB 26.03%/10.76%），应按名单规模与稳定性选型。
-- **Top-k（HGB，图 10 右）**：Top1% 名单 2,044 人，精确率 26.03%、召回率 31.09%；Top5% 10,219 人，10.76%/64.29%；Top10% 20,437 人，6.22%/74.28%；Top20% 40,873 人，3.50%/83.52%；Top30% 61,310 人，2.46%/88.19%。Top10% 名单中约 93.8% 不会购买。
+- **模型对比与图表**：HGB 与逻辑回归各有优劣，不能只凭 AUC 定胜负（图 10 左为 PR-AUC，图 10 右为 Top-k 曲线；bootstrap 与 Top-k 数值见上文表格）。300 次配对 bootstrap，HGB−LR 的 AUC 差 0.0219（95% CI 0.0165~0.0283，P(差>0)=1.000），PR-AUC 差 −0.0031（95% CI −0.0142~0.0107，P(差>0)=0.297），跨 0。Top1% 名单 LR 精确率/召回率更高（27.20%/32.50% vs HGB 26.03%/31.09%），Top5% 起 HGB 精确率与召回率均更高（Top5% 10.76%/64.29% vs 10.63%/63.47%），应按名单规模与稳定性选型。
+- **Top-k（HGB，图 10 右为曲线，数值见上文表格）**：Top1% 名单 2,044 人，精确率 26.03%、召回率 31.09%；Top5% 10,219 人，10.76%/64.29%；Top10% 20,437 人，6.22%/74.28%；Top20% 40,873 人，3.50%/83.52%；Top30% 61,310 人，2.46%/88.19%。Top10% 名单中约 93.8% 不会购买。
 - **概率校准（图 09）**：测试集 Brier LR 0.00732 / HGB 0.00736，10 分位 ECE LR 0.00144 / HGB 0.00023；HGB 内部最高十分位预测购买率 6.15%、实际 6.22%。
 - **置换重要性（PR-AUC 下降，2 万抽样×5 次，图 11）**：`buy_per_cart` 0.119、`days_since_last` 0.063、`active_days` 0.047、`buy_cnt` 0.043、`cart_cnt` 0.031 居前；`is_prior_buyer` 为 0 是与 `buy_cnt` 冗余，不代表该行为无信息。
 - **去重敏感性**：商品类事件去重后 LR AUC/PR-AUC 0.8746/0.2071 → 0.8747/0.2090，HGB 0.8963/0.2040 → 0.8957/0.2019，Top10% 指标几乎不变。
@@ -139,9 +139,9 @@
 | 预测（OOT） | 训练 229,916 / 测试 243,482（正样本率 1.68%）；HGB AUC 0.8290 / PR-AUC 0.1910；LR AUC 0.8123 / PR-AUC 0.2012；HGB 最高十分位预测 8.18% vs 实际 10.07% |
 | OOT 特征窗行为分组 | 无购买无加购 217,976（89.52%），HGB 组内 AUC 0.695 / Top10% 精确率 2.73%；无购买有加购 16,582（6.81%），0.703 / 10.13%；有购买 8,924（3.66%），0.669 / 45.80%；LR 暖组 PR-AUC 更高 |
 | 实验测算 | 高互动加购未购 45,041；代理基线 22.46%；每组 5,000 / 10,000 / 22,520 时 MDE 2.38 / 1.67 / 1.11pp；10 次以上各层 MDE 1.06-1.29pp |
-| 交付产物 | notebook 1 个（36 单元 / 15 代码 / 21 Markdown）、HTML 版 1 份、12 张 Seaborn 高分辨率 PNG 图、12 组 Pyecharts 交互图、`out/metrics.json`、数据契约与 README |
+| 交付产物 | notebook 1 个（40 单元 / 17 代码 / 23 Markdown）、HTML 版 1 份、12 张 Seaborn 高分辨率 PNG 图、12 组 Pyecharts 交互图、`out/metrics.json`、数据契约与 README |
 
-**图表清单（`02_可视化/figs/`）**：`01_duplicate_audit` 重复审计、`02_daily_trend` 日趋势与口径、`03_buyer_paths` 购买路径与画像、`04_cart_pool` 加购访问强度与实验基线、`05_retention` cohort 回访与首日分层、`06_segments` 分群结构与 Lorenz、`07_category_quadrant` 类目四象限、`08_category_diagnostics` 阈值/商品覆盖/价格带双口径、`09_model_deciles` 内部与 OOT 十分位校准、`10_model_comparison` PR-AUC 对比与 OOT Top-k、`11_feature_importance` 置换重要性、`12_model_subgroups` OOT 行为分组。每张图同时提供 Seaborn 静态 PNG（200 DPI）与 Pyecharts 交互版本（12 组仪表板共 24 个交互图表），交互图数值标签与悬停提示统一保留两位有效数字，整数计数保留精确值。
+**图表清单（`02_可视化/figs/`）**：`01_duplicate_audit` 重复审计、`02_daily_trend` 日趋势与口径、`03_buyer_paths` 购买路径与画像、`04_cart_pool` 加购访问强度与实验基线、`05_retention` cohort 回访与首日分层、`06_segments` 分群结构与 Lorenz、`07_category_quadrant` 类目四象限、`08_category_diagnostics` 阈值/商品覆盖/价格带双口径、`09_model_deciles` 内部与 OOT 十分位校准、`10_model_comparison` PR-AUC 对比与 OOT Top-k、`11_feature_importance` 置换重要性、`12_model_subgroups` OOT 行为分组。每张图同时提供 Seaborn 静态 PNG（200 DPI，仅保存到 `02_可视化/figs/`）与 Pyecharts 交互版本（12 组仪表板共 24 个交互图表，在 Notebook 与 HTML 中展示）；交互图数值标签与悬停提示统一按两位有效数字显示（计数 ≥ 1 万按万/亿缩写；敏感性类目数与一致率按原始精度展示）。
 
 ## 四、关键口径（详见 `00_数据契约/README.md`）
 
@@ -162,8 +162,8 @@
 ├── 00_数据契约/README.md              数据源、表结构、指标定义与边界
 ├── 01_分析过程/
 │   ├── assets/echarts.min.js         ECharts 6 本地脚本（内联到交互图输出，离线可用）
-│   ├── Synerise用户行为分析.ipynb      主分析 notebook（36 单元：15 代码 / 21 Markdown）
-│   └── Synerise用户行为分析.html        HTML 导出（含全部代码输出、12 张静态图与 12 组交互图）
+│   ├── Synerise用户行为分析.ipynb      主分析 notebook（40 单元：17 代码 / 23 Markdown）
+│   └── Synerise用户行为分析.html        HTML 导出（含全部代码输出与 12 组交互图）
 ├── 02_可视化/figs/                     notebook 输出的 12 张 Seaborn 高分辨率图表
 ├── out/metrics.json                   本次运行的指标真值源
 ├── data/synerise_behavior.db          本地数据库（约 1.07 GB，不入库）
@@ -178,7 +178,7 @@
 
 1. 校验数据库文件与 11 项汇总对账断言，并审计商品类显式行为重复与去重敏感性；
 2. 读取 `user_behavior` 三列明细到 Pandas，完成覆盖规模/严格漏斗、路径画像、加购访问强度分层与 MDE、留存/首日分层、分群与 Lorenz、类目诊断、内部与 OOT 建模及行为分组；
-3. 将 12 张 Seaborn 图保存到 `02_可视化/figs/`，将 12 组 Pyecharts 交互图嵌入输出（悬停查看明细，支持图例筛选、缩放/还原与保存 PNG），将指标写入 `out/metrics.json`；
+3. 将 12 张 Seaborn 图保存到 `02_可视化/figs/`（不重复作为代码输出展示），将 12 组 Pyecharts 交互图嵌入输出（支持悬停提示、图例筛选与保存 PNG；日趋势图额外支持缩放/还原），将指标写入 `out/metrics.json`；
 4. 用 `python -m jupyter nbconvert --to html "Synerise用户行为分析.ipynb" --output "Synerise用户行为分析.html"` 导出单文件 HTML；
 5. 全量运行约 2 分钟（读取 826 万行明细约 10 秒，重复审计约 3 秒，模型 bootstrap/置换重要性/OOT 占主要耗时）。
 
