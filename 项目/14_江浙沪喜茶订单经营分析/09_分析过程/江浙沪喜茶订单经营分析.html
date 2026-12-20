@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca475060">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abf19cdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7809,14 +7809,14 @@ a.anchor-link {
 <p><strong>分析口径与四项边界</strong></p>
 <ol>
 <li><strong>一行 = 一条销售记录</strong>（96,027 条），不直接称为「订单」；推定订单数 = <code>订单ID|销售日期|销售时间|门店名称</code> 去重（95,956 组，71 组同键 2 行）。订单ID不可作年度唯一主键：12,356 个订单ID出现多行、12,315 个跨日期、37 个跨门店、2,276 个跨渠道。</li>
-<li><strong>门店覆盖不均</strong>：82 家门店活跃 3–365 天，有效门店 79 家（活跃 ≥90 天）；分省单店活跃日记录数（有效门店均值/中位）：上海 6.05/5.32、江苏 2.83/2.69、浙江 1.67/1.68，浙江 22 家门店中位活跃 198 天；区域份额差异混杂采集覆盖差异，不据此下经营优劣结论。</li>
+<li><strong>门店覆盖不均</strong>：82 家门店活跃 3–365 天（全量 82 家门店中位 318 天），有效门店 79 家（活跃 ≥90 天，中位 321 天）；分省单店活跃日记录数（有效门店均值/中位）：上海 6.05/5.32、江苏 2.83/2.69、浙江 1.67/1.68，浙江全量 22 家门店中位活跃 198 天（有效 19 家中位 225 天）；区域份额差异混杂采集覆盖差异，不据此下经营优劣结论。</li>
 <li><strong>无成本/标价/退款/折扣/用户标识</strong>：只输出销售金额、销量、成交均价代理（销售金额/销售数量）、结构占比；不输出利润、复购、转化、客户价值或因果结论。</li>
-<li><strong>仅代表 2025 年该数据集覆盖的门店</strong>；低样本分组（16 条）不参与排名、四象限或下结论；完整口径见 <code>00_需求与数据契约/口径与边界说明.md</code>。</li>
+<li><strong>仅代表 2025 年该数据集覆盖的门店</strong>；低样本分组（16 条）不参与四象限与铺货矩阵切分，也不用于头部排名结论；产品 ABC 全量列示 24 个产品，低样本均落 C 类，不影响 A/B 阈值；完整口径见 <code>00_需求与数据契约/口径与边界说明.md</code>。</li>
 </ol>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4cb23e6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36448dfc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7890,7 +7890,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98065172">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85e76dd3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,7 +7900,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ba74a36f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d64916d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7922,7 +7922,7 @@ Python: 3.12.10 | pandas: 3.0.6
     <span class="p">(</span><span class="s2">"同键多行金额（占比）"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mk</span><span class="p">[</span><span class="s2">"amount_total"</span><span class="p">]</span><span class="si">:</span><span class="s1">,.2f</span><span class="si">}</span><span class="s1"> 元（</span><span class="si">{</span><span class="n">pct</span><span class="p">(</span><span class="n">mk</span><span class="p">[</span><span class="s2">"amount_share"</span><span class="p">],</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s1">）'</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"有效门店 / 全量门店"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"valid_stores"</span><span class="p">]</span><span class="si">}</span><span class="s1"> / </span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"stores"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 家'</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"活跃门店-日数"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"active_store_days"</span><span class="p">]</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1">'</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"单店活跃天数"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_min"</span><span class="p">]</span><span class="si">}</span><span class="s1">–</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_max"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 天（中位 </span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_median"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 天）'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"单店活跃天数"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_min"</span><span class="p">]</span><span class="si">}</span><span class="s1">–</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_max"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 天（全量 </span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"stores"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 家门店中位 </span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"store_active_days_median"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 天）'</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"门店 &lt;90 天数量"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cv</span><span class="p">[</span><span class="s2">"stores_active_lt90"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 家'</span><span class="p">),</span>
 <span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"审计项"</span><span class="p">,</span> <span class="s2">"结果"</span><span class="p">])</span>
 <span class="n">display</span><span class="p">(</span><span class="n">audit</span><span class="p">)</span>
@@ -8117,7 +8117,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <tr>
 <th>8</th>
 <td>单店活跃天数</td>
-<td>3–365 天（中位 318.0 天）</td>
+<td>3–365 天（全量 82 家门店中位 318.0 天）</td>
 </tr>
 <tr>
 <th>9</th>
@@ -8131,7 +8131,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30b42c0b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67de0e6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8140,7 +8140,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">low</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">LISTS</span> <span class="o">/</span> <span class="s2">"低样本清单.csv"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"**低样本清单（</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">low</span><span class="p">)</span><span class="si">}</span><span class="s2"> 条；记录数 &lt;300 或覆盖月份 &lt;3，不参与排名或下结论）**"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"**低样本清单（</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">low</span><span class="p">)</span><span class="si">}</span><span class="s2"> 条；记录数 &lt;300 或覆盖月份 &lt;3；不参与四象限与铺货矩阵切分，不用于头部排名结论；产品 ABC 全量列示，低样本均落 C 类）**"</span><span class="p">))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">low</span><span class="p">[[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"parent"</span><span class="p">,</span> <span class="s2">"records"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"months_covered"</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">]])</span>
 
 <span class="n">sql_rows</span> <span class="o">=</span> <span class="p">[</span>
@@ -8165,7 +8165,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p><strong>低样本清单（16 条；记录数 &lt;300 或覆盖月份 &lt;3，不参与排名或下结论）</strong></p>
+<p><strong>低样本清单（16 条；记录数 &lt;300 或覆盖月份 &lt;3；不参与四象限与铺货矩阵切分，不用于头部排名结论；产品 ABC 全量列示，低样本均落 C 类）</strong></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8441,7 +8441,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3eeac13">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11e1d92e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8451,7 +8451,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=978d649f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c25c91f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8763,7 +8763,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5969b468">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8fbf63a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8773,7 +8773,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44ed187f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=983fdfe0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9008,7 +9008,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4b973db">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8d91874">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9035,7 +9035,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b20dab24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5160843">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9050,7 +9050,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38b94366">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0484b9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9569,7 +9569,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=55df3ce7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f10b8018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9615,7 +9615,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a67cf9a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5a2706c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9656,7 +9656,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ae86550">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c05d4bb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9671,7 +9671,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da125a3c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40961a17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10220,7 +10220,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c38b702">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b72ed2a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10254,21 +10254,21 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c80bd416">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d68798a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-%E5%8C%BA%E5%9F%9F%E4%B8%8E%E9%97%A8%E5%BA%97%E7%BB%93%E6%9E%84">5. 区域与门店结构<a class="anchor-link" href="#5.-%E5%8C%BA%E5%9F%9F%E4%B8%8E%E9%97%A8%E5%BA%97%E7%BB%93%E6%9E%84">¶</a></h2><ul>
-<li>省级：上海 63.85%、江苏 29.08%、浙江 7.07%。<strong>浙江份额低首先与采集覆盖稀疏一致</strong>：浙江 22 家门店活跃天数中位 198 天（有效门店 19 家中位 225 天）；单店活跃日记录数（有效门店均值/中位）上海 6.05/5.32、江苏 2.83/2.69、浙江 1.67/1.68（全量口径浙江 1.59/1.60），不能解读为浙江经营差。</li>
+<li>省级：上海 63.85%、江苏 29.08%、浙江 7.07%。<strong>浙江份额低首先与采集覆盖稀疏一致</strong>：浙江全量 22 家门店活跃天数中位 198 天（有效 19 家中位 225 天）；单店活跃日记录数（有效门店均值/中位）上海 6.05/5.32、江苏 2.83/2.69、浙江 1.67/1.68（全量口径浙江 1.59/1.60），不能解读为浙江经营差。</li>
 <li>有效门店 79 家活跃日日均金额中位 50.83 元、最高 241.16 元（4.74 倍中位），Top10 全为上海门店。</li>
 <li>门店四象限（切点 50.83 元、宽度 19）：高效率高宽度 34 家贡献 69.14% 金额；低效率高宽度 21 家占 13.92%。</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f7da7375">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=253d3206">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10842,7 +10842,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=754d3573">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9b42efe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10876,7 +10876,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bac0e9a6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=420c706a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10891,7 +10891,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5f9e760">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10e6e096">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11220,7 +11220,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=42fef385">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3098b7be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11263,7 +11263,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87257e23">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a14beab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11297,7 +11297,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1bcaa3bc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7d8780b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11312,7 +11312,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e02cc8a8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b59fc87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11636,7 +11636,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82d11ac2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36afb58c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11649,7 +11649,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=924ace22">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d1c81c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11978,7 +11978,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=757e3e9f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a32c8d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12005,7 +12005,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=483e05e6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a34bf4b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12018,7 +12018,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c721308">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b2f1747">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12254,7 +12254,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e37ff7c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8dd9a96f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12281,7 +12281,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5da4703">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f84c6b1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12291,7 +12291,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <ol>
 <li>全年销售金额 1,668,952.42 元、销量 110,275 杯、销售记录 96,027 条；产品集中度高（Top10 占 80.34%），多肉葡萄单品占 22.93%。</li>
 <li>时间上呈现「7–8 月高峰 + 日类型差异 + 晚间主导（37.46%）」：普通周末 89 天日均 6,894.29 元，为普通工作日 3,593.70 元的 1.92 倍；法定节假日 28 天日均 5,222.57 元、调休上班 5 天 7,172.04 元。同星期匹配后整体节假日指数 1.094，仅春节各窗口高于同星期普通日（节中 1.964），其余节日节中 0.74–0.83。</li>
-<li>区域份额上海第一（63.85%），但省间差异与门店活跃覆盖高度混杂：浙江活跃天数中位 198 天，单店活跃日记录数有效门店均值 1.67 条（上海 6.05、江苏 2.83），不可直接比较经营质量。</li>
+<li>区域份额上海第一（63.85%），但省间差异与门店活跃覆盖高度混杂：浙江全量 22 店活跃天数中位 198 天（有效 19 店 225 天），单店活跃日记录数有效门店均值 1.67 条（上海 6.05、江苏 2.83），不可直接比较经营质量。</li>
 <li>产品四象限基于 22 个非低样本产品：高贡献高均价 6 个占 36.78%，高贡献低均价 5 个占 46.70%；铺货率低于中位且贡献高于中位的仅爆芋泥波波冰（77/79，差 2 家），布蕾脆脆芋泥属铺货与贡献均低于中位，扩铺空间有限。</li>
 <li>渠道评分卡在 5 个渠道下用梯队表述：第一梯队 美团/饿了么（CI 重叠，差距不稳定），第二梯队 京东/堂食，第三梯队 小程序；不宣称精确名次，也不代表利润。</li>
 <li>门店 R-F-M 代理（R 退化、M 同义反复）与 K-Means（轮廓系数 0.21、bootstrap ARI 0.53）降为探索附页；P2 分类在验证集选 XGBoost 但测试集 PR-AUC 略低于随机森林/LightGBM，回归存在 0 填充、真实滞后与偏低估；价格极端值（106/118 细胞、1,804 行）与单杯口径敏感性支持渠道价格排序稳健。</li>
@@ -12321,7 +12321,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c88ca05">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c7c80f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12423,7 +12423,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>2</th>
 <td>00_需求与数据契约/口径与边界说明.md</td>
 <td>True</td>
-<td>9.1</td>
+<td>9.6</td>
 </tr>
 <tr>
 <th>3</th>
@@ -12447,7 +12447,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>6</th>
 <td>03_聚合分析/s3_总览与一二级聚合.py</td>
 <td>True</td>
-<td>44.4</td>
+<td>44.5</td>
 </tr>
 <tr>
 <th>7</th>
@@ -12471,55 +12471,55 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>10</th>
 <td>07_BI看板/喜茶经营看板.html</td>
 <td>True</td>
-<td>260.0</td>
+<td>260.4</td>
 </tr>
 <tr>
 <th>11</th>
 <td>08_结果分析/01_数据质量报告.md</td>
 <td>True</td>
-<td>6.1</td>
+<td>6.2</td>
 </tr>
 <tr>
 <th>12</th>
 <td>08_结果分析/02_异常清单与处理说明.md</td>
 <td>True</td>
-<td>4.6</td>
+<td>4.8</td>
 </tr>
 <tr>
 <th>13</th>
 <td>08_结果分析/03_分析报告.md</td>
 <td>True</td>
-<td>22.9</td>
+<td>23.8</td>
 </tr>
 <tr>
 <th>14</th>
 <td>09_分析过程/江浙沪喜茶订单经营分析.ipynb</td>
 <td>True</td>
-<td>1466.7</td>
+<td>1466.8</td>
 </tr>
 <tr>
 <th>15</th>
 <td>09_分析过程/江浙沪喜茶订单经营分析.html</td>
 <td>True</td>
-<td>1805.0</td>
+<td>1805.1</td>
 </tr>
 <tr>
 <th>16</th>
 <td>09_分析过程/build_notebook.py</td>
 <td>True</td>
-<td>45.6</td>
+<td>46.0</td>
 </tr>
 <tr>
 <th>17</th>
 <td>10_交付文档/BI看板需求说明.md</td>
 <td>True</td>
-<td>9.3</td>
+<td>11.5</td>
 </tr>
 <tr>
 <th>18</th>
 <td>10_交付文档/Excel对账模板说明.md</td>
 <td>True</td>
-<td>3.6</td>
+<td>3.8</td>
 </tr>
 <tr>
 <th>19</th>
@@ -12561,7 +12561,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>25</th>
 <td>README.md</td>
 <td>True</td>
-<td>12.3</td>
+<td>14.4</td>
 </tr>
 <tr>
 <th>26</th>
