@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "喜茶经营分析"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ce7087b7-94ab-53ae-a7c5-0947e490b78c"
+  }
+}

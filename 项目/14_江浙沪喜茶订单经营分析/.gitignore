@@ -1,0 +1,10 @@
+# 本地数据层与运行缓存（体积大、可由 s1 / build_powerbi.py 重建，不入库）
+data/
+.pbi/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.log
+
+# Excel 对账/评审模板入库（根 .gitignore 默认忽略 **/*.xlsx，此处对模板文件放行）
+!10_交付文档/对账与评审模板.xlsx

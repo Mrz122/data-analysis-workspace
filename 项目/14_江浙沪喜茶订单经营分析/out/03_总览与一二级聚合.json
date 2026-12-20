@@ -1,0 +1,4068 @@
+{
+ "overview": {
+  "records": 96027,
+  "qty": 110275,
+  "amount": 1668952.42,
+  "stores": 82,
+  "valid_stores": 79,
+  "products": 24,
+  "channels": 5,
+  "provinces": 3,
+  "cities": 22,
+  "districts": 60,
+  "days": 365,
+  "months": 12,
+  "unique_order_ids": 80465,
+  "est_orders": 95956,
+  "active_store_days": 23894,
+  "avg_record_amount": 17.38,
+  "avg_unit_price": 15.13,
+  "avg_est_order_amount": 17.39,
+  "avg_amount_per_store_active_day": 69.85,
+  "avg_records_per_store_active_day": 4.02,
+  "avg_store_calendar_daily_amount": 55.76,
+  "avg_store_active_daily_amount": 62.68,
+  "monthly_avg_amount": 139079.37,
+  "multi_records": 8831,
+  "multi_record_share": 0.092,
+  "multi_qty_share": 0.2093,
+  "same_key_multi_row_share": 0.001479,
+  "avg_daily_amount": 4572.47,
+  "avg_daily_records": 263.09,
+  "valid_store_amount_share": 0.998631
+ },
+ "concentration": {
+  "product": {
+   "cr1": 0.2293,
+   "cr3": 0.4535,
+   "cr5": 0.6139,
+   "cr10": 0.8034,
+   "hhi": 1026.8,
+   "norm_entropy": 0.8295,
+   "n_groups": 24,
+   "top3_names": [
+    "多肉葡萄",
+    "烤黑糖波波鲜奶",
+    "多肉芒芒甘露"
+   ]
+  },
+  "channel": {
+   "cr1": 0.488,
+   "cr3": 0.8675,
+   "cr5": 1.0,
+   "cr10": 1.0,
+   "hhi": 3378.5,
+   "norm_entropy": 0.7975,
+   "n_groups": 5,
+   "top3_names": [
+    "堂食",
+    "美团",
+    "小程序"
+   ]
+  },
+  "store_all": {
+   "cr1": 0.0527,
+   "cr3": 0.1345,
+   "cr5": 0.1949,
+   "cr10": 0.3253,
+   "hhi": 202.1,
+   "norm_entropy": 0.934,
+   "n_groups": 82,
+   "top3_names": [
+    "上海迪士尼小镇店",
+    "上海兴业太古汇店",
+    "上海静安嘉里中心店"
+   ]
+  },
+  "store_valid": {
+   "cr1": 0.0528,
+   "cr3": 0.1346,
+   "cr5": 0.1952,
+   "cr10": 0.3258,
+   "hhi": 202.6,
+   "norm_entropy": 0.9406,
+   "n_groups": 79,
+   "top3_names": [
+    "上海迪士尼小镇店",
+    "上海兴业太古汇店",
+    "上海静安嘉里中心店"
+   ]
+  },
+  "city": {
+   "cr1": 0.6385,
+   "cr3": 0.7742,
+   "cr5": 0.858,
+   "cr10": 0.9495,
+   "hhi": 4230.6,
+   "norm_entropy": 0.4977,
+   "n_groups": 22,
+   "top3_names": [
+    "上海",
+    "苏州",
+    "南京"
+   ]
+  },
+  "province": {
+   "cr1": 0.6385,
+   "cr3": 1.0,
+   "cr5": 1.0,
+   "cr10": 1.0,
+   "hhi": 4972.5,
+   "norm_entropy": 0.7581,
+   "n_groups": 3,
+   "top3_names": [
+    "上海",
+    "江苏",
+    "浙江"
+   ]
+  },
+  "monthly": {
+   "mean": 139079.37,
+   "std_pop": 45307.35,
+   "cv_pop": 0.3258,
+   "max_month": "2025-08",
+   "max_amount": 231236.5,
+   "min_month": "2025-04",
+   "min_amount": 104900.75,
+   "max_min_ratio": 2.2
+  },
+  "store_top10_share": 0.3253
+ },
+ "time": {
+  "monthly": [
+   {
+    "month": "2025-01",
+    "records": 9383,
+    "qty": 10735,
+    "amount": 162360.34,
+    "active_stores": 81,
+    "active_store_days": 2111,
+    "valid_active_store_days": 2094,
+    "amount_share": 0.0973,
+    "qty_share": 0.0973,
+    "avg_amount_per_store_active_day": 76.91,
+    "avg_records_per_store_active_day": 4.44,
+    "avg_record_amount": 17.3,
+    "unit_price": 15.12,
+    "mom_rate": null,
+    "mom_amount_diff": null,
+    "seasonal_index": 1.1674,
+    "rank_amount": 4
+   },
+   {
+    "month": "2025-02",
+    "records": 10407,
+    "qty": 12037,
+    "amount": 181986.63,
+    "active_stores": 81,
+    "active_store_days": 1953,
+    "valid_active_store_days": 1947,
+    "amount_share": 0.109,
+    "qty_share": 0.1092,
+    "avg_amount_per_store_active_day": 93.18,
+    "avg_records_per_store_active_day": 5.33,
+    "avg_record_amount": 17.49,
+    "unit_price": 15.12,
+    "mom_rate": 0.1209,
+    "mom_amount_diff": 19626.29,
+    "seasonal_index": 1.3085,
+    "rank_amount": 3
+   },
+   {
+    "month": "2025-03",
+    "records": 6662,
+    "qty": 7647,
+    "amount": 115948.84,
+    "active_stores": 81,
+    "active_store_days": 1967,
+    "valid_active_store_days": 1960,
+    "amount_share": 0.0695,
+    "qty_share": 0.0693,
+    "avg_amount_per_store_active_day": 58.95,
+    "avg_records_per_store_active_day": 3.39,
+    "avg_record_amount": 17.4,
+    "unit_price": 15.16,
+    "mom_rate": -0.3629,
+    "mom_amount_diff": -66037.79,
+    "seasonal_index": 0.8337,
+    "rank_amount": 5
+   },
+   {
+    "month": "2025-04",
+    "records": 5996,
+    "qty": 6877,
+    "amount": 104900.75,
+    "active_stores": 82,
+    "active_store_days": 1853,
+    "valid_active_store_days": 1842,
+    "amount_share": 0.0629,
+    "qty_share": 0.0624,
+    "avg_amount_per_store_active_day": 56.61,
+    "avg_records_per_store_active_day": 3.24,
+    "avg_record_amount": 17.5,
+    "unit_price": 15.25,
+    "mom_rate": -0.0953,
+    "mom_amount_diff": -11048.09,
+    "seasonal_index": 0.7543,
+    "rank_amount": 12
+   },
+   {
+    "month": "2025-05",
+    "records": 6304,
+    "qty": 7257,
+    "amount": 109547.29,
+    "active_stores": 81,
+    "active_store_days": 1949,
+    "valid_active_store_days": 1939,
+    "amount_share": 0.0656,
+    "qty_share": 0.0658,
+    "avg_amount_per_store_active_day": 56.21,
+    "avg_records_per_store_active_day": 3.23,
+    "avg_record_amount": 17.38,
+    "unit_price": 15.1,
+    "mom_rate": 0.0443,
+    "mom_amount_diff": 4646.54,
+    "seasonal_index": 0.7877,
+    "rank_amount": 8
+   },
+   {
+    "month": "2025-06",
+    "records": 6297,
+    "qty": 7220,
+    "amount": 108836.6,
+    "active_stores": 81,
+    "active_store_days": 1901,
+    "valid_active_store_days": 1896,
+    "amount_share": 0.0652,
+    "qty_share": 0.0655,
+    "avg_amount_per_store_active_day": 57.25,
+    "avg_records_per_store_active_day": 3.31,
+    "avg_record_amount": 17.28,
+    "unit_price": 15.07,
+    "mom_rate": -0.0065,
+    "mom_amount_diff": -710.69,
+    "seasonal_index": 0.7826,
+    "rank_amount": 9
+   },
+   {
+    "month": "2025-07",
+    "records": 12602,
+    "qty": 14524,
+    "amount": 219911.41,
+    "active_stores": 82,
+    "active_store_days": 2256,
+    "valid_active_store_days": 2239,
+    "amount_share": 0.1318,
+    "qty_share": 0.1317,
+    "avg_amount_per_store_active_day": 97.48,
+    "avg_records_per_store_active_day": 5.59,
+    "avg_record_amount": 17.45,
+    "unit_price": 15.14,
+    "mom_rate": 1.0206,
+    "mom_amount_diff": 111074.81,
+    "seasonal_index": 1.5812,
+    "rank_amount": 2
+   },
+   {
+    "month": "2025-08",
+    "records": 13340,
+    "qty": 15256,
+    "amount": 231236.5,
+    "active_stores": 81,
+    "active_store_days": 2271,
+    "valid_active_store_days": 2255,
+    "amount_share": 0.1386,
+    "qty_share": 0.1383,
+    "avg_amount_per_store_active_day": 101.82,
+    "avg_records_per_store_active_day": 5.87,
+    "avg_record_amount": 17.33,
+    "unit_price": 15.16,
+    "mom_rate": 0.0515,
+    "mom_amount_diff": 11325.09,
+    "seasonal_index": 1.6626,
+    "rank_amount": 1
+   },
+   {
+    "month": "2025-09",
+    "records": 6208,
+    "qty": 7124,
+    "amount": 107208.58,
+    "active_stores": 81,
+    "active_store_days": 1877,
+    "valid_active_store_days": 1870,
+    "amount_share": 0.0642,
+    "qty_share": 0.0646,
+    "avg_amount_per_store_active_day": 57.12,
+    "avg_records_per_store_active_day": 3.31,
+    "avg_record_amount": 17.27,
+    "unit_price": 15.05,
+    "mom_rate": -0.5364,
+    "mom_amount_diff": -124027.92,
+    "seasonal_index": 0.7708,
+    "rank_amount": 11
+   },
+   {
+    "month": "2025-10",
+    "records": 6160,
+    "qty": 7055,
+    "amount": 107334.77,
+    "active_stores": 81,
+    "active_store_days": 1941,
+    "valid_active_store_days": 1933,
+    "amount_share": 0.0643,
+    "qty_share": 0.064,
+    "avg_amount_per_store_active_day": 55.3,
+    "avg_records_per_store_active_day": 3.17,
+    "avg_record_amount": 17.42,
+    "unit_price": 15.21,
+    "mom_rate": 0.0012,
+    "mom_amount_diff": 126.19,
+    "seasonal_index": 0.7718,
+    "rank_amount": 10
+   },
+   {
+    "month": "2025-11",
+    "records": 6347,
+    "qty": 7269,
+    "amount": 109843.02,
+    "active_stores": 81,
+    "active_store_days": 1875,
+    "valid_active_store_days": 1869,
+    "amount_share": 0.0658,
+    "qty_share": 0.0659,
+    "avg_amount_per_store_active_day": 58.58,
+    "avg_records_per_store_active_day": 3.39,
+    "avg_record_amount": 17.31,
+    "unit_price": 15.11,
+    "mom_rate": 0.0234,
+    "mom_amount_diff": 2508.25,
+    "seasonal_index": 0.7898,
+    "rank_amount": 6
+   },
+   {
+    "month": "2025-12",
+    "records": 6321,
+    "qty": 7274,
+    "amount": 109837.69,
+    "active_stores": 80,
+    "active_store_days": 1940,
+    "valid_active_store_days": 1934,
+    "amount_share": 0.0658,
+    "qty_share": 0.066,
+    "avg_amount_per_store_active_day": 56.62,
+    "avg_records_per_store_active_day": 3.26,
+    "avg_record_amount": 17.38,
+    "unit_price": 15.1,
+    "mom_rate": -0.0,
+    "mom_amount_diff": -5.33,
+    "seasonal_index": 0.7897,
+    "rank_amount": 7
+   }
+  ],
+  "weekday": [
+   {
+    "weekday": 1,
+    "weekday_name": "周一",
+    "is_weekend": false,
+    "records": 10806,
+    "qty": 12427,
+    "amount": 188518.15,
+    "active_store_days": 3283,
+    "days_in_year": 52,
+    "amount_share": 0.113,
+    "avg_daily_amount": 3625.35,
+    "avg_amount_per_store_active_day": 57.42,
+    "avg_records_per_store_active_day": 3.29,
+    "avg_record_amount": 17.45,
+    "unit_price": 15.17
+   },
+   {
+    "weekday": 2,
+    "weekday_name": "周二",
+    "is_weekend": false,
+    "records": 10923,
+    "qty": 12510,
+    "amount": 189458.87,
+    "active_store_days": 3266,
+    "days_in_year": 52,
+    "amount_share": 0.1135,
+    "avg_daily_amount": 3643.44,
+    "avg_amount_per_store_active_day": 58.01,
+    "avg_records_per_store_active_day": 3.34,
+    "avg_record_amount": 17.34,
+    "unit_price": 15.14
+   },
+   {
+    "weekday": 3,
+    "weekday_name": "周三",
+    "is_weekend": false,
+    "records": 11085,
+    "qty": 12794,
+    "amount": 193510.29,
+    "active_store_days": 3329,
+    "days_in_year": 53,
+    "amount_share": 0.1159,
+    "avg_daily_amount": 3651.14,
+    "avg_amount_per_store_active_day": 58.13,
+    "avg_records_per_store_active_day": 3.33,
+    "avg_record_amount": 17.46,
+    "unit_price": 15.13
+   },
+   {
+    "weekday": 4,
+    "weekday_name": "周四",
+    "is_weekend": false,
+    "records": 10933,
+    "qty": 12540,
+    "amount": 190162.91,
+    "active_store_days": 3260,
+    "days_in_year": 52,
+    "amount_share": 0.1139,
+    "avg_daily_amount": 3656.98,
+    "avg_amount_per_store_active_day": 58.33,
+    "avg_records_per_store_active_day": 3.35,
+    "avg_record_amount": 17.39,
+    "unit_price": 15.16
+   },
+   {
+    "weekday": 5,
+    "weekday_name": "周五",
+    "is_weekend": false,
+    "records": 10827,
+    "qty": 12376,
+    "amount": 187357.19,
+    "active_store_days": 3293,
+    "days_in_year": 52,
+    "amount_share": 0.1123,
+    "avg_daily_amount": 3603.02,
+    "avg_amount_per_store_active_day": 56.9,
+    "avg_records_per_store_active_day": 3.29,
+    "avg_record_amount": 17.3,
+    "unit_price": 15.14
+   },
+   {
+    "weekday": 6,
+    "weekday_name": "周六",
+    "is_weekend": true,
+    "records": 20745,
+    "qty": 23739,
+    "amount": 359482.57,
+    "active_store_days": 3738,
+    "days_in_year": 52,
+    "amount_share": 0.2154,
+    "avg_daily_amount": 6913.13,
+    "avg_amount_per_store_active_day": 96.17,
+    "avg_records_per_store_active_day": 5.55,
+    "avg_record_amount": 17.33,
+    "unit_price": 15.14
+   },
+   {
+    "weekday": 7,
+    "weekday_name": "周日",
+    "is_weekend": true,
+    "records": 20708,
+    "qty": 23889,
+    "amount": 360462.44,
+    "active_store_days": 3725,
+    "days_in_year": 52,
+    "amount_share": 0.216,
+    "avg_daily_amount": 6931.97,
+    "avg_amount_per_store_active_day": 96.77,
+    "avg_records_per_store_active_day": 5.56,
+    "avg_record_amount": 17.41,
+    "unit_price": 15.09
+   }
+  ],
+  "weekend_vs_weekday": [
+   {
+    "label": "周一至周五（含节假日）",
+    "is_weekend": false,
+    "days": 261,
+    "records": 54574,
+    "qty": 62647,
+    "amount": 949007.41,
+    "amount_share": 0.5686,
+    "record_share": 0.5683,
+    "avg_daily_amount": 3636.04,
+    "avg_daily_records": 209.1,
+    "avg_record_amount": 17.39,
+    "unit_price": 15.15
+   },
+   {
+    "label": "周六/周日",
+    "is_weekend": true,
+    "days": 104,
+    "records": 41453,
+    "qty": 47628,
+    "amount": 719945.01,
+    "amount_share": 0.4314,
+    "record_share": 0.4317,
+    "avg_daily_amount": 6922.55,
+    "avg_daily_records": 398.59,
+    "avg_record_amount": 17.37,
+    "unit_price": 15.12
+   }
+  ],
+  "hour": [
+   {
+    "hour": 0,
+    "records": 428,
+    "qty": 489,
+    "amount": 8554.17,
+    "amount_share": 0.0051,
+    "record_share": 0.0045
+   },
+   {
+    "hour": 1,
+    "records": 117,
+    "qty": 127,
+    "amount": 2365.51,
+    "amount_share": 0.0014,
+    "record_share": 0.0012
+   },
+   {
+    "hour": 2,
+    "records": 4,
+    "qty": 5,
+    "amount": 94.69,
+    "amount_share": 0.0001,
+    "record_share": 0.0
+   },
+   {
+    "hour": 3,
+    "records": 1,
+    "qty": 1,
+    "amount": 16.11,
+    "amount_share": 0.0,
+    "record_share": 0.0
+   },
+   {
+    "hour": 4,
+    "records": 1,
+    "qty": 1,
+    "amount": 26.81,
+    "amount_share": 0.0,
+    "record_share": 0.0
+   },
+   {
+    "hour": 5,
+    "records": 2,
+    "qty": 2,
+    "amount": 25.45,
+    "amount_share": 0.0,
+    "record_share": 0.0
+   },
+   {
+    "hour": 6,
+    "records": 0,
+    "qty": 0,
+    "amount": 0.0,
+    "amount_share": 0.0,
+    "record_share": 0.0
+   },
+   {
+    "hour": 7,
+    "records": 18,
+    "qty": 18,
+    "amount": 368.92,
+    "amount_share": 0.0002,
+    "record_share": 0.0002
+   },
+   {
+    "hour": 8,
+    "records": 143,
+    "qty": 157,
+    "amount": 2502.28,
+    "amount_share": 0.0015,
+    "record_share": 0.0015
+   },
+   {
+    "hour": 9,
+    "records": 934,
+    "qty": 1100,
+    "amount": 17018.56,
+    "amount_share": 0.0102,
+    "record_share": 0.0097
+   },
+   {
+    "hour": 10,
+    "records": 3021,
+    "qty": 3635,
+    "amount": 56294.06,
+    "amount_share": 0.0337,
+    "record_share": 0.0315
+   },
+   {
+    "hour": 11,
+    "records": 6525,
+    "qty": 7242,
+    "amount": 109036.23,
+    "amount_share": 0.0653,
+    "record_share": 0.0679
+   },
+   {
+    "hour": 12,
+    "records": 8040,
+    "qty": 9156,
+    "amount": 135302.56,
+    "amount_share": 0.0811,
+    "record_share": 0.0837
+   },
+   {
+    "hour": 13,
+    "records": 7128,
+    "qty": 8211,
+    "amount": 122906.18,
+    "amount_share": 0.0736,
+    "record_share": 0.0742
+   },
+   {
+    "hour": 14,
+    "records": 7578,
+    "qty": 8854,
+    "amount": 135337.96,
+    "amount_share": 0.0811,
+    "record_share": 0.0789
+   },
+   {
+    "hour": 15,
+    "records": 7944,
+    "qty": 9265,
+    "amount": 140147.74,
+    "amount_share": 0.084,
+    "record_share": 0.0827
+   },
+   {
+    "hour": 16,
+    "records": 8547,
+    "qty": 9912,
+    "amount": 149451.12,
+    "amount_share": 0.0895,
+    "record_share": 0.089
+   },
+   {
+    "hour": 17,
+    "records": 10132,
+    "qty": 11594,
+    "amount": 172552.43,
+    "amount_share": 0.1034,
+    "record_share": 0.1055
+   },
+   {
+    "hour": 18,
+    "records": 9732,
+    "qty": 11069,
+    "amount": 164172.72,
+    "amount_share": 0.0984,
+    "record_share": 0.1013
+   },
+   {
+    "hour": 19,
+    "records": 8608,
+    "qty": 9825,
+    "amount": 149123.26,
+    "amount_share": 0.0894,
+    "record_share": 0.0896
+   },
+   {
+    "hour": 20,
+    "records": 7956,
+    "qty": 9078,
+    "amount": 139368.86,
+    "amount_share": 0.0835,
+    "record_share": 0.0829
+   },
+   {
+    "hour": 21,
+    "records": 5228,
+    "qty": 6013,
+    "amount": 91408.4,
+    "amount_share": 0.0548,
+    "record_share": 0.0544
+   },
+   {
+    "hour": 22,
+    "records": 2823,
+    "qty": 3256,
+    "amount": 51212.23,
+    "amount_share": 0.0307,
+    "record_share": 0.0294
+   },
+   {
+    "hour": 23,
+    "records": 1117,
+    "qty": 1265,
+    "amount": 21666.17,
+    "amount_share": 0.013,
+    "record_share": 0.0116
+   }
+  ],
+  "period": [
+   {
+    "period": "凌晨",
+    "records": 553,
+    "qty": 625,
+    "amount": 11082.74,
+    "amount_share": 0.0066,
+    "record_share": 0.0058,
+    "avg_record_amount": 20.04,
+    "unit_price": 17.73,
+    "avg_daily_amount": 30.36
+   },
+   {
+    "period": "上午",
+    "records": 4116,
+    "qty": 4910,
+    "amount": 76183.82,
+    "amount_share": 0.0456,
+    "record_share": 0.0429,
+    "avg_record_amount": 18.51,
+    "unit_price": 15.52,
+    "avg_daily_amount": 208.72
+   },
+   {
+    "period": "午间",
+    "records": 21693,
+    "qty": 24609,
+    "amount": 367244.97,
+    "amount_share": 0.22,
+    "record_share": 0.2259,
+    "avg_record_amount": 16.93,
+    "unit_price": 14.92,
+    "avg_daily_amount": 1006.15
+   },
+   {
+    "period": "下午",
+    "records": 24069,
+    "qty": 28031,
+    "amount": 424936.82,
+    "amount_share": 0.2546,
+    "record_share": 0.2506,
+    "avg_record_amount": 17.65,
+    "unit_price": 15.16,
+    "avg_daily_amount": 1164.21
+   },
+   {
+    "period": "晚间",
+    "records": 36428,
+    "qty": 41566,
+    "amount": 625217.27,
+    "amount_share": 0.3746,
+    "record_share": 0.3794,
+    "avg_record_amount": 17.16,
+    "unit_price": 15.04,
+    "avg_daily_amount": 1712.92
+   },
+   {
+    "period": "深夜",
+    "records": 9168,
+    "qty": 10534,
+    "amount": 164286.8,
+    "amount_share": 0.0984,
+    "record_share": 0.0955,
+    "avg_record_amount": 17.92,
+    "unit_price": 15.6,
+    "avg_daily_amount": 450.1
+   }
+  ],
+  "day_type": [
+   {
+    "day_type": "普通周末",
+    "records": 35334,
+    "qty": 40617,
+    "amount": 613591.74,
+    "days": 89,
+    "avg_daily_amount": 6894.29,
+    "avg_daily_records": 397.01,
+    "avg_record_amount": 17.37,
+    "amount_share": 0.3677,
+    "record_share": 0.368,
+    "unit_price": 15.11,
+    "active_store_days": 6383,
+    "avg_amount_per_store_active_day": 96.13,
+    "avg_daily_vs_ordinary_weekday": 1.9184
+   },
+   {
+    "day_type": "普通工作日",
+    "records": 50202,
+    "qty": 57664,
+    "amount": 873268.58,
+    "days": 243,
+    "avg_daily_amount": 3593.7,
+    "avg_daily_records": 206.59,
+    "avg_record_amount": 17.4,
+    "amount_share": 0.5232,
+    "record_share": 0.5228,
+    "unit_price": 15.14,
+    "active_store_days": 15269,
+    "avg_amount_per_store_active_day": 57.19,
+    "avg_daily_vs_ordinary_weekday": 1.0
+   },
+   {
+    "day_type": "法定节假日",
+    "records": 8442,
+    "qty": 9641,
+    "amount": 146231.88,
+    "days": 28,
+    "avg_daily_amount": 5222.57,
+    "avg_daily_records": 301.5,
+    "avg_record_amount": 17.32,
+    "amount_share": 0.0876,
+    "record_share": 0.0879,
+    "unit_price": 15.17,
+    "active_store_days": 1885,
+    "avg_amount_per_store_active_day": 77.58,
+    "avg_daily_vs_ordinary_weekday": 1.4533
+   },
+   {
+    "day_type": "调休上班",
+    "records": 2049,
+    "qty": 2353,
+    "amount": 35860.22,
+    "days": 5,
+    "avg_daily_amount": 7172.04,
+    "avg_daily_records": 409.8,
+    "avg_record_amount": 17.5,
+    "amount_share": 0.0215,
+    "record_share": 0.0213,
+    "unit_price": 15.24,
+    "active_store_days": 357,
+    "avg_amount_per_store_active_day": 100.45,
+    "avg_daily_vs_ordinary_weekday": 1.9957
+   }
+  ],
+  "day_type_summary": {
+   "primary_definition": "按 day_type 划分：法定节假日优先于调休上班，调休上班优先于普通周末，其余为普通工作日。",
+   "natural_weekend_ratio_vs_mon_fri": 1.9039,
+   "ordinary_weekend_ratio_vs_ordinary_weekday": 1.9184,
+   "label_note": "is_weekend=True 仅为周六/周日（104 天，含法定节假日）；False 为周一至周五（261 天，含法定节假日与调休上班），不称纯工作日。"
+  },
+  "holiday": {
+   "baseline_method": "主指数为同星期匹配：按每日 weekday 匹配普通日（普通工作日+普通周末）同星期日均销售金额作为期望值；另保留未匹配的普通日整体均值指数用于对照。",
+   "normal_day_avg_amount": 4478.49,
+   "normal_day_days": 332,
+   "normal_weekday_counts": {
+    "周一": 48,
+    "周二": 49,
+    "周三": 49,
+    "周四": 49,
+    "周五": 48,
+    "周六": 45,
+    "周日": 44
+   },
+   "normal_day_avg_by_weekday": {
+    "周一": 3596.19,
+    "周二": 3528.41,
+    "周三": 3637.74,
+    "周四": 3630.63,
+    "周五": 3575.18,
+    "周六": 6858.62,
+    "周日": 6930.77
+   },
+   "non_holiday_day_avg_amount": 4518.46,
+   "holiday_days": 28,
+   "holiday_avg_amount": 5222.57,
+   "holiday_expected_avg_weekday_matched": 4773.59,
+   "holiday_index_weekday_matched": 1.0941,
+   "holiday_index_vs_normal": 1.1661,
+   "holiday_weekend_days": 10,
+   "holiday_weekday_counts": {
+    "周一": 4,
+    "周二": 3,
+    "周三": 4,
+    "周四": 3,
+    "周五": 4,
+    "周六": 5,
+    "周日": 5
+   },
+   "blocks": [
+    {
+     "name": "元旦",
+     "pre": {
+      "days": 0,
+      "dates": [],
+      "avg_daily_amount": null,
+      "expected_weekday_matched_amount": null,
+      "index_vs_normal": null,
+      "index_weekday_matched": null
+     },
+     "mid": {
+      "days": 1,
+      "dates": [
+       "2025-01-01"
+      ],
+      "avg_daily_amount": 3023.38,
+      "expected_weekday_matched_amount": 3637.74,
+      "index_vs_normal": 0.6751,
+      "index_weekday_matched": 0.8311
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-01-02",
+       "2025-01-03",
+       "2025-01-04"
+      ],
+      "avg_daily_amount": 3816.52,
+      "expected_weekday_matched_amount": 4688.15,
+      "index_vs_normal": 0.8522,
+      "index_weekday_matched": 0.8141
+     }
+    },
+    {
+     "name": "春节",
+     "pre": {
+      "days": 3,
+      "dates": [
+       "2025-01-25",
+       "2025-01-26",
+       "2025-01-27"
+      ],
+      "avg_daily_amount": 8028.8,
+      "expected_weekday_matched_amount": 5795.19,
+      "index_vs_normal": 1.7927,
+      "index_weekday_matched": 1.3854
+     },
+     "mid": {
+      "days": 8,
+      "dates": [
+       "2025-01-28",
+       "2025-01-29",
+       "2025-01-30",
+       "2025-01-31",
+       "2025-02-01",
+       "2025-02-02",
+       "2025-02-03",
+       "2025-02-04"
+      ],
+      "avg_daily_amount": 8662.59,
+      "expected_weekday_matched_amount": 4410.75,
+      "index_vs_normal": 1.9343,
+      "index_weekday_matched": 1.964
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-02-05",
+       "2025-02-06",
+       "2025-02-07"
+      ],
+      "avg_daily_amount": 5265.68,
+      "expected_weekday_matched_amount": 3614.52,
+      "index_vs_normal": 1.1758,
+      "index_weekday_matched": 1.4568
+     }
+    },
+    {
+     "name": "清明节",
+     "pre": {
+      "days": 3,
+      "dates": [
+       "2025-04-01",
+       "2025-04-02",
+       "2025-04-03"
+      ],
+      "avg_daily_amount": 2838.24,
+      "expected_weekday_matched_amount": 3598.93,
+      "index_vs_normal": 0.6337,
+      "index_weekday_matched": 0.7886
+     },
+     "mid": {
+      "days": 3,
+      "dates": [
+       "2025-04-04",
+       "2025-04-05",
+       "2025-04-06"
+      ],
+      "avg_daily_amount": 4715.33,
+      "expected_weekday_matched_amount": 5788.19,
+      "index_vs_normal": 1.0529,
+      "index_weekday_matched": 0.8146
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-04-07",
+       "2025-04-08",
+       "2025-04-09"
+      ],
+      "avg_daily_amount": 2743.14,
+      "expected_weekday_matched_amount": 3587.45,
+      "index_vs_normal": 0.6125,
+      "index_weekday_matched": 0.7646
+     }
+    },
+    {
+     "name": "劳动节",
+     "pre": {
+      "days": 3,
+      "dates": [
+       "2025-04-28",
+       "2025-04-29",
+       "2025-04-30"
+      ],
+      "avg_daily_amount": 2866.19,
+      "expected_weekday_matched_amount": 3587.45,
+      "index_vs_normal": 0.64,
+      "index_weekday_matched": 0.7989
+     },
+     "mid": {
+      "days": 5,
+      "dates": [
+       "2025-05-01",
+       "2025-05-02",
+       "2025-05-03",
+       "2025-05-04",
+       "2025-05-05"
+      ],
+      "avg_daily_amount": 3883.41,
+      "expected_weekday_matched_amount": 4918.28,
+      "index_vs_normal": 0.8671,
+      "index_weekday_matched": 0.7896
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-05-06",
+       "2025-05-07",
+       "2025-05-08"
+      ],
+      "avg_daily_amount": 2963.38,
+      "expected_weekday_matched_amount": 3598.93,
+      "index_vs_normal": 0.6617,
+      "index_weekday_matched": 0.8234
+     }
+    },
+    {
+     "name": "端午节",
+     "pre": {
+      "days": 3,
+      "dates": [
+       "2025-05-28",
+       "2025-05-29",
+       "2025-05-30"
+      ],
+      "avg_daily_amount": 2808.36,
+      "expected_weekday_matched_amount": 3614.52,
+      "index_vs_normal": 0.6271,
+      "index_weekday_matched": 0.777
+     },
+     "mid": {
+      "days": 3,
+      "dates": [
+       "2025-05-31",
+       "2025-06-01",
+       "2025-06-02"
+      ],
+      "avg_daily_amount": 4299.24,
+      "expected_weekday_matched_amount": 5795.19,
+      "index_vs_normal": 0.96,
+      "index_weekday_matched": 0.7419
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-06-03",
+       "2025-06-04",
+       "2025-06-05"
+      ],
+      "avg_daily_amount": 3049.88,
+      "expected_weekday_matched_amount": 3598.93,
+      "index_vs_normal": 0.681,
+      "index_weekday_matched": 0.8474
+     }
+    },
+    {
+     "name": "国庆节、中秋节",
+     "pre": {
+      "days": 3,
+      "dates": [
+       "2025-09-28",
+       "2025-09-29",
+       "2025-09-30"
+      ],
+      "avg_daily_amount": 4046.66,
+      "expected_weekday_matched_amount": 4685.12,
+      "index_vs_normal": 0.9036,
+      "index_weekday_matched": 0.8637
+     },
+     "mid": {
+      "days": 8,
+      "dates": [
+       "2025-10-01",
+       "2025-10-02",
+       "2025-10-03",
+       "2025-10-04",
+       "2025-10-05",
+       "2025-10-06",
+       "2025-10-07",
+       "2025-10-08"
+      ],
+      "avg_daily_amount": 3430.87,
+      "expected_weekday_matched_amount": 4424.41,
+      "index_vs_normal": 0.7661,
+      "index_weekday_matched": 0.7754
+     },
+     "post": {
+      "days": 3,
+      "dates": [
+       "2025-10-09",
+       "2025-10-10",
+       "2025-10-11"
+      ],
+      "avg_daily_amount": 3424.84,
+      "expected_weekday_matched_amount": 4688.15,
+      "index_vs_normal": 0.7647,
+      "index_weekday_matched": 0.7305
+     }
+    }
+   ]
+  }
+ },
+ "product": {
+  "list": [
+   {
+    "product_name": "多肉葡萄",
+    "records": 25086,
+    "qty": 27929,
+    "amount": 382704.35,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.2293,
+    "qty_share": 0.2533,
+    "avg_record_amount": 15.26,
+    "unit_price": 13.7,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 1,
+    "rank_qty": 1,
+    "cum_amount_share": 0.2293,
+    "cum_qty_share": 0.2533,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "烤黑糖波波鲜奶",
+    "records": 11458,
+    "qty": 12832,
+    "amount": 219163.91,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.1313,
+    "qty_share": 0.1164,
+    "avg_record_amount": 19.13,
+    "unit_price": 17.08,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 2,
+    "rank_qty": 2,
+    "cum_amount_share": 0.3606,
+    "cum_qty_share": 0.3696,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "多肉芒芒甘露",
+    "records": 8647,
+    "qty": 10090,
+    "amount": 155049.05,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0929,
+    "qty_share": 0.0915,
+    "avg_record_amount": 17.93,
+    "unit_price": 15.37,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 3,
+    "rank_qty": 3,
+    "cum_amount_share": 0.4535,
+    "cum_qty_share": 0.4611,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "芝芝桃桃",
+    "records": 7400,
+    "qty": 8638,
+    "amount": 140713.98,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0843,
+    "qty_share": 0.0783,
+    "avg_record_amount": 19.02,
+    "unit_price": 16.29,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 4,
+    "rank_qty": 5,
+    "cum_amount_share": 0.5378,
+    "cum_qty_share": 0.5395,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "芝芝莓莓",
+    "records": 8195,
+    "qty": 9514,
+    "amount": 127020.74,
+    "stores_all": 80,
+    "cities_count": 20,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0761,
+    "qty_share": 0.0863,
+    "avg_record_amount": 15.5,
+    "unit_price": 13.35,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 5,
+    "rank_qty": 4,
+    "cum_amount_share": 0.6139,
+    "cum_qty_share": 0.6257,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "芒芒甘露",
+    "records": 3603,
+    "qty": 4241,
+    "amount": 71004.51,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0425,
+    "qty_share": 0.0385,
+    "avg_record_amount": 19.71,
+    "unit_price": 16.74,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 6,
+    "rank_qty": 7,
+    "cum_amount_share": 0.6565,
+    "cum_qty_share": 0.6642,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "爆芋泥波波冰",
+    "records": 2937,
+    "qty": 3625,
+    "amount": 66033.22,
+    "stores_all": 78,
+    "cities_count": 19,
+    "months_covered": 12,
+    "stores_valid": 77,
+    "amount_share": 0.0396,
+    "qty_share": 0.0329,
+    "avg_record_amount": 22.48,
+    "unit_price": 18.22,
+    "store_coverage_rate": 0.9747,
+    "is_low_sample": false,
+    "rank_amount": 7,
+    "rank_qty": 10,
+    "cum_amount_share": 0.6961,
+    "cum_qty_share": 0.6971,
+    "abc_main": "A",
+    "abc_sens": "A",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献≥中位"
+   },
+   {
+    "product_name": "芋泥波波鲜奶",
+    "records": 3636,
+    "qty": 4023,
+    "amount": 63609.97,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0381,
+    "qty_share": 0.0365,
+    "avg_record_amount": 17.49,
+    "unit_price": 15.81,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 8,
+    "rank_qty": 8,
+    "cum_amount_share": 0.7342,
+    "cum_qty_share": 0.7335,
+    "abc_main": "A",
+    "abc_sens": "B",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "生打椰椰芒",
+    "records": 3520,
+    "qty": 4287,
+    "amount": 62098.1,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0372,
+    "qty_share": 0.0389,
+    "avg_record_amount": 17.64,
+    "unit_price": 14.49,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 9,
+    "rank_qty": 6,
+    "cum_amount_share": 0.7714,
+    "cum_qty_share": 0.7724,
+    "abc_main": "A",
+    "abc_sens": "B",
+    "abc_main_by_qty": "A",
+    "quadrant": "高贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "满杯红柚",
+    "records": 2853,
+    "qty": 3181,
+    "amount": 53356.11,
+    "stores_all": 79,
+    "cities_count": 20,
+    "months_covered": 12,
+    "stores_valid": 78,
+    "amount_share": 0.032,
+    "qty_share": 0.0288,
+    "avg_record_amount": 18.7,
+    "unit_price": 16.77,
+    "store_coverage_rate": 0.9873,
+    "is_low_sample": false,
+    "rank_amount": 10,
+    "rank_qty": 12,
+    "cum_amount_share": 0.8034,
+    "cum_qty_share": 0.8013,
+    "abc_main": "B",
+    "abc_sens": "B",
+    "abc_main_by_qty": "B",
+    "quadrant": "高贡献·高均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "生椰芋泥波波",
+    "records": 3354,
+    "qty": 3754,
+    "amount": 52600.84,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0315,
+    "qty_share": 0.034,
+    "avg_record_amount": 15.68,
+    "unit_price": 14.01,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 11,
+    "rank_qty": 9,
+    "cum_amount_share": 0.8349,
+    "cum_qty_share": 0.8353,
+    "abc_main": "B",
+    "abc_sens": "B",
+    "abc_main_by_qty": "B",
+    "quadrant": "高贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献≥中位"
+   },
+   {
+    "product_name": "布蕾脆脆芋泥",
+    "records": 3025,
+    "qty": 3606,
+    "amount": 51860.74,
+    "stores_all": 72,
+    "cities_count": 20,
+    "months_covered": 12,
+    "stores_valid": 71,
+    "amount_share": 0.0311,
+    "qty_share": 0.0327,
+    "avg_record_amount": 17.14,
+    "unit_price": 14.38,
+    "store_coverage_rate": 0.8987,
+    "is_low_sample": false,
+    "rank_amount": 12,
+    "rank_qty": 11,
+    "cum_amount_share": 0.8659,
+    "cum_qty_share": 0.868,
+    "abc_main": "B",
+    "abc_sens": "B",
+    "abc_main_by_qty": "B",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "芝芝绿妍",
+    "records": 2254,
+    "qty": 2608,
+    "amount": 39531.17,
+    "stores_all": 75,
+    "cities_count": 20,
+    "months_covered": 12,
+    "stores_valid": 74,
+    "amount_share": 0.0237,
+    "qty_share": 0.0236,
+    "avg_record_amount": 17.54,
+    "unit_price": 15.16,
+    "store_coverage_rate": 0.9367,
+    "is_low_sample": false,
+    "rank_amount": 13,
+    "rank_qty": 14,
+    "cum_amount_share": 0.8896,
+    "cum_qty_share": 0.8917,
+    "abc_main": "B",
+    "abc_sens": "B",
+    "abc_main_by_qty": "B",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "芝芝葡萄",
+    "records": 1987,
+    "qty": 2155,
+    "amount": 33029.38,
+    "stores_all": 79,
+    "cities_count": 20,
+    "months_covered": 12,
+    "stores_valid": 78,
+    "amount_share": 0.0198,
+    "qty_share": 0.0195,
+    "avg_record_amount": 16.62,
+    "unit_price": 15.33,
+    "store_coverage_rate": 0.9873,
+    "is_low_sample": false,
+    "rank_amount": 14,
+    "rank_qty": 15,
+    "cum_amount_share": 0.9094,
+    "cum_qty_share": 0.9112,
+    "abc_main": "B",
+    "abc_sens": "C",
+    "abc_main_by_qty": "B",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献<中位"
+   },
+   {
+    "product_name": "芝芝芒芒",
+    "records": 743,
+    "qty": 1512,
+    "amount": 31338.07,
+    "stores_all": 12,
+    "cities_count": 7,
+    "months_covered": 12,
+    "stores_valid": 12,
+    "amount_share": 0.0188,
+    "qty_share": 0.0137,
+    "avg_record_amount": 42.18,
+    "unit_price": 20.73,
+    "store_coverage_rate": 0.1519,
+    "is_low_sample": false,
+    "rank_amount": 15,
+    "rank_qty": 16,
+    "cum_amount_share": 0.9282,
+    "cum_qty_share": 0.9249,
+    "abc_main": "B",
+    "abc_sens": "C",
+    "abc_main_by_qty": "B",
+    "quadrant": "低贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "葡萄冻冻",
+    "records": 2550,
+    "qty": 3011,
+    "amount": 30660.1,
+    "stores_all": 81,
+    "cities_count": 21,
+    "months_covered": 12,
+    "stores_valid": 79,
+    "amount_share": 0.0184,
+    "qty_share": 0.0273,
+    "avg_record_amount": 12.02,
+    "unit_price": 10.18,
+    "store_coverage_rate": 1.0,
+    "is_low_sample": false,
+    "rank_amount": 16,
+    "rank_qty": 13,
+    "cum_amount_share": 0.9466,
+    "cum_qty_share": 0.9522,
+    "abc_main": "B",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率≥中位·贡献<中位"
+   },
+   {
+    "product_name": "西瓜啵啵",
+    "records": 897,
+    "qty": 1001,
+    "amount": 20366.17,
+    "stores_all": 67,
+    "cities_count": 18,
+    "months_covered": 12,
+    "stores_valid": 67,
+    "amount_share": 0.0122,
+    "qty_share": 0.0091,
+    "avg_record_amount": 22.7,
+    "unit_price": 20.35,
+    "store_coverage_rate": 0.8481,
+    "is_low_sample": false,
+    "rank_amount": 17,
+    "rank_qty": 19,
+    "cum_amount_share": 0.9588,
+    "cum_qty_share": 0.9613,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "杨枝甘露",
+    "records": 1123,
+    "qty": 1182,
+    "amount": 18915.15,
+    "stores_all": 40,
+    "cities_count": 15,
+    "months_covered": 12,
+    "stores_valid": 39,
+    "amount_share": 0.0113,
+    "qty_share": 0.0107,
+    "avg_record_amount": 16.84,
+    "unit_price": 16.0,
+    "store_coverage_rate": 0.4937,
+    "is_low_sample": false,
+    "rank_amount": 18,
+    "rank_qty": 18,
+    "cum_amount_share": 0.9701,
+    "cum_qty_share": 0.972,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "多肉车厘",
+    "records": 1049,
+    "qty": 1205,
+    "amount": 17406.92,
+    "stores_all": 61,
+    "cities_count": 18,
+    "months_covered": 12,
+    "stores_valid": 60,
+    "amount_share": 0.0104,
+    "qty_share": 0.0109,
+    "avg_record_amount": 16.59,
+    "unit_price": 14.45,
+    "store_coverage_rate": 0.7595,
+    "is_low_sample": false,
+    "rank_amount": 19,
+    "rank_qty": 17,
+    "cum_amount_share": 0.9805,
+    "cum_qty_share": 0.9829,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "豆豆波波茶",
+    "records": 663,
+    "qty": 713,
+    "amount": 13028.26,
+    "stores_all": 55,
+    "cities_count": 18,
+    "months_covered": 12,
+    "stores_valid": 54,
+    "amount_share": 0.0078,
+    "qty_share": 0.0065,
+    "avg_record_amount": 19.65,
+    "unit_price": 18.27,
+    "store_coverage_rate": 0.6835,
+    "is_low_sample": false,
+    "rank_amount": 20,
+    "rank_qty": 20,
+    "cum_amount_share": 0.9883,
+    "cum_qty_share": 0.9894,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "清爽绿妍",
+    "records": 270,
+    "qty": 279,
+    "amount": 7070.34,
+    "stores_all": 41,
+    "cities_count": 14,
+    "months_covered": 12,
+    "stores_valid": 41,
+    "amount_share": 0.0042,
+    "qty_share": 0.0025,
+    "avg_record_amount": 26.19,
+    "unit_price": 25.34,
+    "store_coverage_rate": 0.519,
+    "is_low_sample": true,
+    "rank_amount": 21,
+    "rank_qty": 23,
+    "cum_amount_share": 0.9926,
+    "cum_qty_share": 0.9919,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低样本·不参与",
+    "coverage_quadrant": "低样本·不参与"
+   },
+   {
+    "product_name": "金色山脉脱脂牛乳茶",
+    "records": 363,
+    "qty": 428,
+    "amount": 6625.91,
+    "stores_all": 26,
+    "cities_count": 12,
+    "months_covered": 12,
+    "stores_valid": 25,
+    "amount_share": 0.004,
+    "qty_share": 0.0039,
+    "avg_record_amount": 18.25,
+    "unit_price": 15.48,
+    "store_coverage_rate": 0.3165,
+    "is_low_sample": false,
+    "rank_amount": 22,
+    "rank_qty": 21,
+    "cum_amount_share": 0.9965,
+    "cum_qty_share": 0.9958,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·高均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "轻负担纯绿妍",
+    "records": 364,
+    "qty": 404,
+    "amount": 4640.42,
+    "stores_all": 54,
+    "cities_count": 14,
+    "months_covered": 12,
+    "stores_valid": 54,
+    "amount_share": 0.0028,
+    "qty_share": 0.0037,
+    "avg_record_amount": 12.75,
+    "unit_price": 11.49,
+    "store_coverage_rate": 0.6835,
+    "is_low_sample": false,
+    "rank_amount": 23,
+    "rank_qty": 22,
+    "cum_amount_share": 0.9993,
+    "cum_qty_share": 0.9995,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低贡献·低均价",
+    "coverage_quadrant": "铺货率<中位·贡献<中位"
+   },
+   {
+    "product_name": "纯绿妍",
+    "records": 50,
+    "qty": 57,
+    "amount": 1125.01,
+    "stores_all": 1,
+    "cities_count": 1,
+    "months_covered": 11,
+    "stores_valid": 1,
+    "amount_share": 0.0007,
+    "qty_share": 0.0005,
+    "avg_record_amount": 22.5,
+    "unit_price": 19.74,
+    "store_coverage_rate": 0.0127,
+    "is_low_sample": true,
+    "rank_amount": 24,
+    "rank_qty": 24,
+    "cum_amount_share": 1.0,
+    "cum_qty_share": 1.0,
+    "abc_main": "C",
+    "abc_sens": "C",
+    "abc_main_by_qty": "C",
+    "quadrant": "低样本·不参与",
+    "coverage_quadrant": "低样本·不参与"
+   }
+  ],
+  "abc": {
+   "thresholds_main": {
+    "A": "累计金额份额 ≤ 80%",
+    "B": "80% < 累计 ≤ 95%",
+    "C": "> 95%"
+   },
+   "thresholds_sens": {
+    "A": "累计金额份额 ≤ 70%",
+    "B": "70% < 累计 ≤ 90%",
+    "C": "> 90%"
+   },
+   "main": [
+    {
+     "class": "A",
+     "products": 9,
+     "product_names": [
+      "多肉葡萄",
+      "烤黑糖波波鲜奶",
+      "多肉芒芒甘露",
+      "芝芝桃桃",
+      "芝芝莓莓",
+      "芒芒甘露",
+      "爆芋泥波波冰",
+      "芋泥波波鲜奶",
+      "生打椰椰芒"
+     ],
+     "records": 74482,
+     "qty": 85179,
+     "amount": 1287397.83,
+     "amount_share": 0.7714,
+     "qty_share": 0.7724,
+     "unit_price": 15.11
+    },
+    {
+     "class": "B",
+     "products": 7,
+     "product_names": [
+      "满杯红柚",
+      "生椰芋泥波波",
+      "布蕾脆脆芋泥",
+      "芝芝绿妍",
+      "芝芝葡萄",
+      "芝芝芒芒",
+      "葡萄冻冻"
+     ],
+     "records": 16766,
+     "qty": 19827,
+     "amount": 292376.41,
+     "amount_share": 0.1752,
+     "qty_share": 0.1798,
+     "unit_price": 14.75
+    },
+    {
+     "class": "C",
+     "products": 8,
+     "product_names": [
+      "西瓜啵啵",
+      "杨枝甘露",
+      "多肉车厘",
+      "豆豆波波茶",
+      "清爽绿妍",
+      "金色山脉脱脂牛乳茶",
+      "轻负担纯绿妍",
+      "纯绿妍"
+     ],
+     "records": 4779,
+     "qty": 5269,
+     "amount": 89178.18,
+     "amount_share": 0.0534,
+     "qty_share": 0.0478,
+     "unit_price": 16.93
+    }
+   ],
+   "sens": [
+    {
+     "class": "A",
+     "products": 7,
+     "product_names": [
+      "多肉葡萄",
+      "烤黑糖波波鲜奶",
+      "多肉芒芒甘露",
+      "芝芝桃桃",
+      "芝芝莓莓",
+      "芒芒甘露",
+      "爆芋泥波波冰"
+     ],
+     "records": 67326,
+     "qty": 76869,
+     "amount": 1161689.76,
+     "amount_share": 0.6961,
+     "qty_share": 0.6971,
+     "unit_price": 15.11
+    },
+    {
+     "class": "B",
+     "products": 6,
+     "product_names": [
+      "芋泥波波鲜奶",
+      "生打椰椰芒",
+      "满杯红柚",
+      "生椰芋泥波波",
+      "布蕾脆脆芋泥",
+      "芝芝绿妍"
+     ],
+     "records": 18642,
+     "qty": 21459,
+     "amount": 323056.93,
+     "amount_share": 0.1936,
+     "qty_share": 0.1946,
+     "unit_price": 15.05
+    },
+    {
+     "class": "C",
+     "products": 11,
+     "product_names": [
+      "芝芝葡萄",
+      "芝芝芒芒",
+      "葡萄冻冻",
+      "西瓜啵啵",
+      "杨枝甘露",
+      "多肉车厘",
+      "豆豆波波茶",
+      "清爽绿妍",
+      "金色山脉脱脂牛乳茶",
+      "轻负担纯绿妍",
+      "纯绿妍"
+     ],
+     "records": 10059,
+     "qty": 11947,
+     "amount": 184205.73,
+     "amount_share": 0.1104,
+     "qty_share": 0.1083,
+     "unit_price": 15.42
+    }
+   ],
+   "by_qty": [
+    {
+     "class": "A",
+     "products": 9,
+     "product_names": [
+      "多肉葡萄",
+      "烤黑糖波波鲜奶",
+      "多肉芒芒甘露",
+      "芝芝桃桃",
+      "芝芝莓莓",
+      "芒芒甘露",
+      "爆芋泥波波冰",
+      "芋泥波波鲜奶",
+      "生打椰椰芒"
+     ],
+     "records": 74482,
+     "qty": 85179,
+     "amount": 1287397.83,
+     "amount_share": 0.7714,
+     "qty_share": 0.7724,
+     "unit_price": 15.11
+    },
+    {
+     "class": "B",
+     "products": 6,
+     "product_names": [
+      "满杯红柚",
+      "生椰芋泥波波",
+      "布蕾脆脆芋泥",
+      "芝芝绿妍",
+      "芝芝葡萄",
+      "芝芝芒芒"
+     ],
+     "records": 14216,
+     "qty": 16816,
+     "amount": 261716.31,
+     "amount_share": 0.1568,
+     "qty_share": 0.1525,
+     "unit_price": 15.56
+    },
+    {
+     "class": "C",
+     "products": 9,
+     "product_names": [
+      "葡萄冻冻",
+      "西瓜啵啵",
+      "杨枝甘露",
+      "多肉车厘",
+      "豆豆波波茶",
+      "清爽绿妍",
+      "金色山脉脱脂牛乳茶",
+      "轻负担纯绿妍",
+      "纯绿妍"
+     ],
+     "records": 7329,
+     "qty": 8280,
+     "amount": 119838.28,
+     "amount_share": 0.0718,
+     "qty_share": 0.0751,
+     "unit_price": 14.47
+    }
+   ],
+   "class_changes_sens": [
+    {
+     "product_name": "芋泥波波鲜奶",
+     "abc_main": "A",
+     "abc_sens": "B"
+    },
+    {
+     "product_name": "生打椰椰芒",
+     "abc_main": "A",
+     "abc_sens": "B"
+    },
+    {
+     "product_name": "芝芝葡萄",
+     "abc_main": "B",
+     "abc_sens": "C"
+    },
+    {
+     "product_name": "芝芝芒芒",
+     "abc_main": "B",
+     "abc_sens": "C"
+    },
+    {
+     "product_name": "葡萄冻冻",
+     "abc_main": "B",
+     "abc_sens": "C"
+    }
+   ],
+   "class_changes_qty_vs_amt": [
+    {
+     "product_name": "葡萄冻冻",
+     "abc_by_amount": "B",
+     "abc_by_qty": "C"
+    }
+   ]
+  },
+  "quadrant": {
+   "x": "产品销售金额占比（分母为全量金额）",
+   "y": "成交均价代理（销售金额/销售数量）",
+   "size": "铺货门店数（有效门店）",
+   "cut_x": 0.0313,
+   "cut_y": 15.43,
+   "sample": "22 个非低样本产品（记录数 ≥300 且覆盖月份 ≥3）",
+   "excluded_low_sample_products": [
+    "清爽绿妍",
+    "纯绿妍"
+   ],
+   "covered_amount_share": 0.9951,
+   "cut_rule": "22 个非低样本产品未加权中位数（≥切点归高）；低样本产品不参与切分",
+   "quadrants": [
+    {
+     "quadrant": "高贡献·高均价",
+     "n": 6,
+     "amount": 613881.7,
+     "amount_share": 0.3678,
+     "products": [
+      {
+       "product_name": "烤黑糖波波鲜奶",
+       "amount_share": 0.1313,
+       "unit_price": 17.08,
+       "stores_valid": 79,
+       "amount": 219163.91
+      },
+      {
+       "product_name": "芝芝桃桃",
+       "amount_share": 0.0843,
+       "unit_price": 16.29,
+       "stores_valid": 79,
+       "amount": 140713.98
+      },
+      {
+       "product_name": "芒芒甘露",
+       "amount_share": 0.0425,
+       "unit_price": 16.74,
+       "stores_valid": 79,
+       "amount": 71004.51
+      },
+      {
+       "product_name": "爆芋泥波波冰",
+       "amount_share": 0.0396,
+       "unit_price": 18.22,
+       "stores_valid": 77,
+       "amount": 66033.22
+      },
+      {
+       "product_name": "芋泥波波鲜奶",
+       "amount_share": 0.0381,
+       "unit_price": 15.81,
+       "stores_valid": 79,
+       "amount": 63609.97
+      },
+      {
+       "product_name": "满杯红柚",
+       "amount_share": 0.032,
+       "unit_price": 16.77,
+       "stores_valid": 78,
+       "amount": 53356.11
+      }
+     ]
+    },
+    {
+     "quadrant": "高贡献·低均价",
+     "n": 5,
+     "amount": 779473.08,
+     "amount_share": 0.467,
+     "products": [
+      {
+       "product_name": "多肉葡萄",
+       "amount_share": 0.2293,
+       "unit_price": 13.7,
+       "stores_valid": 79,
+       "amount": 382704.35
+      },
+      {
+       "product_name": "多肉芒芒甘露",
+       "amount_share": 0.0929,
+       "unit_price": 15.37,
+       "stores_valid": 79,
+       "amount": 155049.05
+      },
+      {
+       "product_name": "芝芝莓莓",
+       "amount_share": 0.0761,
+       "unit_price": 13.35,
+       "stores_valid": 79,
+       "amount": 127020.74
+      },
+      {
+       "product_name": "生打椰椰芒",
+       "amount_share": 0.0372,
+       "unit_price": 14.49,
+       "stores_valid": 79,
+       "amount": 62098.1
+      },
+      {
+       "product_name": "生椰芋泥波波",
+       "amount_share": 0.0315,
+       "unit_price": 14.01,
+       "stores_valid": 79,
+       "amount": 52600.84
+      }
+     ]
+    },
+    {
+     "quadrant": "低贡献·高均价",
+     "n": 5,
+     "amount": 90273.56,
+     "amount_share": 0.0541,
+     "products": [
+      {
+       "product_name": "芝芝芒芒",
+       "amount_share": 0.0188,
+       "unit_price": 20.73,
+       "stores_valid": 12,
+       "amount": 31338.07
+      },
+      {
+       "product_name": "西瓜啵啵",
+       "amount_share": 0.0122,
+       "unit_price": 20.35,
+       "stores_valid": 67,
+       "amount": 20366.17
+      },
+      {
+       "product_name": "杨枝甘露",
+       "amount_share": 0.0113,
+       "unit_price": 16.0,
+       "stores_valid": 39,
+       "amount": 18915.15
+      },
+      {
+       "product_name": "豆豆波波茶",
+       "amount_share": 0.0078,
+       "unit_price": 18.27,
+       "stores_valid": 54,
+       "amount": 13028.26
+      },
+      {
+       "product_name": "金色山脉脱脂牛乳茶",
+       "amount_share": 0.004,
+       "unit_price": 15.48,
+       "stores_valid": 25,
+       "amount": 6625.91
+      }
+     ]
+    },
+    {
+     "quadrant": "低贡献·低均价",
+     "n": 6,
+     "amount": 177128.73,
+     "amount_share": 0.1061,
+     "products": [
+      {
+       "product_name": "布蕾脆脆芋泥",
+       "amount_share": 0.0311,
+       "unit_price": 14.38,
+       "stores_valid": 71,
+       "amount": 51860.74
+      },
+      {
+       "product_name": "芝芝绿妍",
+       "amount_share": 0.0237,
+       "unit_price": 15.16,
+       "stores_valid": 74,
+       "amount": 39531.17
+      },
+      {
+       "product_name": "芝芝葡萄",
+       "amount_share": 0.0198,
+       "unit_price": 15.33,
+       "stores_valid": 78,
+       "amount": 33029.38
+      },
+      {
+       "product_name": "葡萄冻冻",
+       "amount_share": 0.0184,
+       "unit_price": 10.18,
+       "stores_valid": 79,
+       "amount": 30660.1
+      },
+      {
+       "product_name": "多肉车厘",
+       "amount_share": 0.0104,
+       "unit_price": 14.45,
+       "stores_valid": 60,
+       "amount": 17406.92
+      },
+      {
+       "product_name": "轻负担纯绿妍",
+       "amount_share": 0.0028,
+       "unit_price": 11.49,
+       "stores_valid": 54,
+       "amount": 4640.42
+      }
+     ]
+    }
+   ]
+  },
+  "coverage_matrix": {
+   "sample": "22 个非低样本产品；低样本产品（纯绿妍、清爽绿妍）不参与",
+   "x": "铺货率（有效门店数 / 79）",
+   "y": "销售金额占比",
+   "cut_x": 0.9873,
+   "cut_y": 0.0313,
+   "cut_coverage_stores": 78.0,
+   "cut_note": "中位铺货率 0.9873（约 78/79 家）；分组仅为相对中位位置，低于中位不等于绝对低铺货。",
+   "groups": [
+    {
+     "group": "铺货率≥中位·贡献≥中位",
+     "n": 10,
+     "products": [
+      "多肉葡萄",
+      "烤黑糖波波鲜奶",
+      "多肉芒芒甘露",
+      "芝芝桃桃",
+      "芝芝莓莓",
+      "芒芒甘露",
+      "芋泥波波鲜奶",
+      "生打椰椰芒",
+      "满杯红柚",
+      "生椰芋泥波波"
+     ],
+     "details": [
+      {
+       "product_name": "多肉葡萄",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.2293,
+       "amount": 382704.35
+      },
+      {
+       "product_name": "烤黑糖波波鲜奶",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.1313,
+       "amount": 219163.91
+      },
+      {
+       "product_name": "多肉芒芒甘露",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0929,
+       "amount": 155049.05
+      },
+      {
+       "product_name": "芝芝桃桃",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0843,
+       "amount": 140713.98
+      },
+      {
+       "product_name": "芝芝莓莓",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0761,
+       "amount": 127020.74
+      },
+      {
+       "product_name": "芒芒甘露",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0425,
+       "amount": 71004.51
+      },
+      {
+       "product_name": "芋泥波波鲜奶",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0381,
+       "amount": 63609.97
+      },
+      {
+       "product_name": "生打椰椰芒",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0372,
+       "amount": 62098.1
+      },
+      {
+       "product_name": "满杯红柚",
+       "stores_valid": 78,
+       "store_coverage_rate": 0.9873,
+       "amount_share": 0.032,
+       "amount": 53356.11
+      },
+      {
+       "product_name": "生椰芋泥波波",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0315,
+       "amount": 52600.84
+      }
+     ]
+    },
+    {
+     "group": "铺货率≥中位·贡献<中位",
+     "n": 2,
+     "products": [
+      "芝芝葡萄",
+      "葡萄冻冻"
+     ],
+     "details": [
+      {
+       "product_name": "芝芝葡萄",
+       "stores_valid": 78,
+       "store_coverage_rate": 0.9873,
+       "amount_share": 0.0198,
+       "amount": 33029.38
+      },
+      {
+       "product_name": "葡萄冻冻",
+       "stores_valid": 79,
+       "store_coverage_rate": 1.0,
+       "amount_share": 0.0184,
+       "amount": 30660.1
+      }
+     ]
+    },
+    {
+     "group": "铺货率<中位·贡献≥中位",
+     "n": 1,
+     "products": [
+      "爆芋泥波波冰"
+     ],
+     "details": [
+      {
+       "product_name": "爆芋泥波波冰",
+       "stores_valid": 77,
+       "store_coverage_rate": 0.9747,
+       "amount_share": 0.0396,
+       "amount": 66033.22
+      }
+     ]
+    },
+    {
+     "group": "铺货率<中位·贡献<中位",
+     "n": 9,
+     "products": [
+      "布蕾脆脆芋泥",
+      "芝芝绿妍",
+      "芝芝芒芒",
+      "西瓜啵啵",
+      "杨枝甘露",
+      "多肉车厘",
+      "豆豆波波茶",
+      "金色山脉脱脂牛乳茶",
+      "轻负担纯绿妍"
+     ],
+     "details": [
+      {
+       "product_name": "布蕾脆脆芋泥",
+       "stores_valid": 71,
+       "store_coverage_rate": 0.8987,
+       "amount_share": 0.0311,
+       "amount": 51860.74
+      },
+      {
+       "product_name": "芝芝绿妍",
+       "stores_valid": 74,
+       "store_coverage_rate": 0.9367,
+       "amount_share": 0.0237,
+       "amount": 39531.17
+      },
+      {
+       "product_name": "芝芝芒芒",
+       "stores_valid": 12,
+       "store_coverage_rate": 0.1519,
+       "amount_share": 0.0188,
+       "amount": 31338.07
+      },
+      {
+       "product_name": "西瓜啵啵",
+       "stores_valid": 67,
+       "store_coverage_rate": 0.8481,
+       "amount_share": 0.0122,
+       "amount": 20366.17
+      },
+      {
+       "product_name": "杨枝甘露",
+       "stores_valid": 39,
+       "store_coverage_rate": 0.4937,
+       "amount_share": 0.0113,
+       "amount": 18915.15
+      },
+      {
+       "product_name": "多肉车厘",
+       "stores_valid": 60,
+       "store_coverage_rate": 0.7595,
+       "amount_share": 0.0104,
+       "amount": 17406.92
+      },
+      {
+       "product_name": "豆豆波波茶",
+       "stores_valid": 54,
+       "store_coverage_rate": 0.6835,
+       "amount_share": 0.0078,
+       "amount": 13028.26
+      },
+      {
+       "product_name": "金色山脉脱脂牛乳茶",
+       "stores_valid": 25,
+       "store_coverage_rate": 0.3165,
+       "amount_share": 0.004,
+       "amount": 6625.91
+      },
+      {
+       "product_name": "轻负担纯绿妍",
+       "stores_valid": 54,
+       "store_coverage_rate": 0.6835,
+       "amount_share": 0.0028,
+       "amount": 4640.42
+      }
+     ]
+    }
+   ]
+  },
+  "cross_amount_qty": {
+   "top10_by_amount": [
+    "多肉葡萄",
+    "烤黑糖波波鲜奶",
+    "多肉芒芒甘露",
+    "芝芝桃桃",
+    "芝芝莓莓",
+    "芒芒甘露",
+    "爆芋泥波波冰",
+    "芋泥波波鲜奶",
+    "生打椰椰芒",
+    "满杯红柚"
+   ],
+   "top10_by_qty": [
+    "多肉葡萄",
+    "烤黑糖波波鲜奶",
+    "多肉芒芒甘露",
+    "芝芝莓莓",
+    "芝芝桃桃",
+    "生打椰椰芒",
+    "芒芒甘露",
+    "芋泥波波鲜奶",
+    "生椰芋泥波波",
+    "爆芋泥波波冰"
+   ],
+   "in_amount_top10_not_qty": [
+    "满杯红柚"
+   ],
+   "in_qty_top10_not_amount": [
+    "生椰芋泥波波"
+   ],
+   "spearman_rank": 0.9757
+  },
+  "low_sample_products": [
+   {
+    "product_name": "清爽绿妍",
+    "records": 270,
+    "qty": 279,
+    "amount": 7070.34,
+    "months_covered": 12
+   },
+   {
+    "product_name": "纯绿妍",
+    "records": 50,
+    "qty": 57,
+    "amount": 1125.01,
+    "months_covered": 11
+   }
+  ]
+ },
+ "region": {
+  "provinces": [
+   {
+    "province": "上海",
+    "records": 60731,
+    "qty": 69522,
+    "amount": 1065608.33,
+    "cities": 1,
+    "stores": 28,
+    "amount_share": 0.6385,
+    "qty_share": 0.6304,
+    "avg_record_amount": 17.55,
+    "unit_price": 15.33,
+    "active_store_days": 9972,
+    "avg_amount_per_store_active_day": 106.86,
+    "valid_active_store_days": 9972,
+    "valid_stores": 28,
+    "avg_records_per_store_active_day_agg_all": 6.09,
+    "valid_records": 60731,
+    "avg_records_per_store_active_day_agg_valid": 6.09,
+    "store_level_records_per_active_day_all_mean": 6.05,
+    "store_level_records_per_active_day_all_median": 5.32,
+    "store_level_records_per_active_day_valid_mean": 6.05,
+    "store_level_records_per_active_day_valid_median": 5.32,
+    "active_days_median_all": 357.5,
+    "active_days_median_valid": 357.5
+   },
+   {
+    "province": "江苏",
+    "records": 28414,
+    "qty": 32758,
+    "amount": 485383.7,
+    "cities": 13,
+    "stores": 32,
+    "amount_share": 0.2908,
+    "qty_share": 0.2971,
+    "avg_record_amount": 17.08,
+    "unit_price": 14.82,
+    "active_store_days": 9927,
+    "avg_amount_per_store_active_day": 48.9,
+    "valid_active_store_days": 9927,
+    "valid_stores": 32,
+    "avg_records_per_store_active_day_agg_all": 2.86,
+    "valid_records": 28414,
+    "avg_records_per_store_active_day_agg_valid": 2.86,
+    "store_level_records_per_active_day_all_mean": 2.83,
+    "store_level_records_per_active_day_all_median": 2.69,
+    "store_level_records_per_active_day_valid_mean": 2.83,
+    "store_level_records_per_active_day_valid_median": 2.69,
+    "active_days_median_all": 312.0,
+    "active_days_median_valid": 312.0
+   },
+   {
+    "province": "浙江",
+    "records": 6882,
+    "qty": 7995,
+    "amount": 117960.39,
+    "cities": 8,
+    "stores": 22,
+    "amount_share": 0.0707,
+    "qty_share": 0.0725,
+    "avg_record_amount": 17.14,
+    "unit_price": 14.75,
+    "active_store_days": 3995,
+    "avg_amount_per_store_active_day": 29.53,
+    "valid_active_store_days": 3879,
+    "valid_stores": 19,
+    "avg_records_per_store_active_day_agg_all": 1.72,
+    "valid_records": 6753,
+    "avg_records_per_store_active_day_agg_valid": 1.74,
+    "store_level_records_per_active_day_all_mean": 1.59,
+    "store_level_records_per_active_day_all_median": 1.6,
+    "store_level_records_per_active_day_valid_mean": 1.67,
+    "store_level_records_per_active_day_valid_median": 1.68,
+    "active_days_median_all": 198.0,
+    "active_days_median_valid": 225.0
+   }
+  ],
+  "province_store_intensity_note": "分省单店活跃日记录数 = 单店销售记录数 / 单店活跃天数；同时输出全量门店与有效门店（活跃 ≥90 天）的均值、中位数及汇总口径，主报告引用有效门店均值与中位数。",
+  "cities": [
+   {
+    "province": "上海",
+    "city": "上海",
+    "records": 60731,
+    "qty": 69522,
+    "amount": 1065608.33,
+    "stores": 28,
+    "valid_stores": 28,
+    "amount_share": 0.6385,
+    "qty_share": 0.6304,
+    "avg_record_amount": 17.55,
+    "unit_price": 15.33,
+    "active_store_days": 9972,
+    "avg_amount_per_store_active_day": 106.86,
+    "is_low_sample": false,
+    "rank_amount": 1
+   },
+   {
+    "province": "江苏",
+    "city": "苏州",
+    "records": 8294,
+    "qty": 9718,
+    "amount": 138509.97,
+    "stores": 8,
+    "valid_stores": 8,
+    "amount_share": 0.083,
+    "qty_share": 0.0881,
+    "avg_record_amount": 16.7,
+    "unit_price": 14.25,
+    "active_store_days": 2570,
+    "avg_amount_per_store_active_day": 53.89,
+    "is_low_sample": false,
+    "rank_amount": 2
+   },
+   {
+    "province": "江苏",
+    "city": "南京",
+    "records": 5079,
+    "qty": 6047,
+    "amount": 88067.38,
+    "stores": 5,
+    "valid_stores": 5,
+    "amount_share": 0.0528,
+    "qty_share": 0.0548,
+    "avg_record_amount": 17.34,
+    "unit_price": 14.56,
+    "active_store_days": 1628,
+    "avg_amount_per_store_active_day": 54.1,
+    "is_low_sample": false,
+    "rank_amount": 3
+   },
+   {
+    "province": "浙江",
+    "city": "杭州",
+    "records": 5095,
+    "qty": 5858,
+    "amount": 85616.37,
+    "stores": 11,
+    "valid_stores": 11,
+    "amount_share": 0.0513,
+    "qty_share": 0.0531,
+    "avg_record_amount": 16.8,
+    "unit_price": 14.62,
+    "active_store_days": 2718,
+    "avg_amount_per_store_active_day": 31.5,
+    "is_low_sample": false,
+    "rank_amount": 4
+   },
+   {
+    "province": "江苏",
+    "city": "无锡",
+    "records": 3166,
+    "qty": 3567,
+    "amount": 54170.68,
+    "stores": 4,
+    "valid_stores": 4,
+    "amount_share": 0.0325,
+    "qty_share": 0.0323,
+    "avg_record_amount": 17.11,
+    "unit_price": 15.19,
+    "active_store_days": 1207,
+    "avg_amount_per_store_active_day": 44.88,
+    "is_low_sample": false,
+    "rank_amount": 5
+   },
+   {
+    "province": "江苏",
+    "city": "昆山",
+    "records": 2339,
+    "qty": 2537,
+    "amount": 41370.73,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0248,
+    "qty_share": 0.023,
+    "avg_record_amount": 17.69,
+    "unit_price": 16.31,
+    "active_store_days": 671,
+    "avg_amount_per_store_active_day": 61.66,
+    "is_low_sample": false,
+    "rank_amount": 6
+   },
+   {
+    "province": "江苏",
+    "city": "常州",
+    "records": 1749,
+    "qty": 1989,
+    "amount": 29990.09,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.018,
+    "qty_share": 0.018,
+    "avg_record_amount": 17.15,
+    "unit_price": 15.08,
+    "active_store_days": 636,
+    "avg_amount_per_store_active_day": 47.15,
+    "is_low_sample": false,
+    "rank_amount": 7
+   },
+   {
+    "province": "江苏",
+    "city": "南通",
+    "records": 1644,
+    "qty": 1917,
+    "amount": 28469.19,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0171,
+    "qty_share": 0.0174,
+    "avg_record_amount": 17.32,
+    "unit_price": 14.85,
+    "active_store_days": 620,
+    "avg_amount_per_store_active_day": 45.92,
+    "is_low_sample": false,
+    "rank_amount": 8
+   },
+   {
+    "province": "江苏",
+    "city": "扬州",
+    "records": 1586,
+    "qty": 1856,
+    "amount": 27302.71,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0164,
+    "qty_share": 0.0168,
+    "avg_record_amount": 17.21,
+    "unit_price": 14.71,
+    "active_store_days": 608,
+    "avg_amount_per_store_active_day": 44.91,
+    "is_low_sample": false,
+    "rank_amount": 9
+   },
+   {
+    "province": "江苏",
+    "city": "徐州",
+    "records": 1480,
+    "qty": 1701,
+    "amount": 25570.12,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0153,
+    "qty_share": 0.0154,
+    "avg_record_amount": 17.28,
+    "unit_price": 15.03,
+    "active_store_days": 580,
+    "avg_amount_per_store_active_day": 44.09,
+    "is_low_sample": false,
+    "rank_amount": 10
+   },
+   {
+    "province": "浙江",
+    "city": "宁波",
+    "records": 767,
+    "qty": 914,
+    "amount": 14136.74,
+    "stores": 3,
+    "valid_stores": 3,
+    "amount_share": 0.0085,
+    "qty_share": 0.0083,
+    "avg_record_amount": 18.43,
+    "unit_price": 15.47,
+    "active_store_days": 505,
+    "avg_amount_per_store_active_day": 27.99,
+    "is_low_sample": false,
+    "rank_amount": 11
+   },
+   {
+    "province": "江苏",
+    "city": "镇江",
+    "records": 667,
+    "qty": 731,
+    "amount": 12097.33,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0072,
+    "qty_share": 0.0066,
+    "avg_record_amount": 18.14,
+    "unit_price": 16.55,
+    "active_store_days": 289,
+    "avg_amount_per_store_active_day": 41.86,
+    "is_low_sample": false,
+    "rank_amount": 12
+   },
+   {
+    "province": "江苏",
+    "city": "泰州",
+    "records": 657,
+    "qty": 732,
+    "amount": 10688.2,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0064,
+    "qty_share": 0.0066,
+    "avg_record_amount": 16.27,
+    "unit_price": 14.6,
+    "active_store_days": 284,
+    "avg_amount_per_store_active_day": 37.63,
+    "is_low_sample": false,
+    "rank_amount": 13
+   },
+   {
+    "province": "江苏",
+    "city": "盐城",
+    "records": 619,
+    "qty": 731,
+    "amount": 10252.56,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0061,
+    "qty_share": 0.0066,
+    "avg_record_amount": 16.56,
+    "unit_price": 14.03,
+    "active_store_days": 283,
+    "avg_amount_per_store_active_day": 36.23,
+    "is_low_sample": false,
+    "rank_amount": 14
+   },
+   {
+    "province": "江苏",
+    "city": "淮安",
+    "records": 581,
+    "qty": 613,
+    "amount": 9578.88,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0057,
+    "qty_share": 0.0056,
+    "avg_record_amount": 16.49,
+    "unit_price": 15.63,
+    "active_store_days": 281,
+    "avg_amount_per_store_active_day": 34.09,
+    "is_low_sample": false,
+    "rank_amount": 15
+   },
+   {
+    "province": "江苏",
+    "city": "连云港",
+    "records": 553,
+    "qty": 619,
+    "amount": 9315.86,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0056,
+    "qty_share": 0.0056,
+    "avg_record_amount": 16.85,
+    "unit_price": 15.05,
+    "active_store_days": 270,
+    "avg_amount_per_store_active_day": 34.5,
+    "is_low_sample": false,
+    "rank_amount": 16
+   },
+   {
+    "province": "浙江",
+    "city": "温州",
+    "records": 452,
+    "qty": 553,
+    "amount": 8178.47,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0049,
+    "qty_share": 0.005,
+    "avg_record_amount": 18.09,
+    "unit_price": 14.79,
+    "active_store_days": 310,
+    "avg_amount_per_store_active_day": 26.38,
+    "is_low_sample": false,
+    "rank_amount": 17
+   },
+   {
+    "province": "浙江",
+    "city": "嘉兴",
+    "records": 336,
+    "qty": 405,
+    "amount": 5881.51,
+    "stores": 2,
+    "valid_stores": 2,
+    "amount_share": 0.0035,
+    "qty_share": 0.0037,
+    "avg_record_amount": 17.5,
+    "unit_price": 14.52,
+    "active_store_days": 255,
+    "avg_amount_per_store_active_day": 23.06,
+    "is_low_sample": false,
+    "rank_amount": 18
+   },
+   {
+    "province": "浙江",
+    "city": "绍兴",
+    "records": 103,
+    "qty": 121,
+    "amount": 1863.31,
+    "stores": 1,
+    "valid_stores": 1,
+    "amount_share": 0.0011,
+    "qty_share": 0.0011,
+    "avg_record_amount": 18.09,
+    "unit_price": 15.4,
+    "active_store_days": 91,
+    "avg_amount_per_store_active_day": 20.48,
+    "is_low_sample": true,
+    "rank_amount": 19
+   },
+   {
+    "province": "浙江",
+    "city": "金华",
+    "records": 99,
+    "qty": 109,
+    "amount": 1744.98,
+    "stores": 1,
+    "valid_stores": 0,
+    "amount_share": 0.001,
+    "qty_share": 0.001,
+    "avg_record_amount": 17.63,
+    "unit_price": 16.01,
+    "active_store_days": 87,
+    "avg_amount_per_store_active_day": 20.06,
+    "is_low_sample": true,
+    "rank_amount": 20
+   },
+   {
+    "province": "浙江",
+    "city": "台州",
+    "records": 27,
+    "qty": 29,
+    "amount": 436.29,
+    "stores": 1,
+    "valid_stores": 0,
+    "amount_share": 0.0003,
+    "qty_share": 0.0003,
+    "avg_record_amount": 16.16,
+    "unit_price": 15.04,
+    "active_store_days": 26,
+    "avg_amount_per_store_active_day": 16.78,
+    "is_low_sample": true,
+    "rank_amount": 21
+   },
+   {
+    "province": "浙江",
+    "city": "湖州",
+    "records": 3,
+    "qty": 6,
+    "amount": 102.72,
+    "stores": 1,
+    "valid_stores": 0,
+    "amount_share": 0.0001,
+    "qty_share": 0.0001,
+    "avg_record_amount": 34.24,
+    "unit_price": 17.12,
+    "active_store_days": 3,
+    "avg_amount_per_store_active_day": 34.24,
+    "is_low_sample": true,
+    "rank_amount": 22
+   }
+  ],
+  "city_concentration": {
+   "cr1": 0.6385,
+   "cr3": 0.7742,
+   "cr5": 0.858,
+   "cr10": 0.9495,
+   "hhi": 4230.6,
+   "norm_entropy": 0.4977,
+   "n_groups": 22,
+   "top3_names": [
+    "上海",
+    "苏州",
+    "南京"
+   ]
+  },
+  "districts_top10": [
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "浦东新区",
+    "records": 14880,
+    "qty": 17292,
+    "amount": 262518.0,
+    "stores": 6,
+    "amount_share": 0.1573,
+    "active_store_days": 2140,
+    "avg_amount_per_store_active_day": 122.67,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "静安区",
+    "records": 10729,
+    "qty": 12603,
+    "amount": 203557.04,
+    "stores": 4,
+    "amount_share": 0.122,
+    "active_store_days": 1436,
+    "avg_amount_per_store_active_day": 141.75,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "徐汇区",
+    "records": 5726,
+    "qty": 6889,
+    "amount": 100903.4,
+    "stores": 3,
+    "amount_share": 0.0605,
+    "active_store_days": 1063,
+    "avg_amount_per_store_active_day": 94.92,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "黄浦区",
+    "records": 4178,
+    "qty": 4493,
+    "amount": 77319.02,
+    "stores": 2,
+    "amount_share": 0.0463,
+    "active_store_days": 717,
+    "avg_amount_per_store_active_day": 107.84,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "长宁区",
+    "records": 4174,
+    "qty": 4790,
+    "amount": 75251.19,
+    "stores": 2,
+    "amount_share": 0.0451,
+    "active_store_days": 718,
+    "avg_amount_per_store_active_day": 104.81,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "杨浦区",
+    "records": 4080,
+    "qty": 4463,
+    "amount": 59840.52,
+    "stores": 2,
+    "amount_share": 0.0359,
+    "active_store_days": 709,
+    "avg_amount_per_store_active_day": 84.4,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "闵行区",
+    "records": 3627,
+    "qty": 3983,
+    "amount": 59162.56,
+    "stores": 2,
+    "amount_share": 0.0354,
+    "active_store_days": 712,
+    "avg_amount_per_store_active_day": 83.09,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "普陀区",
+    "records": 3127,
+    "qty": 3307,
+    "amount": 50600.79,
+    "stores": 1,
+    "amount_share": 0.0303,
+    "active_store_days": 364,
+    "avg_amount_per_store_active_day": 139.01,
+    "is_low_sample": false
+   },
+   {
+    "province": "江苏",
+    "city": "苏州",
+    "district": "工业园区",
+    "records": 2583,
+    "qty": 3035,
+    "amount": 44975.04,
+    "stores": 2,
+    "amount_share": 0.0269,
+    "active_store_days": 687,
+    "avg_amount_per_store_active_day": 65.47,
+    "is_low_sample": false
+   },
+   {
+    "province": "上海",
+    "city": "上海",
+    "district": "虹口区",
+    "records": 1902,
+    "qty": 2148,
+    "amount": 34523.47,
+    "stores": 1,
+    "amount_share": 0.0207,
+    "active_store_days": 355,
+    "avg_amount_per_store_active_day": 97.25,
+    "is_low_sample": false
+   }
+  ],
+  "districts_low_sample": [
+   {
+    "province": "浙江",
+    "city": "宁波",
+    "district": "海曙区",
+    "records": 288,
+    "qty": 349,
+    "amount": 5316.12
+   },
+   {
+    "province": "浙江",
+    "city": "嘉兴",
+    "district": "南湖区",
+    "records": 195,
+    "qty": 235,
+    "amount": 3363.52
+   },
+   {
+    "province": "浙江",
+    "city": "嘉兴",
+    "district": "秀洲区",
+    "records": 141,
+    "qty": 170,
+    "amount": 2517.99
+   },
+   {
+    "province": "浙江",
+    "city": "绍兴",
+    "district": "越城区",
+    "records": 103,
+    "qty": 121,
+    "amount": 1863.31
+   },
+   {
+    "province": "浙江",
+    "city": "金华",
+    "district": "婺城区",
+    "records": 99,
+    "qty": 109,
+    "amount": 1744.98
+   },
+   {
+    "province": "浙江",
+    "city": "台州",
+    "district": "椒江区",
+    "records": 27,
+    "qty": 29,
+    "amount": 436.29
+   },
+   {
+    "province": "浙江",
+    "city": "湖州",
+    "district": "吴兴区",
+    "records": 3,
+    "qty": 6,
+    "amount": 102.72
+   }
+  ],
+  "district_concentration": {
+   "cr1": 0.1573,
+   "cr3": 0.3397,
+   "cr5": 0.4311,
+   "cr10": 0.5804,
+   "hhi": 568.2,
+   "norm_entropy": 0.842,
+   "n_groups": 60,
+   "top3_names": [
+    "浦东新区",
+    "静安区",
+    "徐汇区"
+   ]
+  },
+  "low_sample_cities": [
+   {
+    "province": "浙江",
+    "city": "绍兴",
+    "records": 103,
+    "amount": 1863.31
+   },
+   {
+    "province": "浙江",
+    "city": "金华",
+    "records": 99,
+    "amount": 1744.98
+   },
+   {
+    "province": "浙江",
+    "city": "台州",
+    "records": 27,
+    "amount": 436.29
+   },
+   {
+    "province": "浙江",
+    "city": "湖州",
+    "records": 3,
+    "amount": 102.72
+   }
+  ]
+ },
+ "store": {
+  "sample": "有效门店（活跃天数 ≥ 90 天）",
+  "n": 79,
+  "cut_avg_daily_amount": 50.83,
+  "cut_product_width": 19.0,
+  "cut_rule": "有效门店中位数（≥切点归高）",
+  "quadrants": [
+   {
+    "quadrant": "高效率·高宽度",
+    "n": 34,
+    "amount_share": 0.6914,
+    "avg_daily_amount_median": 82.32,
+    "product_width_median": 21.0,
+    "stores": [
+     "上海迪士尼小镇店",
+     "上海兴业太古汇店",
+     "上海静安嘉里中心店",
+     "上海环球港店",
+     "上海长宁来福士店",
+     "上海正大广场店",
+     "上海张江科学之门店",
+     "上海前滩太古里店",
+     "上海港汇恒隆广场店",
+     "上海静安大悦城店",
+     "上海五角场万达店",
+     "上海瑞虹天地太阳宫店",
+     "上海陆家嘴中心店",
+     "上海南翔印象城店",
+     "上海七宝万科广场店",
+     "上海新天地店",
+     "上海青浦宝龙广场店",
+     "上海大宁国际店",
+     "上海虹桥天地店",
+     "上海徐家汇美罗城店",
+     "上海南京西路店",
+     "上海中山公园龙之梦店",
+     "昆山花桥万科广场店",
+     "苏州中心店",
+     "南京德基广场店",
+     "苏州平江万达店",
+     "苏州久光百货店",
+     "苏州吴江万宝盛店",
+     "上海金桥国际店",
+     "上海奉贤百联店",
+     "昆山万象汇店",
+     "上海控江路店",
+     "无锡恒隆广场店",
+     "南京新街口店"
+    ]
+   },
+   {
+    "quadrant": "高效率·低宽度",
+    "n": 6,
+    "amount_share": 0.0892,
+    "avg_daily_amount_median": 70.84,
+    "product_width_median": 18.0,
+    "stores": [
+     "上海环贸iapm店",
+     "上海世纪汇广场店",
+     "上海松江万达店",
+     "苏州观前街店",
+     "南京景枫中心店",
+     "南京仙林金鹰店"
+    ]
+   },
+   {
+    "quadrant": "低效率·高宽度",
+    "n": 21,
+    "amount_share": 0.1392,
+    "avg_daily_amount_median": 39.32,
+    "product_width_median": 19.0,
+    "stores": [
+     "南京虹悦城店",
+     "常州武进万达店",
+     "徐州万达店",
+     "扬州万达店",
+     "南通圆融广场店",
+     "常州吾悦广场店",
+     "镇江八佰伴店",
+     "扬州金鹰店",
+     "江阴八佰伴店",
+     "徐州金鹰店",
+     "常熟万达店",
+     "泰州万达店",
+     "盐城金鹰店",
+     "宜兴万达店",
+     "连云港万达店",
+     "淮安万达店",
+     "杭州城西银泰城店",
+     "杭州金沙天街店",
+     "杭州万象城店",
+     "宁波天一广场店",
+     "温州江南里店"
+    ]
+   },
+   {
+    "quadrant": "低效率·低宽度",
+    "n": 18,
+    "amount_share": 0.0802,
+    "avg_daily_amount_median": 30.98,
+    "product_width_median": 17.0,
+    "stores": [
+     "无锡八佰伴店",
+     "南通八佰伴店",
+     "太仓万达店",
+     "杭州西溪印象城店",
+     "杭州湖滨银泰in77店",
+     "张家港万达店",
+     "杭州滨江龙湖天街店",
+     "杭州临平银泰城店",
+     "杭州大厦店",
+     "杭州远洋乐堤港店",
+     "杭州余杭万达店",
+     "温州万象城店",
+     "宁波万象城店",
+     "杭州萧山万象汇店",
+     "宁波鄞州万达店",
+     "嘉兴万达店",
+     "嘉兴八佰伴店",
+     "绍兴万达店"
+    ]
+   }
+  ],
+  "top10_avg_daily_amount": [
+   {
+    "store_name": "上海迪士尼小镇店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 88024.89,
+    "active_days": 365,
+    "avg_daily_amount": 241.16,
+    "avg_daily_records": 14.56,
+    "unit_price": 15.58,
+    "product_width": 22,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海兴业太古汇店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 78162.47,
+    "active_days": 365,
+    "avg_daily_amount": 214.14,
+    "avg_daily_records": 9.6,
+    "unit_price": 18.18,
+    "product_width": 20,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海静安嘉里中心店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 58214.16,
+    "active_days": 365,
+    "avg_daily_amount": 159.49,
+    "avg_daily_records": 10.04,
+    "unit_price": 14.33,
+    "product_width": 19,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海环球港店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 50600.79,
+    "active_days": 364,
+    "avg_daily_amount": 139.01,
+    "avg_daily_records": 8.59,
+    "unit_price": 15.3,
+    "product_width": 21,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海长宁来福士店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 50318.26,
+    "active_days": 363,
+    "avg_daily_amount": 138.62,
+    "avg_daily_records": 7.2,
+    "unit_price": 16.33,
+    "product_width": 23,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海正大广场店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 47013.04,
+    "active_days": 364,
+    "avg_daily_amount": 129.16,
+    "avg_daily_records": 7.07,
+    "unit_price": 17.03,
+    "product_width": 20,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海张江科学之门店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 43935.05,
+    "active_days": 353,
+    "avg_daily_amount": 124.46,
+    "avg_daily_records": 4.34,
+    "unit_price": 18.56,
+    "product_width": 23,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海前滩太古里店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 44079.55,
+    "active_days": 365,
+    "avg_daily_amount": 120.77,
+    "avg_daily_records": 7.33,
+    "unit_price": 14.1,
+    "product_width": 21,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海港汇恒隆广场店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 41304.14,
+    "active_days": 358,
+    "avg_daily_amount": 115.37,
+    "avg_daily_records": 6.1,
+    "unit_price": 17.45,
+    "product_width": 21,
+    "quadrant": "高效率·高宽度"
+   },
+   {
+    "store_name": "上海静安大悦城店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 41291.1,
+    "active_days": 360,
+    "avg_daily_amount": 114.7,
+    "avg_daily_records": 5.91,
+    "unit_price": 15.65,
+    "product_width": 21,
+    "quadrant": "高效率·高宽度"
+   }
+  ],
+  "bottom5_avg_daily_amount": [
+   {
+    "store_name": "宁波鄞州万达店",
+    "province": "浙江",
+    "city": "宁波",
+    "amount": 4057.17,
+    "active_days": 153,
+    "avg_daily_amount": 26.52,
+    "product_width": 14,
+    "quadrant": "低效率·低宽度"
+   },
+   {
+    "store_name": "温州江南里店",
+    "province": "浙江",
+    "city": "温州",
+    "amount": 3780.22,
+    "active_days": 156,
+    "avg_daily_amount": 24.23,
+    "product_width": 19,
+    "quadrant": "低效率·高宽度"
+   },
+   {
+    "store_name": "嘉兴万达店",
+    "province": "浙江",
+    "city": "嘉兴",
+    "amount": 3363.52,
+    "active_days": 143,
+    "avg_daily_amount": 23.52,
+    "product_width": 16,
+    "quadrant": "低效率·低宽度"
+   },
+   {
+    "store_name": "嘉兴八佰伴店",
+    "province": "浙江",
+    "city": "嘉兴",
+    "amount": 2517.99,
+    "active_days": 112,
+    "avg_daily_amount": 22.48,
+    "product_width": 17,
+    "quadrant": "低效率·低宽度"
+   },
+   {
+    "store_name": "绍兴万达店",
+    "province": "浙江",
+    "city": "绍兴",
+    "amount": 1863.31,
+    "active_days": 91,
+    "avg_daily_amount": 20.48,
+    "product_width": 16,
+    "quadrant": "低效率·低宽度"
+   }
+  ],
+  "top10_amount": [
+   {
+    "store_name": "上海迪士尼小镇店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 88024.89,
+    "amount_share": 0.0527,
+    "active_days": 365,
+    "avg_daily_amount": 241.16
+   },
+   {
+    "store_name": "上海兴业太古汇店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 78162.47,
+    "amount_share": 0.0468,
+    "active_days": 365,
+    "avg_daily_amount": 214.14
+   },
+   {
+    "store_name": "上海静安嘉里中心店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 58214.16,
+    "amount_share": 0.0349,
+    "active_days": 365,
+    "avg_daily_amount": 159.49
+   },
+   {
+    "store_name": "上海环球港店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 50600.79,
+    "amount_share": 0.0303,
+    "active_days": 364,
+    "avg_daily_amount": 139.01
+   },
+   {
+    "store_name": "上海长宁来福士店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 50318.26,
+    "amount_share": 0.0301,
+    "active_days": 363,
+    "avg_daily_amount": 138.62
+   },
+   {
+    "store_name": "上海正大广场店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 47013.04,
+    "amount_share": 0.0282,
+    "active_days": 364,
+    "avg_daily_amount": 129.16
+   },
+   {
+    "store_name": "上海前滩太古里店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 44079.55,
+    "amount_share": 0.0264,
+    "active_days": 365,
+    "avg_daily_amount": 120.77
+   },
+   {
+    "store_name": "上海张江科学之门店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 43935.05,
+    "amount_share": 0.0263,
+    "active_days": 353,
+    "avg_daily_amount": 124.46
+   },
+   {
+    "store_name": "上海港汇恒隆广场店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 41304.14,
+    "amount_share": 0.0247,
+    "active_days": 358,
+    "avg_daily_amount": 115.37
+   },
+   {
+    "store_name": "上海静安大悦城店",
+    "province": "上海",
+    "city": "上海",
+    "amount": 41291.1,
+    "amount_share": 0.0247,
+    "active_days": 360,
+    "avg_daily_amount": 114.7
+   }
+  ],
+  "summary": {
+   "avg_daily_amount_min": 20.48,
+   "avg_daily_amount_median": 50.83,
+   "avg_daily_amount_max": 241.16,
+   "product_width_min": 14,
+   "product_width_median": 19.0,
+   "product_width_max": 23,
+   "active_days_min": 91,
+   "active_days_median": 321.0,
+   "top1_avg_daily_amount_over_median": 4.74,
+   "stores_full_year": 4,
+   "stores_ge300d": 47
+  },
+  "invalid_stores": [
+   {
+    "store_name": "湖州东吴银泰城店",
+    "province": "浙江",
+    "city": "湖州",
+    "district": "吴兴区",
+    "records": 3,
+    "amount": 102.72,
+    "active_days": 3
+   },
+   {
+    "store_name": "台州银泰城店",
+    "province": "浙江",
+    "city": "台州",
+    "district": "椒江区",
+    "records": 27,
+    "amount": 436.29,
+    "active_days": 26
+   },
+   {
+    "store_name": "金华万达店",
+    "province": "浙江",
+    "city": "金华",
+    "district": "婺城区",
+    "records": 99,
+    "amount": 1744.98,
+    "active_days": 87
+   }
+  ]
+ },
+ "channel": {
+  "list": [
+   {
+    "channel": "堂食",
+    "records": 48158,
+    "qty": 57145,
+    "amount": 814439.51,
+    "amount_share": 0.488,
+    "qty_share": 0.5182,
+    "avg_record_amount": 16.91,
+    "unit_price": 14.25,
+    "product_count": 23,
+    "store_count": 81,
+    "valid_store_count": 79,
+    "city_count": 21,
+    "province_count": 3,
+    "months_covered": 12,
+    "product_entropy_raw": 2.4077,
+    "product_entropy_norm": 0.7576,
+    "multi_record_share": 0.1151,
+    "monthly_cv": 0.3343,
+    "weekend_amount_share": 0.4332,
+    "peak_period": "晚间",
+    "peak_period_share": 0.4046,
+    "active_store_days": 18611,
+    "avg_amount_per_store_active_day": 43.76
+   },
+   {
+    "channel": "美团",
+    "records": 26224,
+    "qty": 28584,
+    "amount": 474818.11,
+    "amount_share": 0.2845,
+    "qty_share": 0.2592,
+    "avg_record_amount": 18.11,
+    "unit_price": 16.61,
+    "product_count": 24,
+    "store_count": 74,
+    "valid_store_count": 72,
+    "city_count": 20,
+    "province_count": 3,
+    "months_covered": 12,
+    "product_entropy_raw": 2.6818,
+    "product_entropy_norm": 0.8438,
+    "multi_record_share": 0.0563,
+    "monthly_cv": 0.3214,
+    "weekend_amount_share": 0.4322,
+    "peak_period": "晚间",
+    "peak_period_share": 0.3119,
+    "active_store_days": 11270,
+    "avg_amount_per_store_active_day": 42.13
+   },
+   {
+    "channel": "小程序",
+    "records": 9522,
+    "qty": 10752,
+    "amount": 158533.61,
+    "amount_share": 0.095,
+    "qty_share": 0.0975,
+    "avg_record_amount": 16.65,
+    "unit_price": 14.74,
+    "product_count": 23,
+    "store_count": 77,
+    "valid_store_count": 75,
+    "city_count": 21,
+    "province_count": 3,
+    "months_covered": 12,
+    "product_entropy_raw": 2.6671,
+    "product_entropy_norm": 0.8392,
+    "multi_record_share": 0.0807,
+    "monthly_cv": 0.3231,
+    "weekend_amount_share": 0.4264,
+    "peak_period": "晚间",
+    "peak_period_share": 0.4145,
+    "active_store_days": 5602,
+    "avg_amount_per_store_active_day": 28.3
+   },
+   {
+    "channel": "京东",
+    "records": 8454,
+    "qty": 9679,
+    "amount": 147254.36,
+    "amount_share": 0.0882,
+    "qty_share": 0.0878,
+    "avg_record_amount": 17.42,
+    "unit_price": 15.21,
+    "product_count": 24,
+    "store_count": 81,
+    "valid_store_count": 79,
+    "city_count": 21,
+    "province_count": 3,
+    "months_covered": 12,
+    "product_entropy_raw": 2.6215,
+    "product_entropy_norm": 0.8249,
+    "multi_record_share": 0.0911,
+    "monthly_cv": 0.3079,
+    "weekend_amount_share": 0.4234,
+    "peak_period": "晚间",
+    "peak_period_share": 0.3853,
+    "active_store_days": 6603,
+    "avg_amount_per_store_active_day": 22.3
+   },
+   {
+    "channel": "饿了么",
+    "records": 3669,
+    "qty": 4115,
+    "amount": 73906.83,
+    "amount_share": 0.0443,
+    "qty_share": 0.0373,
+    "avg_record_amount": 20.14,
+    "unit_price": 17.96,
+    "product_count": 24,
+    "store_count": 55,
+    "valid_store_count": 53,
+    "city_count": 20,
+    "province_count": 3,
+    "months_covered": 12,
+    "product_entropy_raw": 2.6845,
+    "product_entropy_norm": 0.8447,
+    "multi_record_share": 0.0741,
+    "monthly_cv": 0.3161,
+    "weekend_amount_share": 0.4329,
+    "peak_period": "晚间",
+    "peak_period_share": 0.3404,
+    "active_store_days": 2939,
+    "avg_amount_per_store_active_day": 25.15
+   }
+  ],
+  "period_amount": [
+   {
+    "channel": "京东",
+    "凌晨": 720.86,
+    "上午": 6715.17,
+    "午间": 31643.7,
+    "下午": 37360.01,
+    "晚间": 56739.05,
+    "深夜": 14075.57
+   },
+   {
+    "channel": "堂食",
+    "凌晨": 2874.99,
+    "上午": 28060.0,
+    "午间": 171223.4,
+    "下午": 201252.88,
+    "晚间": 329498.44,
+    "深夜": 81529.8
+   },
+   {
+    "channel": "小程序",
+    "凌晨": 61.61,
+    "上午": 6259.22,
+    "午间": 40413.76,
+    "下午": 37807.59,
+    "晚间": 65713.51,
+    "深夜": 8277.92
+   },
+   {
+    "channel": "美团",
+    "凌晨": 5184.84,
+    "上午": 30018.7,
+    "午间": 109168.35,
+    "下午": 132181.37,
+    "晚间": 148111.84,
+    "深夜": 50153.01
+   },
+   {
+    "channel": "饿了么",
+    "凌晨": 2240.44,
+    "上午": 5130.73,
+    "午间": 14795.76,
+    "下午": 16334.97,
+    "晚间": 25154.43,
+    "深夜": 10250.5
+   }
+  ],
+  "period_share": [
+   {
+    "channel": "京东",
+    "凌晨": 0.0049,
+    "上午": 0.0456,
+    "午间": 0.2149,
+    "下午": 0.2537,
+    "晚间": 0.3853,
+    "深夜": 0.0956
+   },
+   {
+    "channel": "堂食",
+    "凌晨": 0.0035,
+    "上午": 0.0345,
+    "午间": 0.2102,
+    "下午": 0.2471,
+    "晚间": 0.4046,
+    "深夜": 0.1001
+   },
+   {
+    "channel": "小程序",
+    "凌晨": 0.0004,
+    "上午": 0.0395,
+    "午间": 0.2549,
+    "下午": 0.2385,
+    "晚间": 0.4145,
+    "深夜": 0.0522
+   },
+   {
+    "channel": "美团",
+    "凌晨": 0.0109,
+    "上午": 0.0632,
+    "午间": 0.2299,
+    "下午": 0.2784,
+    "晚间": 0.3119,
+    "深夜": 0.1056
+   },
+   {
+    "channel": "饿了么",
+    "凌晨": 0.0303,
+    "上午": 0.0694,
+    "午间": 0.2002,
+    "下午": 0.221,
+    "晚间": 0.3404,
+    "深夜": 0.1387
+   }
+  ],
+  "concentration": {
+   "cr1": 0.488,
+   "cr3": 0.8675,
+   "cr5": 1.0,
+   "cr10": 1.0,
+   "hhi": 3378.5,
+   "norm_entropy": 0.7975,
+   "n_groups": 5,
+   "top3_names": [
+    "堂食",
+    "美团",
+    "小程序"
+   ]
+  }
+ },
+ "quantity_price_structure": {
+  "qty_band": [
+   {
+    "qty_value": 1,
+    "records": 87196,
+    "amount": 1370731.11,
+    "qty": 87196,
+    "record_share": 0.908,
+    "qty_share": 0.7907,
+    "amount_share": 0.8213,
+    "avg_record_amount": 15.72,
+    "unit_price": 15.72
+   },
+   {
+    "qty_value": 2,
+    "records": 3890,
+    "amount": 105204.52,
+    "qty": 7780,
+    "record_share": 0.0405,
+    "qty_share": 0.0706,
+    "amount_share": 0.063,
+    "avg_record_amount": 27.04,
+    "unit_price": 13.52
+   },
+   {
+    "qty_value": 3,
+    "records": 4465,
+    "amount": 170805.36,
+    "qty": 13395,
+    "record_share": 0.0465,
+    "qty_share": 0.1215,
+    "amount_share": 0.1023,
+    "avg_record_amount": 38.25,
+    "unit_price": 12.75
+   },
+   {
+    "qty_value": 4,
+    "records": 476,
+    "amount": 22211.43,
+    "qty": 1904,
+    "record_share": 0.005,
+    "qty_share": 0.0173,
+    "amount_share": 0.0133,
+    "avg_record_amount": 46.66,
+    "unit_price": 11.67
+   }
+  ],
+  "price_band": [
+   {
+    "price_band": "<10元",
+    "records": 10379,
+    "qty": 13605,
+    "amount": 117514.04,
+    "record_share": 0.1081,
+    "amount_share": 0.0704,
+    "unit_price": 8.64
+   },
+   {
+    "price_band": "10–14.99元",
+    "records": 37957,
+    "qty": 45306,
+    "amount": 561639.03,
+    "record_share": 0.3953,
+    "amount_share": 0.3365,
+    "unit_price": 12.4
+   },
+   {
+    "price_band": "15–19.99元",
+    "records": 32402,
+    "qty": 34916,
+    "amount": 599281.97,
+    "record_share": 0.3374,
+    "amount_share": 0.3591,
+    "unit_price": 17.16
+   },
+   {
+    "price_band": "≥20元",
+    "records": 15289,
+    "qty": 16448,
+    "amount": 390517.38,
+    "record_share": 0.1592,
+    "amount_share": 0.234,
+    "unit_price": 23.74
+   }
+  ]
+ },
+ "cross": {
+  "month_channel": {
+   "pivot_amount": [
+    {
+     "month": "2025-01",
+     "京东": 14545.08,
+     "堂食": 78762.71,
+     "小程序": 15183.32,
+     "美团": 46531.38,
+     "饿了么": 7337.85
+    },
+    {
+     "month": "2025-02",
+     "京东": 15866.71,
+     "堂食": 89413.13,
+     "小程序": 18055.48,
+     "美团": 51030.7,
+     "饿了么": 7620.61
+    },
+    {
+     "month": "2025-03",
+     "京东": 10586.33,
+     "堂食": 56807.99,
+     "小程序": 10323.51,
+     "美团": 32774.19,
+     "饿了么": 5456.82
+    },
+    {
+     "month": "2025-04",
+     "京东": 9084.73,
+     "堂食": 50089.07,
+     "小程序": 10244.04,
+     "美团": 30177.14,
+     "饿了么": 5305.77
+    },
+    {
+     "month": "2025-05",
+     "京东": 9870.48,
+     "堂食": 52837.81,
+     "小程序": 10800.71,
+     "美团": 31598.59,
+     "饿了么": 4439.7
+    },
+    {
+     "month": "2025-06",
+     "京东": 10215.86,
+     "堂食": 52789.07,
+     "小程序": 10529.55,
+     "美团": 30543.97,
+     "饿了么": 4758.15
+    },
+    {
+     "month": "2025-07",
+     "京东": 18588.54,
+     "堂食": 109183.35,
+     "小程序": 20453.9,
+     "美团": 61890.79,
+     "饿了么": 9794.83
+    },
+    {
+     "month": "2025-08",
+     "京东": 20061.64,
+     "堂食": 113432.9,
+     "小程序": 21804.38,
+     "美团": 65927.48,
+     "饿了么": 10010.1
+    },
+    {
+     "month": "2025-09",
+     "京东": 10375.69,
+     "堂食": 51537.98,
+     "小程序": 10499.44,
+     "美团": 30484.81,
+     "饿了么": 4310.66
+    },
+    {
+     "month": "2025-10",
+     "京东": 9797.68,
+     "堂食": 51088.35,
+     "小程序": 10142.28,
+     "美团": 31309.82,
+     "饿了么": 4996.64
+    },
+    {
+     "month": "2025-11",
+     "京东": 9406.22,
+     "堂食": 54113.89,
+     "小程序": 9760.04,
+     "美团": 31562.88,
+     "饿了么": 4999.99
+    },
+    {
+     "month": "2025-12",
+     "京东": 8855.4,
+     "堂食": 54383.26,
+     "小程序": 10736.96,
+     "美团": 30986.36,
+     "饿了么": 4875.71
+    }
+   ],
+   "shape": [
+    12,
+    5
+   ]
+  },
+  "weekday_hour": {
+   "shape": [
+    7,
+    23
+   ],
+   "peak_cell": {
+    "weekday": "周日",
+    "hour": 17,
+    "amount": 38395.5
+   },
+   "top10_cells": [
+    {
+     "weekday_name": "周日",
+     "hour": 17,
+     "amount": 38395.5
+    },
+    {
+     "weekday_name": "周六",
+     "hour": 17,
+     "amount": 37056.1
+    },
+    {
+     "weekday_name": "周日",
+     "hour": 18,
+     "amount": 35658.25
+    },
+    {
+     "weekday_name": "周六",
+     "hour": 18,
+     "amount": 35572.99
+    },
+    {
+     "weekday_name": "周六",
+     "hour": 19,
+     "amount": 32455.97
+    },
+    {
+     "weekday_name": "周日",
+     "hour": 16,
+     "amount": 32006.52
+    },
+    {
+     "weekday_name": "周日",
+     "hour": 19,
+     "amount": 31240.71
+    },
+    {
+     "weekday_name": "周日",
+     "hour": 15,
+     "amount": 31133.42
+    },
+    {
+     "weekday_name": "周六",
+     "hour": 16,
+     "amount": 31119.34
+    },
+    {
+     "weekday_name": "周六",
+     "hour": 15,
+     "amount": 30751.05
+    }
+   ]
+  },
+  "product_channel": {
+   "groups": 118,
+   "pivot_share_in_product": true
+  },
+  "product_region": {
+   "groups": 70
+  },
+  "store_product": {
+   "groups": 1549,
+   "stores": 82,
+   "products": 24,
+   "valid_store_groups": 1521
+  },
+  "store_channel": {
+   "groups": 368
+  }
+ }
+}

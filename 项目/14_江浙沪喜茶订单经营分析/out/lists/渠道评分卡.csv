@@ -1,0 +1,6 @@
+﻿channel,score_entropy,rank_entropy,score_critic,rank_critic,score_equal,rank_equal,boot_rank_mode,boot_prob_rank1
+堂食,0.3779,4,0.414,4,0.25,5,4,0.0
+美团,0.6257,1,0.6406,1,0.6639,2,1,0.716
+小程序,0.2966,5,0.3454,5,0.4019,4,5,0.006
+京东,0.4079,3,0.4405,3,0.5326,3,4,0.03
+饿了么,0.566,2,0.5261,2,0.6723,1,2,0.248

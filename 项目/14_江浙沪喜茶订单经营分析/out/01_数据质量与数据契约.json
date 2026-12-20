@@ -1,0 +1,382 @@
+{
+ "source": {
+  "file_name": "江浙沪喜茶订单数据集.csv",
+  "sha256": "8AFF4ED1ADFBF564A6BD84BFB4CBDD5C2391E3E09C09B186B3D2170AB93E304C",
+  "bytes": 11853116,
+  "encoding": "utf-8-sig",
+  "note": "原始 CSV 不入库；仅本地读取，公开仅展示汇总指标"
+ },
+ "file_check": {
+  "rows": 96027,
+  "cols": 11,
+  "col_names": [
+   "日期",
+   "省",
+   "市",
+   "区县",
+   "门店名称",
+   "产品名称",
+   "订单ID",
+   "销售时间",
+   "销售渠道",
+   "销售数量",
+   "销售金额"
+  ],
+  "cols_match_contract": true,
+  "missing_cells": 0,
+  "empty_string_cells": 0,
+  "full_row_duplicates": 0,
+  "whitespace_trimmed_cells": 0
+ },
+ "date_time": {
+  "date_parse_failures": 0,
+  "time_parse_failures": 0,
+  "date_min": "2025-01-01",
+  "date_max": "2025-12-31",
+  "days_covered": 365,
+  "date_time_mismatch": 0,
+  "out_of_2025": 0,
+  "sale_time_before_date": 0
+ },
+ "numeric": {
+  "qty_min": 1,
+  "qty_max": 4,
+  "qty_positive_int": true,
+  "qty_band_counts": {
+   "1": 87196,
+   "2": 3890,
+   "3": 4465,
+   "4": 476
+  },
+  "amount_min": 6.0,
+  "amount_max": 118.0,
+  "amount_positive": true,
+  "amount_le_0": 0,
+  "unit_price_min": 6.0,
+  "unit_price_max": 32.0
+ },
+ "hierarchy": {
+  "store_multi_hierarchy": 0,
+  "store_unique_hierarchy_ok": true,
+  "city_in_multi_province": 0,
+  "district_in_multi_city": 0
+ },
+ "order_audit": {
+  "unique_order_ids": 80465,
+  "order_ids_with_multi_rows": 12356,
+  "order_ids_cross_date": 12315,
+  "order_ids_cross_store": 37,
+  "order_ids_cross_time": 12315,
+  "order_ids_cross_channel": 2276,
+  "order_key_definition": "订单ID + 日期 + 销售时间 + 门店名称",
+  "order_keys": 95956,
+  "order_keys_multi_row": 71,
+  "multi_key_detail": {
+   "groups": 71,
+   "rows": 142,
+   "size_distribution": {
+    "2": 71
+   },
+   "groups_diff_product": 71,
+   "groups_diff_channel": 14,
+   "groups_multi_store": 0,
+   "groups_multi_date": 0,
+   "groups_multi_time": 0,
+   "amount_share": 0.001507,
+   "qty_share": 0.001478,
+   "amount_total": 2514.35,
+   "qty_total": 163
+  },
+  "max_rows_per_order_id": 16,
+  "max_rows_per_order_key": 2
+ },
+ "coverage": {
+  "days": 365,
+  "provinces": 3,
+  "cities": 22,
+  "districts": 60,
+  "stores": 82,
+  "products": 24,
+  "channels": 5,
+  "store_active_days_min": 3,
+  "store_active_days_max": 365,
+  "store_active_days_median": 318.0,
+  "stores_active_lt30": 2,
+  "stores_active_lt90": 3,
+  "valid_stores": 79,
+  "valid_store_record_share": 0.998657,
+  "invalid_store_list": [
+   {
+    "store_name": "湖州东吴银泰城店",
+    "active_days": 3,
+    "records": 3,
+    "amount": 102.72
+   },
+   {
+    "store_name": "台州银泰城店",
+    "active_days": 26,
+    "records": 27,
+    "amount": 436.29
+   },
+   {
+    "store_name": "金华万达店",
+    "active_days": 87,
+    "records": 99,
+    "amount": 1744.98
+   }
+  ],
+  "active_store_days": 23894,
+  "months": 12
+ },
+ "low_sample": {
+  "records": [
+   {
+    "level": "城市",
+    "name": "台州",
+    "parent": "浙江",
+    "records": 27,
+    "qty": 29,
+    "amount": 436.29,
+    "months_covered": 10,
+    "stores": 1,
+    "reason": "记录数27<300"
+   },
+   {
+    "level": "城市",
+    "name": "湖州",
+    "parent": "浙江",
+    "records": 3,
+    "qty": 6,
+    "amount": 102.72,
+    "months_covered": 3,
+    "stores": 1,
+    "reason": "记录数3<300"
+   },
+   {
+    "level": "城市",
+    "name": "绍兴",
+    "parent": "浙江",
+    "records": 103,
+    "qty": 121,
+    "amount": 1863.31,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数103<300"
+   },
+   {
+    "level": "城市",
+    "name": "金华",
+    "parent": "浙江",
+    "records": 99,
+    "qty": 109,
+    "amount": 1744.98,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数99<300"
+   },
+   {
+    "level": "区县",
+    "name": "南湖区",
+    "parent": "浙江-嘉兴",
+    "records": 195,
+    "qty": 235,
+    "amount": 3363.52,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数195<300"
+   },
+   {
+    "level": "区县",
+    "name": "吴兴区",
+    "parent": "浙江-湖州",
+    "records": 3,
+    "qty": 6,
+    "amount": 102.72,
+    "months_covered": 3,
+    "stores": 1,
+    "reason": "记录数3<300"
+   },
+   {
+    "level": "区县",
+    "name": "婺城区",
+    "parent": "浙江-金华",
+    "records": 99,
+    "qty": 109,
+    "amount": 1744.98,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数99<300"
+   },
+   {
+    "level": "区县",
+    "name": "椒江区",
+    "parent": "浙江-台州",
+    "records": 27,
+    "qty": 29,
+    "amount": 436.29,
+    "months_covered": 10,
+    "stores": 1,
+    "reason": "记录数27<300"
+   },
+   {
+    "level": "区县",
+    "name": "海曙区",
+    "parent": "浙江-宁波",
+    "records": 288,
+    "qty": 349,
+    "amount": 5316.12,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数288<300"
+   },
+   {
+    "level": "区县",
+    "name": "秀洲区",
+    "parent": "浙江-嘉兴",
+    "records": 141,
+    "qty": 170,
+    "amount": 2517.99,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数141<300"
+   },
+   {
+    "level": "区县",
+    "name": "越城区",
+    "parent": "浙江-绍兴",
+    "records": 103,
+    "qty": 121,
+    "amount": 1863.31,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "记录数103<300"
+   },
+   {
+    "level": "产品",
+    "name": "清爽绿妍",
+    "parent": "—",
+    "records": 270,
+    "qty": 279,
+    "amount": 7070.34,
+    "months_covered": 12,
+    "stores": 41,
+    "reason": "记录数270<300"
+   },
+   {
+    "level": "产品",
+    "name": "纯绿妍",
+    "parent": "—",
+    "records": 50,
+    "qty": 57,
+    "amount": 1125.01,
+    "months_covered": 11,
+    "stores": 1,
+    "reason": "记录数50<300"
+   },
+   {
+    "level": "门店",
+    "name": "台州银泰城店",
+    "parent": "浙江-台州-椒江区",
+    "records": 27,
+    "qty": 29,
+    "amount": 436.29,
+    "months_covered": 10,
+    "stores": 1,
+    "reason": "活跃天数26<90"
+   },
+   {
+    "level": "门店",
+    "name": "湖州东吴银泰城店",
+    "parent": "浙江-湖州-吴兴区",
+    "records": 3,
+    "qty": 6,
+    "amount": 102.72,
+    "months_covered": 3,
+    "stores": 1,
+    "reason": "活跃天数3<90"
+   },
+   {
+    "level": "门店",
+    "name": "金华万达店",
+    "parent": "浙江-金华-婺城区",
+    "records": 99,
+    "qty": 109,
+    "amount": 1744.98,
+    "months_covered": 12,
+    "stores": 1,
+    "reason": "活跃天数87<90"
+   }
+  ]
+ },
+ "price_structure": {
+  "unit_price_min": 6.0,
+  "unit_price_max": 32.0,
+  "unit_price_mean": 15.1345,
+  "unit_price_median": 14.95,
+  "quartile_edges": {
+   "0.25": 11.8,
+   "0.5": 14.95,
+   "0.75": 18.22
+  },
+  "price_band_counts": {
+   "<10元": 10379,
+   "10–14.99元": 37957,
+   "15–19.99元": 32402,
+   "≥20元": 15289
+  },
+  "price_lt10_records": 10379,
+  "price_ge20_records": 15289,
+  "multi_qty_counts": {
+   "1": 87196,
+   "2": 3890,
+   "3": 4465,
+   "4": 476
+  }
+ },
+ "reconciliation": {
+  "rows": {
+   "actual": 96027,
+   "expected": 96027,
+   "ok": true
+  },
+  "qty": {
+   "actual": 110275,
+   "expected": 110275,
+   "ok": true
+  },
+  "amount": {
+   "actual": 1668952.42,
+   "expected": 1668952.42,
+   "ok": true
+  },
+  "order_keys": {
+   "actual": 95956,
+   "expected": 95956,
+   "ok": true
+  },
+  "multi_key_groups": {
+   "actual": 71,
+   "expected": 71,
+   "ok": true
+  }
+ },
+ "checks": {
+  "rows_eq_96027": true,
+  "qty_eq_110275": true,
+  "amount_eq_expected": true,
+  "cols_eq_11": true,
+  "no_missing": true,
+  "no_dup_rows": true,
+  "date_time_consistent": true,
+  "qty_positive_int": true,
+  "amount_positive": true,
+  "store_unique_hierarchy": true,
+  "stores_82": true,
+  "products_24": true,
+  "channels_5": true,
+  "days_365": true,
+  "valid_stores_79": true
+ },
+ "all_checks_passed": true,
+ "status": "PASS"
+}

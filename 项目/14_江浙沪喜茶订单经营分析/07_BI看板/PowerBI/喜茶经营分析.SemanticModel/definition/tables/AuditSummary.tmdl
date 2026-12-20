@@ -1,0 +1,37 @@
+table AuditSummary
+	lineageTag: 3e7fcf43-15fa-5d27-8b68-2a228e3377c0
+
+	column 指标键
+		dataType: string
+		lineageTag: 6ca7e6e2-b4bd-59ed-a468-66e4dedb671a
+		summarizeBy: none
+		sourceColumn: metric_key
+
+	column 指标
+		dataType: string
+		lineageTag: 05f50d26-772b-504b-836c-05f779ec9b42
+		summarizeBy: none
+		sourceColumn: label
+
+	column 数值
+		dataType: string
+		lineageTag: d1230547-28b1-5b69-9a1a-64fbd4376d40
+		summarizeBy: none
+		sourceColumn: value
+
+	column 说明
+		dataType: string
+		lineageTag: f4f9a4b4-f987-5411-a13c-d878bcdfcae6
+		summarizeBy: none
+		sourceColumn: detail
+
+	partition AuditSummary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/db/简历/数据分析/项目/14_江浙沪喜茶订单经营分析/07_BI看板/PowerBI/data/AuditSummary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"metric_key", type text}, {"label", type text}, {"value", type text}, {"detail", type text}})
+				in
+				    #"Changed Type"
+

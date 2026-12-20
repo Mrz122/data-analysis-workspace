@@ -1,0 +1,398 @@
+{
+ "sql_file": "02_SQL口径/02_聚合口径.sql",
+ "views_created": [
+  "v_channel_monthly_cv",
+  "v_channel_period",
+  "v_channel_summary",
+  "v_channel_weekday",
+  "v_city",
+  "v_day_type",
+  "v_hour",
+  "v_month_channel",
+  "v_monthly",
+  "v_overview_kpi",
+  "v_period",
+  "v_price_band",
+  "v_product_abc",
+  "v_product_channel",
+  "v_product_region",
+  "v_province",
+  "v_qty_band",
+  "v_region",
+  "v_store_channel",
+  "v_store_efficiency",
+  "v_store_product",
+  "v_store_rfm_proxy",
+  "v_weekday",
+  "v_weekday_hour"
+ ],
+ "views_verified": [
+  "v_channel_monthly_cv",
+  "v_channel_period",
+  "v_channel_summary",
+  "v_channel_weekday",
+  "v_city",
+  "v_day_type",
+  "v_hour",
+  "v_month_channel",
+  "v_monthly",
+  "v_overview_kpi",
+  "v_period",
+  "v_price_band",
+  "v_product_abc",
+  "v_product_channel",
+  "v_product_region",
+  "v_province",
+  "v_qty_band",
+  "v_region",
+  "v_store_channel",
+  "v_store_efficiency",
+  "v_store_product",
+  "v_store_rfm_proxy",
+  "v_weekday",
+  "v_weekday_hour"
+ ],
+ "views_created_count": 24,
+ "views_verified_count": 24,
+ "views_all_ok": true,
+ "reconciliation_scope": "24 个视图全部执行断言：18 个一维/汇总视图逐行核对全部输出列（或核心列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。",
+ "views": {
+  "v_overview_kpi": {
+   "ok": true,
+   "rows": 1,
+   "cells_checked": 20,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_monthly": {
+   "ok": true,
+   "rows": 12,
+   "cells_checked": 84,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_weekday": {
+   "ok": true,
+   "rows": 7,
+   "cells_checked": 56,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_hour": {
+   "ok": true,
+   "rows": 23,
+   "cells_checked": 92,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_period": {
+   "ok": true,
+   "rows": 6,
+   "cells_checked": 36,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_day_type": {
+   "ok": true,
+   "rows": 4,
+   "cells_checked": 24,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_month_channel": {
+   "ok": true,
+   "rows": 60,
+   "cells_checked": 300,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_weekday_hour": {
+   "ok": true,
+   "rows": 139,
+   "cells_checked": 834,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_product_abc": {
+   "ok": true,
+   "rows": 24,
+   "cells_checked": 336,
+   "max_abs_diff": 0.0048,
+   "cell_level": false
+  },
+  "v_product_channel": {
+   "ok": true,
+   "rows": 118,
+   "cells_checked": 590,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_product_region": {
+   "ok": true,
+   "rows": 70,
+   "cells_checked": 280,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_qty_band": {
+   "ok": true,
+   "rows": 4,
+   "cells_checked": 32,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_price_band": {
+   "ok": true,
+   "rows": 4,
+   "cells_checked": 16,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_region": {
+   "ok": true,
+   "rows": 60,
+   "cells_checked": 480,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_province": {
+   "ok": true,
+   "rows": 3,
+   "cells_checked": 24,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_city": {
+   "ok": true,
+   "rows": 22,
+   "cells_checked": 154,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_store_efficiency": {
+   "ok": true,
+   "rows": 79,
+   "cells_checked": 1264,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_store_rfm_proxy": {
+   "ok": true,
+   "rows": 79,
+   "cells_checked": 474,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_store_channel": {
+   "ok": true,
+   "rows": 368,
+   "cells_checked": 1472,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_store_product": {
+   "ok": true,
+   "rows": 1549,
+   "cells_checked": 4647,
+   "max_abs_diff": 0.0,
+   "cell_level": true
+  },
+  "v_channel_summary": {
+   "ok": true,
+   "rows": 5,
+   "cells_checked": 55,
+   "max_abs_diff": 0.0046,
+   "cell_level": false
+  },
+  "v_channel_monthly_cv": {
+   "ok": true,
+   "rows": 5,
+   "cells_checked": 15,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_channel_period": {
+   "ok": true,
+   "rows": 30,
+   "cells_checked": 120,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  },
+  "v_channel_weekday": {
+   "ok": true,
+   "rows": 10,
+   "cells_checked": 30,
+   "max_abs_diff": 0.0,
+   "cell_level": false
+  }
+ },
+ "cross_tables": {
+  "v_month_channel": {
+   "ok": true,
+   "rows": 60,
+   "cells_checked": 300,
+   "max_abs_diff": 0.0
+  },
+  "v_product_channel": {
+   "ok": true,
+   "rows": 118,
+   "cells_checked": 590,
+   "max_abs_diff": 0.0
+  },
+  "v_product_region": {
+   "ok": true,
+   "rows": 70,
+   "cells_checked": 280,
+   "max_abs_diff": 0.0
+  },
+  "v_store_channel": {
+   "ok": true,
+   "rows": 368,
+   "cells_checked": 1472,
+   "max_abs_diff": 0.0
+  },
+  "v_store_product": {
+   "ok": true,
+   "rows": 1549,
+   "cells_checked": 4647,
+   "max_abs_diff": 0.0
+  },
+  "v_weekday_hour": {
+   "ok": true,
+   "rows": 139,
+   "cells_checked": 834,
+   "max_abs_diff": 0.0
+  }
+ },
+ "overview": [
+  {
+   "check": "overview.records",
+   "sql": 96027.0,
+   "pandas": 96027,
+   "ok": true
+  },
+  {
+   "check": "overview.qty",
+   "sql": 110275.0,
+   "pandas": 110275,
+   "ok": true
+  },
+  {
+   "check": "overview.amount",
+   "sql": 1668952.42,
+   "pandas": 1668952.42,
+   "ok": true
+  },
+  {
+   "check": "overview.stores",
+   "sql": 82.0,
+   "pandas": 82,
+   "ok": true
+  },
+  {
+   "check": "overview.products",
+   "sql": 24.0,
+   "pandas": 24,
+   "ok": true
+  },
+  {
+   "check": "overview.channels",
+   "sql": 5.0,
+   "pandas": 5,
+   "ok": true
+  },
+  {
+   "check": "overview.provinces",
+   "sql": 3.0,
+   "pandas": 3,
+   "ok": true
+  },
+  {
+   "check": "overview.cities",
+   "sql": 22.0,
+   "pandas": 22,
+   "ok": true
+  },
+  {
+   "check": "overview.districts",
+   "sql": 60.0,
+   "pandas": 60,
+   "ok": true
+  },
+  {
+   "check": "overview.days",
+   "sql": 365.0,
+   "pandas": 365,
+   "ok": true
+  },
+  {
+   "check": "overview.est_orders",
+   "sql": 95956.0,
+   "pandas": 95956,
+   "ok": true
+  },
+  {
+   "check": "overview.active_store_days",
+   "sql": 23894.0,
+   "pandas": 23894,
+   "ok": true
+  },
+  {
+   "check": "overview.avg_record_amount",
+   "sql": 17.38,
+   "pandas": 17.38,
+   "ok": true
+  },
+  {
+   "check": "overview.avg_unit_price",
+   "sql": 15.13,
+   "pandas": 15.13,
+   "ok": true
+  },
+  {
+   "check": "overview.avg_est_order_amount",
+   "sql": 17.39,
+   "pandas": 17.39,
+   "ok": true
+  },
+  {
+   "check": "overview.avg_amount_per_store_active_day",
+   "sql": 69.85,
+   "pandas": 69.85,
+   "ok": true
+  },
+  {
+   "check": "overview.avg_records_per_store_active_day",
+   "sql": 4.02,
+   "pandas": 4.02,
+   "ok": true
+  },
+  {
+   "check": "overview.multi_record_share",
+   "sql": 0.092,
+   "pandas": 0.092,
+   "ok": true
+  },
+  {
+   "check": "overview.multi_qty_share",
+   "sql": 0.2093,
+   "pandas": 0.2093,
+   "ok": true
+  },
+  {
+   "check": "overview.same_key_multi_row_share",
+   "sql": 0.001479,
+   "pandas": 0.001479,
+   "ok": true
+  }
+ ],
+ "store_rfm_proxy": {
+  "ok": true,
+  "stores": 79,
+  "score_cells_matched": 237,
+  "score_cells_total": 237
+ },
+ "cell_level_view_count": 6,
+ "all_ok": true,
+ "issues": []
+}
