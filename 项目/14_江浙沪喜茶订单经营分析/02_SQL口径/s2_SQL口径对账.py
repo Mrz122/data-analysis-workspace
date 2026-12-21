@@ -6,6 +6,10 @@
 - 其中 6 张二维交叉表（v_month_channel、v_weekday_hour、v_product_channel、v_store_channel、
   v_store_product、v_product_region）按「单元格」逐格核对，而不是只核对总计。
 
+配套文件：
+- 02_聚合口径.sql：SQLite 聚合视图（本脚本执行）；
+- 03_MySQL存储过程.sql：MySQL 存储过程，已在本机 MySQL 5.7.36 的 heytea_2025 库独立执行验证。
+
 输出：out/02_SQL对账.json
 """
 import sqlite3

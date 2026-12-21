@@ -1,9 +1,9 @@
 -- ============================================================
 -- MySQL 存储过程（本机 MySQL 5.7.36 已执行验证，兼容 MySQL 5.7+）
 -- 用途：一键刷新 ads_metrics 并做对账断言
--- 前置：dwd_sales_line 已按 01_数据准备 生成并导入 MySQL
+-- 前置：dwd_sales_line 已按 01_数据准备 生成并导入 MySQL（本机已导入 heytea_2025.dwd_sales_line，96,027 行）
 -- 说明：存储过程内禁止硬编码指标结果，只做聚合与对账断言
--- 验证：本机 heytea_2025 库导入 96,027 行后执行，p_status='PASS'，ads_metrics 产出 7 项指标
+-- 验证：本机 heytea_2025 库执行后 p_status='PASS'，ads_metrics 产出 7 项指标
 -- ============================================================
 
 DROP PROCEDURE IF EXISTS sp_refresh_ads_metrics;
@@ -56,6 +56,8 @@ BEGIN
 END$$
 DELIMITER ;
 
--- 调用示例：
+-- 执行与调用：
+-- USE heytea_2025;
+-- SOURCE 02_SQL口径/03_MySQL存储过程.sql;
 -- CALL sp_refresh_ads_metrics(@status);
 -- SELECT @status; SELECT * FROM ads_metrics;
