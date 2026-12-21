@@ -43,6 +43,7 @@
 | **汇报与复核 Notebook（已执行，34 单元：22 代码 / 12 Markdown，含 3 类核心口径复算）** | `09_分析过程/江浙沪喜茶订单经营分析.ipynb` |
 | Notebook HTML 预览（图片与表格内嵌，交互图依赖同目录 `assets/echarts_global.js`） | `09_分析过程/江浙沪喜茶订单经营分析.html` |
 | **Power BI 看板工程（PBIP/PBIR/TMDL，6 页签、15 张表、85 个视觉对象）** | `07_BI看板/PowerBI/喜茶经营分析.pbip` |
+| **Power BI 页面截图（6 页，Power BI Desktop 真实刷新后截图）** | `07_BI看板/PowerBI/screenshots/`（`01_总览.png` … `06_口径与探索.png`，1166×726） |
 | Power BI 构建脚本（pbi-cli 3.12.0 + Power BI Desktop） | `07_BI看板/build_powerbi.py` |
 | **ECharts 离线 BI 看板（6 页签，本地单页 HTML）** | `07_BI看板/喜茶经营看板.html` |
 | BI 看板需求说明（双看板口径、页面结构、构建与验证） | `10_交付文档/BI看板需求说明.md` |
@@ -70,7 +71,7 @@
 ├── 04_进阶分析/                     s4_专题分析与检验.py（评分卡、检验、R-F-M、聚类、敏感性）
 ├── 05_探索建模/                     s5_探索建模.py（多杯识别、门店日销预测）
 ├── 06_可视化/                       s6_图表.py、figs/fig01–fig14（PNG）
-├── 07_BI看板/                       build_dashboard.py、template.html、喜茶经营看板.html、build_powerbi.py、assets/；PowerBI/ 含 喜茶经营分析.pbip / .Report / .SemanticModel 与 data/（导入 CSV 与 .pbi 缓存不入库）
+├── 07_BI看板/                       build_dashboard.py、template.html、喜茶经营看板.html、build_powerbi.py、assets/；PowerBI/ 含 喜茶经营分析.pbip / .Report / .SemanticModel、screenshots/（6 页真实截图）与 data/（导入 CSV 与 .pbi 缓存不入库）
 ├── 08_结果分析/                     01_数据质量报告.md、02_异常清单与处理说明.md、03_分析报告.md
 ├── 09_分析过程/                     江浙沪喜茶订单经营分析.ipynb / .html、build_notebook.py、assets/
 ├── 10_交付文档/                     BI看板需求说明.md、Excel对账模板说明.md、对账与评审模板.xlsx、make_excel_template.py、check_truth_drift.py
@@ -117,18 +118,20 @@ $env:PBI_CLI_EXE = "$env:USERPROFILE\venvs\pbi-cli\Scripts\pbi.exe"   # 按本�
 python 07_BI看板/build_powerbi.py                    # 15 张导入 CSV + PBIP/PBIR/TMDL 工程并执行 validate
 python 10_交付文档/make_excel_template.py            # 对账与评审模板.xlsx
 python 09_分析过程/build_notebook.py                 # 执行并导出 ipynb + html
-python 10_交付文档/check_truth_drift.py              # 只读校验：单一真值漂移与禁用表述扫描
+python 10_交付文档/check_truth_drift.py --include-xlsx   # 只读校验：单一真值漂移、禁用表述与 xlsx 口径
 ```
+
+- `对账与评审模板.xlsx` 已由 `make_excel_template.py` 重建并入库；`check_truth_drift.py` 默认只扫文本与 JSON，加 `--include-xlsx` 会同时校验磁盘上的 xlsx（若在 Excel 中手动改动并保存后，需重新运行该命令确认口径一致）。
 
 - Power BI 工程由 pbi-cli 3.12.0（`MinaSaad1/pbi-cli`）生成，pbi-cli 与 Power BI Desktop 不随仓库分发；构建后若首次打开 PBIP 提示数据未加载，需执行刷新（15 张表）或在项目根目录逐表执行 `pbi partition refresh <表名> --table <表名>`，保存后即可本地离线查看。`build_powerbi.py` 会重新生成 `07_BI看板/PowerBI/data/` 下 15 张 CSV（不入库），并删除旧的 `.pbip/.Report/.SemanticModel` 后重建。
 - 随机过程固定种子：`lib/paths.py` 中 `SEED = 42`；bootstrap 次数与重抽样规则见 `out/04` JSON。
 - `data/` 全部产物可由 s1 重建；`out/`、`figs/`、看板、Excel 模板、Notebook 可由上述脚本重建。脚本内部使用 `Path(__file__).resolve()` 锚点与相对路径，不依赖当前工作目录。
-- 验证建议：`python -m py_compile` 全量语法检查、JSON/ipynb 解析检查、运行 `python 10_交付文档/check_truth_drift.py` 检查关键数字与禁用表述、`pbi report --path 07_BI看板/PowerBI/喜茶经营分析.Report validate --full`、`git status` 确认 `data/`、原始 CSV 与 `.pbi` 缓存未入库。
+- 验证建议：`python -m py_compile` 全量语法检查、JSON/ipynb 解析检查、运行 `python -X utf8 10_交付文档/check_truth_drift.py --include-xlsx` 检查关键数字、禁用表述与 xlsx 口径、`pbi report --path 07_BI看板/PowerBI/喜茶经营分析.Report validate --full`、`git status` 确认 `data/`、原始 CSV 与 `.pbi` 缓存未入库。
 
 ## 8. 设计决策与限制
 
 1. **单一真值**：所有报告/看板/Notebook/Excel 数字均来自 `out/01–05` JSON 与 `out/lists/*.csv`，SQL 24/24 视图断言与 Pandas 对账通过；R-F-M 视图用秩等频五分位处理并列（`NTILE` 在 R 并列时与 Pandas 不一致）。
 2. **低样本与覆盖披露**：低样本 16 条清单化；浙江覆盖稀疏与 3 家 <90 天门店在报告、看板、Notebook 同步警示；产品四象限与铺货矩阵仅纳入 22 个非低样本产品，产品 ABC 全量列示 24 个产品（低样本均落 C 类）。
 3. **方法克制**：拒绝无字段支撑的「订单数=唯一订单ID」「利润」「复购/转化」及因果表述；R-F-M 代理、K-Means、P2 模型均降至探索附页；渠道评分卡不宣称精确名次；业务建议拆分为可直接验证与待补充数据后的假设。
-4. **工具说明**：BI 看板采用双实现：主交付为 **Power BI PBIP/PBIR/TMDL 工程**（6 页、15 张导入表、85 个视觉对象，由 `07_BI看板/build_powerbi.py` 调用 pbi-cli 3.12.0 生成，已通过 PBIR validate、15/15 表刷新与 Power BI Desktop 6 页检查）；同时保留 **ECharts 本地单页 HTML 看板**作为无 Desktop 环境的便携复核版本。两套看板共用同一口径与指标真值源，页面结构、筛选、构建与验证详见 `10_交付文档/BI看板需求说明.md`。
+4. **工具说明**：BI 看板采用双实现：主交付为 **Power BI PBIP/PBIR/TMDL 工程**（6 页、15 张导入表、85 个视觉对象 = 26 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 17 个表格/矩阵，由 `07_BI看板/build_powerbi.py` 调用 pbi-cli 3.12.0 生成，已通过 PBIR validate、15/15 表刷新与 Power BI Desktop 6 页检查；6 页真实界面截图归档于 `07_BI看板/PowerBI/screenshots/`）；同时保留 **ECharts 本地单页 HTML 看板**作为无 Desktop 环境的便携复核版本。两套看板共用同一口径与指标真值源，页面结构、筛选、构建与验证详见 `10_交付文档/BI看板需求说明.md`。
 5. **待确认业务口径**：销售金额是否实收、渠道含义、订单ID重复原因、门店缺失日期含义、P2 优先场景共 5 项，暂按文档假设执行，并在 `10_交付文档/对账与评审模板.xlsx`「业务评审清单」中留痕确认。

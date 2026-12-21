@@ -40,3 +40,11 @@ python 10_交付文档/make_excel_template.py
 ```
 
 输出覆盖同目录 `对账与评审模板.xlsx`；依赖 `openpyxl` 与 `out/01–05` JSON、`out/lists/*.csv`。
+
+重建后执行只读漂移校验（同时检查磁盘 xlsx 口径与禁用旧表述）：
+
+```
+python -X utf8 10_交付文档/check_truth_drift.py --include-xlsx
+```
+
+最近一次重建后校验结果：通过（0 项漂移）。若在 Excel/WPS 中手动修改并保存模板，需重新运行该命令确认口径一致。
