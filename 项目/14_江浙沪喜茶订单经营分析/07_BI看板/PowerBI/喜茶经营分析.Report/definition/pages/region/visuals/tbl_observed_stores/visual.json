@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "tbl_observed_stores",
   "position": {
-    "x": 704,
+    "x": 24,
     "y": 670,
     "z": 14,
     "height": 206,
-    "width": 712,
+    "width": 1392,
     "tabOrder": 14
   },
   "visual": {

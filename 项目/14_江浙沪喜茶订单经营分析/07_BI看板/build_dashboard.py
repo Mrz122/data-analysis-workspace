@@ -90,8 +90,6 @@ for (s, mo), sub in dwd.groupby(["store_name", "month"]):
     c_store_month.append([st_i[s], m_i[mo], int(len(sub)), int(sub["qty"].sum()),
                           round(float(sub["amount"].sum()), 2), int(sub["sale_date"].nunique())])
 
-rfm_csv = pd.read_csv(LISTS / "门店RFM代理分层.csv", encoding="utf-8-sig").set_index("store_name")
-clu_csv = pd.read_csv(LISTS / "门店画像聚类.csv", encoding="utf-8-sig").set_index("store_name")
 eff_csv = pd.read_csv(LISTS / "一维_门店效率.csv", encoding="utf-8-sig").set_index("store_name")
 
 store_rows = []
@@ -103,12 +101,7 @@ for _, s in stores_all.iterrows():
         "active_days": int(s["active_days"]), "avg_daily_amount": round(float(s["avg_daily_amount"]), 2),
         "avg_daily_records": round(float(s["avg_daily_records"]), 2), "unit_price": round(float(s["unit_price"]), 2),
         "product_width": int(s["product_width"]), "is_valid": bool(s["is_valid"]),
-        "cluster_name": clu_csv.loc[nm, "cluster_name"] if nm in clu_csv.index else "低样本（不参与聚类）",
         "quadrant": eff_csv.loc[nm, "quadrant"] if nm in eff_csv.index else "低样本（不参与门店效率）",
-        "r_score": int(rfm_csv.loc[nm, "r_score"]) if nm in rfm_csv.index else None,
-        "f_score": int(rfm_csv.loc[nm, "f_score"]) if nm in rfm_csv.index else None,
-        "m_score": int(rfm_csv.loc[nm, "m_score"]) if nm in rfm_csv.index else None,
-        "rfm_sum": int(rfm_csv.loc[nm, "rfm_sum"]) if nm in rfm_csv.index else None,
     }
     store_rows.append(row)
 
@@ -236,12 +229,6 @@ payload = {
     "fc_gain": mdl["forecasting"]["gain_vs_baseline_test"],
     "fc_gain_best_naive": mdl["forecasting"]["gain_vs_best_naive_test"],
     "quality": qual_summary,
-    "store_rfm": {"segments": adv["store_rfm_proxy"]["segments"], "recency_note": adv["store_rfm_proxy"]["recency_note"],
-                  "appendix_note": adv["store_rfm_proxy"].get("appendix_note", "")},
-    "store_kmeans": {"best_k": adv["store_kmeans"]["best_k"] if "best_k" in adv["store_kmeans"] else adv["store_kmeans"]["k_selection"]["best_k"],
-                     "candidates": adv["store_kmeans"]["k_selection"]["candidates"],
-                     "clusters": adv["store_kmeans"]["clusters"], "ari": adv["store_kmeans"]["bootstrap_ari"],
-                     "appendix_note": adv["store_kmeans"].get("appendix_note", "")},
 }
 
 data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

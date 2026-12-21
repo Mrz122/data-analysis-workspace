@@ -1,6 +1,6 @@
 # 14_江浙沪喜茶订单经营分析
 
-> 基于江浙沪喜茶订单数据集（2025 年，天池 235565）的完整经营分析项目：数据契约与质量门禁 → SQL 口径对账 → 一维/二维聚合 → 时间/产品/区域门店/渠道专题与统计检验 → 探索建模附页 → 14 张静态图 + Power BI 6 页签工程（PBIP/PBIR/TMDL）+ ECharts 离线看板 + Jupyter Notebook 汇报与复核 + Excel 对账模板。所有结论以 `out/01–05` JSON 与 `out/lists/*.csv` 为单一真值源。
+> 基于江浙沪喜茶订单数据集（2025 年，天池 235565）的完整经营分析项目：数据契约与质量门禁 → SQL 口径对账 → 一维/二维聚合 → 时间/产品/区域门店/渠道专题与统计检验 → 探索建模附页 → 13 张静态图 + Power BI 6 页签工程（PBIP/PBIR/TMDL）+ ECharts 离线看板 + Jupyter Notebook 汇报与复核 + Excel 对账模板。所有结论以 `out/01–05` JSON 与 `out/lists/*.csv` 为单一真值源。
 
 ## 1. 数据源与合规声明
 
@@ -40,16 +40,16 @@
 | 数据质量报告 | `08_结果分析/01_数据质量报告.md` |
 | 异常清单与处理说明 | `08_结果分析/02_异常清单与处理说明.md` |
 | 结构化分析报告 | `08_结果分析/03_分析报告.md` |
-| **汇报与复核 Notebook（已执行，34 单元：22 代码 / 12 Markdown，含 3 类核心口径复算）** | `09_分析过程/江浙沪喜茶订单经营分析.ipynb` |
+| **汇报与复核 Notebook（已执行，31 单元：20 代码 / 11 Markdown，含 3 类核心口径复算）** | `09_分析过程/江浙沪喜茶订单经营分析.ipynb` |
 | Notebook HTML 预览（图片与表格内嵌，交互图依赖同目录 `assets/echarts_global.js`） | `09_分析过程/江浙沪喜茶订单经营分析.html` |
-| **Power BI 看板工程（PBIP/PBIR/TMDL，6 页签、15 张表、85 个视觉对象）** | `07_BI看板/PowerBI/喜茶经营分析.pbip` |
+| **Power BI 看板工程（PBIP/PBIR/TMDL，6 页签、15 张表、83 个视觉对象）** | `07_BI看板/PowerBI/喜茶经营分析.pbip` |
 | **Power BI 页面截图（6 页，Power BI Desktop 真实刷新后截图）** | `07_BI看板/PowerBI/screenshots/`（`01_总览.png` … `06_口径与探索.png`，1166×726） |
 | Power BI 构建脚本（pbi-cli 3.12.0 + Power BI Desktop） | `07_BI看板/build_powerbi.py` |
 | **ECharts 离线 BI 看板（6 页签，本地单页 HTML）** | `07_BI看板/喜茶经营看板.html` |
 | BI 看板需求说明（双看板口径、页面结构、构建与验证） | `10_交付文档/BI看板需求说明.md` |
 | **Excel 对账与评审模板** | `10_交付文档/对账与评审模板.xlsx` |
 | Excel 模板说明 | `10_交付文档/Excel对账模板说明.md` |
-| 静态图表 14 张 | `06_可视化/figs/fig01_*.png` … `fig14_模型评价.png` |
+| 静态图表 13 张 | `06_可视化/figs/fig01_*.png` … `fig13_模型评价.png` |
 | 一维/二维聚合表 | `out/lists/一维_*.csv`、`二维_*.csv`、`00_总览KPI.csv` 等 |
 | 指标结果 JSON（单一真值源） | `out/01_数据质量与数据契约.json` … `out/05_探索建模.json` |
 | SQL 口径脚本 | `02_SQL口径/02_聚合口径.sql`（SQLite 23 视图）、`02_SQL口径/03_MySQL存储过程.sql`（本机 MySQL 5.7.36 已执行，PASS） |
@@ -68,10 +68,10 @@
 ├── 01_数据准备/                     s1_质量门禁与数据契约.py（打质控 JSON、DWD/维度/SQLite）
 ├── 02_SQL口径/                      02_聚合口径.sql（SQLite 23 视图）、03_MySQL存储过程.sql（本机 MySQL 5.7.36 已验证）、s2_SQL口径对账.py
 ├── 03_聚合分析/                     s3_总览与一二级聚合.py
-├── 04_进阶分析/                     s4_专题分析与检验.py（评分卡、检验、R-F-M、聚类、敏感性）
+├── 04_进阶分析/                     s4_专题分析与检验.py（渠道评分卡、统计检验、敏感性）
 ├── 05_探索建模/                     s5_探索建模.py（多杯识别、门店日销预测）
-├── 06_可视化/                       s6_图表.py、figs/fig01–fig14（PNG）
-├── 07_BI看板/                       build_dashboard.py、template.html、喜茶经营看板.html、build_powerbi.py、assets/；PowerBI/ 含 喜茶经营分析.pbip / .Report / .SemanticModel、screenshots/（6 页真实截图）与 data/（导入 CSV 与 .pbi 缓存不入库）
+├── 06_可视化/                       s6_图表.py、figs/fig01–fig13（PNG）
+├── 07_BI看板/                       build_dashboard.py、template.html、喜茶经营看板.html、build_powerbi.py、assets/；PowerBI/ 含 喜茶经营分析.pbip / .Report / .SemanticModel、screenshots/（6 页截图，第 4 页待重截）与 data/（导入 CSV 与 .pbi 缓存不入库）
 ├── 08_结果分析/                     01_数据质量报告.md、02_异常清单与处理说明.md、03_分析报告.md
 ├── 09_分析过程/                     江浙沪喜茶订单经营分析.ipynb / .html、build_notebook.py、assets/
 ├── 10_交付文档/                     BI看板需求说明.md、Excel对账模板说明.md、对账与评审模板.xlsx、make_excel_template.py、check_truth_drift.py
@@ -84,7 +84,7 @@
 
 - **ODS**：原始 CSV 11 列原样保留（本地）；**DWD**：`data/dwd_sales_line.parquet` 33 列（清洗 + 时间/时段/节假日/数量价带/订单键/门店有效标记）；**DIM**：dim_store / dim_product / dim_date；**DWS**：`out/lists` 一维/二维聚合表；**ADS**：`out/01–05` JSON 指标结果（报告、看板、Excel、Notebook 共同引用）。
 - **粒度与主键**：一行 = 一条销售记录；推定订单 = `订单ID|销售日期|销售时间|门店名称` 去重；**不把订单ID当年度唯一订单主键**。
-- **样本规则**：有效门店 = 活跃天数 ≥ 90 天（79 家，覆盖 99.86% 金额）；门店效率、R-F-M 代理、K-Means 默认只用有效门店；低样本（记录数 <300 或覆盖月份 <3）不参与四象限与铺货矩阵切分，也不用于头部排名结论；产品 ABC 全量列示，低样本产品均落 C 类，不影响 A/B 阈值；门店缺失日不按 0 填充（日销预测除外并单独披露）。
+- **样本规则**：有效门店 = 活跃天数 ≥ 90 天（79 家，覆盖 99.86% 金额）；门店效率与门店四象限默认只用有效门店；低样本（记录数 <300 或覆盖月份 <3）不参与四象限与铺货矩阵切分，也不用于头部排名结论；产品 ABC 全量列示，低样本产品均落 C 类，不影响 A/B 阈值；门店缺失日不按 0 填充（日销预测除外并单独披露）。
 - **边界**：无成本、标价、退款、折扣、用户标识 → 不做利润、复购、转化、客户价值与因果结论；所有价格为「成交均价代理 = 销售金额 / 销售数量」。
 
 ## 6. 方法适用性与建模说明
@@ -94,7 +94,6 @@
 | SQL 聚合、集中度（CRn/HHI/熵）、ABC、四象限（22 个非低样本产品）、交叉表 | P0 主分析 |
 | 卡方检验、Cramér's V、Bootstrap CI | P0 关联与稳定性描述，不作因果 |
 | 渠道评分卡（熵权 / CRITIC / 等权 + bootstrap 名次） | P1 讨论参考，梯队表述；剔除共线指标，披露权重、CI 重叠与权重敏感性 |
-| 门店 R-F-M 代理、K-Means | 探索附页：R 退化（59/79 家同日）、M 即金额、阈值无依据；K=2 轮廓系数 0.21、bootstrap ARI 0.5305、与门店四象限重复，不作主结论 |
 | 用户 RFM / CLV / AARRR / 漏斗 / 复购 / KNN | 无用户标识或不适用，明确不纳入交付 |
 | 多杯记录识别、门店日销售预测 | P2 探索附页，时间切分验证（train 1–8 月 / valid 9–10 月 / test 11–12 月），固定种子 42；披露 0 填充、真实滞后与偏低估 |
 
@@ -111,9 +110,9 @@ python 02_SQL口径/s2_SQL口径对账.py                 # SQL 23 视图 23/23 
 # MySQL：需本机 MySQL 5.7+，并将 data/dwd_sales_line.parquet 导入 heytea_2025.dwd_sales_line；
 # 执行 02_SQL口径/03_MySQL存储过程.sql 后 CALL sp_refresh_ads_metrics(@status) → PASS（ads_metrics 7 项）
 python 03_聚合分析/s3_总览与一二级聚合.py            # 一维/二维聚合、out/03 JSON
-python 04_进阶分析/s4_专题分析与检验.py              # 评分卡、检验、R-F-M、聚类、敏感性
+python 04_进阶分析/s4_专题分析与检验.py              # 渠道评分卡、统计检验、敏感性
 python 05_探索建模/s5_探索建模.py                    # P2 两类探索模型
-python 06_可视化/s6_图表.py                          # 14 张 PNG
+python 06_可视化/s6_图表.py                          # 13 张 PNG
 python 07_BI看板/build_dashboard.py                  # ECharts 离线看板 喜茶经营看板.html
 # Power BI：需本机安装 Power BI Desktop 与 pbi-cli 3.12.0，并设置 PBI_CLI_EXE 指向 pbi.exe
 $env:PBI_CLI_EXE = "$env:USERPROFILE\venvs\pbi-cli\Scripts\pbi.exe"   # 按本机 pbi-cli 安装位置修改
@@ -134,6 +133,6 @@ python 10_交付文档/check_truth_drift.py --include-xlsx   # 只读校验：�
 
 1. **单一真值**：所有报告/看板/Notebook/Excel 数字均来自 `out/01–05` JSON 与 `out/lists/*.csv`，SQL 23/23 视图断言与 Pandas 对账通过。
 2. **低样本与覆盖披露**：低样本 16 条清单化；浙江覆盖稀疏与 3 家 <90 天门店在报告、看板、Notebook 同步警示；产品四象限与铺货矩阵仅纳入 22 个非低样本产品，产品 ABC 全量列示 24 个产品（低样本均落 C 类）。
-3. **方法克制**：拒绝无字段支撑的「订单数=唯一订单ID」「利润」「复购/转化」及因果表述；R-F-M 代理、K-Means、P2 模型均降至探索附页；渠道评分卡不宣称精确名次；业务建议拆分为可直接验证与待补充数据后的假设。
-4. **工具说明**：BI 看板采用双实现：主交付为 **Power BI PBIP/PBIR/TMDL 工程**（6 页、15 张导入表、85 个视觉对象 = 26 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 17 个表格/矩阵，由 `07_BI看板/build_powerbi.py` 调用 pbi-cli 3.12.0 生成，已通过 PBIR validate、15/15 表刷新与 Power BI Desktop 6 页检查；6 页真实界面截图归档于 `07_BI看板/PowerBI/screenshots/`）；同时保留 **ECharts 本地单页 HTML 看板**作为无 Desktop 环境的便携复核版本。两套看板共用同一口径与指标真值源，页面结构、筛选、构建与验证详见 `10_交付文档/BI看板需求说明.md`。
+3. **方法克制**：拒绝无字段支撑的「订单数=唯一订单ID」「利润」「复购/转化」及因果表述；渠道评分卡不宣称精确名次；业务建议拆分为可直接验证与待补充数据后的假设。
+4. **工具说明**：BI 看板采用双实现：主交付为 **Power BI PBIP/PBIR/TMDL 工程**（6 页、15 张导入表、83 个视觉对象 = 24 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 17 个表格/矩阵，由 `07_BI看板/build_powerbi.py` 调用 pbi-cli 3.12.0 生成，已通过 PBIR validate、15/15 表刷新与 Power BI Desktop 6 页检查；6 页真实界面截图归档于 `07_BI看板/PowerBI/screenshots/`，第 4 页截图待刷新后重截）；同时保留 **ECharts 本地单页 HTML 看板**作为无 Desktop 环境的便携复核版本。两套看板共用同一口径与指标真值源，页面结构、筛选、构建与验证详见 `10_交付文档/BI看板需求说明.md`。
 5. **待确认业务口径**：销售金额是否实收、渠道含义、订单ID重复原因、门店缺失日期含义、P2 优先场景共 5 项，暂按文档假设执行，并在 `10_交付文档/对账与评审模板.xlsx`「业务评审清单」中留痕确认。

@@ -292,7 +292,7 @@ display(HTML(f'<div id="nbMonthly" style="width:100%;height:330px"></div>'
 code("""
 display(Image(filename=str(FIG / "fig02_周内与时段.png"), width=860))
 display(Image(filename=str(FIG / "fig03_周内小时热力.png"), width=860))
-display(Image(filename=str(FIG / "fig12_节假日窗口.png"), width=860))
+display(Image(filename=str(FIG / "fig11_节假日窗口.png"), width=860))
 """)
 
 md("""
@@ -399,7 +399,7 @@ display(top_st)
 
 code("""
 display(Image(filename=str(FIG / "fig06_门店四象限.png"), width=820))
-display(Image(filename=str(FIG / "fig11_区域结构.png"), width=860))
+display(Image(filename=str(FIG / "fig10_区域结构.png"), width=860))
 """)
 
 md("""
@@ -507,51 +507,7 @@ display(Markdown(f'''
 """)
 
 md("""
-## 8. 探索性附录：门店 R-F-M 代理与 K-Means
-
-- **直接降为附录**：R-F-M 是**门店代理**而非客户价值：59/79 家最近活跃日为 2025-12-31（R 并列），R 仅区分尾部 6 家；M 即销售金额本身，高分组占金额 70.42% 带有定义上的同义反复；12/9 分档阈值无业务依据。不进入摘要主结论。
-- K-Means（79 有效店、7 特征、标准化）按轮廓系数选 K=2（0.2100），簇 1「日均较高·产品较多」33 家占金额 65.95%，簇 2「日均较低·产品较少」46 家占 34.05%；bootstrap ARI 均值 0.5305、p10 0.2555、≥0.8 仅 0.16，结构弱且不稳定，且与门店四象限高度重复，**仅作方法演示，不进入主结论**。
-""")
-
-code("""
-rfm = adv["store_rfm_proxy"]
-segs = pd.DataFrame(rfm["segments"])[["segment", "n", "n_share", "amount", "amount_share", "median_recency_days", "median_frequency_days", "median_monetary"]].copy()
-segs["n_share"] = segs["n_share"].apply(pct)
-segs["amount_share"] = segs["amount_share"].apply(pct)
-segs.columns = ["分层（≥12 高 / 9–11 中 / ≤8 低）", "门店数", "门店占比", "金额(元)", "金额占比", "R 中位(天)", "F 中位(天)", "M 中位(元)"]
-display(Markdown("**门店 R-F-M 代理分层**"))
-display(segs)
-
-dist_rows = []
-for k, label in [("r_score", "R 分档"), ("f_score", "F 分档"), ("m_score", "M 分档")]:
-    dist_rows.append([label, "；".join(f"{d} 档:{n} 家" for d, n in rfm["score_distribution"][k].items())])
-display(Markdown("**R / F / M 分档分布**"))
-display(pd.DataFrame(dist_rows, columns=["维度", "分布"]))
-print("说明:", rfm.get("recency_note", "R 并列严重，仅区分尾部门店"))
-print("附录定位:", rfm.get("appendix_note", "探索性附录，不作客户价值或经营评价"))
-
-km = adv["store_kmeans"]
-ksel = pd.DataFrame([{"K": int(k), "轮廓系数": v["silhouette"], "inertia": v["inertia"], "簇规模": str(v["sizes"])}
-                     for k, v in km["k_selection"]["candidates"].items()])
-display(Markdown(f'**K-Means K 选择（best_k = {km["k_selection"]["best_k"]}）**'))
-display(ksel)
-clus = pd.DataFrame([{
-    "簇": c["cluster_name"], "门店数": c["n"], "金额占比": pct(c["amount_share"]),
-    "日均金额(元)": c["avg_daily_amount"], "日均记录数": c["avg_daily_records"], "成交均价(元)": c["unit_price"],
-    "产品宽度": c["product_width"], "渠道归一化熵": c["channel_entropy_norm"], "月均活跃天数": c["active_days_mean"]
-} for c in km["clusters"]])
-display(clus)
-ari = km["bootstrap_ari"]
-print(f'Bootstrap ARI（B={ari["B"]}）: mean={ari["mean"]:.4f}, p10={ari["p10"]:.4f}, p25={ari["p25"]:.4f}, share≥0.8={pct(ari["share_ge_0.8"], 0)}')
-print("附录定位:", km.get("appendix_note", "探索性附录，结构弱且不稳定"))
-""")
-
-code("""
-display(Image(filename=str(FIG / "fig10_门店聚类.png"), width=820))
-""")
-
-md("""
-## 9. P2 探索建模（仅探索附页）
+## 8. P2 探索建模（仅探索附页）
 
 - **多杯记录识别**（分类，时间切分）：仅使用门店、产品、渠道、月份、周内、小时、时段、是否周末/节假日，不使用数量与金额。按验证集 PR-AUC 选 XGBoost（valid 0.2505），但**测试集 XGBoost PR-AUC 0.2366 略低于随机森林/LightGBM 的 0.2415**（基线 0.0915），所选模型并非测试最优；ROC-AUC 0.71 左右，整体区分力弱，概率只反映关联，不作决策依据。
 - **门店日销售预测**（回归，79 有效店 × 365 天）：缺失门店日 5,057 行（17.54%）按 0 补齐（口径尚未确认）；仅做一步预测且使用真实滞后值。按验证集 WAPE 选 LightGBM(L1)（valid 0.5008）；测试 WAPE 0.4926、MAE 22.43 元、bias −9.81%，相对上周同日 WAPE −26.81%，相对最佳朴素基线（28 日移动平均 0.5630）仅 −12.5%。存在 0 填充、真实滞后与偏低估问题，仅作教学式基线附页。
@@ -583,11 +539,11 @@ for c in mdl["forecasting"].get("caveats", []):
 """)
 
 code("""
-display(Image(filename=str(FIG / "fig14_模型评价.png"), width=860))
+display(Image(filename=str(FIG / "fig13_模型评价.png"), width=860))
 """)
 
 md("""
-## 10. 结论、建议与局限
+## 9. 结论、建议与局限
 
 **主要结论**
 
@@ -596,7 +552,7 @@ md("""
 3. 区域份额上海第一（63.85%），但省间差异与门店活跃覆盖高度混杂：浙江全量 22 店活跃天数中位 198 天（有效 19 店 225 天），单店活跃日记录数有效门店均值 1.67 条（上海 6.05、江苏 2.83），不可直接比较经营质量。
 4. 产品四象限基于 22 个非低样本产品：高贡献高均价 6 个占 36.78%，高贡献低均价 5 个占 46.70%；铺货率低于中位且贡献高于中位的仅爆芋泥波波冰（77/79，差 2 家），布蕾脆脆芋泥属铺货与贡献均低于中位，扩铺空间有限。
 5. 渠道评分卡在 5 个渠道下用梯队表述：第一梯队 美团/饿了么（CI 重叠，差距不稳定），第二梯队 京东/堂食，第三梯队 小程序；不宣称精确名次，也不代表利润。
-6. 门店 R-F-M 代理（R 退化、M 同义反复）与 K-Means（轮廓系数 0.21、bootstrap ARI 0.53）降为探索附页；P2 分类在验证集选 XGBoost 但测试集 PR-AUC 略低于随机森林/LightGBM，回归存在 0 填充、真实滞后与偏低估；价格极端值（106/118 细胞、1,804 行）与单杯口径敏感性支持渠道价格排序稳健。
+6. P2 分类在验证集选 XGBoost 但测试集 PR-AUC 略低于随机森林/LightGBM，回归存在 0 填充、真实滞后与偏低估；价格极端值（106/118 细胞、1,804 行）与单杯口径敏感性支持渠道价格排序稳健。
 
 **经营建议（按字段支撑程度分层）**
 
@@ -619,7 +575,7 @@ md("""
 
 - 销售金额是否实收、渠道定义、订单ID重复原因、门店缺失日期含义均待业务确认（见 `10_交付文档/对账与评审模板.xlsx` 业务评审清单）。
 - 无用户标识、无成本字段：不做客户价值、复购、转化、利润与因果推断。
-- P2 模型仅为方法验证与探索附页，不进入经营主结论；RF-M 与 K-Means 仅作探索附页展示。
+- P2 模型仅为方法验证与探索附页，不进入经营主结论。
 """)
 
 code("""

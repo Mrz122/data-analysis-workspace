@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""S6 静态可视化：读取 out/*.json 与 lists/*.csv 生成 06_可视化/figs 下 14 张图。"""
+"""S6 静态可视化：读取 out/*.json 与 lists/*.csv 生成 06_可视化/figs 下 13 张图。"""
 import json
 import sys
 from pathlib import Path
@@ -214,32 +214,7 @@ ax.legend(loc="upper center", ncol=5, fontsize=8, frameon=False, bbox_to_anchor=
 plt.setp(ax.get_xticklabels(), rotation=0, fontsize=8)
 save(fig, "fig09_渠道月度份额.png")
 
-# ---------- fig10 门店聚类 ----------
-km = adv["store_kmeans"]
-ks = sorted(km["k_selection"]["candidates"].keys(), key=int)
-sil = [km["k_selection"]["candidates"][k]["silhouette"] for k in ks]
-sc_tbl = pd.read_csv(LISTS / "门店画像聚类.csv", encoding="utf-8-sig")
-fig, axes = plt.subplots(1, 2, figsize=(13, 4.4))
-axes[0].plot([int(k) for k in ks], sil, marker="o", color=BLUE)
-bk = str(km["k_selection"]["best_k"])
-axes[0].scatter([int(bk)], [km["k_selection"]["candidates"][bk]["silhouette"]], s=90, color=RED, zorder=3)
-axes[0].annotate(f"K={bk}\n轮廓系数 {km['k_selection']['candidates'][bk]['silhouette']:.3f}", (int(bk), km["k_selection"]["candidates"][bk]["silhouette"]),
-                 textcoords="offset points", xytext=(12, 10), fontsize=8)
-axes[0].set_xlabel("K"); axes[0].set_ylabel("轮廓系数")
-axes[0].set_title("K-Means K=2–6 轮廓系数（探索附页，结构弱）")
-cn = list(sc_tbl["cluster_name"].unique())
-palette = {cn[0]: BLUE, cn[1]: ORANGE} if len(cn) >= 2 else {cn[0]: BLUE}
-for name, g in sc_tbl.groupby("cluster_name"):
-    axes[1].scatter(g["avg_daily_amount"], g["product_width"], s=g["active_days"] * 0.2, alpha=0.62,
-                    color=palette.get(name, TEAL), label=f"{name}（n={len(g)}）", edgecolors="white", linewidths=0.5)
-axes[1].set_xscale("log")
-axes[1].set_xlabel("活跃日日均销售金额（元，对数轴）")
-axes[1].set_ylabel("产品宽度")
-axes[1].set_title(f"门店 K-Means 画像（探索附页，K={bk}，ARI 均值 {km['bootstrap_ari']['mean']:.2f}）")
-axes[1].legend(fontsize=8, frameon=False, loc="lower right")
-save(fig, "fig10_门店聚类.png")
-
-# ---------- fig11 区域结构 ----------
+# ---------- fig10 区域结构 ----------
 pv = pd.DataFrame(agg["region"]["provinces"])
 ct = pd.DataFrame(agg["region"]["cities"]).head(10)
 fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), gridspec_kw={"width_ratios": [1, 1.5]})
@@ -252,9 +227,9 @@ axes[1].barh(ct["city"][::-1], ct["amount"][::-1] / 10000, color=BLUE)
 for i, v in enumerate(ct["amount"][::-1] / 10000):
     axes[1].text(v + 0.4, i, f"{v:.1f}", va="center", fontsize=7.5)
 axes[1].set_title("Top 10 城市销售金额（万元）")
-save(fig, "fig11_区域结构.png")
+save(fig, "fig10_区域结构.png")
 
-# ---------- fig12 节假日窗口 ----------
+# ---------- fig11 节假日窗口 ----------
 hb = agg["time"]["holiday"]["blocks"]
 fig, ax = plt.subplots(figsize=(11, 4.2))
 x = np.arange(len(hb))
@@ -269,9 +244,9 @@ ax.set_xticks(x); ax.set_xticklabels([b["name"] for b in hb])
 ax.set_ylabel("日均金额指数（同星期普通日 = 1）")
 ax.set_title("节假日窗口日均金额指数（同星期匹配普通日 = 1；元旦节前 3 日不在 2025 年内）")
 ax.legend(fontsize=8, frameon=False, ncol=4)
-save(fig, "fig12_节假日窗口.png")
+save(fig, "fig11_节假日窗口.png")
 
-# ---------- fig13 数量与价带结构 ----------
+# ---------- fig12 数量与价带结构 ----------
 qb = pd.DataFrame(agg["quantity_price_structure"]["qty_band"])
 pb = pd.DataFrame(agg["quantity_price_structure"]["price_band"])
 fig, axes = plt.subplots(1, 2, figsize=(13, 4.1))
@@ -290,9 +265,9 @@ axes[1].bar(pb["price_band"], pb["record_share"] * 100, color=[GREY, BLUE, TEAL,
 for i, v in enumerate(pb["record_share"] * 100):
     axes[1].text(i, v + 0.8, f"{v:.1f}%", ha="center", fontsize=8)
 axes[1].set_title("成交价带记录占比（%）")
-save(fig, "fig13_数量与价带结构.png")
+save(fig, "fig12_数量与价带结构.png")
 
-# ---------- fig14 模型评价（P2 探索） ----------
+# ---------- fig13 模型评价（P2 探索） ----------
 cls_m = pd.DataFrame(mdl["classification"]["models"]).set_index("model")
 fc_m = pd.DataFrame(mdl["forecasting"]["models"])
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.3))
@@ -311,6 +286,6 @@ for i, v in enumerate(fc_m["test"].apply(lambda d: d["wape"])[::-1] * 100):
     axes[1].text(v + 0.7, i, f"{v:.1f}%", va="center", fontsize=8)
 axes[1].set_xlim(0, 80)
 axes[1].set_title("门店日销预测（P2 探索）：测试集 WAPE（%）")
-save(fig, "fig14_模型评价.png")
+save(fig, "fig13_模型评价.png")
 
 print("done figs:", len(list(FIG.glob('*.png'))))

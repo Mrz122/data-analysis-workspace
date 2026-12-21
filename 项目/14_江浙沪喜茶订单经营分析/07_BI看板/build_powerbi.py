@@ -156,11 +156,9 @@ def build_mart() -> dict[str, pd.DataFrame]:
         "coverage_quadrant": prod["coverage_quadrant"].astype(str),
     })
 
-    # DimStore：82 家门店 = 覆盖表 + 门店效率（有效门店）+ RFM 代理 + K-Means 画像
+    # DimStore：82 家门店 = 覆盖表 + 门店效率（有效门店）
     cov = pd.read_csv(LISTS / "门店覆盖表.csv")
     eff = pd.read_csv(LISTS / "一维_门店效率.csv")
-    rfm = pd.read_csv(LISTS / "门店RFM代理分层.csv")
-    cluster = pd.read_csv(LISTS / "门店画像聚类.csv")
     dim_store = cov[[
         "store_name", "province", "city", "district", "records", "qty",
         "amount", "active_days", "is_valid_store",
@@ -173,13 +171,6 @@ def build_mart() -> dict[str, pd.DataFrame]:
         ]],
         on="store_name", how="left",
     )
-    dim_store = dim_store.merge(
-        rfm[["store_name", "r_score", "f_score", "m_score", "rfm_sum", "segment"]],
-        on="store_name", how="left",
-    )
-    dim_store = dim_store.merge(
-        cluster[["store_name", "cluster_name"]], on="store_name", how="left",
-    )
     dim_store["is_valid_store"] = dim_store["is_valid_store"].astype(int)
     dim_store["sample_label"] = np.where(dim_store["is_valid_store"] == 1, "有效", "观察")
     fallback_daily = (dim_store["amount"] / dim_store["active_days"]).round(2)
@@ -187,10 +178,7 @@ def build_mart() -> dict[str, pd.DataFrame]:
     for c in ["product_width", "channel_entropy_norm", "weekend_amount_share",
               "monthly_cv", "rank_avg_daily_amount"]:
         dim_store[c] = pd.to_numeric(dim_store[c], errors="coerce").fillna(0)
-    for c in ["r_score", "f_score", "m_score", "rfm_sum"]:
-        dim_store[c] = pd.to_numeric(dim_store[c], errors="coerce").fillna(-1).astype(int)
-    for c in ["quadrant", "segment", "cluster_name"]:
-        dim_store[c] = dim_store[c].fillna("").astype(str)
+    dim_store["quadrant"] = dim_store["quadrant"].fillna("").astype(str)
     dim_store = dim_store.rename(columns={
         "records": "store_records",
         "qty": "store_qty",
@@ -198,14 +186,12 @@ def build_mart() -> dict[str, pd.DataFrame]:
         "active_days": "annual_active_days",
         "avg_daily_amount": "store_avg_daily_amount",
         "quadrant": "store_quadrant",
-        "segment": "rfm_segment",
     })
     dim_store = dim_store[[
         "store_name", "province", "city", "district", "is_valid_store", "sample_label",
         "store_amount", "store_records", "store_qty", "annual_active_days",
         "store_avg_daily_amount", "product_width", "channel_entropy_norm",
         "weekend_amount_share", "monthly_cv", "rank_avg_daily_amount", "store_quadrant",
-        "r_score", "f_score", "m_score", "rfm_sum", "rfm_segment", "cluster_name",
     ]]
 
     # DimChannel：5 个渠道 + 评分卡（熵权 / CRITIC / 等权 / Bootstrap 名次）
@@ -443,12 +429,6 @@ TABLES = {
             ("月度变异系数", "monthly_cv", "decimal", "average", "0.0000", None, "number"),
             ("日均排名", "rank_avg_daily_amount", "int64", "none", None, None, "int"),
             ("门店象限", "store_quadrant", "string", "none", None, None, "text"),
-            ("R得分", "r_score", "int64", "none", None, None, "int"),
-            ("F得分", "f_score", "int64", "none", None, None, "int"),
-            ("M得分", "m_score", "int64", "none", None, None, "int"),
-            ("RFM总分", "rfm_sum", "int64", "none", None, None, "int"),
-            ("RFM分层", "rfm_segment", "string", "none", None, None, "text"),
-            ("聚类画像", "cluster_name", "string", "none", None, None, "text"),
         ],
     },
     "DimChannel": {
@@ -1036,13 +1016,7 @@ def build_region() -> None:
     add_filter("add-categorical", "--page", p, "--table", "DimStore", "--column", "样本标记",
                "--value", "有效", "--visual", "tbl_store_detail", "--name", "valid_stores_table")
     # C 行
-    add_visual(p, "bar_store_rfm", "bar", 24, 670, 330, 206,
-               "门店 RFM 代理分层（探索附页）",
-               [("category", "DimStore[RFM分层]"), ("value", "FactSales[有效门店数]")])
-    add_visual(p, "bar_store_cluster", "bar", 364, 670, 330, 206,
-               "门店 K-Means 画像（探索附页）",
-               [("category", "DimStore[聚类画像]"), ("value", "FactSales[有效门店数]")])
-    table_visual(p, "tbl_observed_stores", "观察门店（活跃天数<90）", 704, 670, 712, 206,
+    table_visual(p, "tbl_observed_stores", "观察门店（活跃天数<90）", 24, 670, 1392, 206,
                  ["DimStore[省份]", "DimStore[城市]", "DimStore[门店名称]",
                   "DimStore[年活跃天数]", "DimStore[年日均金额]", "DimStore[样本标记]"])
     add_filter("add-categorical", "--page", p, "--table", "DimStore", "--column", "样本标记",
@@ -1202,8 +1176,6 @@ def normalize_visuals() -> None:
         ("product", "bar_top_products_product", "FactSales", "销售金额", True),
         ("region", "bar_city_amount", "FactSales", "销售金额", True),
         ("region", "col_province_intensity", "FactSales", "有效门店活跃日记录数均值", True),
-        ("region", "bar_store_rfm", "FactSales", "有效门店数", True),
-        ("region", "bar_store_cluster", "FactSales", "有效门店数", True),
         ("channel", "bar_channel_score", "FactSales", "渠道熵权得分", True),
     ]:
         set_visual_sort(page, vname, table, field, is_measure=is_measure)

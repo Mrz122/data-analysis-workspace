@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
-"""S4 专题分析（P0/P1）：渠道评分卡与稳定性、统计检验、门店 R-F-M 代理、
-K-Means 门店聚类、异常口径敏感性。
+"""S4 专题分析（P0/P1）：渠道评分卡与稳定性、统计检验、异常口径敏感性。
 
 输入：out/03_总览与一二级聚合.json、data/dwd_sales_line.parquet
-输出：out/04_专题分析与检验.json、out/lists/渠道评分卡.csv、门店RFM代理分层.csv、
-      门店画像聚类.csv、价格分位异常标记.csv
+输出：out/04_专题分析与检验.json、out/lists/渠道评分卡.csv、
+      价格异常标记_产品x渠道.csv、价格异常标记_明细.csv
 """
 import sys
 from pathlib import Path
@@ -12,9 +11,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score, silhouette_score
-from sklearn.preprocessing import StandardScaler
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "lib"))
@@ -331,147 +327,9 @@ tests_out = {
 }
 
 # =====================================================================
-# 三、门店 R-F-M 代理
+# 三、异常口径敏感性（P1）
 # =====================================================================
-valid = dwd[dwd["is_valid_store"]]
-rfm = valid.groupby("store_name").agg(
-    last_date=("sale_date", "max"), frequency_days=("sale_date", "nunique"),
-    monetary=("amount", "sum"), records=("qty", "size")).reset_index()
-rfm["recency_days"] = (pd.Timestamp("2025-12-31") - pd.to_datetime(rfm["last_date"])).dt.days.astype(int)
-rfm["monetary"] = rfm["monetary"].round(2)
-n_st = len(rfm)
-rfm["r_score"] = 5 - np.floor((rfm["recency_days"].rank(method="min", ascending=True) - 1) * 5.0 / n_st).astype(int)
-rfm["f_score"] = np.ceil(rfm["frequency_days"].rank(method="min", ascending=True) * 5.0 / n_st).astype(int)
-rfm["m_score"] = np.ceil(rfm["monetary"].rank(method="min", ascending=True) * 5.0 / n_st).astype(int)
-rfm["rfm_sum"] = rfm["r_score"] + rfm["f_score"] + rfm["m_score"]
-rfm["segment"] = np.where(rfm["rfm_sum"] >= 12, "高综合分", np.where(rfm["rfm_sum"] >= 9, "中综合分", "低综合分"))
-rfm = rfm.sort_values(["rfm_sum", "monetary"], ascending=[False, False]).reset_index(drop=True)
-
-seg = []
-for s in ["高综合分", "中综合分", "低综合分"]:
-    g = rfm[rfm["segment"] == s]
-    seg.append({"segment": s, "n": int(len(g)), "n_share": r(len(g) / n_st, 4),
-                "amount": r(g["monetary"].sum(), 2),
-                "amount_share": r(g["monetary"].sum() / rfm["monetary"].sum(), 4),
-                "median_recency_days": r(g["recency_days"].median(), 1),
-                "median_frequency_days": r(g["frequency_days"].median(), 1),
-                "median_monetary": r(g["monetary"].median(), 2),
-                "stores": g["store_name"].tolist() if len(g) <= 10 else None})
-
-rfm_out = {
-    "sample": "有效门店（活跃天数 ≥ 90 天）79 家",
-    "definition": {"R": "最近活跃日距 2025-12-31 的自然日天数（逆向）", "F": "活跃天数（有销售记录的自然日数）",
-                   "M": "销售金额（元）"},
-    "scoring": "秩等频五分位（1–5 分，5 最优）；并列取同名次、同档；总分 = R+F+M（3–15 分）",
-    "appendix_note": "探索性附录：59/79 家门店 R=0 天，R 仅区分尾部 6 家；M 即销售金额本身，高分组金额占比带有定义上的同义反复；12/9 分档阈值无业务依据。不进入摘要主结论，不作客户价值或经营评价。",
-    "score_distribution": {
-        "r_score": rfm["r_score"].value_counts().sort_index().to_dict(),
-        "f_score": rfm["f_score"].value_counts().sort_index().to_dict(),
-        "m_score": rfm["m_score"].value_counts().sort_index().to_dict(),
-        "rfm_sum": rfm["rfm_sum"].value_counts().sort_index().to_dict(),
-    },
-    "recency_note": f"R 维度高度并列：{int((rfm['recency_days'] == 0).sum())}/{n_st} 家门店最近活跃日为 2025-12-31（R=0 天），"
-                    f"全部有效门店最近活跃日在 0–{int(rfm['recency_days'].max())} 天以内；R 分档实际只区分少数尾部门店，RFM 代理主要由 F、M 驱动。",
-    "segments": seg,
-    "top10": rfm.head(10)[["store_name", "recency_days", "frequency_days", "monetary", "r_score", "f_score", "m_score", "rfm_sum", "segment"]].to_dict("records"),
-    "bottom5": rfm.tail(5)[["store_name", "recency_days", "frequency_days", "monetary", "r_score", "f_score", "m_score", "rfm_sum", "segment"]].to_dict("records"),
-}
-rfm.to_csv(LISTS / "门店RFM代理分层.csv", index=False, encoding="utf-8-sig")
-
-# =====================================================================
-# 四、门店 K-Means 画像聚类
-# =====================================================================
-st = pd.read_csv(LISTS / "一维_门店效率.csv", encoding="utf-8-sig")
-feat_cols = ["avg_daily_amount", "avg_daily_records", "unit_price", "product_width",
-             "channel_entropy_norm", "weekend_amount_share", "monthly_cv"]
-X = st[feat_cols].astype(float).values
-scaler = StandardScaler()
-Xs = scaler.fit_transform(X)
-
-sil = {}
-for k in range(2, 7):
-    km = KMeans(n_clusters=k, n_init=20, random_state=SEED)
-    lab = km.fit_predict(Xs)
-    sil[str(k)] = {"inertia": r(km.inertia_, 2), "silhouette": r(silhouette_score(Xs, lab), 4),
-                   "sizes": pd.Series(lab).value_counts().sort_index().to_dict()}
-best_k = max([2, 3, 4, 5, 6], key=lambda kk: sil[str(kk)]["silhouette"])
-
-km = KMeans(n_clusters=best_k, n_init=50, random_state=SEED)
-lab = km.fit_predict(Xs)
-st["cluster"] = lab
-
-# 聚类画像（原始量纲均值）
-prof = st.groupby("cluster")[feat_cols + ["amount", "active_days"]].mean().round(2)
-prof["n"] = st.groupby("cluster").size()
-prof["amount_sum"] = st.groupby("cluster")["amount"].sum().round(2)
-prof["amount_share"] = (prof["amount_sum"] / st["amount"].sum()).round(4)
-
-# 命名：仅按簇中心在「日均金额」「产品宽度」上相对样本中位数的位置做事实性区分，避免赋予效率评价含义
-med_daily = st["avg_daily_amount"].median()
-med_width = st["product_width"].median()
-cluster_names = {}
-for cidx, row in prof.iterrows():
-    d_lab = "日均较高" if row["avg_daily_amount"] >= med_daily else "日均较低"
-    w_lab = "产品较多" if row["product_width"] >= med_width else "产品较少"
-    cluster_names[cidx] = f"簇{cidx + 1}（{d_lab}·{w_lab}）"
-st["cluster_name"] = st["cluster"].map(cluster_names)
-prof.index = [cluster_names[i] for i in prof.index]
-
-# Bootstrap ARI：对门店有放回重抽样（79 家），重新聚类后预测全部原始门店，与基准标签比较
-B3 = 300
-ari = []
-for b in range(B3):
-    idx = rng.integers(0, n_st, n_st)
-    kmb = KMeans(n_clusters=best_k, n_init=10, random_state=SEED + b)
-    kmb.fit(Xs[idx])
-    lab_b = kmb.predict(Xs)
-    ari.append(adjusted_rand_score(lab, lab_b))
-ari = np.array(ari)
-
-cluster_rows = []
-for cname in sorted(prof.index):
-    row = prof.loc[cname]
-    g = st[st["cluster_name"] == cname]
-    cluster_rows.append({
-        "cluster_name": cname, "n": int(row["n"]), "amount_share": r(row["amount_share"], 4),
-        "avg_daily_amount": r(row["avg_daily_amount"], 2), "avg_daily_records": r(row["avg_daily_records"], 2),
-        "unit_price": r(row["unit_price"], 2), "product_width": r(row["product_width"], 1),
-        "channel_entropy_norm": r(row["channel_entropy_norm"], 4), "weekend_amount_share": r(row["weekend_amount_share"], 4),
-        "monthly_cv": r(row["monthly_cv"], 4), "active_days_mean": r(row["active_days"], 1),
-        "top_cities": g["city"].value_counts().head(3).to_dict(),
-        "stores": g.sort_values("avg_daily_amount", ascending=False)["store_name"].tolist(),
-    })
-
-kmeans_out = {
-    "sample": "有效门店 79 家（活跃天数 ≥ 90 天）",
-    "features": [
-        {"name": "日均销售金额", "col": "avg_daily_amount", "formula": "门店销售金额 / 门店活跃天数"},
-        {"name": "日均销售记录数", "col": "avg_daily_records", "formula": "门店销售记录数 / 门店活跃天数"},
-        {"name": "成交均价代理", "col": "unit_price", "formula": "门店销售金额 / 门店销售数量"},
-        {"name": "产品宽度", "col": "product_width", "formula": "门店有销售记录的产品数"},
-        {"name": "渠道均衡度（归一化熵）", "col": "channel_entropy_norm", "formula": "H(门店渠道金额份额) / ln(5)"},
-        {"name": "周末金额占比", "col": "weekend_amount_share", "formula": "周末销售金额 / 门店销售金额"},
-        {"name": "月度金额变异系数", "col": "monthly_cv", "formula": "12 个月金额总体标准差 / 月均金额（缺失月按 0 计）"},
-    ],
-    "preprocessing": "StandardScaler 标准化（z-score）",
-    "k_selection": {"method": "K=2–6，轮廓系数最大者；同时报告肘部（inertia）", "candidates": sil, "best_k": int(best_k)},
-    "clusters": cluster_rows,
-    "bootstrap_ari": {"B": B3, "resample": "门店有放回重抽样", "mean": r(ari.mean(), 4),
-                      "p10": r(np.percentile(ari, 10), 4), "p25": r(np.percentile(ari, 25), 4),
-                      "share_ge_0.8": r((ari >= 0.8).mean(), 4)},
-    "appendix_note": "探索性附录：K=2 轮廓系数约 0.21、bootstrap ARI 均值约 0.53 且仅 16% 重抽样达到 0.8，结构弱且不稳定；簇名仅作事实区分，不赋予经营评价，不进入摘要主结论。",
-    "store_cluster_table": st[["store_name", "province", "city", "amount", "active_days", "avg_daily_amount",
-                               "avg_daily_records", "unit_price", "product_width", "channel_entropy_norm",
-                               "weekend_amount_share", "monthly_cv", "cluster", "cluster_name"]].to_dict("records"),
-}
-st[["store_name", "province", "city", "amount", "active_days", "avg_daily_amount", "avg_daily_records", "unit_price",
-    "product_width", "channel_entropy_norm", "weekend_amount_share", "monthly_cv", "cluster", "cluster_name"]].to_csv(
-    LISTS / "门店画像聚类.csv", index=False, encoding="utf-8-sig")
-
-# =====================================================================
-# 五、异常口径敏感性（P1）
-# =====================================================================
-# 5.1 产品×渠道 成交均价代理 IQR 规则极端值（仅对记录数 ≥30 的细胞生效；不删行，只标记并对照）
+# 3.1 产品×渠道 成交均价代理 IQR 规则极端值（仅对记录数 ≥30 的细胞生效；不删行，只标记并对照）
 MIN_CELL_N = 30
 dwd["cell_n"] = dwd.groupby(["product_name", "channel"])["unit_price"].transform("size")
 dwd["cell_q1"] = dwd.groupby(["product_name", "channel"])["unit_price"].transform(lambda s: s.quantile(0.25))
@@ -496,7 +354,7 @@ pr_rank_ex = pr_price_ex.rank(ascending=False, method="min").astype(int)
 sp_pr = stats.spearmanr(pr_price_full, pr_price_ex).statistic
 price_changes = (pr_price_ex - pr_price_full).abs().sort_values(ascending=False)
 
-# 5.2 单杯 vs 全量（价格对比主样本）
+# 3.2 单杯 vs 全量（价格对比主样本）
 single = dwd[dwd["qty"] == 1]
 multi = dwd[dwd["qty"] >= 2]
 ch_single = single.groupby("channel").agg(single_records=("qty", "size"), single_qty=("qty", "sum"), single_amount=("amount", "sum")).reset_index()
@@ -529,10 +387,11 @@ prod_price_tbl["rank_single"] = prod_price_tbl["single_price"].rank(ascending=Fa
 sp_pr_single = stats.spearmanr(prod_price_tbl["all_price"], prod_price_tbl["single_price"]).statistic
 prod_price_tbl = prod_price_tbl.sort_values("diff", ascending=False)
 
-# 5.3 ABC 阈值（取 s3 结果）
+# 3.3 ABC 阈值（取 s3 结果）
 abc = agg["product"]["abc"]
 
-# 5.4 全量门店 vs 有效门店（效率排名一致性）
+# 3.4 全量门店 vs 有效门店（效率排名一致性）
+st = pd.read_csv(LISTS / "一维_门店效率.csv", encoding="utf-8-sig")
 allst = dwd.groupby("store_name").agg(amount=("amount", "sum"), days=("sale_date", "nunique")).reset_index()
 allst["avg_daily_amount"] = (allst["amount"] / allst["days"]).round(2)
 allst["is_valid"] = allst["days"] >= 90
@@ -617,8 +476,6 @@ outl.sort_values(["product_name", "channel", "unit_price"])[
 result = {
     "channel_scorecard": scorecard,
     "statistical_tests": tests_out,
-    "store_rfm_proxy": rfm_out,
-    "store_kmeans": kmeans_out,
     "sensitivity": sensitivity,
 }
 save_json(result, OUT / "04_专题分析与检验.json")
@@ -634,15 +491,6 @@ print("=== 统计检验 ===")
 for kk, vv in tests.items():
     print(kk, "chi2", vv["chi2"], "V", vv["cramers_v"], "minE", vv["min_expected"], "lt5", vv["cells_expected_lt5"], "/", vv["cells"])
 print("CI", [(c["metric"], c["point"], c["ci95_low"], c["ci95_high"]) for c in ci_out])
-print("=== RFM ===")
-print(rfm_out["score_distribution"], rfm_out["recency_note"])
-print("segments", [(s["segment"], s["n"], s["amount_share"], s["median_recency_days"], s["median_frequency_days"], s["median_monetary"]) for s in seg])
-print("top10", [(t["store_name"], t["rfm_sum"], t["monetary"]) for t in rfm_out["top10"][:5]])
-print("=== KMeans ===")
-print("sil", sil, "best_k", best_k)
-print(prof.round(2).to_string())
-print("clusters", [(c["cluster_name"], c["n"], c["amount_share"], c["avg_daily_amount"], c["product_width"], c["monthly_cv"]) for c in cluster_rows])
-print("ARI", kmeans_out["bootstrap_ari"])
 print("=== 敏感性 ===")
 print("outlier", len(outl), len(outl) / N, outl["amount"].sum() / TOTAL_AMT, outl.groupby(["product_name", "channel"]).ngroups,
       "eligible cells", sensitivity["price_outlier"]["eligible_cells"], "total cells", sensitivity["price_outlier"]["total_cells"])

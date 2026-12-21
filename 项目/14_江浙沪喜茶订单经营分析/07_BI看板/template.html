@@ -130,7 +130,6 @@ ul.noteList{margin:4px 0 8px 18px;padding:0;line-height:1.8;font-size:12.5px;col
     <div class="card"><h3>门店效率四象限（有效门店）</h3><p class="note">X=活跃日日均金额（对数轴），Y=产品宽度（全年），气泡=活跃天数；切点=当前筛选样本中位数；点击门店点可切换门店筛选</p><div class="chart" id="rgStore"></div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>门店明细（按销售金额降序，最多 30 行）</h3><div class="tableWrap"><table id="rgTable"></table></div>
-    <p class="note" style="margin-top:6px">门店 R-F-M 代理与 K-Means 聚类稳定性不足，已移至「口径与探索附页」，不作为主结论。</p>
   </div>
 </section>
 
@@ -179,9 +178,6 @@ ul.noteList{margin:4px 0 8px 18px;padding:0;line-height:1.8;font-size:12.5px;col
     </ul>
   </div>
   <div class="card" style="margin-top:14px"><h3>敏感性口径摘要（P1）</h3><div id="mtSens" class="detailBox"></div></div>
-  <div class="card" style="margin-top:14px"><h3>门店 R-F-M 代理与 K-Means 画像（探索附页，全年口径，有效门店 79 家）</h3><div id="rgSummary" class="detailBox"></div>
-    <p class="note" style="margin-top:8px">R-F-M 为门店代理而非客户价值：59/79 家门店最近活跃日为 2025-12-31（R 并列），R 分档只区分少数尾部门店，M 即销售金额本身；K-Means 轮廓系数最高仅 0.21（K=2），bootstrap ARI 均值 0.53，仅作探索性分层。两者均不进入摘要主结论。</p>
-  </div>
   <div class="card" style="margin-top:14px"><h3>待确认业务口径假设（暂按文档假设执行）</h3>
     <ul class="noteList">
       <li>销售金额是否为实收金额、是否已扣优惠券/满减；</li>
@@ -518,18 +514,18 @@ function renderRegion(){
   });
   const med = arr => { if(!arr.length) return 0; const a=[...arr].sort((x,y)=>x-y); const m=Math.floor(a.length/2); return a.length%2? a[m] : (a[m-1]+a[m])/2; };
   const mx = med(pts.map(p=>p.x)), my = med(pts.map(p=>p.y));
-  const clusterNames = [...new Set(pts.map(p=>p.o.s.cluster_name))];
-  const clusterColor = {}; clusterNames.forEach((n,i)=>clusterColor[n]=[C0.blue,C0.orange,C0.teal,C0.purple][i%4]);
+  const quadNames = [...new Set(pts.map(p=>p.o.s.quadrant))];
+  const quadColor = {}; quadNames.forEach((n,i)=>quadColor[n]=[C0.blue,C0.orange,C0.teal,C0.purple][i%4]);
   const storeChart = C('rgStore');
   storeChart.setOption({
     grid:{left:56,right:24,top:32,bottom:36},
     legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
-    tooltip:{formatter:p=>{const d=pts[p.data.pid]; return `${d.o.s.name}<br>${d.o.s.city} · ${d.o.s.cluster_name}<br>活跃日日均 ${fmt(d.x,2)} 元　活跃 ${d.days} 天<br>产品宽度 ${d.y} 个　金额 ${fmt(d.amt,2)} 元`;}},
+    tooltip:{formatter:p=>{const d=pts[p.data.pid]; return `${d.o.s.name}<br>${d.o.s.city} · ${d.o.s.quadrant}<br>活跃日日均 ${fmt(d.x,2)} 元　活跃 ${d.days} 天<br>产品宽度 ${d.y} 个　金额 ${fmt(d.amt,2)} 元`;}},
     xAxis:{type:'log',name:'活跃日日均金额（元）',nameLocation:'middle',nameGap:22,axisLabel:{fontSize:10}},
     yAxis:{type:'value',name:'产品宽度'},
-    series:clusterNames.map(cn=>({name:cn,type:'scatter',
-      data:pts.filter(p=>p.o.s.cluster_name===cn).map(p=>({value:[p.x,p.y], pid:pts.indexOf(p), symbolSize:Math.max(7,Math.sqrt(p.size)*2.4), itemStyle:{color:clusterColor[cn],opacity:(selStoreIdx<0||p.o.i===selStoreIdx)?0.72:0.25}})),
-      markLine: (cn===clusterNames[0]) ? {silent:true,symbol:'none',lineStyle:{color:C0.grey,type:'dashed'},label:{show:false},data:[{xAxis:mx},{yAxis:my}]} : undefined
+    series:quadNames.map(q=>({name:q,type:'scatter',
+      data:pts.filter(p=>p.o.s.quadrant===q).map(p=>({value:[p.x,p.y], pid:pts.indexOf(p), symbolSize:Math.max(7,Math.sqrt(p.size)*2.4), itemStyle:{color:quadColor[q],opacity:(selStoreIdx<0||p.o.i===selStoreIdx)?0.72:0.25}})),
+      markLine: (q===quadNames[0]) ? {silent:true,symbol:'none',lineStyle:{color:C0.grey,type:'dashed'},label:{show:false},data:[{xAxis:mx},{yAxis:my}]} : undefined
     }))
   },true);
   storeChart.off('click');
@@ -544,14 +540,8 @@ function renderRegion(){
     list.push({...o.s, m_rec:rec, m_amt:amt, m_days:days, m_avg:days? amt/days:0, m_price:qty? amt/qty:0});
   });
   list.sort((a,b)=>b.m_amt-a.m_amt);
-  const head = '<tr><th>门店</th><th>省</th><th>市</th><th>记录数</th><th>金额(元)</th><th>活跃天数</th><th>活跃日日均</th><th>成交均价</th><th>宽度</th><th>聚类</th><th>R-F-M</th><th>效率象限</th></tr>';
-  document.getElementById('rgTable').innerHTML = head + list.slice(0,30).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.province)}</td><td>${esc(s.city)}</td><td>${fmt(s.m_rec,0)}</td><td>${fmt(s.m_amt,2)}</td><td>${fmt(s.m_days,0)}</td><td>${fmt(s.m_avg,2)}</td><td>${fmt(s.m_price,2)}</td><td>${s.product_width}</td><td>${esc(s.cluster_name)}</td><td>${s.rfm_sum??'—'}</td><td>${esc(s.quadrant)}</td></tr>`).join('');
-}
-
-function renderStoreAppendix(){
-  const segs = D.store_rfm.segments.map(s=>`${s.segment}：${s.n} 家（金额占 ${pct(s.amount_share,1)}）`).join('；');
-  const clus = D.store_kmeans.clusters.map(c=>`${c.cluster_name}：${c.n} 家（金额占 ${pct(c.amount_share,1)}，日均 ${fmt(c.avg_daily_amount,1)} 元，宽度 ${fmt(c.product_width,1)}）`).join('<br>');
-  document.getElementById('rgSummary').innerHTML = `<div><b>R-F-M 代理分层</b>：${segs}</div><div style="color:#6b7280">${esc(D.store_rfm.recency_note)}</div><div style="color:#6b7280">${esc(D.store_rfm.appendix_note||'')}</div><div style="margin-top:6px"><b>K-Means 画像（K=${D.store_kmeans.best_k}，探索性附录）</b><br>${clus}</div><div style="color:#6b7280;margin-top:4px">bootstrap ARI 均值 ${D.store_kmeans.ari.mean}，10% 分位 ${D.store_kmeans.ari.p10}，ARI≥0.8 的比例 ${pct(D.store_kmeans.ari["share_ge_0.8"],0)}。${esc(D.store_kmeans.appendix_note||'')}</div>`;
+  const head = '<tr><th>门店</th><th>省</th><th>市</th><th>记录数</th><th>金额(元)</th><th>活跃天数</th><th>活跃日日均</th><th>成交均价</th><th>宽度</th><th>效率象限</th></tr>';
+  document.getElementById('rgTable').innerHTML = head + list.slice(0,30).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.province)}</td><td>${esc(s.city)}</td><td>${fmt(s.m_rec,0)}</td><td>${fmt(s.m_amt,2)}</td><td>${fmt(s.m_days,0)}</td><td>${fmt(s.m_avg,2)}</td><td>${fmt(s.m_price,2)}</td><td>${s.product_width}</td><td>${esc(s.quadrant)}</td></tr>`).join('');
 }
 
 // ---------- 渠道 ----------
@@ -679,7 +669,7 @@ function refresh(){
   else if(state.tab==='product') renderProduct();
   else if(state.tab==='region') renderRegion();
   else if(state.tab==='channel') renderChannel();
-  else { renderMeta(); renderStoreAppendix(); }
+  else { renderMeta(); }
 }
 window.addEventListener('resize', ()=>Object.values(charts).forEach(c=>c.resize()));
 initFilters();
