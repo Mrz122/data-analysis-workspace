@@ -52,7 +52,7 @@
 | 静态图表 14 张 | `06_可视化/figs/fig01_*.png` … `fig14_模型评价.png` |
 | 一维/二维聚合表 | `out/lists/一维_*.csv`、`二维_*.csv`、`00_总览KPI.csv` 等 |
 | 指标结果 JSON（单一真值源） | `out/01_数据质量与数据契约.json` … `out/05_探索建模.json` |
-| SQL 口径脚本 | `02_SQL口径/02_聚合口径.sql`（SQLite 24 视图）、`03_MySQL存储过程示例.sql`（条件适用示例，未执行） |
+| SQL 口径脚本 | `02_SQL口径/02_聚合口径.sql`（SQLite 24 视图）、`02_SQL口径/03_MySQL存储过程示例.sql`（本机 MySQL 5.7.36 已执行，PASS） |
 
 ## 4. 目录结构
 

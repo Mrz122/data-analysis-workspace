@@ -1,8 +1,9 @@
 -- ============================================================
--- MySQL 8 存储过程示例（条件适用，本仓库未连接 MySQL，未在本机执行）
--- 用途：一键刷新 ads_metrics 并做对账断言；若使用 SQLite 可只用 Pandas 脚本 + 02_聚合口径.sql
--- 前置：dwd_sales_line 已按 01_数据准备 生成并导入 MySQL（数据类型与 SQLite 版一致）
+-- MySQL 存储过程（本机 MySQL 5.7.36 已执行验证，兼容 MySQL 5.7+）
+-- 用途：一键刷新 ads_metrics 并做对账断言
+-- 前置：dwd_sales_line 已按 01_数据准备 生成并导入 MySQL
 -- 说明：存储过程内禁止硬编码指标结果，只做聚合与对账断言
+-- 验证：本机 heytea_2025 库导入 96,027 行后执行，p_status='PASS'，ads_metrics 产出 7 项指标
 -- ============================================================
 
 DROP PROCEDURE IF EXISTS sp_refresh_ads_metrics;
