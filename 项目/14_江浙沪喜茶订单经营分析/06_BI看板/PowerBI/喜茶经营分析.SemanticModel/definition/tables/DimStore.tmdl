@@ -1,0 +1,126 @@
+table DimStore
+	lineageTag: dc7bc21e-09a6-5cc8-99da-341a5d7a2fca
+
+	column 门店名称
+		dataType: string
+		lineageTag: db7820b8-fa6d-56b4-97da-c33066188cce
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column 省份
+		dataType: string
+		lineageTag: 83a18edd-bde1-51dc-ab6b-40d3e42b1bab
+		summarizeBy: none
+		sourceColumn: province
+
+	column 城市
+		dataType: string
+		lineageTag: 8c7ecaa1-631d-5f26-a948-4df4b57997f9
+		summarizeBy: none
+		sourceColumn: city
+
+	column 区县
+		dataType: string
+		lineageTag: e4047364-2427-5e83-a387-2e3760f90816
+		summarizeBy: none
+		sourceColumn: district
+
+	column 是否有效门店
+		dataType: int64
+		lineageTag: cdc8b44d-3bf8-5e33-adb7-66fcec8d7f61
+		summarizeBy: none
+		sourceColumn: is_valid_store
+
+	column 样本标记
+		dataType: string
+		lineageTag: c1c62d1e-6505-55b7-9a9a-52122e365af7
+		summarizeBy: none
+		sourceColumn: sample_label
+
+	column 年金额
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 3a1a97d7-1870-5468-a240-9f17331ba469
+		summarizeBy: sum
+		sourceColumn: store_amount
+
+	column 年记录数
+		dataType: int64
+		lineageTag: 2264210f-93ab-540b-b88f-3b28571b4739
+		summarizeBy: sum
+		sourceColumn: store_records
+
+	column 年销量
+		dataType: int64
+		lineageTag: c0ffd819-6bbf-54bf-bd59-6e236584a7c1
+		summarizeBy: sum
+		sourceColumn: store_qty
+
+	column 年活跃天数
+		dataType: int64
+		lineageTag: 136a98b8-d2c4-55c4-b0a9-97343830caa2
+		summarizeBy: average
+		sourceColumn: annual_active_days
+
+	column 年日均金额
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 441c4826-7abf-5e35-a024-40d6c0039249
+		summarizeBy: average
+		sourceColumn: store_avg_daily_amount
+
+	column 产品宽度
+		dataType: int64
+		lineageTag: 1c9148b3-abef-5059-8c56-88f5c9316631
+		summarizeBy: average
+		sourceColumn: product_width
+
+	column 渠道均衡度
+		dataType: decimal
+		formatString: 0.0000
+		lineageTag: 2db20dc7-95a6-5531-9909-5f4adb5b8a28
+		summarizeBy: average
+		sourceColumn: channel_entropy_norm
+
+	column 周末金额占比
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: ec836efc-ba9a-50c3-b18a-346283a1871b
+		summarizeBy: average
+		sourceColumn: weekend_amount_share
+
+	column 月度变异系数
+		dataType: decimal
+		formatString: 0.0000
+		lineageTag: ae7a98a7-ee5a-50a1-ad59-d071930fe73b
+		summarizeBy: average
+		sourceColumn: monthly_cv
+
+	column 日均排名
+		dataType: int64
+		lineageTag: c8d68e5a-fec5-5083-b8b2-a7bc6cbdafca
+		summarizeBy: none
+		sourceColumn: rank_avg_daily_amount
+
+	column 门店象限
+		dataType: string
+		lineageTag: d15bb2f8-f11a-5c26-9f26-b318789df93f
+		summarizeBy: none
+		sourceColumn: store_quadrant
+
+
+
+
+
+
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/db/简历/数据分析/项目/14_江浙沪喜茶订单经营分析/06_BI看板/PowerBI/data/DimStore.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"store_name", type text}, {"province", type text}, {"city", type text}, {"district", type text}, {"is_valid_store", Int64.Type}, {"sample_label", type text}, {"store_amount", type number}, {"store_records", Int64.Type}, {"store_qty", Int64.Type}, {"annual_active_days", Int64.Type}, {"store_avg_daily_amount", type number}, {"product_width", Int64.Type}, {"channel_entropy_norm", type number}, {"weekend_amount_share", type number}, {"monthly_cv", type number}, {"rank_avg_daily_amount", Int64.Type}, {"store_quadrant", type text}})
+				in
+				    #"Changed Type"
+

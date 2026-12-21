@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 867.5294941395865,
+            "y": 415.7258623905375
+          },
+          "nodeIndex": "AuditSummary",
+          "nodeLineageTag": "3e7fcf43-15fa-5d27-8b68-2a228e3377c0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1151.5294941395864,
+            "y": 439.7258623905375
+          },
+          "nodeIndex": "BoundaryNotes",
+          "nodeLineageTag": "5d94d88e-9aa2-57c9-8533-7422c9ba538c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1435.5294941395864,
+            "y": 439.7258623905375
+          },
+          "nodeIndex": "ChannelSensitivity",
+          "nodeLineageTag": "8acf50ac-27ae-5123-9afa-18fc76a2a031",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1719.5294941395864,
+            "y": 427.7258623905375
+          },
+          "nodeIndex": "ChannelTier",
+          "nodeLineageTag": "f92701ee-5525-538d-b6c8-b8a6670b963b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 633.5294941395865,
+            "y": 303.78515333643156
+          },
+          "nodeIndex": "DimChannel",
+          "nodeLineageTag": "3ec01c44-6d02-5de8-9fb2-e287b74ab9ec",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 303.6693259675216
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "eef366b5-d721-52c2-a582-ee98b2c8325f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 280.28554094775006,
+            "y": 657.451724781075
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "601fa095-e5ab-5718-96b9-9e31c6b42a64",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 405.1097465470566,
+            "y": -50
+          },
+          "nodeIndex": "DimStore",
+          "nodeLineageTag": "dc7bc21e-09a6-5cc8-99da-341a5d7a2fca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 346.74754960219855,
+            "y": 303.73024127352306
+          },
+          "nodeIndex": "FactSales",
+          "nodeLineageTag": "53500d70-aeb0-5bb4-a790-4385c3d60608",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2003.5294941395864,
+            "y": 391.7258623905375
+          },
+          "nodeIndex": "HolidayMid",
+          "nodeLineageTag": "c2767d77-77d9-5799-b540-fa67f492f89f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2287.5294941395864,
+            "y": 439.7258623905375
+          },
+          "nodeIndex": "KeyFindings",
+          "nodeLineageTag": "9561d523-9f4f-5f11-9aa4-a674cb5d78f5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2571.5294941395864,
+            "y": 367.7258623905375
+          },
+          "nodeIndex": "LowSample",
+          "nodeLineageTag": "19807c33-1839-5dbd-8952-9a69e420fe98",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3423.5294941395864,
+            "y": 439.7258623905375
+          },
+          "nodeIndex": "ProductNotes",
+          "nodeLineageTag": "f46bd116-941c-551e-8e66-422399fe2fb9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "所有表",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "所有表",
+  "defaultDiagram": "所有表"
+}

@@ -1,7 +1,0 @@
-﻿model,notes,valid_pr_auc,valid_roc_auc,valid_brier,test_pr_auc,test_roc_auc,test_brier,test_precision_0.5,test_recall_0.5,test_top10pct_precision,test_top10pct_lift
-多数类基线,始终预测训练集多数类概率（= 训练期多杯占比）,0.0896,0.5,0.0896,0.0915,0.5,0.0915,0.0,0.0,,
-逻辑回归（class_weight=balanced）,独热编码 + 标准化；max_iter=2000,0.2136,0.6855,0.2147,0.2176,0.6931,0.2129,0.1525,0.6273,0.2275,2.486
-逻辑回归 + SMOTE,仅训练折内对少数类插值过采样至 1:1（训练样本 70991 → 128854）；验证/测试保持原始分布,0.2161,0.6854,0.2125,0.2159,0.6898,0.2121,0.1537,0.6083,0.2283,2.495
-随机森林,300 棵树，min_samples_leaf=20，class_weight=balanced_subsample，独热输入,0.2462,0.707,0.194,0.2415,0.7145,0.1943,0.1656,0.5841,0.2433,2.659
-LightGBM,400 棵树，num_leaves=31，class_weight=balanced，类别特征原生处理,0.2479,0.713,0.1828,0.2415,0.7169,0.1836,0.167,0.5738,0.2512,2.745
-XGBoost,400 棵树，max_depth=5，scale_pos_weight=9.82，enable_categorical=True,0.2505,0.7092,0.1849,0.2366,0.7127,0.1853,0.1674,0.5841,0.2449,2.676

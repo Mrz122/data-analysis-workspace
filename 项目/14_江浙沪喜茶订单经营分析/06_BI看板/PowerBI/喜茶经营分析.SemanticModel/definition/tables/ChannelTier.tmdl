@@ -1,0 +1,31 @@
+table ChannelTier
+	lineageTag: f92701ee-5525-538d-b6c8-b8a6670b963b
+
+	column 梯队
+		dataType: string
+		lineageTag: d9b3a98f-2051-5a3f-807d-ac9c306c60b8
+		summarizeBy: none
+		sourceColumn: tier
+
+	column 渠道
+		dataType: string
+		lineageTag: 017bdf8b-a87c-5921-9733-d614fb845c9e
+		summarizeBy: none
+		sourceColumn: channels
+
+	column 解读
+		dataType: string
+		lineageTag: 08474da7-aa98-5f32-9913-0329463ffa9e
+		summarizeBy: none
+		sourceColumn: note
+
+	partition ChannelTier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/db/简历/数据分析/项目/14_江浙沪喜茶订单经营分析/06_BI看板/PowerBI/data/ChannelTier.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"tier", type text}, {"channels", type text}, {"note", type text}})
+				in
+				    #"Changed Type"
+

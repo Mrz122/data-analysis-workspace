@@ -1,0 +1,115 @@
+table DimProduct
+	lineageTag: 601fa095-e5ab-5718-96b9-9e31c6b42a64
+
+	column 产品名称
+		dataType: string
+		lineageTag: 60b7a03b-bffe-52e8-a14f-bdd2df2698ae
+		summarizeBy: none
+		sourceColumn: product_name
+		sortByColumn: 金额排名
+
+	column 年金额
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 2d3d7b80-3d57-583e-9390-3d1c0b42b727
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column 年销量
+		dataType: int64
+		lineageTag: 6eb86986-da29-5650-a515-78dfbc9b4ebb
+		summarizeBy: sum
+		sourceColumn: qty
+
+	column 年记录数
+		dataType: int64
+		lineageTag: dc5d8027-bc1e-5dcc-b8cb-05ff48488955
+		summarizeBy: sum
+		sourceColumn: records
+
+	column 产品均价
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ba568cb0-c304-536c-b479-500be564af25
+		summarizeBy: average
+		sourceColumn: unit_price
+
+	column 金额占比
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: b585bec6-ef7f-5a8e-a6c7-4a68ea9a55ec
+		summarizeBy: average
+		sourceColumn: amount_share
+
+	column 累计金额占比
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: 353ebf40-1065-5c74-8fc3-90874307244c
+		summarizeBy: average
+		sourceColumn: cum_amount_share
+
+	column 铺货率
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: 72119cb1-d047-5cfe-a444-903b76f169b9
+		summarizeBy: average
+		sourceColumn: store_coverage_rate
+
+	column 有效门店数
+		dataType: int64
+		lineageTag: ae1885c6-e935-5c45-a485-6086887cac56
+		summarizeBy: sum
+		sourceColumn: stores_valid
+
+	column 金额排名
+		dataType: int64
+		lineageTag: ec9e2d22-4c99-55ed-bd6c-d8bd19798a82
+		summarizeBy: none
+		sourceColumn: rank_amount
+
+	column 低样本
+		dataType: int64
+		lineageTag: aa4d6214-6670-538f-a7fa-6ae028e5a927
+		summarizeBy: none
+		sourceColumn: is_low_sample
+
+	column 样本标记
+		dataType: string
+		lineageTag: b5abbe87-90b7-566d-ad01-fa8412bd6264
+		summarizeBy: none
+		sourceColumn: sample_label
+
+	column ABC分类
+		dataType: string
+		lineageTag: 63ba4cbc-147c-590c-bbdb-4d2fcdf439b5
+		summarizeBy: none
+		sourceColumn: abc_main
+
+	column 敏感性ABC
+		dataType: string
+		lineageTag: 8da70a00-e300-575b-85bc-14008822b03c
+		summarizeBy: none
+		sourceColumn: abc_sens
+
+	column 产品象限
+		dataType: string
+		lineageTag: 5bd9512a-473c-538f-9554-aa68b09e7602
+		summarizeBy: none
+		sourceColumn: quadrant
+
+	column 铺货象限
+		dataType: string
+		lineageTag: 50689e1f-4c11-518b-b0c0-7176830c3338
+		summarizeBy: none
+		sourceColumn: coverage_quadrant
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/db/简历/数据分析/项目/14_江浙沪喜茶订单经营分析/06_BI看板/PowerBI/data/DimProduct.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"product_name", type text}, {"amount", type number}, {"qty", Int64.Type}, {"records", Int64.Type}, {"unit_price", type number}, {"amount_share", type number}, {"cum_amount_share", type number}, {"store_coverage_rate", type number}, {"stores_valid", Int64.Type}, {"rank_amount", Int64.Type}, {"is_low_sample", Int64.Type}, {"sample_label", type text}, {"abc_main", type text}, {"abc_sens", type text}, {"quadrant", type text}, {"coverage_quadrant", type text}})
+				in
+				    #"Changed Type"
+

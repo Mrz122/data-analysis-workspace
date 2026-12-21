@@ -15,7 +15,7 @@ SRC = Path(os.environ.get(
 
 DATA = PROJ / "data"                                 # 本地数据层（不入库）
 OUT = PROJ / "out"                                   # 指标结果 JSON（入库）
-FIG = PROJ / "06_可视化" / "figs"
+FIG = PROJ / "05_可视化" / "figs"
 SQL = PROJ / "02_SQL口径"
 DWD_PARQUET = DATA / "dwd_sales_line.parquet"
 DB_PATH = DATA / "heytea_2025.sqlite"

@@ -1,0 +1,25 @@
+table BoundaryNotes
+	lineageTag: 5d94d88e-9aa2-57c9-8533-7422c9ba538c
+
+	column 主题
+		dataType: string
+		lineageTag: 8d9d9dfe-b1da-5e0f-80e0-f44b2f90b673
+		summarizeBy: none
+		sourceColumn: topic
+
+	column 口径说明
+		dataType: string
+		lineageTag: 298eb8a6-cbbd-5e73-a7a8-82aa89e56a27
+		summarizeBy: none
+		sourceColumn: note
+
+	partition BoundaryNotes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/db/简历/数据分析/项目/14_江浙沪喜茶订单经营分析/06_BI看板/PowerBI/data/BoundaryNotes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"topic", type text}, {"note", type text}})
+				in
+				    #"Changed Type"
+

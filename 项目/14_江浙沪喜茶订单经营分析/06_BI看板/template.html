@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江浙沪喜茶订单经营分析看板（2025）</title>
+<script src="assets/echarts.min.js"></script>
+<style>
+:root{--blue:#2E6DB4;--orange:#E8833A;--green:#4C9A6A;--red:#C84B4B;--grey:#8A8F98;--purple:#7A5AA6;--teal:#2A9D8F;--bg:#f4f6f9;--card:#fff;--ink:#1f2a37;--muted:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;font-size:14px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px 10px}
+h1{margin:0;font-size:20px}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.tabs{display:flex;gap:6px;padding:10px 24px 0;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{padding:9px 16px;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;color:var(--muted);font-weight:600}
+.tab.active{background:var(--bg);border-color:var(--line);color:var(--blue)}
+.filters{display:flex;gap:16px;align-items:center;padding:12px 24px;flex-wrap:wrap;background:var(--bg)}
+.filters label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+select{padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px;color:var(--ink);min-width:92px}
+.page{display:none;padding:6px 24px 28px}
+.page.active{display:block}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .u{font-size:12px;color:var(--muted);font-weight:400;margin-left:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 8px}
+.card h3{margin:0 0 6px;font-size:14px}
+.card .note{color:var(--muted);font-size:12px;margin:0 0 6px}
+.chart{width:100%;height:330px}
+.chart.tall{height:400px}
+.chart.short{height:280px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:1.2fr 1fr 1fr}
+@media(max-width:1100px){.two,.three{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;background:#fafbfc}
+.tableWrap{max-height:390px;overflow:auto}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;background:#eef2f7;color:#334155}
+.badge.warn{background:#fdecea;color:var(--red)}
+.badge.ok{background:#e8f5ee;color:var(--green)}
+.alert{background:#fff8e6;border:1px solid #f3d19c;color:#7a4b00;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin-bottom:14px}
+ul.noteList{margin:4px 0 8px 18px;padding:0;line-height:1.8;font-size:12.5px;color:#374151}
+.legendHint{font-size:12px;color:var(--muted);line-height:1.7}
+.detailBox{font-size:12.5px;line-height:1.9}
+.detailBox b{font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="sub" id="subtitle"></div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="filters">
+  <label>月份 <select id="fMonth"></select></label>
+  <label>省份 <select id="fProv"></select></label>
+  <span class="legendHint" id="filterHint">月份、省份作用于总览 / 时间 / 产品 / 区域 / 渠道页；产品、城市、门店、渠道为各页局部筛选。</span>
+</div>
+
+<!-- 总览 -->
+<section class="page" id="page-overview">
+  <div class="grid kpis" id="ovKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>月度销售金额</h3><p class="note">柱为销售金额（万元）；深色柱为当前选中月份</p><div class="chart" id="ovMonthly"></div></div>
+    <div class="card"><h3>渠道金额份额</h3><p class="note">分母 = 当前筛选（月份×省份）销售金额；只统计销售记录</p><div class="chart" id="ovChannel"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>省级销售金额（可按当前月份对比）</h3><p class="note">点击柱可切换省份筛选；当前选中省份以深色显示</p><div class="chart" id="ovProv"></div></div>
+    <div class="card"><h3>Top 10 产品（按销售金额）</h3><p class="note">受月份、省份筛选影响；纯绿妍、清爽绿妍为低样本产品（记录数 &lt; 300）</p><div class="chart" id="ovProducts"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>口径提示</h3>
+    <ul class="noteList">
+      <li>粒度：一行 = 一条销售记录（96,027 行），不直接称为订单；推定订单数 = 订单ID+日期+销售时间+门店名称 去重（95,956 组，71 组同键 2 行）。</li>
+      <li>金额只代表销售金额口径，不含成本、利润、退款、真实折扣；成交均价代理 = 销售金额 / 销售数量，不等于官方售价。</li>
+      <li>自然周六日（104 天）贡献 43.1% 记录、43.2% 金额（含法定节假日）；按日类型拆分为：普通周末 89 天日均 6,894.29 元，为普通工作日（243 天，3,593.70 元）的 1.92 倍；法定节假日 28 天日均 5,222.57 元，调休上班 5 天日均 7,172.04 元。7–8 月合计占全年 27.0%。</li>
+      <li>省份覆盖不均：上海 63.9%、江苏 29.1%、浙江 7.1%；浙江全量 22 家门店活跃天数中位 198 天（有效 19 家中位 225 天），有效门店单店活跃日记录数均值 1.67 条（中位 1.68；上海 6.05 / 5.32，江苏 2.83 / 2.69），与采集覆盖差异一致，不能解读为经营差。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 时间 -->
+<section class="page" id="page-time">
+  <div class="grid two">
+    <div class="card"><h3>周内日均销售金额</h3><p class="note">日均 = 周内金额 / 该周内自然日数（随月份筛选变化）；周六日橙色。周一至周五含法定节假日与调休上班，非“纯工作日”。</p><div class="chart" id="tmWeekday"></div>
+      <div id="tmDayType" class="detailBox" style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px"></div>
+    </div>
+    <div class="card"><h3>小时销售金额</h3><p class="note">按销售时间小时汇总；销售时间为记录时间，不代表下单/取餐时刻</p><div class="chart" id="tmHour"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>时段金额占比</h3><p class="note">凌晨 0–5、上午 6–10、午间 11–13、下午 14–16、晚间 17–20、深夜 21–23</p><div class="chart" id="tmPeriod"></div></div>
+    <div class="card"><h3>周内 × 小时热力</h3><p class="note">金额（万元）；颜色越深金额越高</p><div class="chart" id="tmHeat"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>节假日窗口日均金额指数（同星期普通日 = 1）</h3><p class="note">全年固定口径，不受月份/省份筛选影响；节前 3 日、节中、节后 3 日；元旦节前 3 日不在 2025 年内。基线按同星期匹配：用普通日（剔除法定节假日与调休上班）中相同星期几的日均金额作为期望值（28 个法定节假日中周末占 10 天，直接平均会压低基线）。</p><div class="chart" id="tmHoliday"></div></div>
+</section>
+
+<!-- 产品 -->
+<section class="page" id="page-product">
+  <div class="filters" style="padding:0 0 12px;background:transparent">
+    <label>产品 <select id="fProduct"></select></label>
+    <span class="legendHint">产品选择只改变下方“产品明细卡”与高亮；图表数据受月份、省份筛选影响。</span>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>产品销售金额排行（Top 15）</h3><p class="note">受月份、省份筛选影响；选中产品高亮</p><div class="chart tall" id="pdRank"></div></div>
+    <div class="card"><h3>产品 ABC / 帕累托</h3><p class="note">按金额降序累计；A≤80%，B 80–95%，C&gt;95%</p><div class="chart tall" id="pdAbc"></div></div>
+    <div class="card"><h3>产品明细（全年口径）</h3><div class="detailBox" id="pdDetail"></div>
+      <p class="note" style="margin-top:8px">铺货率 = 铺货门店数 / 有效门店 79 家；“低样本”= 记录数&lt;300 或覆盖月份&lt;3；低样本不参与四象限与铺货矩阵切分，也不用于头部排名结论；产品 ABC 全量列示 24 个产品，低样本均落 C 类，不影响 A/B 阈值。</p>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>产品 × 渠道金额份额（全年口径，%）</h3><p class="note">每行 = 某产品在各渠道的金额占比；仅展示全年金额 Top 12 产品</p><div class="chart tall" id="pdPc"></div></div>
+    <div class="card"><h3>产品四象限（全年口径）</h3><p class="note" id="pdQuadNote">X=销售金额占比（对数轴，%），Y=成交均价代理（元），气泡=铺货门店数；仅纳入 22 个非低样本产品，切点为中位数。</p><div class="chart tall" id="pdQuad"></div></div>
+  </div>
+</section>
+
+<!-- 区域与门店 -->
+<section class="page" id="page-region">
+  <div class="filters" style="padding:0 0 12px;background:transparent">
+    <label>城市 <select id="fCity"></select></label>
+    <label>门店 <select id="fStore"></select></label>
+    <span class="legendHint">城市、门店下拉受上方省份筛选联动；本页图表与明细均随月份、省份、城市、门店筛选变化。</span>
+  </div>
+  <div class="grid kpis" id="rgKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>城市销售金额</h3><p class="note">当前省份范围内的城市；受月份筛选影响；选中城市深色显示</p><div class="chart" id="rgCity"></div></div>
+    <div class="card"><h3>门店效率四象限（有效门店）</h3><p class="note">X=活跃日日均金额（对数轴），Y=产品宽度（全年），气泡=活跃天数；切点=当前筛选样本中位数；点击门店点可切换门店筛选</p><div class="chart" id="rgStore"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>门店明细（按销售金额降序，最多 30 行）</h3><div class="tableWrap"><table id="rgTable"></table></div>
+  </div>
+</section>
+
+<!-- 渠道 -->
+<section class="page" id="page-channel">
+  <div class="filters" style="padding:0 0 12px;background:transparent">
+    <label>渠道 <select id="fChannel"></select></label>
+    <span class="legendHint">渠道筛选作用于本页 KPI 与图表；评分卡为全年 5 渠道口径，不随筛选变化。</span>
+  </div>
+  <div class="grid kpis" id="chKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>渠道金额与成交均价代理</h3><p class="note">柱=销售金额（万元，左轴），线=成交均价代理（元，右轴）；受月份、省份筛选影响</p><div class="chart" id="chBar"></div></div>
+    <div class="card"><h3>渠道月度金额（堆叠，万元）</h3><p class="note">受省份、渠道筛选影响</p><div class="chart" id="chMonthly"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>渠道 × 时段金额份额（全年口径，%）</h3><p class="note">每行 = 某渠道在 6 个时段的金额占比</p><div class="chart" id="chPeriod"></div></div>
+    <div class="card"><h3>渠道评分（全年口径，熵权法；样本仅 5 个渠道，排名仅作讨论参考）</h3><p class="note">4 个指标：规模贡献（金额占比）、价值水平（成交均价代理）、产品丰富度（归一化产品熵）、结构稳定（月度变异系数，逆向）。</p><div class="chart" id="chScore"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>渠道评分卡与稳定性（梯队判断优先于精确名次）</h3>
+    <div id="chTiers" class="detailBox" style="margin-bottom:8px"></div>
+    <div class="tableWrap"><table id="chTable"></table></div>
+    <p class="note" style="margin-top:8px">熵权权重：规模贡献 0.378 / 价值水平 0.294 / 结构稳定 0.181 / 产品丰富度 0.147；CRITIC 排名与熵权一致（Kendall τ=1.0）；等权下饿了么与美团互换前二、堂食与小程序互换后二（Kendall τ=0.6）。评分只表示“在选定指标组合下的综合经营表现”，不代表渠道质量或利润贡献；相关性检查剔除与价值水平高度共线的“交易效率（行均金额，r=0.96）”和“覆盖广度（有效门店数，r=-0.91）”。bootstrap：365 天有放回重抽样 500 次；美团与饿了么得分 95% CI 重叠，不宜宣称明确第 1/第 2。</p>
+  </div>
+</section>
+
+<!-- 口径与质量 -->
+<section class="page" id="page-meta">
+  <div class="grid kpis" id="mtKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>数据质量门禁与主键审计</h3><div id="mtQuality" class="detailBox"></div></div>
+    <div class="card"><h3>低样本清单（不参与四象限与铺货矩阵切分，不用于头部排名结论）</h3><div class="tableWrap" style="max-height:330px"><table id="mtLow"></table></div>
+      <p class="note" style="margin-top:8px">产品 ABC 全量列示 24 个产品，低样本产品均落 C 类，不影响 A/B 阈值。</p></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>门店效率四象限与样本口径</h3>
+      <p class="note">有效门店为活跃天数 ≥ 90 天的 79 家门店；3 家观察门店（活跃天数 &lt; 90 天）不参与效率四象限切分，仅作覆盖观察。</p>
+      <p class="note">产品四象限仅纳入 22 个非低样本产品；低样本产品不参与四象限与铺货矩阵切分，ABC 仍全量列示。</p>
+    </div>
+    <div class="card"><h3>渠道评分卡使用边界</h3>
+      <p class="note">5 个渠道下名次对权重与重抽样不稳定，评分卡仅作梯队讨论；不输出渠道名次优劣结论，不代表渠道质量或利润贡献。</p>
+      <p class="note">剔除共线指标后保留 4 项：规模贡献、价值水平、产品丰富度、结构稳定。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>四项关键边界与适用性声明</h3>
+    <ul class="noteList">
+      <li><b>订单ID不能作为年度唯一订单主键</b>：80,465 个唯一订单ID中 12,356 个出现多行、12,315 个跨日期、37 个跨门店、2,276 个跨渠道；组合键后 95,956 组，71 组同键 2 行、全部为不同产品（14 组渠道不同），金额占 0.15%。</li>
+      <li><b>门店覆盖差异</b>：82 家门店活跃天数 3–365 天；3 家 &lt; 90 天（湖州东吴银泰城店 3 天、台州银泰城店 26 天、金华万达店 87 天）；门店效率默认使用 79 家有效门店，缺失日不按 0 填充。</li>
+      <li><b>无成本/标价/退款/折扣字段</b>：只输出销售金额、销量、成交均价代理、结构占比；不输出利润、净利、真实折扣率与因果结论。</li>
+      <li><b>无用户标识</b>：不做客户 RFM、CLV、AARRR、标准转化漏斗；结论仅限对 2025 江浙沪喜茶订单数据集的描述性经营分析。</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>敏感性口径摘要</h3><div id="mtSens" class="detailBox"></div></div>
+  <div class="card" style="margin-top:14px"><h3>待确认业务口径假设（暂按文档假设执行）</h3>
+    <ul class="noteList">
+      <li>销售金额是否为实收金额、是否已扣优惠券/满减；</li>
+      <li>“小程序”“京东”的渠道含义与是否可视为外卖/线上；</li>
+      <li>订单ID重复是脱敏复用、拼单还是记录异常；</li>
+      <li>门店缺失日期是停业、无销售还是未被采集。</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+const D = __DASHBOARD_DATA__;
+const C0 = {blue:'#2E6DB4',orange:'#E8833A',green:'#4C9A6A',red:'#C84B4B',grey:'#8A8F98',purple:'#7A5AA6',teal:'#2A9D8F'};
+const PAL = [C0.orange,C0.blue,C0.teal,C0.purple,C0.green,C0.grey];
+const PERIOD_OF_HOUR = h => h<=5?'凌晨':h<=10?'上午':h<=13?'午间':h<=16?'下午':h<=20?'晚间':'深夜';
+const WD = ['周一','周二','周三','周四','周五','周六','周日'];
+const state = {month:-1, prov:-1, city:-1, store:-1, channel:-1, product:-1, tab:'overview'};
+const charts = {};
+function C(id){ if(!charts[id]) charts[id]=echarts.init(document.getElementById(id)); return charts[id]; }
+const fmt = (x,d=2)=> (x===null||x===undefined||isNaN(x))?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const wan = x => Number(x/10000).toFixed(1);
+const pct = (x,d=1)=> (Number(x)*100).toFixed(d)+'%';
+const sum = (rows,i)=> rows.reduce((a,r)=>a+r[i],0);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- 顶部控件 ----------
+function buildSelect(id, items, withAll=true, allText='全部'){
+  const el=document.getElementById(id);
+  el.innerHTML = (withAll?`<option value="-1">${allText}</option>`:'') + items.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+}
+function initFilters(){
+  document.getElementById('title').textContent = D.meta.title;
+  document.getElementById('subtitle').textContent = `${D.meta.source} ｜ 96,027 条销售记录 ｜ 82 家门店 ｜ 24 个产品 ｜ 5 个渠道 ｜ 全年 2025-01-01 至 2025-12-31`;
+  buildSelect('fMonth', D.months, true, '全年');
+  buildSelect('fProv', D.provinces, true, '全部');
+  buildSelect('fProduct', D.products, true, '全部产品');
+  buildSelect('fChannel', D.channels, true, '全部渠道');
+  document.getElementById('fMonth').onchange = e=>{ state.month=+e.target.value; refresh(); };
+  document.getElementById('fProv').onchange = e=>{ state.prov=+e.target.value; state.city=-1; state.store=-1; syncCityStore(); refresh(); };
+  document.getElementById('fProduct').onchange = e=>{ state.product=+e.target.value; renderProduct(); };
+  document.getElementById('fChannel').onchange = e=>{ state.channel=+e.target.value; renderChannel(); };
+  document.getElementById('fCity').onchange = e=>{ state.city=+e.target.value; state.store=-1; syncStoreSelect(); renderRegion(); };
+  document.getElementById('fStore').onchange = e=>{ state.store=+e.target.value; renderRegion(); };
+  syncCityStore();
+}
+function cityList(){
+  return D.cities.filter(r=> state.prov<0 || D.provinces.indexOf(r[0])===state.prov);
+}
+function syncCityStore(){
+  const cs = cityList();
+  const el=document.getElementById('fCity');
+  el.innerHTML = `<option value="-1">全部城市</option>` + cs.map(r=>`<option value="${state.city>=0 && D.cities[state.city][1]===r[1] ? state.city : D.cities.indexOf(r)}">${esc(r[1])}</option>`).join('');
+  el.value = state.city>=0 ? String(state.city) : '-1';
+  syncStoreSelect();
+}
+function syncStoreSelect(){
+  const selCity = state.city>=0 ? D.cities[state.city][1] : null;
+  const list = D.stores.map((s,i)=>({s,i})).filter(o=> (state.prov<0||D.provinces.indexOf(o.s.province)===state.prov) && (!selCity || o.s.city===selCity));
+  const el=document.getElementById('fStore');
+  el.innerHTML = `<option value="-1">全部门店</option>` + list.map(o=>`<option value="${o.i}">${esc(o.s.name)}</option>`).join('');
+  el.value = (state.store>=0 && list.some(o=>o.i===state.store)) ? String(state.store) : '-1';
+}
+
+// ---------- 过滤辅助 ----------
+const mp = ()=> D.c_mp.filter(r=> (state.month<0||r[0]===state.month) && (state.prov<0||r[1]===state.prov));
+const mcp = ()=> D.c_mcp.filter(r=> (state.month<0||r[0]===state.month) && (state.prov<0||r[2]===state.prov));
+const pmp = ()=> D.c_pmp.filter(r=> (state.month<0||r[1]===state.month) && (state.prov<0||r[2]===state.prov));
+const whmp = ()=> D.c_whmp.filter(r=> (state.month<0||r[2]===state.month) && (state.prov<0||r[3]===state.prov));
+
+// ---------- 总览 ----------
+function renderOverview(){
+  const rows = mp();
+  const records=sum(rows,2), qty=sum(rows,3), amount=sum(rows,4), est=sum(rows,5), multi=sum(rows,6), asd=sum(rows,7);
+  let activeStores;
+  if(state.month<0){ activeStores = D.stores.filter(s=> state.prov<0 || D.provinces.indexOf(s.province)===state.prov).length; }
+  else { activeStores = sum(rows,8); }
+  const kpis = [
+    ['销售记录数', fmt(records,0), '条'], ['销售数量', fmt(qty,0), '杯'], ['销售金额', fmt(amount,2), '元'],
+    ['行均金额', fmt(amount/records,2), '元/条'], ['成交均价代理', fmt(amount/qty,2), '元/杯'],
+    ['推定订单数', fmt(est,0), '组'], ['活跃门店-日数', fmt(asd,0), '店·日'], ['活跃门店数', fmt(activeStores,0), '家'],
+    ['多杯记录占比', pct(multi/records,2), '']
+  ];
+  document.getElementById('ovKpis').innerHTML = kpis.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}<span class="u">${k[2]}</span></div></div>`).join('');
+
+  // 月度
+  const mrows = D.c_mp.filter(r=> state.prov<0||r[1]===state.prov);
+  const mAmt = D.months.map((_,i)=> mrows.filter(r=>r[0]===i).reduce((a,r)=>a+r[4],0));
+  C('ovMonthly').setOption({
+    grid:{left:56,right:20,top:24,bottom:36},
+    tooltip:{trigger:'axis',valueFormatter:v=>fmt(v*10000,2)+' 元'},
+    xAxis:{type:'category',data:D.months.map(m=>m.slice(5)+'月'),axisLabel:{fontSize:10}},
+    yAxis:{type:'value',name:'万元'},
+    series:[{type:'bar',data:mAmt.map((v,i)=>({value:+(v/10000).toFixed(1), itemStyle:{color: (state.month===i)?C0.red:C0.blue}})),
+      label:{show:true,position:'top',fontSize:10,formatter:p=>p.value.toFixed(1)}, barWidth:'58%'}]
+  },true);
+
+  // 渠道 donut
+  const cr = mcp();
+  const chAmt = D.channels.map((_,i)=> cr.filter(r=>r[1]===i).reduce((a,r)=>a+r[5],0));
+  C('ovChannel').setOption({
+    tooltip:{trigger:'item',formatter:p=>`${p.name}<br>金额 ${fmt(p.value,2)} 元（${p.percent}%）`},
+    legend:{bottom:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
+    series:[{type:'pie',radius:['42%','68%'],center:['50%','44%'],color:PAL,
+      data:D.channels.map((n,i)=>({name:n,value:+chAmt[i].toFixed(2)})),
+      label:{formatter:'{b}\n{d}%',fontSize:11}, itemStyle:{borderColor:'#fff',borderWidth:2}}]
+  },true);
+
+  // 省份 bar
+  const prow = D.provinces.map((_,i)=> D.c_mcp.filter(r=> (state.month<0||r[0]===state.month) && r[2]===i).reduce((a,r)=>a+r[5],0));
+  const provChart = C('ovProv');
+  provChart.setOption({
+    grid:{left:64,right:20,top:24,bottom:32},
+    tooltip:{trigger:'axis',valueFormatter:v=>fmt(v*10000,2)+' 元（'+wan(v*10000)+' 万元）'},
+    xAxis:{type:'category',data:D.provinces},
+    yAxis:{type:'value',name:'万元'},
+    series:[{type:'bar',barWidth:'42%',data:prow.map((v,i)=>({value:+(v/10000).toFixed(1), itemStyle:{color:(state.prov===i)?C0.orange:C0.blue}})),
+      label:{show:true,position:'top',fontSize:11,formatter:p=>p.value.toFixed(1)}}]
+  },true);
+  provChart.off('click');
+  provChart.on('click', p=>{ state.prov = D.provinces.indexOf(p.name); document.getElementById('fProv').value=String(state.prov); state.city=-1; state.store=-1; syncCityStore(); refresh(); });
+
+  // Top10 产品
+  const pr = pmp();
+  const prAmt = D.products.map((_,i)=> pr.filter(r=>r[0]===i).reduce((a,r)=>a+r[5],0));
+  const idx = prAmt.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).slice(0,10).reverse();
+  C('ovProducts').setOption({
+    grid:{left:118,right:56,top:12,bottom:24},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v*10000,2)+' 元'},
+    xAxis:{type:'value',name:'万元',axisLabel:{fontSize:10}},
+    yAxis:{type:'category',data:idx.map(o=>D.products[o.i]),axisLabel:{fontSize:11}},
+    series:[{type:'bar',data:idx.map(o=>+(o.v/10000).toFixed(1)),barWidth:'62%',
+      itemStyle:{color:C0.blue},label:{show:true,position:'right',fontSize:10,formatter:p=>p.value.toFixed(1)+' 万'}}]
+  },true);
+}
+
+// ---------- 时间 ----------
+function renderTime(){
+  const rows = whmp();
+  const amtByWd = Array.from({length:7},()=>0);
+  const amtByHr = Array.from({length:24},()=>0);
+  const amtByP = {'凌晨':0,'上午':0,'午间':0,'下午':0,'晚间':0,'深夜':0};
+  rows.forEach(r=>{ amtByWd[r[0]-1]+=r[5]; amtByHr[r[1]]+=r[5]; amtByP[PERIOD_OF_HOUR(r[1])]+=r[5]; });
+  const dayArr = state.month<0 ? D.days_yw : D.days_mw[state.month];
+  C('tmWeekday').setOption({
+    grid:{left:60,right:20,top:24,bottom:30},
+    tooltip:{trigger:'axis',formatter:p=>{const i=p[0].dataIndex; return `${WD[i]}<br>日均 ${fmt(amtByWd[i]/dayArr[i],2)} 元/日<br>${state.month<0?'2025 年':D.months[state.month]} 共 ${dayArr[i]} 天`;}},
+    xAxis:{type:'category',data:WD},
+    yAxis:{type:'value',name:'元/日'},
+    series:[{type:'bar',barWidth:'56%',data:amtByWd.map((v,i)=>({value:+(v/dayArr[i]).toFixed(0), itemStyle:{color:(i>=5)?C0.orange:C0.blue}})),
+      label:{show:true,position:'top',fontSize:10,formatter:p=>fmt(p.value,0)}}]
+  },true);
+
+  C('tmHour').setOption({
+    grid:{left:60,right:20,top:24,bottom:30},
+    tooltip:{trigger:'axis',valueFormatter:v=>fmt(v,2)+' 元'},
+    xAxis:{type:'category',data:Array.from({length:24},(_,i)=>i+'时'),axisLabel:{fontSize:9,interval:1}},
+    yAxis:{type:'value',name:'万元'},
+    series:[{type:'bar',data:amtByHr.map(v=>+(v/10000).toFixed(1)),barWidth:'70%',itemStyle:{color:C0.blue}}]
+  },true);
+
+  const periods = D.periods;
+  const pTot = periods.reduce((a,k)=>a+amtByP[k],0);
+  C('tmPeriod').setOption({
+    grid:{left:56,right:24,top:24,bottom:30},
+    tooltip:{trigger:'axis',valueFormatter:v=>fmt(v,2)+'%'},
+    xAxis:{type:'category',data:periods},
+    yAxis:{type:'value',name:'%'},
+    series:[{type:'bar',barWidth:'52%',data:periods.map(k=>+((amtByP[k]/pTot)*100).toFixed(1)),
+      itemStyle:{color:p=>['#8A8F98','#8A8F98',C0.blue,C0.blue,C0.orange,'#8A8F98'][p.dataIndex]},
+      label:{show:true,position:'top',fontSize:10,formatter:p=>p.value+'%'}}]
+  },true);
+
+  const hm = [];
+  const wdAmt = Array.from({length:7},()=>Array(24).fill(0));
+  rows.forEach(r=>{ wdAmt[r[0]-1][r[1]] += r[5]; });
+  let mx=0;
+  for(let w=0;w<7;w++) for(let h=0;h<24;h++){ hm.push([h,w,+((wdAmt[w][h])/10000).toFixed(2)]); if(wdAmt[w][h]>mx) mx=wdAmt[w][h]; }
+  C('tmHeat').setOption({
+    grid:{left:44,right:16,top:10,bottom:52},
+    tooltip:{formatter:p=>`${WD[p.value[1]]} ${p.value[0]}时<br>金额 ${fmt(p.value[2],2)} 万元`},
+    xAxis:{type:'category',data:Array.from({length:24},(_,i)=>i),axisLabel:{fontSize:9}},
+    yAxis:{type:'category',data:WD,axisLabel:{fontSize:10}},
+    visualMap:{min:0,max:+(mx/10000).toFixed(2),calculable:false,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:80,textStyle:{fontSize:10}},
+    series:[{type:'heatmap',data:hm,progressive:0,itemStyle:{borderColor:'#fff',borderWidth:0.5}}]
+  },true);
+
+  const dtHtml = D.day_type.map(d=>`${d.day_type}：${d.days} 天，日均 ${fmt(d.avg_daily_amount,2)} 元（占金额 ${pct(d.amount_share,1)}，为普通工作日的 ${fmt(d.avg_daily_vs_ordinary_weekday,2)} 倍）`).join('；');
+  document.getElementById('tmDayType').innerHTML = `<b>日类型日均（全年固定口径，不随筛选变化）</b>：${dtHtml}。${D.day_type_summary.primary_definition}`;
+
+  const hb = D.holiday.blocks;
+  const keys=[['pre','节前 3 日',C0.grey],['mid','节中',C0.orange],['post','节后 3 日',C0.teal]];
+  C('tmHoliday').setOption({
+    grid:{left:56,right:20,top:36,bottom:40},
+    tooltip:{trigger:'axis', formatter:p=>{const b=hb[p[0].dataIndex]; return `${b.name}<br>`+p.map(x=>{const o=b[keys[x.seriesIndex][0]]; return o.index_weekday_matched===null?`${x.seriesName}：不在 2025 年内`:`${x.seriesName}：指数 ${o.index_weekday_matched.toFixed(2)}（实际日均 ${fmt(o.avg_daily_amount,0)} 元 / 同星期普通日 ${fmt(o.expected_weekday_matched_amount,0)} 元）`;}).join('<br>');}},
+    legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
+    xAxis:{type:'category',data:hb.map(b=>b.name)},
+    yAxis:{type:'value',name:'同星期普通日=1'},
+    series:keys.map(k=>({name:k[1],type:'bar',barGap:'12%',itemStyle:{color:k[2]},
+      data:hb.map(b=> b[k[0]].index_weekday_matched===null? null : +b[k[0]].index_weekday_matched.toFixed(2)),
+      markLine:{silent:true,symbol:'none',lineStyle:{color:C0.red,type:'dashed'},label:{formatter:'同星期普通日=1',fontSize:10},data:[{yAxis:1}]}}))
+  },true);
+}
+
+// ---------- 产品 ----------
+function parseAmountProduct(rows){
+  const arr = D.products.map(()=>0);
+  rows.forEach(r=>arr[r[0]]+=r[5]);
+  return arr;
+}
+function renderProduct(){
+  const rows = pmp();
+  const vals = parseAmountProduct(rows);
+  const total = vals.reduce((a,b)=>a+b,0);
+  const sorted = vals.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  const top15 = sorted.slice(0,15).reverse();
+  C('pdRank').setOption({
+    grid:{left:124,right:62,top:8,bottom:24},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v*10000,2)+' 元'},
+    xAxis:{type:'value',name:'万元',axisLabel:{fontSize:10}},
+    yAxis:{type:'category',data:top15.map(o=>D.products[o.i]),axisLabel:{fontSize:11}},
+    series:[{type:'bar',barWidth:'62%',data:top15.map(o=>({value:+(o.v/10000).toFixed(1), itemStyle:{color:(state.product===o.i)?C0.orange:C0.blue}})),
+      label:{show:true,position:'right',fontSize:10,formatter:p=>p.value.toFixed(1)}}]
+  },true);
+
+  let cum=0;
+  const abcData = sorted.map(o=>{ cum += o.v; const cs= total?cum/total:0; const cls = cs<=0.8000001?'A':(cs<=0.9500001?'B':'C'); return {...o, cs, cls}; });
+  C('pdAbc').setOption({
+    grid:{left:56,right:20,top:30,bottom:70},
+    tooltip:{trigger:'axis',formatter:p=>{const d=abcData[p[0].dataIndex]; return `${D.products[d.i]}<br>金额 ${fmt(d.v,2)} 元（${pct(d.v/total,1)}）<br>累计 ${pct(d.cs,1)}（${d.cls} 类）`;}},
+    xAxis:{type:'category',data:abcData.map(o=>D.products[o.i]),axisLabel:{rotate:58,fontSize:9,interval:0}},
+    yAxis:[{type:'value',name:'万元'},{type:'value',name:'累计%',max:100}],
+    series:[
+      {type:'bar',barWidth:'62%',data:abcData.map(o=>({value:+(o.v/10000).toFixed(2), itemStyle:{color:{A:C0.blue,B:C0.teal,C:C0.grey}[o.cls]}}))},
+      {type:'line',yAxisIndex:1,data:abcData.map(o=>+(o.cs*100).toFixed(1)),symbolSize:4,lineStyle:{color:C0.orange,width:1.5},
+       markLine:{silent:true,symbol:'none',label:{fontSize:9},data:[{yAxis:80,lineStyle:{color:C0.red,type:'dashed'}},{yAxis:95,lineStyle:{color:C0.purple,type:'dashed'}}]}}
+    ]
+  },true);
+
+  // 明细
+  const box = document.getElementById('pdDetail');
+  const p = state.product>=0 ? D.product_rows[state.product] : null;
+  if(!p){ box.innerHTML = `<p style="color:#6b7280">请在左上角选择一个产品查看明细。当前筛选下：销售金额 ${fmt(total,2)} 元，共 ${D.products.length} 个产品。</p>`; }
+  else {
+    box.innerHTML = `<b>${esc(p.name)}</b> ${p.is_low_sample?'<span class="badge warn">低样本</span>':'<span class="badge ok">样本充足</span>'}
+      <div>记录数：${fmt(p.records,0)} 条　销量：${fmt(p.qty,0)} 杯</div>
+      <div>销售金额：${fmt(p.amount,2)} 元（占全年 ${pct(p.amount_share,1)}；销量占 ${pct(p.qty_share,1)}）</div>
+      <div>成交均价代理：${fmt(p.unit_price,2)} 元/杯　行均金额：${fmt(p.amount/p.records,2)} 元/条</div>
+      <div>铺货门店：${p.stores_valid}/79 家（铺货率 ${pct(p.store_coverage_rate,1)}）　覆盖城市：${p.cities_count} 个</div>
+      <div>ABC（主阈值）：<span class="badge">${p.abc_main} 类</span>　ABC（70/90 敏感）：<span class="badge">${p.abc_sens} 类</span></div>
+      <div>四象限：<span class="badge">${p.quadrant}</span>　铺货×贡献：<span class="badge">${p.coverage_quadrant}</span></div>
+      <div style="color:#6b7280">以上明细为全年口径；排序/ABC 图会随月份、省份筛选重算。</div>`;
+  }
+
+  // 产品×渠道 heatmap（全年，Top 12 按全年金额）
+  const fullVals = D.product_rows.map(p=>p.amount);
+  const top12 = D.product_rows.map((p,i)=>({p,i})).sort((a,b)=>b.p.amount-a.p.amount).slice(0,12).reverse();
+  const hd = [];
+  top12.forEach(o=>{ D.channels.forEach((_,ci)=>{ const rec = D.product_channel.find(r=>r[0]===o.i && r[1]===ci); hd.push([ci, top12.findIndex(x=>x.i===o.i), rec? +(rec[6]*100).toFixed(1):0]); }); });
+  C('pdPc').setOption({
+    grid:{left:118,right:20,top:14,bottom:58},
+    tooltip:{formatter:p=>{const o=top12[p.value[1]]; const rec=D.product_channel.find(r=>r[0]===o.i && r[1]===p.value[0]); return `${o.p.name} × ${D.channels[p.value[0]]}<br>金额 ${rec?fmt(rec[4],2):0} 元（产品内占比 ${p.value[2]}%）<br>成交均价 ${rec?fmt(rec[5],2):'—'} 元`;}},
+    xAxis:{type:'category',data:D.channels,position:'bottom',axisLabel:{fontSize:11}},
+    yAxis:{type:'category',data:top12.map(o=>o.p.name),axisLabel:{fontSize:10}},
+    visualMap:{min:0,max:100,calculable:false,orient:'horizontal',left:'center',bottom:2,itemWidth:10,itemHeight:80,textStyle:{fontSize:10}},
+    series:[{type:'heatmap',data:hd,itemStyle:{borderColor:'#fff',borderWidth:0.5},label:{show:true,fontSize:9,formatter:p=>p.value[2]>0?p.value[2]:''}}]
+  },true);
+
+  // 四象限（仅 22 个非低样本产品；切点与口径由 JSON 提供）
+  const pqMeta = D.product_quadrant;
+  const quad = D.product_rows.map((p,i)=>({p,i})).filter(o=>o.p.quadrant !== '低样本·不参与');
+  const byName = {}; quad.forEach(o=>byName[o.p.name]=o);
+  const qx = pqMeta.cut_x*100, qy = pqMeta.cut_y;
+  document.getElementById('pdQuadNote').textContent = `X=销售金额占比（对数轴，%），Y=成交均价代理（元），气泡=铺货门店数；仅纳入 ${pqMeta.sample}，低样本产品（${pqMeta.excluded_low_sample_products.join('、')}）不参与四象限与铺货矩阵切分，也不用于头部排名结论；切点为中位数 ${(pqMeta.cut_x*100).toFixed(2)}% / ${pqMeta.cut_y.toFixed(2)} 元。`;
+  const selName = state.product>=0 ? D.products[state.product] : null;
+  C('pdQuad').setOption({
+    grid:{left:56,right:24,top:16,bottom:36},
+    tooltip:{formatter:p=>{const o=byName[p.name]; return `${o.p.name}<br>金额占比 ${(o.p.amount_share*100).toFixed(2)}%　成交均价 ${fmt(o.p.unit_price,2)} 元<br>铺货门店 ${o.p.stores_valid} 家　ABC=${o.p.abc_main}<br>象限：${o.p.quadrant}`;}},
+    xAxis:{type:'log',name:'金额占比%',nameLocation:'middle',nameGap:22,min:0.05,max:40},
+    yAxis:{type:'value',name:'成交均价代理（元）'},
+    series:[{type:'scatter',
+      data:quad.map(o=>({name:o.p.name, value:[o.p.amount_share*100, o.p.unit_price], symbolSize:Math.max(8,Math.sqrt(o.p.stores_valid)*4.2), itemStyle:{color:{A:C0.blue,B:C0.teal,C:C0.grey}[o.p.abc_main], opacity:(selName&&selName!==o.p.name)?0.35:0.75}})),
+      label:{show:true,formatter:p=>{const o=byName[p.name]; return (o.p.amount_share>=0.03 || (selName===o.p.name))?o.p.name:'';},position:'right',fontSize:9},
+      labelLayout:{hideOverlap:true},
+      markLine:{silent:true,symbol:'none',lineStyle:{color:C0.grey,type:'dashed'},label:{show:false},data:[{xAxis:qx},{yAxis:qy}]}}]
+  },true);
+}
+
+// ---------- 区域与门店 ----------
+function renderRegion(){
+  const selCity = state.city>=0 ? D.cities[state.city][1] : null;
+  const selStoreIdx = state.store>=0 ? state.store : -1;
+  const pool = D.stores.map((s,i)=>({s,i})).filter(o=>
+    (state.prov<0 || D.provinces.indexOf(o.s.province)===state.prov) &&
+    (!selCity || o.s.city===selCity) &&
+    (selStoreIdx<0 || o.i===selStoreIdx));
+  const smRows = D.c_store_month.filter(r=>{
+    const s = D.stores[r[0]];
+    return (state.month<0 || r[1]===state.month) && pool.some(o=>o.i===r[0]);
+  });
+  const activeSet = new Set(smRows.map(r=>r[0]));
+  const records=sum(smRows,2), qty=sum(smRows,3), amount=sum(smRows,4), asd=sum(smRows,5);
+  document.getElementById('rgKpis').innerHTML = [
+    ['筛选门店数', fmt(pool.length,0), '家'], ['活跃门店数', fmt(activeSet.size,0), '家'], ['销售记录数', fmt(records,0), '条'],
+    ['销售金额', fmt(amount,2), '元'], ['行均金额', fmt(amount/records,2), '元/条'], ['成交均价代理', fmt(amount/qty,2), '元/杯'], ['活跃门店-日数', fmt(asd,0), '店·日']
+  ].map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}<span class="u">${k[2]}</span></div></div>`).join('');
+
+  // 城市 bar
+  const cityRows = cityList();
+  const cityAmt = cityRows.map(r=>{
+    const gi = D.cities.indexOf(r);
+    return D.c_city_month.filter(x=> x[0]===gi && (state.month<0 || x[1]===state.month)).reduce((a,x)=>a+x[4],0);
+  });
+  const cIdx = cityRows.map((r,i)=>({r,v:cityAmt[i]})).sort((a,b)=>b.v-a.v);
+  const cityChart = C('rgCity');
+  cityChart.setOption({
+    grid:{left:88,right:56,top:12,bottom:12},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v*10000,2)+' 元'},
+    xAxis:{type:'value',name:'万元',axisLabel:{fontSize:10}},
+    yAxis:{type:'category',data:cIdx.map(o=>o.r[1]),axisLabel:{fontSize:10},inverse:true},
+    series:[{type:'bar',barWidth:'58%',data:cIdx.map(o=>({value:+(o.v/10000).toFixed(1), itemStyle:{color:(selCity===o.r[1])?C0.orange:C0.blue}})),
+      label:{show:true,position:'right',fontSize:9,formatter:p=>p.value.toFixed(1)}}]
+  },true);
+  cityChart.off('click');
+  cityChart.on('click', p=>{ const row = D.cities.find(r=>r[1]===p.name); if(row){ state.city = D.cities.indexOf(row); document.getElementById('fCity').value=String(state.city); state.store=-1; syncStoreSelect(); renderRegion(); } });
+
+  // 门店四象限
+  const pts = [];
+  const medPool = pool.filter(o=>o.s.is_valid);
+  medPool.forEach(o=>{
+    let amt=o.s.amount, days=o.s.active_days;
+    if(state.month>=0){ const r = D.c_store_month.find(x=>x[0]===o.i && x[1]===state.month); amt = r? r[4]:0; days = r? r[5]:0; }
+    if(days>0) pts.push({o, x:+(amt/days).toFixed(2), y:o.s.product_width, size:days, amt, days});
+  });
+  const med = arr => { if(!arr.length) return 0; const a=[...arr].sort((x,y)=>x-y); const m=Math.floor(a.length/2); return a.length%2? a[m] : (a[m-1]+a[m])/2; };
+  const mx = med(pts.map(p=>p.x)), my = med(pts.map(p=>p.y));
+  const quadNames = [...new Set(pts.map(p=>p.o.s.quadrant))];
+  const quadColor = {}; quadNames.forEach((n,i)=>quadColor[n]=[C0.blue,C0.orange,C0.teal,C0.purple][i%4]);
+  const storeChart = C('rgStore');
+  storeChart.setOption({
+    grid:{left:56,right:24,top:32,bottom:36},
+    legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
+    tooltip:{formatter:p=>{const d=pts[p.data.pid]; return `${d.o.s.name}<br>${d.o.s.city} · ${d.o.s.quadrant}<br>活跃日日均 ${fmt(d.x,2)} 元　活跃 ${d.days} 天<br>产品宽度 ${d.y} 个　金额 ${fmt(d.amt,2)} 元`;}},
+    xAxis:{type:'log',name:'活跃日日均金额（元）',nameLocation:'middle',nameGap:22,axisLabel:{fontSize:10}},
+    yAxis:{type:'value',name:'产品宽度'},
+    series:quadNames.map(q=>({name:q,type:'scatter',
+      data:pts.filter(p=>p.o.s.quadrant===q).map(p=>({value:[p.x,p.y], pid:pts.indexOf(p), symbolSize:Math.max(7,Math.sqrt(p.size)*2.4), itemStyle:{color:quadColor[q],opacity:(selStoreIdx<0||p.o.i===selStoreIdx)?0.72:0.25}})),
+      markLine: (q===quadNames[0]) ? {silent:true,symbol:'none',lineStyle:{color:C0.grey,type:'dashed'},label:{show:false},data:[{xAxis:mx},{yAxis:my}]} : undefined
+    }))
+  },true);
+  storeChart.off('click');
+  storeChart.on('click', p=>{ const d=pts[p.data.pid]; if(d){ state.store=d.o.i; const el=document.getElementById('fStore'); if([...el.options].some(o=>o.value===String(state.store))) el.value=String(state.store); renderRegion(); } });
+
+  // 门店明细表
+  const list = [];
+  pool.forEach(o=>{
+    const rows = D.c_store_month.filter(x=>x[0]===o.i && (state.month<0||x[1]===state.month));
+    const amt=sum(rows,4), rec=sum(rows,2), qty=sum(rows,3), days=sum(rows,5);
+    if(rec===0) return;
+    list.push({...o.s, m_rec:rec, m_amt:amt, m_days:days, m_avg:days? amt/days:0, m_price:qty? amt/qty:0});
+  });
+  list.sort((a,b)=>b.m_amt-a.m_amt);
+  const head = '<tr><th>门店</th><th>省</th><th>市</th><th>记录数</th><th>金额(元)</th><th>活跃天数</th><th>活跃日日均</th><th>成交均价</th><th>宽度</th><th>效率象限</th></tr>';
+  document.getElementById('rgTable').innerHTML = head + list.slice(0,30).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.province)}</td><td>${esc(s.city)}</td><td>${fmt(s.m_rec,0)}</td><td>${fmt(s.m_amt,2)}</td><td>${fmt(s.m_days,0)}</td><td>${fmt(s.m_avg,2)}</td><td>${fmt(s.m_price,2)}</td><td>${s.product_width}</td><td>${esc(s.quadrant)}</td></tr>`).join('');
+}
+
+// ---------- 渠道 ----------
+function renderChannel(){
+  const all = mcp();
+  const chSel = state.channel;
+  const rows = all.filter(r=> chSel<0 || r[1]===chSel);
+  const records=sum(rows,3), qty=sum(rows,4), amount=sum(rows,5), multi=sum(rows,6);
+  const totAmt = sum(all,5);
+  const name = chSel<0 ? '全部渠道' : D.channels[chSel];
+  document.getElementById('chKpis').innerHTML = [
+    ['筛选范围', name, ''], ['销售记录数', fmt(records,0), '条'], ['销售数量', fmt(qty,0), '杯'], ['销售金额', fmt(amount,2), '元'],
+    ['金额占比', pct(totAmt?amount/totAmt:0,2), ''], ['行均金额', fmt(records?amount/records:0,2), '元/条'], ['成交均价代理', fmt(qty?amount/qty:0,2), '元/杯'], ['多杯记录占比', pct(records?multi/records:0,2), '']
+  ].map(k=>`<div class="kpi"><div class="k">${esc(k[0])}</div><div class="v" style="font-size:${k[0]==='筛选范围'?'18px':'22px'}">${k[0]==='筛选范围'?esc(k[1]):k[1]}<span class="u">${k[2]}</span></div></div>`).join('');
+
+  const chAmt = D.channels.map((_,i)=> all.filter(r=>r[1]===i).reduce((a,r)=>a+r[5],0));
+  const chQty = D.channels.map((_,i)=> all.filter(r=>r[1]===i).reduce((a,r)=>a+r[4],0));
+  C('chBar').setOption({
+    grid:{left:60,right:58,top:30,bottom:30},
+    legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
+    tooltip:{trigger:'axis'},
+    xAxis:{type:'category',data:D.channels},
+    yAxis:[{type:'value',name:'万元'},{type:'value',name:'元/杯'}],
+    series:[
+      {name:'销售金额',type:'bar',barWidth:'46%',data:chAmt.map((v,i)=>({value:+(v/10000).toFixed(1), itemStyle:{color:(chSel===i)?C0.orange:C0.blue, opacity:(chSel>=0&&chSel!==i)?0.35:1}}))},
+      {name:'成交均价代理',type:'line',yAxisIndex:1,data:chAmt.map((v,i)=>+(v/chQty[i]).toFixed(2)),symbolSize:6,lineStyle:{color:C0.orange,width:2},itemStyle:{color:C0.orange}}
+    ]
+  },true);
+
+  const cmAmt = (mo,ci)=> D.c_mcp.filter(r=> r[0]===mo && r[1]===ci && (state.prov<0||r[2]===state.prov)).reduce((a,r)=>a+r[5],0);
+  const series = D.channels.map((n,ci)=>({name:n,type:'bar',stack:'m',itemStyle:{color:PAL[ci]},
+    data:D.months.map((_,mo)=> chSel>=0 && chSel!==ci ? null : +(cmAmt(mo,ci)/10000).toFixed(1))}));
+  C('chMonthly').setOption({
+    grid:{left:56,right:20,top:34,bottom:30},
+    legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:10}},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>v===null?'':fmt(v,1)+' 万元'},
+    xAxis:{type:'category',data:D.months.map(m=>m.slice(5)+'月'),axisLabel:{fontSize:10}},
+    yAxis:{type:'value',name:'万元'},
+    series
+  },true);
+
+  const hm=[];
+  D.channel_period.forEach(r=>hm.push([r[1], r[0], +(r[3]*100).toFixed(1)]));
+  C('chPeriod').setOption({
+    grid:{left:64,right:20,top:10,bottom:52},
+    tooltip:{formatter:p=>`${D.channels[p.value[1]]} × ${D.periods[p.value[0]]}<br>金额份额 ${p.value[2]}%`},
+    xAxis:{type:'category',data:D.periods},
+    yAxis:{type:'category',data:D.channels},
+    visualMap:{min:0,max:60,calculable:false,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:80,textStyle:{fontSize:10}},
+    series:[{type:'heatmap',data:hm,itemStyle:{borderColor:'#fff',borderWidth:0.5},label:{show:true,fontSize:9,formatter:p=>p.value[2]}}]
+  },true);
+
+  const sc = [...D.scorecard.rows].sort((a,b)=>a.score_entropy-b.score_entropy);
+  C('chScore').setOption({
+    grid:{left:64,right:70,top:10,bottom:24},
+    tooltip:{formatter:p=>{const d=sc[p.dataIndex]; return `${d.channel}<br>熵权综合分 ${d.score_entropy}（参考第 ${d.rank_entropy} 名）<br>CRITIC 分 ${d.score_critic}（第 ${d.rank_critic} 名）<br>等权分 ${d.score_equal}（第 ${d.rank_equal} 名）<br>bootstrap 第 1 概率 ${pct(d.boot_prob_rank1,1)}<br>样本仅 5 个渠道，名次不稳定`;}},
+    xAxis:{type:'value',max:0.75},
+    yAxis:{type:'category',data:sc.map(d=>d.channel)},
+    series:[{type:'bar',barWidth:'52%',data:sc.map(d=>({value:d.score_entropy, itemStyle:{color:{1:C0.blue,2:C0.teal}[d.rank_entropy]||C0.grey}})),
+      label:{show:true,position:'right',fontSize:10,formatter:p=>{const d=sc[p.dataIndex]; return `#${d.rank_entropy}  ${d.score_entropy}（参考）`;}}}]
+  },true);
+
+  document.getElementById('chTiers').innerHTML = '<b>梯队判断（优先于精确名次）</b>：' + D.scorecard.tiers.map(t=>`<b>${esc(t.tier)}</b>：${t.channels.map(esc).join('、')}（${esc(t.note)}）`).join('；');
+  const head='<tr><th>渠道</th><th>熵权分</th><th>参考名次(熵权)</th><th>CRITIC 分</th><th>秩(CRITIC)</th><th>等权分</th><th>秩(等权)</th><th>bootstrap 最高频名次</th><th>第 1 概率</th><th>得分 95% CI</th></tr>';
+  document.getElementById('chTable').innerHTML = head + D.scorecard.rows.map(d=>`<tr><td>${esc(d.channel)}</td><td>${d.score_entropy}</td><td>${d.rank_entropy}</td><td>${d.score_critic}</td><td>${d.rank_critic}</td><td>${d.score_equal}</td><td>${d.rank_equal}</td><td>${d.boot_rank_mode}</td><td>${pct(d.boot_prob_rank1,1)}</td><td>[${fmt(d.score_ci95[0],3)}, ${fmt(d.score_ci95[1],3)}]</td></tr>`).join('');
+}
+
+// ---------- 口径与质量 ----------
+function renderMeta(){
+  const q = D.quality;
+  document.getElementById('mtKpis').innerHTML = [
+    ['质量门禁', `${q.checks_passed}/${q.checks_total}`, q.all_checks_passed?'PASS':'FAIL'],
+    ['SQL 对账', `${q.sql_views_verified}/${q.sql_views_created}`, '个视图均已核对'],
+    ['总记录数', '96,027', '条'], ['总销售金额', '1,668,952.42', '元'],
+    ['推定订单', '95,956', '组'], ['同键多行', '71', '组']
+  ].map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v" style="font-size:${String(k[1]).length>8?'16px':'22px'}">${k[1]}<span class="u">${k[2]}</span></div></div>`).join('');
+
+  const oa=q.order_audit, mk=q.multi_key_detail, cv=q.coverage, ps=q.price_structure;
+  document.getElementById('mtQuality').innerHTML = `
+    <div><b>对账</b>：行 96,027；销量 110,275；金额 1,668,952.42 元；缺失/整行重复 0；日期与销售时间 100% 一致；门店唯一对应省市区县。</div>
+    <div><b>SQL 对账范围</b>：${q.sql_views_verified}/${q.sql_views_created} 个视图均设置断言，其中 ${q.sql_cell_level_views} 张二维交叉表按单元格逐格核对；全部通过。</div>
+    <div style="margin-top:6px"><b>订单ID审计</b>：唯一订单ID ${fmt(oa.unique_order_ids,0)}；多行订单ID ${fmt(oa.order_ids_with_multi_rows,0)}；跨日期 ${fmt(oa.order_ids_cross_date,0)}；跨门店 ${fmt(oa.order_ids_cross_store,0)}；跨渠道 ${fmt(oa.order_ids_cross_channel,0)}。</div>
+    <div><b>组合键</b>：${fmt(oa.order_keys,0)} 组；同键多行 ${mk.groups} 组 / ${mk.rows} 行（均为 2 行、不同产品；其中 ${mk.groups_diff_channel} 组渠道不同）；金额占 ${pct(mk.amount_share,2)}。</div>
+    <div><b>覆盖度</b>：82 家门店（有效 ${cv.valid_stores} 家）；活跃天数 ${cv.store_active_days_min}–${cv.store_active_days_max} 天（中位数 ${cv.store_active_days_median}）；活跃门店-日数 ${fmt(cv.active_store_days,0)}。</div>
+    <div><b>成交价</b>：min ${ps.unit_price_min} 元、max ${ps.unit_price_max} 元、中位数 ${ps.unit_price_median} 元；四分位 ${Object.values(ps.quartile_edges).join(' / ')}。</div>`;
+
+  const low = q.low_sample || [];
+  const lh='<tr><th>层级</th><th>名称</th><th>记录数</th><th>金额(元)</th><th>覆盖月份</th><th>原因</th></tr>';
+  document.getElementById('mtLow').innerHTML = lh + low.map(r=>`<tr><td>${esc(r.level)}</td><td>${esc(r.name)}</td><td>${r.records}</td><td>${fmt(r.amount,2)}</td><td>${r.months_covered}</td><td style="text-align:left">${esc(r.reason)}</td></tr>`).join('');
+
+  const s=D.sensitivity;
+  const sCh = s.single_channel.map(x=>`${x.channel}：全量 ${fmt(x.all_price,2)} → 单杯 ${fmt(x.single_price,2)}`).join('；');
+  document.getElementById('mtSens').innerHTML = `
+    <div><b>价格极端值</b>（按产品×渠道分组，仅记录数 ≥${s.outlier_min_cell_records} 行的 ${s.outlier_eligible_cells}/${s.outlier_total_cells} 个细胞生效，[Q1−1.5×IQR, Q3+1.5×IQR]）：标记 ${fmt(s.outlier_cells,0)} 个细胞、${fmt(s.outlier_records,0)} 行（${pct(s.outlier_share,2)}），金额占 ${pct(s.outlier_amount_share,2)}；小细胞中 ${s.outlier_excluded_small_flags} 条超出范围的值按规则不标记。剔除后渠道成交均价排名保持不变，产品价格排名 Spearman=0.998。</div>
+    <div><b>单杯 vs 多杯</b>：单杯记录占 ${pct(s.single_record_share,1)}，单杯成交均价 ${fmt(s.single_price,2)} 元 vs 多杯 ${fmt(s.multi_price,2)} 元（多杯低 ${fmt((s.multi_price/s.single_price-1)*100,1)}%）；单杯口径下渠道价格排序不变（${sCh}）。</div>
+    <div><b>ABC 阈值</b>：80/95 阈值下 A/B/C = 9/7/8 个产品（金额占 77.1% / 17.5% / 5.3%）；70/90 阈值下 = 7/6/11 个产品（69.6% / 19.4% / 11.0%），5 个产品跨档，头部集中结论不变。</div>
+    <div><b>门店样本</b>：门店效率排名用有效门店（≥90 天）与全量 82 家在活跃日日均口径下 Top10 完全一致；活跃日日均 vs 自然日日均排名 Spearman=0.998。</div>`;
+}
+
+// ---------- 标签页与刷新 ----------
+const TABS = [['overview','总览'],['time','时间分析'],['product','产品分析'],['region','区域与门店'],['channel','渠道分析'],['meta','口径与质量']];
+function buildTabs(){
+  const el=document.getElementById('tabs');
+  el.innerHTML = TABS.map(t=>`<div class="tab" data-tab="${t[0]}">${t[1]}</div>`).join('');
+  el.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+}
+function switchTab(tab){
+  state.tab=tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+tab));
+  refresh();
+  setTimeout(()=>{ Object.values(charts).forEach(c=>c.resize()); }, 60);
+}
+function refresh(){
+  if(state.tab==='overview') renderOverview();
+  else if(state.tab==='time') renderTime();
+  else if(state.tab==='product') renderProduct();
+  else if(state.tab==='region') renderRegion();
+  else if(state.tab==='channel') renderChannel();
+  else { renderMeta(); }
+}
+window.addEventListener('resize', ()=>Object.values(charts).forEach(c=>c.resize()));
+initFilters();
+buildTabs();
+switchTab('overview');
+</script>
+</body>
+</html>
