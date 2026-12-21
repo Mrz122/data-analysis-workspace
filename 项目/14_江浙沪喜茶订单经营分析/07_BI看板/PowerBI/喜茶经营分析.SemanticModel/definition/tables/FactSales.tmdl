@@ -130,7 +130,7 @@ table FactSales
 		displayFolder: 核心指标
 		lineageTag: 4e6fa895-444b-5b84-ad9d-d9c1d952eb5d
 
-	measure SQL对账通过 = "24/24"
+	measure SQL对账通过 = "23/23"
 		displayFolder: 核心指标
 		lineageTag: e4a01a4e-238d-53d3-a75e-bc39524c4537
 

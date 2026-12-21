@@ -270,8 +270,8 @@ def check_truth(c: Checker) -> None:
     eq(c, "price Spearman", po["product_price_spearman_full_vs_ex"], 0.9983, 1e-9)
 
     eq(c, "SQL.all_ok", d2.get("all_ok"), True)
-    eq(c, "SQL.views_verified_count", d2.get("views_verified_count"), 24)
-    eq(c, "SQL.views_created_count", d2.get("views_created_count"), 24)
+    eq(c, "SQL.views_verified_count", d2.get("views_verified_count"), 23)
+    eq(c, "SQL.views_created_count", d2.get("views_created_count"), 23)
 
 
 def visible_text(path: Path, text: str) -> str:

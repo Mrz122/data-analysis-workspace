@@ -89,7 +89,7 @@ print("已加载真值: out/01–05 JSON；图表目录:", FIG.relative_to(ROOT)
 md("""
 ## 1. 数据质量与主键口径
 
-15 项质量门禁全部通过；行数、销量、金额与契约一致，清洗前后无差异。SQLite 24 个视图全部执行断言并与 Pandas 核对通过（18 个汇总视图逐行核对、6 张二维交叉表逐单元格核对，`all_ok = true`）。
+15 项质量门禁全部通过；行数、销量、金额与契约一致，清洗前后无差异。SQLite 23 个视图全部执行断言并与 Pandas 核对通过（17 个汇总视图逐行核对、6 张二维交叉表逐单元格核对，`all_ok = true`）。
 """)
 
 code("""
@@ -122,7 +122,6 @@ sql_rows = [
     ("SQLite 视图数", f'{sqlqa["views_created_count"]} 个', "—"),
     ("SQL 视图断言核对", f'{sqlqa["views_verified_count"]}/{sqlqa["views_created_count"]} 个（其中逐单元格 {sqlqa["cell_level_view_count"]} 张交叉表）', "通过" if sqlqa["views_all_ok"] else "复核"),
     ("总览指标一致", f'{sum(1 for x in sqlqa["overview"] if x["ok"])}/{len(sqlqa["overview"])} 项', "通过" if all(x["ok"] for x in sqlqa["overview"]) else "复核"),
-    ("门店 R-F-M 代理分格一致", f'{sqlqa["store_rfm_proxy"]["score_cells_matched"]}/{sqlqa["store_rfm_proxy"]["score_cells_total"]} 格', "通过" if sqlqa["store_rfm_proxy"]["ok"] else "复核"),
     ("二维交叉表逐单元格核对", f'{sum(1 for v in sqlqa["cross_tables"].values() if v.get("ok"))} / {len(sqlqa["cross_tables"])} 张', "通过" if all(v.get("ok") for v in sqlqa["cross_tables"].values()) else "复核"),
     ("全部对账 all_ok", str(sqlqa["all_ok"]), "通过" if sqlqa["all_ok"] else "复核"),
 ]

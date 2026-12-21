@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""S2 SQL 口径对账：执行 02_聚合口径.sql 生成 24 个视图，并逐视图与 Pandas 结果核对。
+"""S2 SQL 口径对账：执行 02_聚合口径.sql 生成 23 个视图，并逐视图与 Pandas 结果核对。
 
 对账范围：
-- 24 个视图全部执行断言（行数与逐列比对）；
+- 23 个视图全部执行断言（行数与逐列比对）；
 - 其中 6 张二维交叉表（v_month_channel、v_weekday_hour、v_product_channel、v_store_channel、
   v_store_product、v_product_region）按「单元格」逐格核对，而不是只核对总计。
 
@@ -33,6 +33,9 @@ TOTAL_AMT = round(float(dwd["amount"].sum()), 2)
 TOTAL_QTY = int(dwd["qty"].sum())
 
 con = sqlite3.connect(DB_PATH)
+# 先清理库中遗留视图，确保 SQL 文件视图清单与对账清单一致
+for (view_name,) in con.execute("SELECT name FROM sqlite_master WHERE type='view'").fetchall():
+    con.execute(f'DROP VIEW IF EXISTS "{view_name}"')
 sql_script = (SQL / "02_聚合口径.sql").read_text(encoding="utf-8")
 con.executescript(sql_script)
 
@@ -306,22 +309,7 @@ views["v_store_efficiency"] = compare_view(
     str_cols=["province", "city", "district"],
 )
 
-# ---------- 18 v_store_rfm_proxy ----------
-rfm_pd = v.groupby("store_name").agg(
-    recency_days=("sale_date", lambda s: (pd.Timestamp("2025-12-31") - pd.to_datetime(s.max())).days),
-    frequency_days=("sale_date", "nunique"), monetary=("amount", "sum")).reset_index()
-rfm_pd["monetary"] = rfm_pd["monetary"].round(2)
-n_rfm = len(rfm_pd)
-rfm_pd["r_score"] = 5 - np.floor((rfm_pd["recency_days"].rank(method="min", ascending=True) - 1) * 5.0 / n_rfm).astype(int)
-rfm_pd["f_score"] = np.ceil(rfm_pd["frequency_days"].rank(method="min", ascending=True) * 5.0 / n_rfm).astype(int)
-rfm_pd["m_score"] = np.ceil(rfm_pd["monetary"].rank(method="min", ascending=True) * 5.0 / n_rfm).astype(int)
-rfm_sql = q("SELECT store_name, recency_days, frequency_days, monetary, r_score, f_score, m_score FROM v_store_rfm_proxy")
-views["v_store_rfm_proxy"] = compare_view("v_store_rfm_proxy", rfm_sql, rfm_pd, ["store_name"])
-r1 = rfm_sql.set_index("store_name").sort_index()
-r2 = rfm_pd.set_index("store_name").sort_index()
-rfm_match = int(sum((r1[f"{c}_score"] == r2[f"{c}_score"]).sum() for c in ["r", "f", "m"]))
-
-# ---------- 19 v_store_channel（二维，逐单元格） ----------
+# ---------- 18 v_store_channel（二维，逐单元格） ----------
 sc_pd = dwd.groupby(["store_name", "channel"]).agg(records=("qty", "size"), qty=("qty", "sum"), amount=("amount", "sum")).reset_index()
 sc_pd["amount"] = sc_pd["amount"].round(2)
 sc_pd["share_in_store"] = (sc_pd["amount"] / sc_pd["store_name"].map(sc_pd.groupby("store_name")["amount"].sum())).round(4)
@@ -378,14 +366,12 @@ result = {
     "views_verified_count": len(verified_views),
     "views_all_ok": bool(views_all_ok),
     "reconciliation_scope": (
-        "24 个视图全部执行断言：18 个一维/汇总视图逐行核对全部输出列（或核心列），"
+        "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（或核心列），"
         "6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。"
     ),
     "views": views,
     "cross_tables": cross_views,
     "overview": ov_rows,
-    "store_rfm_proxy": {"ok": views["v_store_rfm_proxy"]["ok"], "stores": n_rfm,
-                        "score_cells_matched": rfm_match, "score_cells_total": n_rfm * 3},
     "cell_level_view_count": len(CROSS_VIEWS),
     "all_ok": len(issues) == 0 and len(created_views) == len(verified_views),
     "issues": issues,
@@ -397,4 +383,3 @@ print("views created", len(created_views), "verified", len(verified_views), "all
 for name, v in views.items():
     if not v["ok"]:
         print("FAIL", name, v.get("problems"))
-print("RFM", result["store_rfm_proxy"])

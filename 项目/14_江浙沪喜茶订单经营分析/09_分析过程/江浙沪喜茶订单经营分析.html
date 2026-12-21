@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abf19cdd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7ab9fb5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7816,7 +7816,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36448dfc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d62b86c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7890,17 +7890,17 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85e76dd3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=157b4181">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E4%B8%8E%E4%B8%BB%E9%94%AE%E5%8F%A3%E5%BE%84">1. 数据质量与主键口径<a class="anchor-link" href="#1.-%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E4%B8%8E%E4%B8%BB%E9%94%AE%E5%8F%A3%E5%BE%84">¶</a></h2><p>15 项质量门禁全部通过；行数、销量、金额与契约一致，清洗前后无差异。SQLite 24 个视图全部执行断言并与 Pandas 核对通过（18 个汇总视图逐行核对、6 张二维交叉表逐单元格核对，<code>all_ok = true</code>）。</p>
+<h2 id="1.-%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E4%B8%8E%E4%B8%BB%E9%94%AE%E5%8F%A3%E5%BE%84">1. 数据质量与主键口径<a class="anchor-link" href="#1.-%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E4%B8%8E%E4%B8%BB%E9%94%AE%E5%8F%A3%E5%BE%84">¶</a></h2><p>15 项质量门禁全部通过；行数、销量、金额与契约一致，清洗前后无差异。SQLite 23 个视图全部执行断言并与 Pandas 核对通过（17 个汇总视图逐行核对、6 张二维交叉表逐单元格核对，<code>all_ok = true</code>）。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d64916d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=847c4665">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8131,7 +8131,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67de0e6e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=203beefc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8147,7 +8147,6 @@ Python: 3.12.10 | pandas: 3.0.6
     <span class="p">(</span><span class="s2">"SQLite 视图数"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"views_created_count"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 个'</span><span class="p">,</span> <span class="s2">"—"</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"SQL 视图断言核对"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"views_verified_count"</span><span class="p">]</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"views_created_count"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 个（其中逐单元格 </span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"cell_level_view_count"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 张交叉表）'</span><span class="p">,</span> <span class="s2">"通过"</span> <span class="k">if</span> <span class="n">sqlqa</span><span class="p">[</span><span class="s2">"views_all_ok"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"复核"</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"总览指标一致"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"overview"</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">])</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"overview"</span><span class="p">])</span><span class="si">}</span><span class="s1"> 项'</span><span class="p">,</span> <span class="s2">"通过"</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">sqlqa</span><span class="p">[</span><span class="s2">"overview"</span><span class="p">])</span> <span class="k">else</span> <span class="s2">"复核"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"门店 R-F-M 代理分格一致"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"store_rfm_proxy"</span><span class="p">][</span><span class="s2">"score_cells_matched"</span><span class="p">]</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"store_rfm_proxy"</span><span class="p">][</span><span class="s2">"score_cells_total"</span><span class="p">]</span><span class="si">}</span><span class="s1"> 格'</span><span class="p">,</span> <span class="s2">"通过"</span> <span class="k">if</span> <span class="n">sqlqa</span><span class="p">[</span><span class="s2">"store_rfm_proxy"</span><span class="p">][</span><span class="s2">"ok"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"复核"</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"二维交叉表逐单元格核对"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"cross_tables"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">))</span><span class="si">}</span><span class="s1"> / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"cross_tables"</span><span class="p">])</span><span class="si">}</span><span class="s1"> 张'</span><span class="p">,</span> <span class="s2">"通过"</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">sqlqa</span><span class="p">[</span><span class="s2">"cross_tables"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">else</span> <span class="s2">"复核"</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"全部对账 all_ok"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">sqlqa</span><span class="p">[</span><span class="s2">"all_ok"</span><span class="p">]),</span> <span class="s2">"通过"</span> <span class="k">if</span> <span class="n">sqlqa</span><span class="p">[</span><span class="s2">"all_ok"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"复核"</span><span class="p">),</span>
 <span class="p">]</span>
@@ -8400,13 +8399,13 @@ Python: 3.12.10 | pandas: 3.0.6
 <tr>
 <th>0</th>
 <td>SQLite 视图数</td>
-<td>24 个</td>
+<td>23 个</td>
 <td>—</td>
 </tr>
 <tr>
 <th>1</th>
 <td>SQL 视图断言核对</td>
-<td>24/24 个（其中逐单元格 6 张交叉表）</td>
+<td>23/23 个（其中逐单元格 6 张交叉表）</td>
 <td>通过</td>
 </tr>
 <tr>
@@ -8417,18 +8416,12 @@ Python: 3.12.10 | pandas: 3.0.6
 </tr>
 <tr>
 <th>3</th>
-<td>门店 R-F-M 代理分格一致</td>
-<td>237/237 格</td>
-<td>通过</td>
-</tr>
-<tr>
-<th>4</th>
 <td>二维交叉表逐单元格核对</td>
 <td>6 / 6 张</td>
 <td>通过</td>
 </tr>
 <tr>
-<th>5</th>
+<th>4</th>
 <td>全部对账 all_ok</td>
 <td>True</td>
 <td>通过</td>
@@ -8441,7 +8434,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11e1d92e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=501cf216">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8451,7 +8444,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c25c91f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7999a07e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8763,7 +8756,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8fbf63a2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34ef4df1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8773,7 +8766,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=983fdfe0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5589d3b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9008,7 +9001,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8d91874">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e3a6f9cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9035,7 +9028,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5160843">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c527440f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9050,7 +9043,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0484b9b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3fba905">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9569,7 +9562,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f10b8018">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40ca8d6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9615,7 +9608,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5a2706c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=72f37a70">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9656,7 +9649,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c05d4bb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=145f62b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9671,7 +9664,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40961a17">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8abc6be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10220,7 +10213,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b72ed2a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=71ef7472">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10254,7 +10247,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d68798a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14978466">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10268,7 +10261,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=253d3206">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94cb3c56">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10842,7 +10835,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9b42efe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ee38045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10876,7 +10869,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=420c706a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=977815b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10891,7 +10884,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10e6e096">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43241281">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11220,7 +11213,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3098b7be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38c63bf9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11263,7 +11256,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a14beab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bd09fb7f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11297,7 +11290,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7d8780b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12c7874a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11312,7 +11305,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b59fc87">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4fe054e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11636,7 +11629,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36afb58c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25418804">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11649,7 +11642,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d1c81c9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3de35f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11978,7 +11971,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a32c8d5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0cc452bf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12005,7 +11998,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a34bf4b8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a285823f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12018,7 +12011,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b2f1747">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e8b2305">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12254,7 +12247,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8dd9a96f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8a1370e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12281,7 +12274,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f84c6b1a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23a11bdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12321,7 +12314,7 @@ Python: 3.12.10 | pandas: 3.0.6
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c7c80f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d973b89">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -12411,19 +12404,19 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>0</th>
 <td>00_需求与数据契约/需求口径文档_v1.0.md</td>
 <td>True</td>
-<td>24.6</td>
+<td>21.4</td>
 </tr>
 <tr>
 <th>1</th>
 <td>00_需求与数据契约/字段字典.md</td>
 <td>True</td>
-<td>5.4</td>
+<td>5.6</td>
 </tr>
 <tr>
 <th>2</th>
 <td>00_需求与数据契约/口径与边界说明.md</td>
 <td>True</td>
-<td>9.6</td>
+<td>9.4</td>
 </tr>
 <tr>
 <th>3</th>
@@ -12435,13 +12428,13 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>4</th>
 <td>02_SQL口径/02_聚合口径.sql</td>
 <td>True</td>
-<td>14.6</td>
+<td>13.6</td>
 </tr>
 <tr>
 <th>5</th>
 <td>02_SQL口径/s2_SQL口径对账.py</td>
 <td>True</td>
-<td>23.2</td>
+<td>22.4</td>
 </tr>
 <tr>
 <th>6</th>
@@ -12477,7 +12470,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>11</th>
 <td>08_结果分析/01_数据质量报告.md</td>
 <td>True</td>
-<td>6.2</td>
+<td>6.1</td>
 </tr>
 <tr>
 <th>12</th>
@@ -12489,43 +12482,43 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>13</th>
 <td>08_结果分析/03_分析报告.md</td>
 <td>True</td>
-<td>23.8</td>
+<td>24.0</td>
 </tr>
 <tr>
 <th>14</th>
 <td>09_分析过程/江浙沪喜茶订单经营分析.ipynb</td>
 <td>True</td>
-<td>1466.8</td>
+<td>1467.3</td>
 </tr>
 <tr>
 <th>15</th>
 <td>09_分析过程/江浙沪喜茶订单经营分析.html</td>
 <td>True</td>
-<td>1805.1</td>
+<td>1805.7</td>
 </tr>
 <tr>
 <th>16</th>
 <td>09_分析过程/build_notebook.py</td>
 <td>True</td>
-<td>46.0</td>
+<td>45.8</td>
 </tr>
 <tr>
 <th>17</th>
 <td>10_交付文档/BI看板需求说明.md</td>
 <td>True</td>
-<td>11.5</td>
+<td>12.9</td>
 </tr>
 <tr>
 <th>18</th>
 <td>10_交付文档/Excel对账模板说明.md</td>
 <td>True</td>
-<td>3.8</td>
+<td>4.1</td>
 </tr>
 <tr>
 <th>19</th>
 <td>10_交付文档/对账与评审模板.xlsx</td>
 <td>True</td>
-<td>30.6</td>
+<td>30.7</td>
 </tr>
 <tr>
 <th>20</th>
@@ -12537,7 +12530,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>21</th>
 <td>out/02_SQL对账.json</td>
 <td>True</td>
-<td>7.5</td>
+<td>7.2</td>
 </tr>
 <tr>
 <th>22</th>
@@ -12561,7 +12554,7 @@ Python: 3.12.10 | pandas: 3.0.6
 <th>25</th>
 <td>README.md</td>
 <td>True</td>
-<td>14.4</td>
+<td>15.4</td>
 </tr>
 <tr>
 <th>26</th>

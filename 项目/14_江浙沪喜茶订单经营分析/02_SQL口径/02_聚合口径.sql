@@ -1,5 +1,6 @@
 -- ============================================================
 -- 江浙沪喜茶订单数据集 聚合口径（SQLite 可执行视图）
+-- 视图清单：23 个（17 个一维/汇总视图 + 6 张二维交叉表），按 00 交付口径收敛
 -- 运行前提：01_数据准备/s1_质量门禁与数据契约.py 已生成 data/heytea_2025.sqlite
 -- 粒度约定：一条销售记录 = dwd_sales_line 一行；订单数一律用 order_key（推定订单）
 -- ============================================================
@@ -252,27 +253,6 @@ SELECT
 FROM dwd_sales_line
 WHERE is_valid_store = 1
 GROUP BY store_name, province, city, district;
-
--- 分档规则：秩等频五分位（1–5 分，5 为最优）；并列取同名次、同档
--- R 为逆向：距年末越近得分越高；F、M 正向：活跃天数/金额越高得分越高
-DROP VIEW IF EXISTS v_store_rfm_proxy;
-CREATE VIEW v_store_rfm_proxy AS
-WITH base AS (
-    SELECT
-        store_name,
-        CAST(julianday('2025-12-31') - julianday(MAX(sale_date)) AS INTEGER) AS recency_days,
-        COUNT(DISTINCT sale_date) AS frequency_days,
-        ROUND(SUM(amount), 2) AS monetary
-    FROM dwd_sales_line
-    WHERE is_valid_store = 1
-    GROUP BY store_name
-)
-SELECT
-    store_name, recency_days, frequency_days, monetary,
-    5 - CAST(FLOOR((RANK() OVER (ORDER BY recency_days ASC) - 1) * 5.0 / COUNT(*) OVER ()) AS INTEGER) AS r_score,
-    CAST(CEIL(RANK() OVER (ORDER BY frequency_days ASC) * 5.0 / COUNT(*) OVER ()) AS INTEGER) AS f_score,
-    CAST(CEIL(RANK() OVER (ORDER BY monetary ASC) * 5.0 / COUNT(*) OVER ()) AS INTEGER) AS m_score
-FROM base;
 
 DROP VIEW IF EXISTS v_store_channel;
 CREATE VIEW v_store_channel AS

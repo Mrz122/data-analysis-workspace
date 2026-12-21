@@ -22,7 +22,6 @@
   "v_store_channel",
   "v_store_efficiency",
   "v_store_product",
-  "v_store_rfm_proxy",
   "v_weekday",
   "v_weekday_hour"
  ],
@@ -48,14 +47,13 @@
   "v_store_channel",
   "v_store_efficiency",
   "v_store_product",
-  "v_store_rfm_proxy",
   "v_weekday",
   "v_weekday_hour"
  ],
- "views_created_count": 24,
- "views_verified_count": 24,
+ "views_created_count": 23,
+ "views_verified_count": 23,
  "views_all_ok": true,
- "reconciliation_scope": "24 个视图全部执行断言：18 个一维/汇总视图逐行核对全部输出列（或核心列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。",
+ "reconciliation_scope": "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（或核心列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。",
  "views": {
   "v_overview_kpi": {
    "ok": true,
@@ -173,13 +171,6 @@
    "ok": true,
    "rows": 79,
    "cells_checked": 1264,
-   "max_abs_diff": 0.0,
-   "cell_level": false
-  },
-  "v_store_rfm_proxy": {
-   "ok": true,
-   "rows": 79,
-   "cells_checked": 474,
    "max_abs_diff": 0.0,
    "cell_level": false
   },
@@ -386,12 +377,6 @@
    "ok": true
   }
  ],
- "store_rfm_proxy": {
-  "ok": true,
-  "stores": 79,
-  "score_cells_matched": 237,
-  "score_cells_total": 237
- },
  "cell_level_view_count": 6,
  "all_ok": true,
  "issues": []

@@ -250,7 +250,7 @@ def build_mart() -> dict[str, pd.DataFrame]:
     n_low = len(pd.read_csv(LISTS / "低样本清单.csv"))
     audit_rows = [
         ("质量门禁", "质量门禁", gate_str, f"{n_checks} 项质量门禁全部通过" if d1.get("all_checks_passed") else "存在未通过项，需排查"),
-        ("SQL对账", "SQL 对账", sql_str, "18 个汇总视图逐行 + 6 张二维交叉表逐单元格核对"),
+        ("SQL对账", "SQL 对账", sql_str, "17 个汇总视图逐行 + 6 张二维交叉表逐单元格核对"),
         ("销售记录", "销售记录", f"{ov['records']:,}", "2025-01-01 至 2025-12-31，一行=一条销售记录"),
         ("销售金额", "销售金额", f"{ov['amount']:,.2f} 元", "汇总指标，不代表利润或实收"),
         ("推定订单", "推定订单", f"{ov['est_orders']:,}", "组合键：订单ID|销售日期|销售时间|门店名称"),
