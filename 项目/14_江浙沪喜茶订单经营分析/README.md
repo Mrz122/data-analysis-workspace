@@ -96,7 +96,7 @@
 
 ## 7. 复现步骤
 
-环境：Python 3.12（本机 `C:\Users\feng\AppData\Local\Programs\Python\Python312\python.exe`），依赖见 `requirements.txt`。在项目根目录（本 README 所在目录）依次执行：
+环境：Python 3.12.10（依赖见 `requirements.txt`）。在项目根目录（本 README 所在目录）依次执行：
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"

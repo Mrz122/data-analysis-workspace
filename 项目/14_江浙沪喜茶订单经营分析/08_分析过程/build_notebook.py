@@ -79,7 +79,7 @@ def echarts_html(chart_id, option, height=340):
         '})();</script>'
     ))
 
-print("项目根:", ROOT)
+print("项目目录:", f"项目/{ROOT.name}")
 print("Python:", sys.version.split()[0], "| pandas:", pd.__version__)
 print("已加载真值: out/01–04 JSON；图表目录:", FIG.relative_to(ROOT))
 """)
