@@ -4,9 +4,10 @@
 
 用途：
 1. 校验 out/01–04 JSON 与 out/lists 派生真值中的关键指标未发生变化；
-2. 扫描 README、口径说明、报告、Notebook、看板与 Power BI 工程文案，
+2. 扫描 README、口径说明、报告、Notebook、PBIX 与 HTML 预览文案，
    核对关键数字与低样本/样本口径表述，拦截旧文案与旧数值漂移；
-3. 检查“纯工作日”只出现在否定语境中。
+3. 检查“纯工作日”只出现在否定语境中；
+4. 若本地存在 06_BI看板/喜茶经营分析.pbix，校验其包内 DataModel、6 页报表定义与 81 个视觉对象。
 
 默认只读文本与生成产物，不修改任何文件。
 若对账与评审模板.xlsx 正在 Excel/WPS 中打开，请先关闭并保存；之后可加 --include-xlsx 一并校验磁盘上的最新版本。
@@ -22,6 +23,7 @@ import html
 import json
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +39,8 @@ ZJ_RULE = "浙江全量 22 店活跃天数中位 198 天（有效 19 店 225 天
 ARTIFACT_RULES = [
     ("README.md", [
         "1.094", "1.166", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
-        "198", "225", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+        "198", "225", "04_业务落地方案.md",
+        LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("00_需求与数据契约/口径与边界说明.md", [
         "1.0941", "1.1661", "15.43", "98.73%", "23,894", "55.76",
@@ -49,8 +52,12 @@ ARTIFACT_RULES = [
     ], False),
     ("07_结果分析/03_分析报告.md", [
         "1.094", "1.166", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
-        "23,894", "55.76", "198", "225", "318", "321",
+        "23,894", "55.76", "198", "225", "318", "321", "04_业务落地方案.md",
         LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+    ], False),
+    ("07_结果分析/04_业务落地方案.md", [
+        "77.14%", "61.39%", "6,894.29", "1.92", "27.03%", "1,804",
+        "39.32", "4 周", "经营行动清单", "门店核查名单",
     ], False),
     ("09_交付文档/Excel对账模板说明.md", [LOW_RULE, LOW_RANK, ABC_RULE], False),
     ("09_交付文档/BI看板需求说明.md", [LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE], False),
@@ -68,34 +75,12 @@ ARTIFACT_RULES = [
         "23,894", "55.76", "198", "225", "318", "321",
         LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
-    ("06_BI看板/template.html", [
-        "198", "225", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
-    ], False),
-    ("06_BI看板/喜茶经营看板.html", [
+    ("06_BI看板/喜茶经营分析_PBIX预览.html", [
         "198", "225", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], True),
-    ("06_BI看板/build_dashboard.py", ["低样本（不参与门店效率）"], False),
-    ("06_BI看板/build_powerbi.py", [
-        LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE, ZJ_RULE,
-    ], False),
-    ("06_BI看板/PowerBI/data/AuditSummary.csv", [LOW_RULE, LOW_RANK], False),
-    ("06_BI看板/PowerBI/data/ProductNotes.csv", [
-        LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE,
-    ], False),
-    ("06_BI看板/PowerBI/data/KeyFindings.csv", [ZJ_RULE], False),
-    ("06_BI看板/PowerBI/data/BoundaryNotes.csv", [ZJ_RULE], False),
-    (
-        "06_BI看板/PowerBI/喜茶经营分析.Report/definition/pages/appendix/visuals/tbl_low_sample/visual.json",
-        ["低样本清单（16 条；不参与四象限与铺货矩阵切分，不用于头部排名结论）"],
-        False,
-    ),
-    (
-        "06_BI看板/PowerBI/喜茶经营分析.Report/definition/pages/product/visuals/tbl_low_sample_products/visual.json",
-        ["低样本产品（不参与四象限与铺货矩阵切分）"],
-        False,
-    ),
     ("09_交付文档/make_excel_template.py", [
         LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE,
+        "经营行动清单", "门店核查名单",
     ], False),
     ("03_聚合分析/s3_总览与一二级聚合.py", [
         "不参与四象限与铺货矩阵切分", "产品 ABC 仍全量列示",
@@ -108,8 +93,9 @@ SAMPLE_CONTEXT_FILES = [
     "00_需求与数据契约/口径与边界说明.md",
     "07_结果分析/01_数据质量报告.md",
     "07_结果分析/03_分析报告.md",
+    "07_结果分析/04_业务落地方案.md",
     "08_分析过程/build_notebook.py",
-    "06_BI看板/template.html",
+    "06_BI看板/喜茶经营分析_PBIX预览.html",
 ]
 
 BANNED_PATTERNS = [
@@ -127,6 +113,8 @@ BANNED_PATTERNS = [
     (re.compile(r"fig13_模型评价"), "已移除的图 13"),
     (re.compile(r"口径与探索"), "旧页签名「口径与探索」"),
     (re.compile(r"06_可视化|07_BI看板|08_结果分析|09_分析过程|10_交付文档"), "旧目录编号"),
+    (re.compile(r"ECharts 离线看板|喜茶经营看板\.html|build_dashboard\.py|template\.html"), "已移除的 ECharts 看板链路"),
+    (re.compile(r"build_powerbi\.py|PowerBI/screenshots|06_BI看板/PowerBI/|PBIP/PBIR/TMDL"), "已移除的 PBIP 工程引用"),
 ]
 PURE_WEEKDAY = re.compile(r"纯工作日")
 PURE_WEEKDAY_NEGATIONS = (
@@ -342,6 +330,79 @@ def check_artifacts(c: Checker) -> list[tuple[str, str]]:
     return scanned
 
 
+def check_pbix(c: Checker) -> bool:
+    """校验本地 PBIX（不入库）：含数据模型、6 页报表与 81 个视觉对象。"""
+    p = ROOT / "06_BI看板" / "喜茶经营分析.pbix"
+    if not p.exists():
+        return False
+    expected_pages = [
+        ("overview", "总览", 16),
+        ("time", "时间分析", 15),
+        ("product", "产品分析", 15),
+        ("region", "区域与门店", 13),
+        ("channel", "渠道分析", 15),
+        ("appendix", "口径与质量", 7),
+    ]
+    try:
+        with zipfile.ZipFile(p) as z:
+            names = set(z.namelist())
+            c.checks += 1
+            if "DataModel" not in names or z.getinfo("DataModel").file_size < 1_000_000:
+                c.fail("PBIX 缺少数据模型 DataModel 或体积异常")
+            pages_meta_raw = z.read("Report/definition/pages/pages.json").decode("utf-8-sig")
+            page_order = json.loads(pages_meta_raw).get("pageOrder", [])
+            eq(c, "PBIX.页签顺序", page_order, [slug for slug, _, _ in expected_pages])
+
+            report_texts = [pages_meta_raw]
+            total_visuals = 0
+            for slug, display_name, expected_n in expected_pages:
+                page_path = f"Report/definition/pages/{slug}/page.json"
+                page_obj = json.loads(z.read(page_path).decode("utf-8-sig"))
+                eq(c, f"PBIX.{slug}.displayName", page_obj.get("displayName"), display_name)
+                report_texts.append(json.dumps(page_obj, ensure_ascii=False))
+                visual_paths = sorted(
+                    n for n in names
+                    if n.startswith(f"Report/definition/pages/{slug}/visuals/") and n.endswith("/visual.json")
+                )
+                eq(c, f"PBIX.{slug}.visuals", len(visual_paths), expected_n)
+                total_visuals += len(visual_paths)
+                for vp in visual_paths:
+                    try:
+                        visual_obj = json.loads(z.read(vp).decode("utf-8-sig"))
+                    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                        c.checks += 1
+                        c.fail(f"PBIX 视觉对象定义不可解析：{vp}（{exc}）")
+                        continue
+                    report_texts.append(json.dumps(visual_obj, ensure_ascii=False))
+            eq(c, "PBIX.视觉对象总数", total_visuals, 81)
+
+            for extra in sorted(n for n in names if n.startswith("Report/definition/") and n.endswith(".json")):
+                if "/pages/" in extra:
+                    continue
+                obj = json.loads(z.read(extra).decode("utf-8-sig"))
+                report_texts.append(json.dumps(obj, ensure_ascii=False))
+            blob = "\n".join(report_texts)
+            for req in [
+                "低样本清单（16 条；不参与四象限与铺货矩阵切分，不用于头部排名结论）",
+                "低样本产品（不参与四象限与铺货矩阵切分）",
+                "关键边界与待确认口径",
+            ]:
+                c.checks += 1
+                if req not in blob:
+                    c.fail(f"PBIX 报表定义缺少口径标题：{req!r}")
+            for pattern, desc in [
+                (re.compile(r"ModelMultiCup|ModelForecast"), "Power BI 已移除模型表"),
+                (re.compile(r"多杯识别|门店日销预测"), "已移除的探索模型"),
+            ]:
+                c.checks += 1
+                if pattern.search(blob):
+                    c.fail(f"PBIX 报表定义出现{desc}")
+    except (zipfile.BadZipFile, KeyError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        c.checks += 1
+        c.fail(f"PBIX 无法读取或结构异常：{exc}")
+    return True
+
+
 def check_xlsx(c: Checker) -> None:
     p = ROOT / "09_交付文档" / "对账与评审模板.xlsx"
     if not p.exists():
@@ -354,6 +415,11 @@ def check_xlsx(c: Checker) -> None:
         return
     wb = load_workbook(p, read_only=True, data_only=False)
     try:
+        sheet_names = list(wb.sheetnames)
+        c.checks += 1
+        missing_sheets = [s for s in ("经营行动清单", "门店核查名单") if s not in sheet_names]
+        if missing_sheets:
+            c.fail(f"对账与评审模板.xlsx 缺少行动工作表：{missing_sheets}")
         texts: list[tuple[str, str]] = []
         for ws in wb.worksheets:
             for row in ws.iter_rows(values_only=True):
@@ -380,6 +446,7 @@ def main() -> int:
     c = Checker()
     check_truth(c)
     check_artifacts(c)
+    pbix_checked = check_pbix(c)
     if args.include_xlsx:
         check_xlsx(c)
 
@@ -390,6 +457,10 @@ def main() -> int:
         return 1
 
     print(f"[PASS] 单一真值漂移校验通过：{c.checks} 项检查，0 项漂移")
+    if pbix_checked:
+        print("说明：已校验本地 06_BI看板/喜茶经营分析.pbix 内部 PBIX 结构（不入库）。")
+    else:
+        print("说明：当前副本未找到本地 PBIX（按数据合规约定不入库），已跳过 PBIX 内部校验。")
     if not args.include_xlsx:
         print("说明：已跳过 对账与评审模板.xlsx；保存后可用 --include-xlsx 追加校验。")
     return 0

@@ -113,7 +113,7 @@ lines = [
     ("", "2. 只修改浅色单元格（权重、评审状态、评审意见）；不要改动灰色输入区与真值区。"),
     ("", "3. 状态列：差异在容差内显示「通过」，否则显示「复核」。数值容差 0.01（计数容差 0.5，评分容差 0.001）。"),
     ("", ""),
-    ("二、工作表清单", "总览对账 / 月度对账 / 产品ABC对账 / 渠道评分对账 / 价格分位辅助 / 低样本清单 / 业务评审清单 / 聚合_月份x渠道 / 真值_产品。"),
+    ("二、工作表清单", "总览对账 / 月度对账 / 产品ABC对账 / 渠道评分对账 / 价格分位辅助 / 低样本清单 / 业务评审清单 / 经营行动清单 / 门店核查名单 / 聚合_月份x渠道 / 真值_产品。"),
     ("", ""),
     ("三、覆盖的 Excel 高级函数", "SUMIFS、COUNTIFS（月度对账）；INDEX+MATCH（产品ABC、总览最高月份）；RANK / SUMPRODUCT（渠道评分、产品排名）；QUARTILE.INC / PERCENTRANK.INC（价格分位辅助）；IF/ROUND/ABS 容差校验。"),
     ("", "透视演练：在「聚合_月份x渠道」表选中 A1:G61 → 插入 → 数据透视表，行=月份、列=渠道、值=金额(求和)，可与「月度对账」「产品/渠道结构」交叉复核。"),
@@ -124,7 +124,10 @@ lines = [
     ("", "4. 门店覆盖不均：82 家门店活跃 3–365 天；门店效率与门店四象限默认使用活跃≥90 天的 79 家有效门店；浙江份额低首先归因于采集覆盖稀疏。"),
     ("", "5. 原始 CSV 不分发；公开仅展示汇总指标、图表与来源说明。"),
     ("", ""),
-    ("五、数据来源", "江浙沪喜茶订单数据集（天池 235565），2025-01-01 至 2025-12-31；本地分析，模板内只保留聚合数值，不含原始明细。"),
+    ("五、经营行动台账", "「经营行动清单」预置产品、时间、渠道、门店、单杯多杯与口径六类动作，可在执行状态/负责人/完成日期/备注列维护；「门店核查名单」按门店合并短活跃、浙江采集覆盖、高低效率四象限、A类缺品与Top10标杆事项。"),
+    ("", "台账仅用于任务分派与复盘留痕，不改变单一真值；行动结论与边界以 07_结果分析/04_业务落地方案.md 为准。"),
+    ("", ""),
+    ("六、数据来源", "江浙沪喜茶订单数据集（天池 235565），2025-01-01 至 2025-12-31；本地分析，模板内只保留聚合数值，不含原始明细。"),
 ]
 r = 3
 for a, b in lines:
@@ -461,6 +464,146 @@ for i, (no, item, evid, expect) in enumerate(accept):
     style_row(ws_r, rr, 7, None, [CENTER, LEFT, LEFT, LEFT, CENTER, LEFT, CENTER])
     ws_r.row_dimensions[rr].height = 40
 ws_r.freeze_panes = "A5"
+
+# =====================================================================
+# 经营行动清单
+# =====================================================================
+ws_a = wb.create_sheet("经营行动清单")
+title(ws_a, "经营行动清单（基于 00–06 已确认口径，可编辑状态）",
+      "白色/浅橙列为可编辑分派区：执行状态、负责人、完成/复核日期、备注/证据；数据依据与动作范围来自 07_结果分析/04_业务落地方案.md，不改变对账真值。", 11)
+header_row(ws_a, 4, ["编号", "优先级", "时间窗口", "业务动作", "数据依据 / 触发线", "负责角色", "复盘指标", "执行状态", "负责人", "完成/复核日期", "备注 / 证据"],
+           [8, 8, 14, 46, 48, 18, 30, 11, 10, 14, 26], height=32)
+actions = [
+    ("A01", "P0-1", "第 1 周起每日", "门店每日开店与 16:30 前检查 A 类 9 品在售/售罄；缺品记录原因与预计恢复时间；推荐位优先前五产品。",
+     "A 类 9 品贡献 77.14% 金额；前五产品合计 61.39%；8/9 覆盖 79/79 店。", "店长 / 区域运营", "A 类在售率、缺货记录数、A 类金额与销量"),
+    ("A02", "P0-1", "7 日内", "核查张家港万达店、绍兴万达店爆芋泥波波冰缺失原因：停售、未上架、原料不足、设备限制或采集遗漏，分别处理并留痕。",
+     "爆芋泥波波冰为 A 类，覆盖 77/79 店，仅缺 2 店。", "区域运营 / 数据", "2 家门店处理结论、7 日内恢复或限制说明"),
+    ("A03", "P0-2", "每个普通周末前 1 天", "按“同店近 4 个同星期周末 + 普通工作日基准 × 1.92”预估排班与备料；门店按自身近 4 周调整。",
+     "普通周末 89 天日均 6,894.29 元，为普通工作日 3,593.70 元的 1.92 倍。", "店长 / 排班负责人", "周末日均金额、售罄次数、加班时长"),
+    ("A04", "P0-2", "6 月下旬起 / 每日", "锁定 7–8 月排班与关键原料；每日 16:30 前完成晚高峰备料，17–19 时避免集中休息、盘点与长时清洁。",
+     "7–8 月占全年 27.03%；17–19 时约占工作日/周末金额 29.03%/29.22%，15–20 时约占 54.68%/54.99%。", "店长 / 区域运营", "7–8 月日均、17–19 时占比、缺货记录、库存余量（补数后）"),
+    ("A05", "P0-2", "节前 3 日 / 节中 8 日 / 节后 3 日", "春节按三段窗口准备；其他节日先按同星期普通日基线排班，前 1–2 日实际高于同店同星期基线后再临时加人/补货。",
+     "春节匹配指数 1.39 / 1.96 / 1.46；其他节日节中仅 0.74–0.83；普通周末日均高于法定节假日整体 5,222.57 元。", "区域运营 / 店长", "节日日均、同星期匹配指数、临时补货次数"),
+    ("A06", "P0-3", "每周", "五渠道分别维护 Top5 产品清单与平台上下架/门店库存一致；堂食、美团、小程序、京东、饿了么按各自 Top5 陈列与备货。",
+     "各渠道 Top5 占本渠道金额 55.09%–65.23%；渠道×产品 Cramér's V=0.2077。", "渠道运营 / 店长", "平台上下架一致率、渠道 Top5 占比、渠道记录均金额"),
+    ("A07", "P0-3", "持续（复盘/考核前）", "渠道综合评分只作梯队讨论，不进入淘汰、佣金系数或人员考核；考核使用金额、记录数、均价代理等直接指标。",
+     "仅 5 个渠道，多套权重名次不稳定；美团/饿了么得分 95% CI 重叠。", "运营负责人 / 数据", "渠道考核表、周月报口径"),
+    ("A08", "P0-4", "2 周内", "核对浙江全量 22 店、3 家短活跃门店缺失日期原因；补齐前不纳入门店排名、不做关店决定。",
+     "浙江全量 22 店活跃中位 198 天（有效 19 店 225 天）；湖州东吴银泰城店 3 天、台州银泰城店 26 天、金华万达店 87 天。", "数据 / IT / 区域运营", "缺失日期补齐率、有效门店数、覆盖核对记录"),
+    ("A09", "P0-4", "第 5–8 周（4 周试点）", "6 家高效率低宽度门店各选 1–2 个“同城其他门店在售、非限定款”的标准 SKU 试铺 4 周，不同时调价和排班。",
+     "上海环贸iapm、上海世纪汇广场、上海松江万达、苏州观前街、南京景枫中心、南京仙林金鹰均覆盖 A 类，产品宽度 17–18。", "店长 / 商品运营", "试点 SKU 金额、门店总金额/销量、A 类缺货率"),
+    ("A10", "P0-4", "第 2 周核查 / 第 5–8 周试点", "21 家低效率高宽度门店先核漏采、停业、平台未接通；确认完整后每家试 1–2 个低产非 A 标准 SKU 缩减/下架，变差回滚。",
+     "21 家（江苏 16、浙江 5），宽度中位 19、全部覆盖 A 类，活跃日日均中位 39.32 元。", "区域运营 / 店长", "门店总金额、活跃日日均、A 类缺货率、测试 SKU 金额"),
+    ("A11", "P0-4", "第 1–2 周（7 天观察）", "选 2–3 家 Top10 上海门店做现场观察：17–19 时 A 类在售、上下架、产品宽度与排班；区分可复制与不可复制动作。",
+     "活跃日日均 Top10 全为上海门店，Top1 上海迪士尼小镇店 241.16 元/日；Top10 宽度 19–23、渠道 4–5。", "区域运营 / 数据", "现场观察记录、可复制动作清单、试点验证计划"),
+    ("A12", "P0-5", "每周", "周报分列单杯/多杯均价与占比；堂食先做多人托盘、取杯动线与座位指引；套餐或折扣需补成本/标价数据后小范围对照。",
+     "多杯占记录 9.20%、销量 20.93%、金额 17.87%；单杯均价 15.72 元 vs 多杯 12.92 元（低 17.80%）；堂食多杯记录占比 11.51% 最高。", "数据 / 运营", "单杯/多杯均价、多杯占比、堂食试点反馈"),
+    ("A13", "P0-6", "持续 / 发布前", "周报月报统一写销售记录数、推定订单数、行均金额、成交均价代理；71 组同键多行交数据方确认并留痕，不删除原始记录。",
+     "订单ID不可作年度唯一主键；71 组同键 2 行、142 行、金额占 0.1507%。", "数据 / 分析", "口径检查记录、同键异常跟进表"),
+    ("A14", "P0-6", "每次发布前", "低样本与 IQR 异常只作复核/敏感性；低样本不用于头部排名与铺货矩阵切分，不用价格异常直接调价或处罚门店。",
+     "16 条低样本；IQR 标记 1,804 行（记录 1.88%、金额 2.61%），主口径保留全量；不足 30 行细胞不标记。", "数据 / 分析", "真值漂移校验 PASS、发布记录、异常复核表"),
+]
+dv_act = DataValidation(type="list", formula1='"未开始,进行中,已完成,暂不执行"', allow_blank=True)
+ws_a.add_data_validation(dv_act)
+for i, (no, prio, window, act, basis, owner_role, kpi) in enumerate(actions):
+    rr = 5 + i
+    vals = [no, prio, window, act, basis, owner_role, kpi, "未开始", "", "", ""]
+    for j, v in enumerate(vals, 1):
+        ws_a.cell(row=rr, column=j, value=v)
+    dv_act.add(ws_a.cell(row=rr, column=8))
+    style_row(ws_a, rr, 11, None, [CENTER, CENTER, CENTER, LEFT, LEFT, LEFT, LEFT, CENTER, CENTER, CENTER, LEFT])
+    ws_a.cell(row=rr, column=8).fill = FILL_WARN
+    for j in (9, 10, 11):
+        ws_a.cell(row=rr, column=j).fill = FILL_WARN
+    ws_a.row_dimensions[rr].height = 52
+ws_a.auto_filter.ref = f"A4:K{4 + len(actions)}"
+ws_a.freeze_panes = "A5"
+summary_row = 5 + len(actions) + 2
+ws_a.cell(row=summary_row, column=1, value="状态汇总").font = F_BOLD
+ws_a.cell(row=summary_row, column=1).fill = FILL_LIGHT
+ws_a.merge_cells(start_row=summary_row, start_column=1, end_row=summary_row, end_column=2)
+for j, label in enumerate(["未开始", "进行中", "已完成", "暂不执行"], 3):
+    c = ws_a.cell(row=summary_row, column=j, value=f'="{label}："&COUNTIF(H5:H{4 + len(actions)},"{label}")')
+    c.font = F_BOLD
+    c.alignment = CENTER
+    c.fill = FILL_LIGHT
+    c.border = BORDER
+ws_a.cell(row=summary_row + 1, column=1,
+          value="说明：完成/复核日期填 YYYY-MM-DD；备注/证据可填群记录、看板截图路径或复盘结论；执行状态下拉选择。").font = F_SUB
+ws_a.merge_cells(start_row=summary_row + 1, start_column=1, end_row=summary_row + 1, end_column=11)
+
+# =====================================================================
+# 门店核查名单
+# =====================================================================
+df_st = pd.read_csv(LISTS / "一维_门店效率.csv", encoding="utf-8-sig")
+df_sp = pd.read_csv(LISTS / "二维_门店x产品.csv", encoding="utf-8-sig")
+df_p_all = pd.read_csv(LISTS / "一维_产品.csv", encoding="utf-8-sig")
+st_valid = df_st.copy()
+st_valid["store_name"] = st_valid["store_name"].astype(str)
+A_names = set(df_p_all.loc[df_p_all["abc_main"] == "A", "product_name"])
+have_byname = {name: set(g["product_name"]) for name, g in df_sp.groupby("store_name")}
+have_byprod = {prod: set(g["store_name"]) for prod, g in df_sp.groupby("product_name")}
+store_tags: dict[str, list[str]] = {}
+def add_tag(name, tag):
+    store_tags.setdefault(name, [])
+    if tag not in store_tags[name]:
+        store_tags[name].append(tag)
+
+# A 类缺品：以爆芋泥波波冰实际缺失门店为准
+for name in st_valid.loc[~st_valid["store_name"].isin(have_byprod.get("爆芋泥波波冰", set())), "store_name"]:
+    add_tag(str(name), "A类缺品")
+for name in st_valid.loc[st_valid["active_days"] < 90, "store_name"]:
+    add_tag(str(name), "短活跃<90天")
+for name in st_valid.loc[st_valid["province"] == "浙江", "store_name"]:
+    add_tag(str(name), "浙江采集覆盖")
+for name in st_valid.loc[st_valid["quadrant"] == "低效率·高宽度", "store_name"]:
+    add_tag(str(name), "低效率·高宽度")
+for name in st_valid.loc[st_valid["quadrant"] == "高效率·低宽度", "store_name"]:
+    add_tag(str(name), "高效率·低宽度")
+for name in st_valid.sort_values("avg_daily_amount", ascending=False).head(10)["store_name"]:
+    add_tag(str(name), "Top10标杆")
+
+tag_actions = {
+    "A类缺品": "7 日内核查停售/未上架/原料/设备/采集；恢复或记录限制原因",
+    "短活跃<90天": "核对营业状态与缺失日期；补齐前不纳入门店排名/不做关店判断",
+    "浙江采集覆盖": "核对缺失日期为停业/无销售/闭店改造/未采集；补齐后再比较区域表现",
+    "低效率·高宽度": "先核采集完整性；确认后每家试 1–2 个低产非 A 标准 SKU 缩减/下架，4 周复盘",
+    "高效率·低宽度": "每家试铺 1–2 个同城在售非限定标准 SKU，4 周复盘",
+    "Top10标杆": "7 天现场观察 17–19 时 A 类在售、上下架、产品宽度与排班，区分可复制动作",
+}
+tag_order = ["A类缺品", "短活跃<90天", "浙江采集覆盖", "低效率·高宽度", "高效率·低宽度", "Top10标杆"]
+
+ws_s = wb.create_sheet("门店核查名单")
+title(ws_s, "门店核查名单（按门店合并事项，可编辑状态）",
+      "同门店涉及多个事项时合并为一行；「关键数据」仅来自 out/lists/一维_门店效率.csv 与二维_门店x产品.csv；状态、负责人、复核日期、备注可编辑，不改变真值。", 11)
+header_row(ws_s, 4, ["序号", "门店", "省", "市", "涉及名单", "关键数据", "建议核查动作", "状态", "负责人", "复核日期", "备注"],
+           [6, 22, 8, 10, 26, 50, 52, 11, 10, 12, 24], height=32)
+dv_store = DataValidation(type="list", formula1='"待核查,核查中,已确认,无需动作"', allow_blank=True)
+ws_s.add_data_validation(dv_store)
+st_map = st_valid.set_index("store_name").to_dict("index")
+ordered_names = sorted(store_tags, key=lambda n: min(tag_order.index(t) for t in store_tags[n]))
+for i, name in enumerate(ordered_names):
+    rr = 5 + i
+    row = st_map.get(name, {})
+    tags = sorted(store_tags[name], key=tag_order.index)
+    have = have_byname.get(name, set())
+    missing_a = sorted(A_names - have)
+    key_data = (f"金额 {int(row.get('amount', 0)):,.2f} 元；活跃 {int(row.get('active_days', 0))} 天；"
+                f"活跃日日均 {float(row.get('avg_daily_amount', 0)):.2f} 元；产品宽度 {int(row.get('product_width', 0))}；"
+                f"渠道 {int(row.get('channel_count', 0))}")
+    key_data += "；A 类全覆盖" if not missing_a else "；A 类缺：" + "、".join(missing_a)
+    acts = "；".join(tag_actions[t] for t in tags)
+    vals = [i + 1, name, row.get("province", ""), row.get("city", ""), " / ".join(tags), key_data, acts, "待核查", "", "", ""]
+    for j, v in enumerate(vals, 1):
+        ws_s.cell(row=rr, column=j, value=v)
+    dv_store.add(ws_s.cell(row=rr, column=8))
+    style_row(ws_s, rr, 11, None, [CENTER, LEFT, CENTER, CENTER, LEFT, LEFT, LEFT, CENTER, CENTER, CENTER, LEFT])
+    ws_s.cell(row=rr, column=8).fill = FILL_WARN
+    for j in (9, 10, 11):
+        ws_s.cell(row=rr, column=j).fill = FILL_WARN
+    ws_s.row_dimensions[rr].height = 46
+ws_s.auto_filter.ref = f"A4:K{4 + len(ordered_names)}"
+ws_s.freeze_panes = "A5"
 
 # =====================================================================
 # 保存与自检

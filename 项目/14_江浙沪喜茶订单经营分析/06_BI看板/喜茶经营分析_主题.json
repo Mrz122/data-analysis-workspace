@@ -1,0 +1,143 @@
+{
+  "name": "喜茶经营分析 · 茶墨金",
+  "dataColors": [
+    "#0E4A3C",
+    "#C8A15A",
+    "#C96F4A",
+    "#6E9084",
+    "#7A4E6E",
+    "#4F6D8A",
+    "#A8C3B5",
+    "#E0C28E",
+    "#DDA48A",
+    "#B59AB0",
+    "#2F6B5A",
+    "#9A7B3F"
+  ],
+  "foreground": "#22352E",
+  "foregroundNeutralSecondary": "#5F6F66",
+  "foregroundNeutralTertiary": "#8D9A92",
+  "background": "#F7F4EE",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#E9E3D7",
+  "tableAccent": "#0E4A3C",
+  "good": "#2F7D63",
+  "neutral": "#C8A15A",
+  "bad": "#B9563F",
+  "minimum": "#B9563F",
+  "center": "#C8A15A",
+  "maximum": "#0E4A3C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "DIN, Segoe UI, Microsoft YaHei UI",
+      "fontSize": 30,
+      "color": "#123D32"
+    },
+    "title": {
+      "fontFace": "Microsoft YaHei UI, Segoe UI",
+      "fontSize": 12,
+      "color": "#22352E"
+    },
+    "header": {
+      "fontFace": "Microsoft YaHei UI, Segoe UI",
+      "fontSize": 11,
+      "color": "#5F6F66"
+    },
+    "label": {
+      "fontFace": "Microsoft YaHei UI, Segoe UI",
+      "fontSize": 9,
+      "color": "#44564D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E7E0D2"
+              }
+            },
+            "width": 1,
+            "radius": 12
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0B2E24"
+              }
+            },
+            "position": "Outer",
+            "preset": "BottomRight",
+            "transparency": 92
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#22352E"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Microsoft YaHei UI",
+            "bold": true,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#123D32"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5F6F66"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#44564D"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

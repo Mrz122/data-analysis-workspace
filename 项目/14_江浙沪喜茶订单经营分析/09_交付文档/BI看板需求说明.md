@@ -1,21 +1,19 @@
 # BI 看板需求说明（对应需求口径文档 10.2）
 
-> 双看板实现，共用同一分析口径与指标真值：
-> 1. **Power BI 看板（主交付）**：`06_BI看板/PowerBI/喜茶经营分析.pbip`，含 PBIR 报表定义与 TMDL 语义模型，6 页、13 张导入表、81 个视觉对象（24 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 15 个表格/矩阵）；由 `06_BI看板/build_powerbi.py` 借助 pbi-cli 3.12.0 生成；现有 4 张有效真实界面截图见 `06_BI看板/PowerBI/screenshots/`（`01_总览.png` … `04_渠道分析.png`）。
-> 2. **ECharts 离线看板（便携复核）**：`06_BI看板/喜茶经营看板.html`，单文件离线打开；由 `06_BI看板/build_dashboard.py` + `06_BI看板/template.html` 生成。
-> 数据来源：`out/01–04` JSON 与 `out/lists/*.csv`；Power BI 导入表由 `data/dwd_sales_line.parquet` 等汇总生成，不修改原始 CSV。
+> 交付形态：单一 Power BI 看板及其网页静态预览，共用同一分析口径与指标真值：
+> 1. **Power BI 看板（主交付）**：`06_BI看板/喜茶经营分析.pbix`，6 页、13 张导入表、81 个视觉对象（24 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 15 个表格/矩阵）；已在 Power BI Desktop（Store 版 2.161.851.0）中完成 13 张表刷新并保存，统一应用「茶墨金」自定义报表主题（`06_BI看板/喜茶经营分析_主题.json`）。
+> 2. **PBIX 页面预览（浏览器只读）**：`06_BI看板/喜茶经营分析_PBIX预览.html` + `06_BI看板/assets/01_总览.png` … `06_口径与质量.png`，由应用新主题后的 PBIX 六页导出快照生成，支持页签切换、键盘翻页与全屏查看。
+> 数据来源：`out/01–04` JSON 与 `out/lists/*.csv`；Power BI 导入表由 `data/dwd_sales_line.parquet` 等汇总生成，不修改原始 CSV。PBIX 内置订单明细，按数据合规约定仅本地留存、不入库；仓库仅入库 HTML 预览与 6 张页面快照。
 
 ## 1. 工具选型与实现路径
 
-需求文档建议从 Power BI、Tableau、SmartBI、FineBI 中选一种实现。本机已安装 Power BI Desktop，采用 **Power BI PBIP（Power BI Project）** 作为主看板，并通过 **pbi-cli 3.12.0（MinaSaad1/pbi-cli，Python CLI）** 以命令行 / JSON 方式自动化构建，使 AI Agent 可以控制语义模型与报表层：
+需求文档建议从 Power BI、Tableau、SmartBI、FineBI 中选一种实现。本项目采用 **Power BI Desktop** 完成语义模型、报表与离线查看文件：
 
-- **语义模型层（TMDL）**：13 张导入表，主事实表 `FactSales`（96,027 行×13 列），维度表 `DimDate`、`DimProduct`、`DimStore`、`DimChannel`，以及审计、低样本与边界说明等辅助表；关系为 `FactSales → DimDate / DimProduct / DimStore / DimChannel`。
+- **语义模型层**：13 张导入表，主事实表 `FactSales`（96,027 行×13 列），维度表 `DimDate`、`DimProduct`、`DimStore`、`DimChannel`，以及审计、低样本与边界说明等辅助表；关系为 `FactSales → DimDate / DimProduct / DimStore / DimChannel`。
 - **指标层（DAX）**：核心度量与展示度量集中在 `FactSales` 表，包括销售金额、销售数量、销售记录、推定订单、行均金额、成交均价、活跃门店、有效活跃门店、多杯记录占比、日均金额、周末工作日倍率、产品累计金额占比、渠道熵权得分、节假日匹配指数等 27 项；卡片统一强制完整数值显示（不使用 K/M 缩写）。
-- **报表层（PBIR）**：6 个页签（总览、时间分析、产品分析、区域与门店、渠道分析、口径与质量），1440×900 画布；视觉对象显式写入背景、边框、标题、字号、颜色和降序排序；切片器统一为下拉模式。
-- **数据文件**：`06_BI看板/PowerBI/data/` 下 13 张 CSV 由 `build_powerbi.py` 生成，分区使用 `Csv.Document(File.Contents(...))` 相对本机路径导入；PBIP 打开后需刷新数据分区，`data/` 目录与 `.pbi` 缓存不入库。
-- **Desktop 兼容性处理**：当前 Desktop 版本注册自定义主题会导致整份 PBIR 被忽略（报表画布空白），因此不注册自定义主题，仅保留默认主题并通过视觉对象级属性配色；pbi-cli 的组合图/散点图字段角色名、表格隐式聚合、聚合列图例生成等差异在 `normalize_visuals()` 中统一修正。
-
-ECharts 离线看板继续保留，作为无 Power BI Desktop 环境下的快速查看与口径复核版本；其交互与页面实现见 `06_BI看板/template.html`，核心指标与 Power BI 版本共用同一 `out/01–04` 数据源。
+- **报表层**：6 个页签（总览、时间分析、产品分析、区域与门店、渠道分析、口径与质量），1440×900 画布；视觉对象显式写入背景、边框、标题、字号、颜色和降序排序；切片器统一为下拉模式。
+- **主题层**：`06_BI看板/喜茶经营分析_主题.json` 定义「茶墨金」统一视觉规范：以深茶绿 `#0E4A3C` 为主色，金 `#C8A15A`、陶土 `#C96F4A`、鼠尾草绿 `#6E9084`、梅子紫 `#7A4E6E`、石板蓝 `#4F6D8A` 为克制辅色；正文墨绿 `#22352E`、暖纸底 `#F7F4EE`；卡片统一 12px 圆角、1px 暖灰描边 `#E7E0D2` 与 8% 不透明度下投影。主题在 Power BI Desktop 中导入并随报表保存，替换默认 CY24SU06 的单一蓝色数据色。
+- **离线保存与预览**：13 张表刷新完成后保存为 PBIX，页面数据随文件内嵌，可直接离线打开；另将应用新主题的 6 页导出为 2232×1423 静态 PNG，并封装为本地 HTML 预览页，方便无 Power BI Desktop 环境时查看。
 
 ## 2. Power BI 看板页面与实现内容
 
@@ -28,18 +26,21 @@ ECharts 离线看板继续保留，作为无 Power BI Desktop 环境下的快速
 | 渠道分析 | 15 | 月份/省份/渠道切片器；4 个 KPI 卡（销售金额、成交均价、活跃门店、多杯记录占比）；渠道销售金额+成交均价组合图、渠道销售金额占比环形图、渠道评分卡表（熵权/CRITIC/等权得分、第一名概率、梯队）、渠道月度堆叠柱、渠道×时段堆叠柱、渠道熵权得分横向柱（降序）、渠道梯队解读表、口径敏感性与评分边界表 |
 | 口径与质量 | 7 | 4 个 KPI 卡（质量门禁 15/15、SQL 对账 23/23、销售记录、推定订单）；数据质量与对账摘要表（9 项）；低样本清单表（16 条）；关键边界与待确认口径表（5 项） |
 
-### 2.1 页面截图归档
+### 2.1 页面预览与图像归档
 
-现有 4 张有效截图由 Power BI Desktop（Store 版 2.161.851.0）打开 PBIP 并执行刷新后逐页截取，仅裁剪报表画布区域（1166×726），不含编辑面板与悬停提示：
+`喜茶经营分析_PBIX预览.html` 使用下列 6 张页面快照，由已刷新的 PBIX 通过 Power BI Desktop 导出后转换，保持整页 1440×900 画布内容（图像 2232×1423）：
 
-| 页面 | 截图文件 |
+| 页面 | 预览图像 |
 |---|---|
-| 总览 | `06_BI看板/PowerBI/screenshots/01_总览.png` |
-| 时间分析 | `06_BI看板/PowerBI/screenshots/02_时间分析.png` |
-| 产品分析 | `06_BI看板/PowerBI/screenshots/03_产品分析.png` |
-| 渠道分析 | `06_BI看板/PowerBI/screenshots/04_渠道分析.png` |
+| 总览 | `06_BI看板/assets/01_总览.png` |
+| 时间分析 | `06_BI看板/assets/02_时间分析.png` |
+| 产品分析 | `06_BI看板/assets/03_产品分析.png` |
+| 区域与门店 | `06_BI看板/assets/04_区域与门店.png` |
+| 渠道分析 | `06_BI看板/assets/05_渠道分析.png` |
+| 口径与质量 | `06_BI看板/assets/06_口径与质量.png` |
 
-截图仅作静态展示与证据留档，指标口径以 `out/01–04` JSON 与 `out/lists/*.csv` 为准。区域与门店、口径与质量两页因清理后尚未重开 Power BI Desktop 刷新与重截，未保留旧版截图；待重开文件并刷新数据后补拍。
+- 预览页为**静态只读展示**：支持左侧/顶部页签切换、上一页/下一页、键盘左右方向键、点击图像或「全屏查看」放大至原图；切片器与图表筛选不提供交互，指标口径以 `out/01–04` JSON、`out/lists/*.csv` 与 PBIX 为准。
+- 图像文件路径全部写在 HTML 的 `<img src="assets/...">` 中，无 Base64 内嵌、无外部 CDN 依赖，可在本地直接双击打开。
 
 ## 3. 筛选器矩阵
 
@@ -73,32 +74,26 @@ ECharts 离线看板继续保留，作为无 Power BI Desktop 环境下的快速
 | `AuditSummary` / `KeyFindings` / `ProductNotes` / `BoundaryNotes` | 9 / 6 / 4 / 5 | `out/01–04` JSON 与 `07_结果分析/` 汇总 |
 | `LowSample` / `ChannelTier` / `ChannelSensitivity` | 16 / 3 / 3 | `out/lists/` 低样本与渠道解读表 |
 
-## 6. 构建与打开方式
+## 6. 查看与维护方式
 
-```powershell
-# 项目根目录：14_江浙沪喜茶订单经营分析
-$env:PBI_CLI_EXE = "$env:USERPROFILE\venvs\pbi-cli\Scripts\pbi.exe"   # 按本机 pbi-cli 安装位置修改
-$env:PYTHONIOENCODING = "utf-8"
-python 06_BI看板/build_dashboard.py    # 重新生成 ECharts HTML 看板
-python 06_BI看板/build_powerbi.py      # 重建 13 张 CSV、TMDL 语义模型与 6 页 PBIR（需 pbi-cli）
-```
-
-- `build_powerbi.py` 依赖 Python 3.12、Power BI Desktop（已安装）、pbi-cli 3.12.0（本机安装于独立 venv，不在仓库内）；`build_dashboard.py` 仅依赖 `requirements.txt` 与本地 ECharts 资源。
-- 构建后直接用 Power BI Desktop 打开 `06_BI看板/PowerBI/喜茶经营分析.pbip`，首次打开如提示数据未加载，执行“刷新”或由 pbi-cli 逐表执行 `pbi partition refresh <表名> --table <表名>`（13 张表全部刷新成功后保存）。
-- PBIP 的 `.pbip`、`.Report`、`.SemanticModel` 定义文件与 `build_powerbi.py` 可入库；`PowerBI/data/` CSV 与 `.pbi` 数据缓存由 `.gitignore` 排除，不入库。
+- **原生看板**：使用 Power BI Desktop 打开 `06_BI看板/喜茶经营分析.pbix`，可交互使用全部切片器、悬停提示与表格滚动；文件内已嵌入刷新后的数据，无需重新连接数据源即可查看。
+- **浏览器预览**：直接打开 `06_BI看板/喜茶经营分析_PBIX预览.html`（与 `assets/` 保持同目录），本地离线查看 6 页看板快照。
+- **更新方式**：在 Power BI Desktop 中更新 PBIX 后，按六页重新导出页面快照并替换 `06_BI看板/assets/` 下同名 PNG；HTML 结构与文案如无变化无需改动。如需调整配色或卡片样式，修改 `06_BI看板/喜茶经营分析_主题.json` 后在「设计 → 自定义主题 → 导入主题」重新导入并保存 PBIX，再重新导出六页快照。
+- **入库边界**：`*.pbix` 已由根 `.gitignore` 排除，PBIX 只保留本地；主题 JSON、HTML 预览与 6 张导出图入库。`data/`、原始 CSV 与 `.pbi` 缓存不入库。
 
 ## 7. 验证记录（2026-12-21）
 
-- **静态结构核验**：清理后 6 页、13 张导入表、81 个视觉对象（总览 16、时间分析 15、产品分析 15、区域与门店 13、渠道分析 15、口径与质量 7）；TMDL 中已无模型对比表及其引用，PBIR 中已无对应模型表视觉对象；`AuditSummary.csv` 9 行、`BoundaryNotes.csv` 5 行，均不含已移除的模型条目。
-- **动态验证状态**：本机当前未找到 pbi-cli 可执行文件，本次清理后未重新执行 `pbi report validate`、语义模型刷新与 DAX 查询；上述结构核验为静态文件检查，需在配置 pbi-cli 或打开 Power BI Desktop 刷新后补做动态验证。
-- **截图核验**：保留 `06_BI看板/PowerBI/screenshots/01_总览.png` … `04_渠道分析.png` 共 4 张有效截图（1166×726）；区域与门店、口径与质量两页待重开刷新后补拍，未沿用含旧口径或旧模型内容的过期截图。
-- **ECharts 离线看板**：重建后保留 6 个页签与 19 个 ECharts 图；模板已移除模型对比卡片及旧页签名称，改为「口径与质量」，并删除相关数据绑定；内联 JS 通过 `node --check`，无头 Chromium 打开验证 6 个页签渲染正常、页面错误 0、控制台错误 0，「口径与质量」页不含旧模型内容。
+- **PBIX 结构核验**：6 页，页签依次为总览、时间分析、产品分析、区域与门店、渠道分析、口径与质量；81 个视觉对象（总览 16、时间分析 15、产品分析 15、区域与门店 13、渠道分析 15、口径与质量 7）；包内含完整数据模型 `DataModel` 与六页报表定义。
+- **Desktop 运行核验**：在 Power BI Desktop 2.161.851.0 中打开工程、刷新 13 张导入表，总览页 KPI 与图表正常显示（销售金额 1,668,952.42、销量 110,275、销售记录 96,027、推定订单 95,956、行均金额 17.38、成交均价 15.13、活跃门店 82、多杯记录占比 9.20%）；随后导入「茶墨金」主题并保存 PBIX，关闭后重新打开确认 6 页完整、单系列图表由默认蓝切换为深茶绿、环形图与堆叠图按统一色板着色、卡片呈现圆角与轻投影；重新导出 6 页 PDF 并渲染覆盖 `assets/` 同名 PNG。
+- **页面快照核验**：6 张 PNG 均为 2232×1423，页面与 PBIX 页签一一对应，无编辑面板、悬停提示或导出页眉；缩略拼图复核六页均已应用新主题，无默认蓝色残留。
+- **HTML 预览核验**：`shot.py` 检查内联 JS 语法、标签闭合、控制台 0 错误、裂图 0；桌面 1440×900 与手机 390×844 视口渲染正常；页签切换、方向键翻页、全屏原图打开/切换/关闭、`#appendix` hash 直达均通过。
+- **单一真值漂移校验**：`python 09_交付文档/check_truth_drift.py --include-xlsx` 通过；校验范围包含 PBIX 内部报表定义与 HTML 预览正文。
 
 ## 8. 已知限制
 
-- Power BI 语义模型与报表在本轮清理后尚未在 Power BI Desktop 中重新加载刷新，区域与门店、口径与质量页截图待补拍。
-- 当前 Power BI Desktop 版本对自定义主题注册兼容性不稳定，视觉配色全部下沉到单个视觉对象，未建立统一主题包。
-- Power BI 视觉对象配色沿用 Desktop 默认色板与视觉级显式背景/标题样式；表格类对象（渠道梯队解读、口径敏感性与评分边界）因说明文字较长，在 1440×900 画布中保留内部滚动条，可在 Desktop 中调整列宽或放大查看。
-- 看板不包含用户登录、发布到 Power BI Service、定时刷新与权限控制；如需自动刷新，重新执行 `build_powerbi.py` 后刷新。
+- PBIX 为本地 Power BI Desktop 文件，需要本机安装 Power BI Desktop 才能交互查看；HTML 预览为静态快照，不能替代 PBIX 的切片器、悬停提示与表格滚动。
+- 页面快照中的表格类视觉对象（核心结论速览、产品明细、门店明细、低样本清单等）沿用 PBIX 在 1440×900 画布中的可见区域，长文本/多行内容在 PBIX 中可通过内部滚动条查看；如需完整对比请打开 PBIX 查看。
+- 主题通过 Power BI Desktop 的「导入主题」写入 PBIX；Power BI 对 PBIR 报告 JSON 的格式与完整性较敏感，不应使用外部脚本直接改写 PBIX 压缩包内的报表定义，样式调整应修改主题 JSON 后在 Desktop 重新导入并保存。
+- 看板不包含用户登录、发布到 Power BI Service、定时刷新与权限控制。
 - 视觉对象受页面切片器与 TopN 筛选上下文影响；未实现跨页钻取与自定义 tooltip。
 - 渠道评分卡名次不稳定，仅作讨论参考。

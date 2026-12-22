@@ -46,7 +46,7 @@ _tmp/
 **/*.xlsx
 **/*.xls
 **/*.pbix
-# Power BI 本地数据缓存：仅 PBIP 报表/语义模型定义入库
+# Power BI 本地缓存：PBIX 内置明细数据，按合规约定不入库；仅 HTML 静态预览与页面快照入库
 **/.pbi/
 **/*.abf
 

@@ -1,4 +1,4 @@
-# 本地数据层与运行缓存（体积大、可由 s1 / build_powerbi.py 重建，不入库）
+# 本地数据层与运行缓存（体积大、可由 s1 重建，不入库；PBIX 由根 .gitignore 统一排除）
 data/
 .pbi/
 __pycache__/
