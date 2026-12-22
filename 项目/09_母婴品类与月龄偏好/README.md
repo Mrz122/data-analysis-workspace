@@ -90,7 +90,7 @@
 - **50008168 在各段样本中份额普遍居前**（孕期段 16.5% → 3-6 岁段 53.4%；2-3 岁、3-6 岁段 lift 1.414 / 1.344，BH 显著）。段间差异不构成留存或复购结论。
 - **38 类仅在 6-12 月段份额突出**（15.1%，lift 2.998，BH 显著），其余段较低 —— 阶段性段间差异。
 
-稳健性：基线 42 格中 14 格 BH 显著；月龄整体平移 ±1 个月重新切段后，13 / 14 格保持显著，37 / 42 格 lift 方向一致。明细见 `out/age_seg_x_cat_lift.csv`、`out/age_seg_x_cat_lift_sensitivity.csv`、`out/lift_summary.json`。
+稳健性：基线 42 格中 14 格 BH 显著；月龄整体平移 ±1 个月重新切段后分别 13 / 14 格显著（两种平移下均保持显著的为 8 格），37 / 42 格 lift 方向一致。明细见 `01_Python分析/out/age_seg_x_cat_lift.csv`、`01_Python分析/out/age_seg_x_cat_lift_sensitivity.csv`、`01_Python分析/out/lift_summary.json`（本地复现生成）。
 
 **④ 时间规律**
 
@@ -122,7 +122,7 @@
     monthly_qty.csv          月度订单（行 / 件数）
     lift_summary.json        显著格计数、Top lift、稳健性结论、月度实测值
     report.json              全部关键指标
-02_BI看板/              空占位目录，本项目不交付 BI 看板
+02_BI看板/              预留占位目录（内含 README.md 说明，本项目不交付 BI 看板）
 03_结论与建议/
   01_分析结论.md             结论、边界与不可外推项
 ```
