@@ -220,6 +220,17 @@ day_type_summary = {
     "label_note": "is_weekend=True 仅为周六/周日（104 天，含法定节假日）；False 为周一至周五（261 天，含法定节假日与调休上班），不称纯工作日。",
 }
 
+# 高峰时段金额占比（按主口径 day_type：普通工作日 / 普通周末）
+peak_share_by_day_type = {}
+for _dt_name in ("普通工作日", "普通周末"):
+    _sub = dwd[dwd["day_type"] == _dt_name]
+    _tot = float(_sub["amount"].sum())
+    peak_share_by_day_type[_dt_name] = {
+        "amount": r(_tot, 2),
+        "17_19_amount_share": r(_sub.loc[_sub["hour"].between(17, 19), "amount"].sum() / _tot, 4),
+        "15_20_amount_share": r(_sub.loc[_sub["hour"].between(15, 20), "amount"].sum() / _tot, 4),
+    }
+
 # 节假日窗口（节前 3 日 / 节中 / 节后 3 日），仅取 2025 年内日期
 # 基线：同星期匹配——用普通日（普通工作日 + 普通周末，剔除法定节假日与调休上班）中相同星期几的日均金额作为期望值
 cal = dim_date.copy()
@@ -674,6 +685,7 @@ result = {
         "period": period_list,
         "day_type": day_type_list,
         "day_type_summary": day_type_summary,
+        "peak_share_by_day_type": peak_share_by_day_type,
         "holiday": holiday_summary,
     },
     "product": {

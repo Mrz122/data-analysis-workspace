@@ -35,10 +35,9 @@ col_stripped = [c.strip() for c in raw.columns]
 missing_cells = int((raw == "").sum().sum())
 trim_cells = int(sum((raw[c] != raw[c].str.strip()).sum() for c in raw.columns))
 try:
-    dup_rows = int(raw.duplicated(keep=False).sum())
     dup_groups = int(raw[raw.duplicated(keep=False)].drop_duplicates().shape[0])
 except Exception:
-    dup_rows, dup_groups = 0, 0
+    dup_groups = 0
 
 file_check = {
     "rows": int(len(raw)),
@@ -55,11 +54,13 @@ file_check = {
 dwd, dim_store, dim_product, dim_date = build_dwd(raw)
 
 # ---------- 日期与时间 ----------
+date_parse_failures = int(pd.to_datetime(raw["日期"], format="%Y%m%d", errors="coerce").isna().sum())
+time_parse_failures = int(pd.to_datetime(raw["销售时间"], format="%Y/%m/%d %H:%M", errors="coerce").isna().sum())
 dt = pd.to_datetime(dwd["sale_date"])
 st = pd.to_datetime(dwd["sale_time"])
 date_time = {
-    "date_parse_failures": 0,
-    "time_parse_failures": 0,
+    "date_parse_failures": date_parse_failures,
+    "time_parse_failures": time_parse_failures,
     "date_min": dwd["sale_date"].min(),
     "date_max": dwd["sale_date"].max(),
     "days_covered": int(dt.dt.normalize().nunique()),

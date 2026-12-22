@@ -323,6 +323,7 @@ for mask, name in [(dwd["qty"] == 1, "单杯记录成交均价代理（金额合
 tests_out = {
     "chi_square_tests": tests,
     "bootstrap_ci": ci_out,
+    "bootstrap_ci_method": "记录级有放回重抽样（iid，B=2000，百分位法），忽略门店与日期聚类，区间可能偏窄；仅作描述性参考，不进入主决策。",
     "interpretation_rules": "样本量 96,027 时 p 值易显著，关联强度以 Cramér's V 与业务幅度为准；描述性关联不代表因果。",
 }
 

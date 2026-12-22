@@ -2,7 +2,7 @@
 """生成 09_交付文档/对账与评审模板.xlsx（Excel 复核与业务评审模板）。
 
 用法：python make_excel_template.py
-说明：模板内的计算列全部为 Excel 公式（SUMIFS/COUNTIFS/INDEX-MATCH/RANK/SUMPRODUCT/QUARTILE.INC/PERCENTRANK.INC 等），
+说明：模板内的计算列全部为 Excel 公式（SUMIFS/COUNTIFS/INDEX-MATCH/RANK/SUMPRODUCT/QUARTILE/PERCENTRANK 等），
      单一真值来自 out/01–04 JSON 与 out/lists/*.csv（只读）；打开后会自动重算。
 """
 import json
@@ -115,7 +115,7 @@ lines = [
     ("", ""),
     ("二、工作表清单", "总览对账 / 月度对账 / 产品ABC对账 / 渠道评分对账 / 价格分位辅助 / 低样本清单 / 业务评审清单 / 经营行动清单 / 门店核查名单 / 聚合_月份x渠道 / 真值_产品。"),
     ("", ""),
-    ("三、覆盖的 Excel 高级函数", "SUMIFS、COUNTIFS（月度对账）；INDEX+MATCH（产品ABC、总览最高月份）；RANK / SUMPRODUCT（渠道评分、产品排名）；QUARTILE.INC / PERCENTRANK.INC（价格分位辅助）；IF/ROUND/ABS 容差校验。"),
+    ("三、覆盖的 Excel 高级函数", "SUMIFS、COUNTIFS（月度对账）；INDEX+MATCH（产品ABC、总览最高月份）；RANK / SUMPRODUCT（渠道评分、产品排名）；QUARTILE / PERCENTRANK（价格分位辅助，兼容旧版函数名，等价于 QUARTILE.INC / PERCENTRANK.INC）；IF/ROUND/ABS 容差校验。"),
     ("", "透视演练：在「聚合_月份x渠道」表选中 A1:G61 → 插入 → 数据透视表，行=月份、列=渠道、值=金额(求和)，可与「月度对账」「产品/渠道结构」交叉复核。"),
     ("", ""),
     ("四、口径边界（评审必读）", "1. 一行=一条销售记录，不直接称为订单；推定订单数=订单ID|日期|销售时间|门店 去重，共 95,956 组（71 组同键 2 行）。"),
@@ -359,8 +359,8 @@ ws_c.freeze_panes = "B5"
 # 价格分位辅助
 # =====================================================================
 ws_q = wb.create_sheet("价格分位辅助")
-title(ws_q, "价格分位辅助（QUARTILE.INC / PERCENTRANK.INC 演示）",
-      "对 24 个产品的成交均价代理（等权）演示 Excel 分位函数；产品级分位不等同于明细级 unit_price 四分位（明细级边界 11.80 / 14.95 / 18.22 元）。", 6)
+title(ws_q, "价格分位辅助（QUARTILE / PERCENTRANK 演示）",
+      "对 24 个产品的成交均价代理（等权）演示 Excel 分位函数（兼容旧版函数名，等价于 QUARTILE.INC / PERCENTRANK.INC）；产品级分位不等同于明细级 unit_price 四分位（明细级边界 11.80 / 14.95 / 18.22 元）。", 6)
 header_row(ws_q, 3, ["产品", "成交均价代理(元)", "金额(元)", "金额排名"], [22, 16, 14, 10])
 df_ps = df_p.sort_values("unit_price", ascending=False).reset_index(drop=True)
 for i, row in df_ps.iterrows():
@@ -371,10 +371,10 @@ for i, row in df_ps.iterrows():
     ws_q.cell(row=rr, column=4, value=f"=RANK(C{rr},$C$4:$C$27)")
     style_row(ws_q, rr, 4, [None, "0.00", "#,##0.00", "0"], [LEFT, None, None, CENTER])
 qrows = [
-    ("产品级 Q1（QUARTILE.INC 1）", "=QUARTILE.INC(B4:B27,1)", "0.00"),
-    ("产品级中位数（QUARTILE.INC 2）", "=QUARTILE.INC(B4:B27,2)", "0.00"),
-    ("产品级 Q3（QUARTILE.INC 3）", "=QUARTILE.INC(B4:B27,3)", "0.00"),
-    ("15 元以下产品占比（PERCENTRANK 演示）", "=PERCENTRANK.INC(B4:B27,15)", "0.00%"),
+    ("产品级 Q1（QUARTILE 1）", "=QUARTILE(B4:B27,1)", "0.00"),
+    ("产品级中位数（QUARTILE 2）", "=QUARTILE(B4:B27,2)", "0.00"),
+    ("产品级 Q3（QUARTILE 3）", "=QUARTILE(B4:B27,3)", "0.00"),
+    ("15 元在 24 个产品均价中的相对位置（PERCENTRANK）", "=PERCENTRANK(B4:B27,15)", "0.00%"),
     ("最高产品均价（MAX）", "=MAX(B4:B27)", "0.00"),
     ("最低产品均价（MIN）", "=MIN(B4:B27)", "0.00"),
 ]
@@ -383,7 +383,7 @@ for i, (label, formula, fmt) in enumerate(qrows):
     ws_q.cell(row=rr, column=1, value=label).font = F_BOLD
     ws_q.cell(row=rr, column=1).fill = FILL_LIGHT
     ws_q.cell(row=rr, column=2, value=formula).number_format = fmt
-ws_q.cell(row=37, column=1, value="注：PERCENTRANK.INC 返回 15 元在 24 个产品均价中的相对位置（0–1）；与明细级 unit_price 分布不可直接对比。").font = F_SUB
+ws_q.cell(row=37, column=1, value="注：PERCENTRANK 返回 15 元在 24 个产品均价中的相对位置（0–1），等价于 PERCENTRANK.INC；与明细级 unit_price 分布不可直接对比。").font = F_SUB
 
 # =====================================================================
 # 低样本清单
@@ -481,7 +481,7 @@ actions = [
     ("A03", "P0-2", "每个普通周末前 1 天", "按“同店近 4 个同星期周末 + 普通工作日基准 × 1.92”预估排班与备料；门店按自身近 4 周调整。",
      "普通周末 89 天日均 6,894.29 元，为普通工作日 3,593.70 元的 1.92 倍。", "店长 / 排班负责人", "周末日均金额、售罄次数、加班时长"),
     ("A04", "P0-2", "6 月下旬起 / 每日", "锁定 7–8 月排班与关键原料；每日 16:30 前完成晚高峰备料，17–19 时避免集中休息、盘点与长时清洁。",
-     "7–8 月占全年 27.03%；17–19 时约占工作日/周末金额 29.03%/29.22%，15–20 时约占 54.68%/54.99%。", "店长 / 区域运营", "7–8 月日均、17–19 时占比、缺货记录、库存余量（补数后）"),
+     "7–8 月占全年 27.03%；按主口径 day_type，17–19 时约占普通工作日/普通周末金额 29.13%/29.19%，15–20 时约占 54.76%/54.96%。", "店长 / 区域运营", "7–8 月日均、17–19 时占比、缺货记录、库存余量（补数后）"),
     ("A05", "P0-2", "节前 3 日 / 节中 8 日 / 节后 3 日", "春节按三段窗口准备；其他节日先按同星期普通日基线排班，前 1–2 日实际高于同店同星期基线后再临时加人/补货。",
      "春节匹配指数 1.39 / 1.96 / 1.46；其他节日节中仅 0.74–0.83；普通周末日均高于法定节假日整体 5,222.57 元。", "区域运营 / 店长", "节日日均、同星期匹配指数、临时补货次数"),
     ("A06", "P0-3", "每周", "五渠道分别维护 Top5 产品清单与平台上下架/门店库存一致；堂食、美团、小程序、京东、饿了么按各自 Top5 陈列与备货。",

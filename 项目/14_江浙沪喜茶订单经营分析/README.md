@@ -19,7 +19,7 @@
 | 主题 | 关键结果 |
 |---|---|
 | 规模 | 销售记录 96,027 条；销量 110,275 杯；销售金额 1,668,952.42 元；推定订单 95,956 组；行均金额 17.38 元；成交均价代理 15.13 元/杯 |
-| 质量 | 15 项门禁全部通过；SQLite 23/23 个视图断言通过（17 个汇总视图逐行核对、6 张二维交叉表逐单元格核对），`all_ok=true`；MySQL 5.7.36 存储过程执行 PASS（`ads_metrics` 7 项指标） |
+| 质量 | 15 项门禁全部通过；SQLite 23/23 个视图断言通过（17 个汇总视图逐行核对全部输出列，其中 `v_monthly` 15/15 列、`v_product_abc` 18/18 列；6 张二维交叉表逐单元格核对），`all_ok=true`；MySQL 5.7.36 存储过程执行 PASS（`ads_metrics` 7 项指标） |
 | 订单键 | 唯一订单ID仅 80,465 个：12,356 个订单ID出现多行、12,315 跨日期、37 跨门店、2,276 跨渠道；组合键 95,956 组，71 组同键 2 行（金额占 0.15%） |
 | 时间 | 7–8 月合计 451,147.91 元（占 27.03%）；日类型主口径：普通周末 89 天日均 6,894.29 元为普通工作日（243 天，3,593.70 元）的 1.92 倍；法定节假日 28 天日均 5,222.57 元、调休上班 5 天日均 7,172.04 元；晚间时段占 37.46%；同星期匹配节假日指数 1.094（未匹配 1.166），仅春节各窗口高于同星期普通日（节中 1.964），其余节日节中 0.74–0.83 |
 | 产品 | 多肉葡萄占 22.93%；CR5 61.39%、CR10 80.34%；ABC 主阈值 A 9 个占 77.14%；22 个非低样本产品四象限（金额占比切点 3.13%、成交均价切点 15.43 元）：高贡献高均价 6 个占 36.78%、高贡献低均价 5 个占 46.70%；铺货率中位 98.73%（78/79），铺货率≥中位且贡献≥中位 10 个，仅爆芋泥波波冰（77/79，差 2 家）处于低于中位铺货率·高于中位贡献，扩铺空间有限 |
@@ -103,26 +103,28 @@ $env:PYTHONIOENCODING = "utf-8"
 # 可选：$env:HEYTEA_CSV = "D:\...\江浙沪喜茶订单数据集.csv"
 
 python 01_数据准备/s1_质量门禁与数据契约.py          # 质量门禁、DWD/维度 parquet、SQLite
-python 02_SQL口径/s2_SQL口径对账.py                 # SQL 23 视图 23/23 核对与 Pandas 对账
+python 02_SQL口径/s2_SQL口径对账.py                 # SQL 23 视图 23/23 全列对账
 # MySQL：需本机 MySQL 5.7+，并将 data/dwd_sales_line.parquet 导入 heytea_2025.dwd_sales_line；
 # 执行 02_SQL口径/03_MySQL存储过程.sql 后 CALL sp_refresh_ads_metrics(@status) → PASS（ads_metrics 7 项）
 python 03_聚合分析/s3_总览与一二级聚合.py            # 一维/二维聚合、out/03 JSON
 python 04_进阶分析/s4_专题分析与检验.py              # 渠道评分卡、统计检验、敏感性
 python 05_可视化/s6_图表.py                          # 12 张 PNG
-python 09_交付文档/make_excel_template.py            # 对账与评审模板.xlsx
+python 09_交付文档/make_excel_template.py            # 对账与评审模板.xlsx（openpyxl 生成，尚无公式缓存）
+powershell -NoProfile -ExecutionPolicy Bypass -File 09_交付文档/recalc_excel_cache.ps1   # Excel COM 重算并保存缓存
 python 08_分析过程/build_notebook.py                 # 执行并导出 ipynb + html
-python 09_交付文档/check_truth_drift.py --include-xlsx   # 只读校验：单一真值漂移、禁用表述、PBIX 与预览页口径
+python 09_交付文档/check_truth_drift.py --include-xlsx   # 只读校验：单一真值漂移、禁用表述、xlsx 缓存与 PBIX/预览口径
 ```
 
-- `对账与评审模板.xlsx` 已由 `make_excel_template.py` 重建并入库；`check_truth_drift.py` 默认只扫文本与 JSON，加 `--include-xlsx` 会同时校验磁盘上的 xlsx（若在 Excel 中手动改动并保存后，需重新运行该命令确认口径一致）。
-- Power BI 看板直接使用 Power BI Desktop 打开 `06_BI看板/喜茶经营分析.pbix`（已在 Desktop 2.161.851.0 刷新 13 张表并保存）；无 Desktop 环境可打开 `06_BI看板/喜茶经营分析_PBIX预览.html` 查看 6 页静态快照。PBIX 内置订单明细，按数据合规约定仅本地留存、不入库；仓库仅提交 HTML 与 `assets/` 导出图。
-- 随机过程固定种子：`lib/paths.py` 中 `SEED = 42`；bootstrap 次数与重抽样规则见 `out/04` JSON。
-- `data/` 全部产物可由 s1 重建；`out/`、`figs/`、Excel 模板、Notebook 可由上述脚本重建；PBIX 看板与 HTML 页面快照由 Power BI Desktop 维护。脚本内部使用 `Path(__file__).resolve()` 锚点与相对路径，不依赖当前工作目录。
-- 验证建议：`python -m py_compile` 全量语法检查、JSON/ipynb 解析检查、运行 `python -X utf8 09_交付文档/check_truth_drift.py --include-xlsx` 检查关键数字、禁用表述、xlsx 口径以及 PBIX/预览页结构、`git status` 确认 `data/`、原始 CSV 与 `.pbix` 未入库。
+- `对账与评审模板.xlsx` 由 `make_excel_template.py`（openpyxl）生成后不包含公式缓存值，必须紧接运行 `09_交付文档/recalc_excel_cache.ps1`（Windows + 本机 Microsoft Excel COM 执行 `CalculateFullRebuild` 并保存），再运行 `check_truth_drift.py --include-xlsx`；交付版已按此顺序生成并入库。`check_truth_drift.py` 默认只扫文本与 JSON，加 `--include-xlsx` 会同时校验磁盘上的 xlsx（含公式缓存值与错误值检查；若在 Excel 中手动改动并保存后，需重新运行该命令确认口径一致；无 Excel 环境时请勿加 `--include-xlsx`）。
+- Power BI 看板直接使用 Power BI Desktop 打开 `06_BI看板/喜茶经营分析.pbix`（已在 Desktop 2.161.851.0 刷新 13 张表并保存）；无 Desktop 环境可打开 `06_BI看板/喜茶经营分析_PBIX预览.html` 查看 6 页静态快照。PBIX 内置订单明细，按数据合规约定仅本地留存、不入库；仓库仅提交 HTML 与 `assets/` 导出图。PBIX 与页面快照由 Power BI Desktop 本地维护，仓库不提供从数据层重建 PBIX 的脚本。
+- 随机过程固定种子：`lib/paths.py` 中 `SEED = 42`；渠道评分卡采用 365 天有放回重抽样（B=500），Notebook 与 `out/04` JSON 中的比例与均价 95% CI 采用记录级 iid 重抽样（B=2000，未按门店/日期聚类），说明见 `out/04` JSON 与 `00_需求与数据契约/口径与边界说明.md`。
+- `data/` 全部产物可由 s1 重建；`out/`、`figs/`、Excel 模板、Notebook 可由上述脚本重建；PBIX 看板与 HTML 页面快照由 Power BI Desktop 维护。脚本内部使用 `Path(__file__).resolve()` 锚点与相对路径，不依赖当前工作目录。脚本编号沿用历史命名，保留 `05_可视化/s6_图表.py`，当前无 `s5` 脚本。
+- MySQL 存储过程为可选辅助验证：需在本机 MySQL 5.7+ 手动导入 `data/dwd_sales_line.parquet` 对应表后执行，仓库不提供自动导入脚本；执行状态以 `@status = 'PASS'` 与文档说明为准。
+- 验证建议：`python -m py_compile` 全量语法检查、JSON/ipynb 解析检查、运行 `python -X utf8 09_交付文档/check_truth_drift.py --include-xlsx` 检查关键数字、禁用表述、xlsx 缓存值与口径以及 PBIX/预览页结构、`git status` 确认 `data/`、原始 CSV 与 `.pbix` 未入库。
 
 ## 8. 设计决策与限制
 
-1. **单一真值**：所有报告/看板/Notebook/Excel 数字均来自 `out/01–04` JSON 与 `out/lists/*.csv`，SQL 23/23 视图断言与 Pandas 对账通过。
+1. **单一真值**：所有报告/看板/Notebook/Excel 数字均来自 `out/01–04` JSON 与 `out/lists/*.csv`，SQL 23/23 视图断言（17 个汇总视图全部输出列 + 6 张二维交叉表逐单元格）与 Pandas 对账通过。
 2. **低样本与覆盖披露**：低样本 16 条清单化；浙江覆盖稀疏与 3 家 <90 天门店在报告、看板、Notebook 同步警示；产品四象限与铺货矩阵仅纳入 22 个非低样本产品，产品 ABC 全量列示 24 个产品（低样本均落 C 类）。
 3. **方法克制**：拒绝无字段支撑的「订单数=唯一订单ID」「利润」「复购/转化」及因果表述；渠道评分卡不宣称精确名次；业务建议落到 A 类可得性、普通周末/7–8 月/17–19 时排班、渠道 Top5、门店三张名单和 4 周小步试点，明确“先核查、再试点、可回滚”，并保留待补充数据后的假设边界。
 4. **工具说明**：BI 看板采用 Power BI Desktop 实现，交付 `06_BI看板/喜茶经营分析.pbix`（6 页、13 张导入表、81 个视觉对象 = 24 个图表类视觉对象 + 28 个 KPI 卡片 + 14 个切片器 + 15 个表格/矩阵），已在 Power BI Desktop 2.161.851.0 中完成 13 张表刷新并应用「茶墨金」自定义主题（深茶绿主色 + 金/陶土/鼠尾草绿/梅子紫辅色、暖纸底、12px 圆角、轻描边与轻投影），保存后重新打开确认 6 页完整；主题源文件为 `06_BI看板/喜茶经营分析_主题.json`，可在「设计 → 自定义主题 → 导入主题」复现。网页查看使用 `06_BI看板/喜茶经营分析_PBIX预览.html`（6 页静态快照，支持页签切换、键盘翻页与全屏查看）。PBIX 与预览图共用同一口径与 `out/01–04` JSON 指标真值源；页面结构、筛选与口径边界见 `09_交付文档/BI看板需求说明.md`。PBIX 内置明细，不入库，仓库仅保留主题 JSON、静态预览与导出图。

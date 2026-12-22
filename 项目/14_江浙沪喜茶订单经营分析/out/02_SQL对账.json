@@ -53,7 +53,7 @@
  "views_created_count": 23,
  "views_verified_count": 23,
  "views_all_ok": true,
- "reconciliation_scope": "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（或核心列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。",
+ "reconciliation_scope": "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（其中 v_monthly 15/15 列、v_product_abc 18/18 列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。",
  "views": {
   "v_overview_kpi": {
    "ok": true,
@@ -65,7 +65,7 @@
   "v_monthly": {
    "ok": true,
    "rows": 12,
-   "cells_checked": 84,
+   "cells_checked": 168,
    "max_abs_diff": 0.0,
    "cell_level": false
   },
@@ -114,8 +114,8 @@
   "v_product_abc": {
    "ok": true,
    "rows": 24,
-   "cells_checked": 336,
-   "max_abs_diff": 0.0048,
+   "cells_checked": 408,
+   "max_abs_diff": 0.0,
    "cell_level": false
   },
   "v_product_channel": {

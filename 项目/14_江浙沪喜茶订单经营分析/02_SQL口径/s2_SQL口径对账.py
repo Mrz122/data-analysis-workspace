@@ -2,7 +2,7 @@
 """S2 SQL 口径对账：执行 02_聚合口径.sql 生成 23 个视图，并逐视图与 Pandas 结果核对。
 
 对账范围：
-- 23 个视图全部执行断言（行数与逐列比对）；
+- 23 个视图全部执行断言（行数与全部输出列逐列比对）；
 - 其中 6 张二维交叉表（v_month_channel、v_weekday_hour、v_product_channel、v_store_channel、
   v_store_product、v_product_region）按「单元格」逐格核对，而不是只核对总计。
 
@@ -61,6 +61,7 @@ def compare_view(name, sql_df, pd_df, keys, str_cols=(), tol_map=None, tol=0.011
     val_cols = [c for c in p.columns if c not in keys]
     unmatched = 0
     missing_cols = [c for c in val_cols if c not in s.columns]
+    extra_cols = [c for c in s.columns if c not in keys and c not in val_cols]
     problems = []
     cells = 0
     maxdiff = 0.0
@@ -68,8 +69,9 @@ def compare_view(name, sql_df, pd_df, keys, str_cols=(), tol_map=None, tol=0.011
     dup_p = int(p.duplicated(keys).sum())
     if len(s) != len(p):
         problems.append({"column": "__rows__", "sql_rows": int(len(s)), "pd_rows": int(len(p))})
-    if dup_s or dup_p or missing_cols:
-        problems.append({"column": "__structure__", "duplicate_keys_sql": dup_s, "duplicate_keys_pd": dup_p, "missing_cols": missing_cols})
+    if dup_s or dup_p or missing_cols or extra_cols:
+        problems.append({"column": "__structure__", "duplicate_keys_sql": dup_s, "duplicate_keys_pd": dup_p,
+                         "missing_cols": missing_cols, "extra_cols": extra_cols})
     m = s.merge(p, on=keys, how="outer", suffixes=("__sql", "__pd"), indicator=True)
     unmatched = int((m["_merge"] != "both").sum())
     if unmatched:
@@ -160,8 +162,15 @@ m_pd["amount"] = m_pd["amount"].round(2)
 m_pd["active_store_days"] = m_pd["month"].map(dwd.drop_duplicates(["month", "store_name", "sale_date"]).groupby("month").size())
 m_pd["valid_active_store_days"] = m_pd["month"].map(
     dwd[dwd["is_valid_store"]].drop_duplicates(["month", "store_name", "sale_date"]).groupby("month").size()).fillna(0).astype(int)
+m_pd["avg_amount_per_store_active_day"] = (m_pd["amount"] / m_pd["active_store_days"]).round(2)
+m_pd["avg_record_amount"] = (m_pd["amount"] / m_pd["records"]).round(2)
+m_pd["mom_amount_diff"] = m_pd["amount"].diff().round(2)
+m_pd["mom_rate"] = (m_pd["amount"].diff() / m_pd["amount"].shift(1)).round(4)
+m_pd["seasonal_index"] = (m_pd["amount"] / TOTAL_AMT * 12).round(4)
+m_pd["amount_share"] = (m_pd["amount"] / TOTAL_AMT).round(4)
 m_pd["qty_share"] = (m_pd["qty"] / TOTAL_QTY).round(4)
-m_sql = q("SELECT month, records, qty, amount, qty_share, active_stores, active_store_days, valid_active_store_days FROM v_monthly")
+m_pd["rank_amount"] = m_pd["amount"].rank(ascending=False, method="min").astype(int)
+m_sql = q("SELECT * FROM v_monthly")
 views["v_monthly"] = compare_view("v_monthly", m_sql, m_pd, ["month"])
 
 # ---------- 3 v_weekday（含 active_store_days 修正） ----------
@@ -220,13 +229,16 @@ abc_pd = abc_pd.sort_values(["amount", "product_name"], ascending=[False, True])
 abc_pd["amount"] = abc_pd["amount"].round(2)
 abc_pd["rank_amount"] = np.arange(1, len(abc_pd) + 1)
 abc_pd["rank_qty"] = abc_pd["qty"].rank(ascending=False, method="min").astype(int)
-abc_pd["unit_price"] = (abc_pd["amount"] / abc_pd["qty"]).round(2)
+abc_pd["unit_price"] = (abc_pd["amount"] / abc_pd["qty"]).round(4)
 abc_pd["amount_share"] = (abc_pd["amount"] / TOTAL_AMT).round(4)
 abc_pd["qty_share"] = (abc_pd["qty"] / TOTAL_QTY).round(4)
 abc_pd["cum_amount_share"] = (abc_pd["amount"].cumsum() / TOTAL_AMT).round(4)
 abc_pd["abc_main"] = np.where(abc_pd["cum_amount_share"] <= 0.80 + 1e-9, "A", np.where(abc_pd["cum_amount_share"] <= 0.95 + 1e-9, "B", "C"))
 abc_pd["abc_sens"] = np.where(abc_pd["cum_amount_share"] <= 0.70 + 1e-9, "A", np.where(abc_pd["cum_amount_share"] <= 0.90 + 1e-9, "B", "C"))
-abc_sql = q("SELECT product_name, records, qty, amount, stores_count, cities_count, months_covered, rank_amount, rank_qty, unit_price, cum_amount_share, abc_main, abc_sens, amount_share, qty_share FROM v_product_abc")
+abc_pd["total_amount"] = round(float(abc_pd["amount"].sum()), 2)
+abc_pd["cum_amount"] = abc_pd["amount"].cumsum().round(2)
+abc_pd["total_qty"] = TOTAL_QTY
+abc_sql = q("SELECT * FROM v_product_abc")
 views["v_product_abc"] = compare_view(
     "v_product_abc", abc_sql, abc_pd, ["product_name"],
     str_cols=["abc_main", "abc_sens"], tol_map={"cum_amount_share": 0.0006, "amount_share": 0.00011, "qty_share": 0.00011},
@@ -366,8 +378,9 @@ result = {
     "views_verified_count": len(verified_views),
     "views_all_ok": bool(views_all_ok),
     "reconciliation_scope": (
-        "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（或核心列），"
-        "6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、门店×产品、产品×区域）按单元格逐格核对。"
+        "23 个视图全部执行断言：17 个一维/汇总视图逐行核对全部输出列（其中 v_monthly 15/15 列、"
+        "v_product_abc 18/18 列），6 张二维交叉表（月份×渠道、周内×小时、产品×渠道、门店×渠道、"
+        "门店×产品、产品×区域）按单元格逐格核对。"
     ),
     "views": views,
     "cross_tables": cross_views,

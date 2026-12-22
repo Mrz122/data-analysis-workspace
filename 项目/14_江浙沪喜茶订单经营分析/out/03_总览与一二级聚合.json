@@ -837,6 +837,18 @@
    "ordinary_weekend_ratio_vs_ordinary_weekday": 1.9184,
    "label_note": "is_weekend=True 仅为周六/周日（104 天，含法定节假日）；False 为周一至周五（261 天，含法定节假日与调休上班），不称纯工作日。"
   },
+  "peak_share_by_day_type": {
+   "普通工作日": {
+    "amount": 873268.58,
+    "17_19_amount_share": 0.2913,
+    "15_20_amount_share": 0.5476
+   },
+   "普通周末": {
+    "amount": 613591.74,
+    "17_19_amount_share": 0.2919,
+    "15_20_amount_share": 0.5496
+   }
+  },
   "holiday": {
    "baseline_method": "主指数为同星期匹配：按每日 weekday 匹配普通日（普通工作日+普通周末）同星期日均销售金额作为期望值；另保留未匹配的普通日整体均值指数用于对照。",
    "normal_day_avg_amount": 4478.49,

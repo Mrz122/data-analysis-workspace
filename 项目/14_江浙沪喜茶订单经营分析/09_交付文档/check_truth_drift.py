@@ -39,12 +39,13 @@ ZJ_RULE = "浙江全量 22 店活跃天数中位 198 天（有效 19 店 225 天
 ARTIFACT_RULES = [
     ("README.md", [
         "1.094", "1.166", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
-        "198", "225", "04_业务落地方案.md",
+        "198", "225", "15/15", "18/18", "04_业务落地方案.md", "recalc_excel_cache.ps1",
         LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("00_需求与数据契约/口径与边界说明.md", [
         "1.0941", "1.1661", "15.43", "98.73%", "23,894", "55.76",
-        "198", "225", "318", "321", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+        "198", "225", "318", "321", "29.13%", "54.76%", "15/15", "18/18",
+        "记录级 iid", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("07_结果分析/01_数据质量报告.md", ["23,894", "318", "198", "225", "全量"], False),
     ("07_结果分析/02_异常清单与处理说明.md", [
@@ -53,37 +54,51 @@ ARTIFACT_RULES = [
     ("07_结果分析/03_分析报告.md", [
         "1.094", "1.166", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
         "23,894", "55.76", "198", "225", "318", "321", "04_业务落地方案.md",
-        LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+        "29.13%", "29.19%", "54.76%", "54.96%", "15/15", "18/18",
+        "记录级 iid", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("07_结果分析/04_业务落地方案.md", [
         "77.14%", "61.39%", "6,894.29", "1.92", "27.03%", "1,804",
+        "29.13%", "29.19%", "54.76%", "54.96%",
+        "南京景枫中心店未出现多肉车厘/杨枝甘露", "南京仙林金鹰店未出现多肉车厘",
         "39.32", "4 周", "经营行动清单", "门店核查名单",
     ], False),
-    ("09_交付文档/Excel对账模板说明.md", [LOW_RULE, LOW_RANK, ABC_RULE], False),
-    ("09_交付文档/BI看板需求说明.md", [LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE], False),
+    ("09_交付文档/Excel对账模板说明.md", [
+        "Microsoft Excel", "QUARTILE.INC", "PERCENTRANK.INC", "recalc_excel_cache.ps1",
+        LOW_RULE, LOW_RANK, ABC_RULE,
+    ], False),
+    ("09_交付文档/BI看板需求说明.md", [
+        "本地浏览器", "23/23", "17 个汇总视图", "活跃日日均金额", "2026-12-22",
+        "23 个小时段", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+    ], False),
     ("08_分析过程/build_notebook.py", [
         "15.43", "36.78%", "46.70%", "98.73%", "1,804",
-        "198", "225", "318", "321", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
+        "198", "225", "318", "321", "29.13%", "29.19%", "54.76%", "54.96%",
+        "15/15", "18/18", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("08_分析过程/江浙沪喜茶订单经营分析.ipynb", [
         "1.0941", "1.1661", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
         "23,894", "55.76", "198", "225", "318", "321",
+        "29.13%", "29.19%", "54.76%", "54.96%", "15/15", "18/18", "记录级 iid",
         LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("08_分析过程/江浙沪喜茶订单经营分析.html", [
         "1.0941", "1.1661", "15.43", "36.78%", "46.70%", "98.73%", "1,804",
         "23,894", "55.76", "198", "225", "318", "321",
+        "29.13%", "29.19%", "54.76%", "54.96%", "15/15", "18/18", "记录级 iid",
         LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], False),
     ("06_BI看板/喜茶经营分析_PBIX预览.html", [
         "198", "225", LOW_RULE, LOW_RANK, ABC_RULE, AB_RULE,
     ], True),
     ("09_交付文档/make_excel_template.py", [
+        "29.13%/29.19%", "54.76%/54.96%",
+        "15 元在 24 个产品均价中的相对位置（PERCENTRANK）",
         LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE,
         "经营行动清单", "门店核查名单",
     ], False),
     ("03_聚合分析/s3_总览与一二级聚合.py", [
-        "不参与四象限与铺货矩阵切分", "产品 ABC 仍全量列示",
+        "不参与四象限与铺货矩阵切分", "产品 ABC 仍全量列示", "peak_share_by_day_type",
     ], False),
 ]
 
@@ -115,6 +130,12 @@ BANNED_PATTERNS = [
     (re.compile(r"06_可视化|07_BI看板|08_结果分析|09_分析过程|10_交付文档"), "旧目录编号"),
     (re.compile(r"ECharts 离线看板|喜茶经营看板\.html|build_dashboard\.py|template\.html"), "已移除的 ECharts 看板链路"),
     (re.compile(r"build_powerbi\.py|PowerBI/screenshots|06_BI看板/PowerBI/|PBIP/PBIR/TMDL"), "已移除的 PBIP 工程引用"),
+    (re.compile(r"29\.03%|29\.22%|54\.68%|54\.99%"), "旧高峰时段占比（is_weekend 口径）"),
+    (re.compile(r"南京两店未出现"), "南京缺品旧表述"),
+    (re.compile(r"shot\.py"), "无效的预览验证脚本引用"),
+    (re.compile(r"15 元以下产品占比（PERCENTRANK"), "A33 旧标签（PERCENTRANK 相对位置非占比）"),
+    (re.compile(r"报告与 Notebook (中)?(展示)?的?比例|报告/Notebook 的比例"), "Bootstrap CI 展示位置旧表述"),
+    (re.compile(r"24 小时全量"), "小时矩阵旧表述（实际 23 个有销售小时段）"),
 ]
 PURE_WEEKDAY = re.compile(r"纯工作日")
 PURE_WEEKDAY_NEGATIONS = (
@@ -183,6 +204,12 @@ def check_truth(c: Checker) -> None:
     ]:
         eq(c, f"day_type[{name}].days", day[name]["days"], days)
         eq(c, f"day_type[{name}].avg_daily_amount", day[name]["avg_daily_amount"], avg, 1e-9)
+
+    pk = d3["time"]["peak_share_by_day_type"]
+    eq(c, "peak_share[普通工作日].17_19", pk["普通工作日"]["17_19_amount_share"], 0.2913, 1e-9)
+    eq(c, "peak_share[普通工作日].15_20", pk["普通工作日"]["15_20_amount_share"], 0.5476, 1e-9)
+    eq(c, "peak_share[普通周末].17_19", pk["普通周末"]["17_19_amount_share"], 0.2919, 1e-9)
+    eq(c, "peak_share[普通周末].15_20", pk["普通周末"]["15_20_amount_share"], 0.5496, 1e-9)
 
     hol = d3["time"]["holiday"]
     eq(c, "holiday.normal_day_avg_amount", hol["normal_day_avg_amount"], 4478.49, 1e-9)
@@ -386,10 +413,17 @@ def check_pbix(c: Checker) -> bool:
                 "低样本清单（16 条；不参与四象限与铺货矩阵切分，不用于头部排名结论）",
                 "低样本产品（不参与四象限与铺货矩阵切分）",
                 "关键边界与待确认口径",
+                "活跃日日均金额",
             ]:
                 c.checks += 1
                 if req not in blob:
-                    c.fail(f"PBIX 报表定义缺少口径标题：{req!r}")
+                    c.fail(f"PBIX 报表定义缺少口径标题或字段：{req!r}")
+            for vp_slug in ("tbl_store_detail", "tbl_observed_stores"):
+                vp = f"Report/definition/pages/region/visuals/{vp_slug}/visual.json"
+                visual_obj = json.loads(z.read(vp).decode("utf-8-sig"))
+                c.checks += 1
+                if '"Property": "活跃日日均金额"' not in json.dumps(visual_obj, ensure_ascii=False):
+                    c.fail(f"PBIX 区域与门店页 {vp_slug} 未使用「活跃日日均金额」字段")
             for pattern, desc in [
                 (re.compile(r"ModelMultiCup|ModelForecast"), "Power BI 已移除模型表"),
                 (re.compile(r"多杯识别|门店日销预测"), "已移除的探索模型"),
@@ -414,6 +448,7 @@ def check_xlsx(c: Checker) -> None:
         c.fail("未安装 openpyxl，无法校验 xlsx")
         return
     wb = load_workbook(p, read_only=True, data_only=False)
+    wb_val = load_workbook(p, read_only=True, data_only=True)
     try:
         sheet_names = list(wb.sheetnames)
         c.checks += 1
@@ -421,18 +456,40 @@ def check_xlsx(c: Checker) -> None:
         if missing_sheets:
             c.fail(f"对账与评审模板.xlsx 缺少行动工作表：{missing_sheets}")
         texts: list[tuple[str, str]] = []
+        formula_count = 0
+        missing_cached: list[str] = []
+        formula_errors: list[str] = []
         for ws in wb.worksheets:
-            for row in ws.iter_rows(values_only=True):
-                for v in row:
-                    if isinstance(v, str):
+            ws_val = wb_val[ws.title]
+            for row in ws.iter_rows():
+                for cell in row:
+                    v = cell.value
+                    if isinstance(v, str) and v.startswith("="):
+                        formula_count += 1
+                        cached = ws_val[cell.coordinate].value
+                        if cached is None and v != '=""':
+                            missing_cached.append(f"{ws.title}!{cell.coordinate}")
+                        if isinstance(cached, str) and cached.startswith("#"):
+                            formula_errors.append(f"{ws.title}!{cell.coordinate}={cached}")
+                    elif isinstance(v, str):
                         texts.append((ws.title, v))
     finally:
         wb.close()
+        wb_val.close()
+    c.checks += 1
+    if formula_count == 0:
+        c.fail("对账与评审模板.xlsx 未发现任何公式，可能已丢失计算列")
+    c.checks += 1
+    if missing_cached:
+        c.fail(f"对账与评审模板.xlsx 有 {len(missing_cached)} 个公式缺少缓存计算值（需在 Excel/WPS 中重算保存）：{missing_cached[:8]}")
+    c.checks += 1
+    if formula_errors:
+        c.fail(f"对账与评审模板.xlsx 存在公式错误值：{formula_errors[:8]}")
     joined = "\n".join(v for _, v in texts)
-    for req in [LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE]:
+    for req in [LOW_RULE, LOW_RANK, "产品 ABC 全量列示 24 个产品", AB_RULE, "29.13%/29.19%", "54.76%/54.96%"]:
         c.checks += 1
         if req not in joined:
-            c.fail(f"对账与评审模板.xlsx 缺少口径表述：{req!r}")
+            c.fail(f"对账与评审模板.xlsx 缺少口径表述或主口径数字：{req!r}")
     for sheet, v in texts:
         if "不参与排名" in v:
             c.fail(f"对账与评审模板.xlsx[{sheet}] 残留旧表述：{v[:120]}")

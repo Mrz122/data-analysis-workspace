@@ -19,7 +19,7 @@
 | 总览对账 | 10 项总览指标（记录、销量、金额、行均、成交均价、月均、最高/最低月、极值比、最高月份） | SUM、AVERAGE、MAX、MIN、ROUND、INDEX+MATCH、IF |
 | 产品ABC对账 | 24 个产品金额占比、累计占比、模板 ABC 与真值 ABC 一致性、金额排名；A/B/C 数量/占比、CR1/CR5/CR10 | INDEX+MATCH、RANK、COUNTIF、SUMIF、IF |
 | 渠道评分对账 | 熵权权重可调；4 指标标准化值；模板得分 = SUMPRODUCT；模板排名、真值得分/排名、差异与状态；梯队解读注明 5 个渠道下名次不稳定、CI 重叠 | SUMPRODUCT、RANK、AND、ABS、IF |
-| 价格分位辅助 | 24 个产品成交均价等权分位演示 | QUARTILE.INC、PERCENTRANK.INC、MAX、MIN、RANK |
+| 价格分位辅助 | 24 个产品成交均价等权分位演示（含 15 元在 24 个产品均价中的相对位置 PERCENTRANK，非「<15 元产品占比」） | QUARTILE、PERCENTRANK（兼容旧版函数名，等价于 QUARTILE.INC、PERCENTRANK.INC）、MAX、MIN、RANK |
 | 低样本清单 | 16 条低样本分组（城市/区县/产品/门店）与原因；不参与四象限与铺货矩阵切分，不用于头部排名结论；产品 ABC 全量列示（低样本均落 C 类） | — |
 | 业务评审清单 | A. 5 项待确认业务口径假设（状态下拉：待确认/已确认/暂不适用）；B. 8 项验收核对（状态下拉：通过/需复核/不通过）与评审意见；B4 已注明 23/23 视图核对（6 张交叉表逐单元格）、B6 已注明主分析方法与不适用方法声明 | 数据验证下拉 |
 | 经营行动清单 | 14 项动作（产品、时间、渠道、门店、单杯多杯、口径），含数据依据/触发线、负责角色、复盘指标、执行状态下拉（未开始/进行中/已完成/暂不执行）、负责人、完成/复核日期与备注；状态自动汇总 | 数据验证下拉、COUNTIF |
@@ -29,7 +29,7 @@
 
 - 金额/比率/评分容差：0.01 元或 0.001 分；计数容差 0.5；产品 ABC 一致性直接比对分类文本；ABC 占比/CR 容差 0.0005（0.05 个百分点）；产品四象限在表中按单一真值列示（22 个非低样本产品参与切分，2 个低样本产品不参与四象限与铺货矩阵切分；产品 ABC 全量列示 24 个产品，低样本均落 C 类，不影响 A/B 阈值）。
 - 状态列显示「通过 / 一致 / 全部一致」时自动标绿；显示「复核 / 差异 / 待确认」时标橙。
-- 说明：openpyxl 不执行公式计算，模板通过 `fullCalcOnLoad=True` 在 Excel/WPS 打开时自动重算，未触发时按 F9；当前未在本机用 Excel 实测重算结果，交付前已核对真值列来自 `out/*.json` 且与报告、看板一致。
+- 说明：openpyxl 不执行公式计算，模板生成后仍设置 `fullCalcOnLoad=True`，但新生成的 xlsx 不含公式缓存值；直接以 `data_only=True` 读取或运行 `check_truth_drift.py --include-xlsx` 会报「缺少缓存计算值」。必须先用本机 Microsoft Excel 重算并保存（或运行下文的 `recalc_excel_cache.ps1`）后再做缓存校验。交付版已在本机 Microsoft Excel 中重算保存，复核确认无 `#NAME?`、`#REF!`、`#VALUE!`、`#DIV/0!`、`#N/A` 等公式错误，对账状态为「通过/一致」。分位演示采用兼容旧版函数名 `QUARTILE`、`PERCENTRANK`（等价于 `QUARTILE.INC`、`PERCENTRANK.INC`），避免旧版 WPS 对 `.INC` 函数的兼容风险；如手动改动输入格后缓存失效，按 `F9` 重算并保存即可。
 
 ## 4. 关于透视表
 
@@ -39,14 +39,15 @@
 
 ```
 python 09_交付文档/make_excel_template.py
+powershell -NoProfile -ExecutionPolicy Bypass -File 09_交付文档/recalc_excel_cache.ps1
 ```
 
-输出覆盖同目录 `对账与评审模板.xlsx`；依赖 `openpyxl` 与 `out/01–04` JSON、`out/lists/*.csv`。
+输出覆盖同目录 `对账与评审模板.xlsx`；依赖 `openpyxl` 与 `out/01–04` JSON、`out/lists/*.csv`。`recalc_excel_cache.ps1` 通过本机 Microsoft Excel COM 执行 `CalculateFullRebuild()`、保存缓存值并检查公式错误值（无 Excel 环境时跳过该步，后续校验不要加 `--include-xlsx`）。
 
-重建后执行只读漂移校验（同时检查磁盘 xlsx 口径与禁用旧表述）：
+Excel 重算保存后执行只读漂移校验（同时检查磁盘 xlsx 口径、公式缓存值与禁用旧表述）：
 
 ```
 python -X utf8 09_交付文档/check_truth_drift.py --include-xlsx
 ```
 
-最近一次重建后校验结果：通过（0 项漂移）。若在 Excel/WPS 中手动修改并保存模板，需重新运行该命令确认口径一致。
+最近一次按上述顺序重建并校验结果：通过（0 项漂移）。若在 Excel/WPS 中手动修改并保存模板，需重新运行该命令确认口径一致。
