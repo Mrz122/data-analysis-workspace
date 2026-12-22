@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
 """测试集验证 + 配对显著性：24f 单模（HistGBDT 校准）vs v2.1 融合。
 
+外部依赖（未随仓库交付，不可在本仓库内独立复现，仅作留档）：
+  - AutoML_Studio 工程（pipeline/scorer.py）：本机位于仓库根目录 AutoML_Studio/（已 gitignore），
+    可用环境变量 AUTOML_STUDIO_PIPELINE 覆盖其 pipeline 目录；
+  - 线上 WorkBuddy 应用 host、sharecode 与 job id（见下方常量）。
+
 配对 bootstrap（同一批行、同一目标，重采样 3000 次）：
   ΔAUC 的 95% 区间是否含 0；双侧 p = 2×min(尾部概率)。
 业务侧：Top5% 命中率的 Wilson 95% 区间，与基准率 24.66% 比较（lift 区间）。
 """
 import io
+import os
 import pathlib
 import sys
 
@@ -18,7 +24,9 @@ BASE = "https://automl-studio.app.workbuddy.host"
 SHARE = "QUV4ZX3EPN"
 JOB = "20261112-145213-ee4da8"
 ROOT = str(pathlib.Path(__file__).resolve().parent)
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "AutoML_Studio" / "pipeline"))
+PIPELINE = os.environ.get("AUTOML_STUDIO_PIPELINE",
+                           str(pathlib.Path(__file__).resolve().parents[3] / "AutoML_Studio" / "pipeline"))
+sys.path.insert(0, PIPELINE)
 import joblib  # noqa: E402
 import scorer  # noqa: E402
 

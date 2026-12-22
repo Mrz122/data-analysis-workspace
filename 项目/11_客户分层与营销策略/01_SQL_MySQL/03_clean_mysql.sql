@@ -76,7 +76,7 @@ FROM (
     FROM order_items
     GROUP BY order_id
   ) i ON i.order_id = o.order_id
-  -- 主品类：该单明细里出现次数最多的品类（并列按品类名升序，与 s2 的排序去重一致）
+  -- 主品类：该单明细里出现次数最多的非空品类（排除 NULL 组，并列按品类名升序，与 s2 的 groupby+稳定排序去重一致）
   LEFT JOIN (
     SELECT order_id, product_category_name
     FROM (
@@ -85,6 +85,7 @@ FROM (
                                 ORDER BY COUNT(*) DESC, pr.product_category_name) AS rn
       FROM order_items i2
       LEFT JOIN products pr ON pr.product_id = i2.product_id
+      WHERE pr.product_category_name IS NOT NULL
       GROUP BY i2.order_id, pr.product_category_name
     ) x
     WHERE rn = 1
@@ -112,7 +113,7 @@ SELECT COUNT(*) AS orders_after_amount_filter,
        SUM(amount > 2332.80) AS over_p999,
        SUM(amount > 0 AND amount <= 2332.80) AS orders_final
 FROM (
-  SELECT o.*, COALESCE(p.pay_value, 0) + COALESCE(i.price_sum, 0) + COALESCE(i.freight_sum, 0) AS amount
+  SELECT o.*, COALESCE(p.pay_value, COALESCE(i.price_sum, 0) + COALESCE(i.freight_sum, 0)) AS amount
   FROM orders o
   LEFT JOIN (SELECT order_id, SUM(payment_value) AS pay_value FROM order_payments WHERE payment_value > 0 GROUP BY order_id) p ON p.order_id = o.order_id
   LEFT JOIN (SELECT order_id, SUM(price) AS price_sum, SUM(freight_value) AS freight_sum FROM order_items GROUP BY order_id) i ON i.order_id = o.order_id
@@ -133,7 +134,7 @@ SELECT a.customer_unique_id,
        a.review_mean,
        ls.customer_state AS state,
        ls.customer_city  AS city,
-       DATEDIFF('2018-09-01', a.last_purchase) AS recency_days,
+       TIMESTAMPDIFF(DAY, a.last_purchase, '2018-09-01 00:00:00') AS recency_days,
        a.monetary / a.frequency AS aov          -- 不预先舍入，与 s2 的 aov = monetary / frequency 一致
 FROM (
   SELECT customer_unique_id,

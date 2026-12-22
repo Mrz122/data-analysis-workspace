@@ -4,11 +4,16 @@
 -- 前置：
 --   1) 客户端与服务端都开 local_infile：SET GLOBAL local_infile=1;
 --      连接时加 --local-infile=1
---   2) 脚本中的相对路径以【项目根目录】为工作目录执行：
---        cd 项目1_跨境电商经营分析 && mysql --local-infile=1 -u root -p < 01_SQL_MySQL/02_load_mysql.sql
+--   2) 脚本中的相对路径以【项目根目录 01_跨境电商经营分析】为工作目录执行：
+--        cd 项目/01_跨境电商经营分析
+--        mysql --local-infile=1 --default-character-set=utf8mb4 -u root -p < 01_SQL_MySQL/02_load_mysql.sql
+--      注：Windows 客户端在中文工作目录下执行 LOAD DATA LOCAL INFILE 可能因 ANSI 路径编码报 errno 2，
+--          此时将 data/raw 复制到纯英文路径（如 C:/olist_raw/）并替换下文路径前缀后执行（详见 README）。
 --   3) 行分隔符：源 CSV 为 \n；若报错把 LINES TERMINATED BY '\n' 换成 '\r\n'
 --   4) 装载顺序必须遵守外键：维度表 -> orders -> order_items/payments/reviews
--- 说明：本文件同样未经真实 MySQL 执行（本机无实例）；仅作展示与操作指引。
+--   5) order_reviews 设置 ESCAPED BY '' 按标准 CSV 解析，避免评论文本末尾反斜杠转义闭合引号造成跨行合并；
+--      时间解析格式 '%Y-%m-%d %T' 等价于 '%Y-%m-%d %H:%M:%S'。
+-- 说明：已在本机 MySQL 8.0.29 实例（开启 local_infile）实际装载执行通过。
 -- =============================================================
 
 USE olist;
@@ -56,11 +61,11 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGN
 SET order_id                      = @order_id,
     customer_id                   = @customer_id,
     order_status                  = @status,
-    order_purchase_timestamp      = STR_TO_DATE(NULLIF(@purchase,  ''), '%Y-%m-%d %H:%M:%S'),
-    order_approved_at             = STR_TO_DATE(NULLIF(@approved,  ''), '%Y-%m-%d %H:%M:%S'),
-    order_delivered_carrier_date  = STR_TO_DATE(NULLIF(@carrier,   ''), '%Y-%m-%d %H:%M:%S'),
-    order_delivered_customer_date = STR_TO_DATE(NULLIF(@delivered, ''), '%Y-%m-%d %H:%M:%S'),
-    order_estimated_delivery_date = STR_TO_DATE(NULLIF(@estimated, ''), '%Y-%m-%d %H:%M:%S');
+    order_purchase_timestamp      = STR_TO_DATE(NULLIF(@purchase,  ''), '%Y-%m-%d %T'),
+    order_approved_at             = STR_TO_DATE(NULLIF(@approved,  ''), '%Y-%m-%d %T'),
+    order_delivered_carrier_date  = STR_TO_DATE(NULLIF(@carrier,   ''), '%Y-%m-%d %T'),
+    order_delivered_customer_date = STR_TO_DATE(NULLIF(@delivered, ''), '%Y-%m-%d %T'),
+    order_estimated_delivery_date = STR_TO_DATE(NULLIF(@estimated, ''), '%Y-%m-%d %T');
 
 -- ---------- 订单商品项 ----------
 LOAD DATA LOCAL INFILE '06_可复现工程/data/raw/olist_order_items_dataset.csv'
@@ -71,7 +76,7 @@ SET order_id           = @order_id,
     order_item_id      = @item_id,
     product_id         = @product_id,
     seller_id          = @seller_id,
-    shipping_limit_date = STR_TO_DATE(NULLIF(@limit, ''), '%Y-%m-%d %H:%M:%S'),
+    shipping_limit_date = STR_TO_DATE(NULLIF(@limit, ''), '%Y-%m-%d %T'),
     price              = @price,
     freight_value      = @freight;
 
@@ -84,15 +89,15 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGN
 -- ---------- 评价 ----------
 LOAD DATA LOCAL INFILE '06_可复现工程/data/raw/olist_order_reviews_dataset.csv'
 INTO TABLE order_reviews CHARACTER SET utf8mb4
-FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '' LINES TERMINATED BY '\n' IGNORE 1 LINES
 (@review_id, @order_id, @score, @title, @msg, @create, @answer)
 SET review_id               = @review_id,
     order_id                = @order_id,
     review_score            = @score,
     review_comment_title    = NULLIF(@title, ''),
     review_comment_message  = NULLIF(@msg, ''),
-    review_creation_date    = STR_TO_DATE(NULLIF(@create, ''), '%Y-%m-%d %H:%M:%S'),
-    review_answer_timestamp = STR_TO_DATE(NULLIF(@answer, ''), '%Y-%m-%d %H:%M:%S');
+    review_creation_date    = STR_TO_DATE(NULLIF(@create, ''), '%Y-%m-%d %T'),
+    review_answer_timestamp = STR_TO_DATE(NULLIF(@answer, ''), '%Y-%m-%d %T');
 
 -- ---------- 装载后自检 ----------
 SELECT 'customers' t, COUNT(*) n FROM customers

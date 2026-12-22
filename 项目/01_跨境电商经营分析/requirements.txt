@@ -9,4 +9,3 @@ scikit-learn>=1.8
 scipy>=1.17
 shap>=0.54
 xgboost>=3.2
-# sqlglot==30.22.0 仅用于 MySQL 展示口径的一次性方言校验，不入运行依赖（见 README 六、目录约定）

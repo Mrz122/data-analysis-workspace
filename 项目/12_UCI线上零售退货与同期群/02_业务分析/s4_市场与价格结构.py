@@ -116,7 +116,7 @@ spain_drilldown = {
     "top_customer_positive_amount": round(float(es.loc[(es["Customer ID"] == top_cust_id) & es["is_positive_sale"], "amount"].sum()), 2),
     "top3_invoices_share_of_country_negative": float(neg_by_inv["neg_amount_abs"].head(3).sum() / es_neg_amt),
     "return_amount_rate_ex_top_customer": es_ex_neg / es_ex_pos if es_ex_pos else None,
-    "note": "Spain 商品退货金额 £12,955.19 中，客户 12454 的 3 张取消发票（C527790/C531557/C571499）合计 £12,360.82，占 Spain 负金额 95.42%；剔除该客户后 Spain 退货金额率降至 0.72%。13.14% 不能直接解读为国家质量风险，需业务核对这笔批发取消。",
+    "note": "Spain 商品退货金额 £12,955.19 中，客户 12454 的 3 张取消发票（C527790/C531557/C571499）合计 £12,360.82，占 Spain 负金额 95.41%；剔除该客户后 Spain 退货金额率降至 0.72%。13.14% 不能直接解读为国家质量风险，需业务核对这笔批发取消。",
 }
 
 # 价格带：商品行按单价分箱（Price>0 的商品行；负数量行按同一 Price 分箱）
@@ -180,7 +180,7 @@ out = {
     "boundaries": [
         "国家=客户所在地/市场，不是获客或履约渠道；本数据无法做“渠道评分”。国家间差异混合了客户规模、批发/零售结构、产品组合与季节，不是因果效应。",
         "EIRE 全量去重 Customer ID 5 个，但其中仅 3 个有正向商品购买；626 张非 C 发票中 567 张有 ID、59 张为游客订单；游客商品销售额 £37,391.98 占 EIRE 5.95%。『5 客户』与『626 单』不是同一客户群口径，不能直接当集中大客户结论。",
-        "Spain 商品退货率 13.14% 由单一客户 12454 的 3 张取消发票主导（占 Spain 负金额 95.42%），剔除该客户后为 0.72%；不能直接贴“高风险国家”标签，需业务核对取消原因。",
+        "Spain 商品退货率 13.14% 由单一客户 12454 的 3 张取消发票主导（占 Spain 负金额 95.41%），剔除该客户后为 0.72%；不能直接贴“高风险国家”标签，需业务核对取消原因。",
         "增长候选（原 growth_reliable 改名）仅表示通过最低样本门槛：Belgium 2010 年 1–11 月基数仅 £1.98 万、Spain 客户 41 个、EIRE 仅 5 个有 ID 客户（3 个有正向商品）；候选排名不能写成稳定增长结论。",
         "Top8 有两种口径：按销售额 Top8 合计 96.87%（含 Australia、Switzerland 等 orders<100 国家）；orders>=100 的 8 国合计 96.27%（含 Sweden、Belgium）。看板引用时必须写明是哪种 Top8。",
         "小型国家（orders<100）的退货率与同比波动极大（如 Norway、Japan），不进入增长候选/退货率排名；不得据此贴“高风险国家”标签。",

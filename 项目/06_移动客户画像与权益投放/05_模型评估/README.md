@@ -563,13 +563,15 @@ run_04 的 bagging 结论全在训练批 OOF 上，而 OOF 的五折预测**本�
 ```
 
 ```bash
-C:/Python314/python.exe 05_模型评估/run_01_oof_threshold.py            # 约 4 秒
-C:/Python314/python.exe 05_模型评估/run_02_calibration_segments.py     # 约 25 秒（含 5 种子）
-C:/Python314/python.exe 05_模型评估/run_03_cost_curve.py               # 约 1 秒
-C:/Python314/python.exe 05_模型评估/run_04_tuning.py                   # 约 2 分钟（24 组搜索）
-C:/Python314/python.exe 05_模型评估/run_05_what_is_label.py            # 约 2 秒
-C:/Python314/python.exe 05_模型评估/run_06_cost_params.py            # 约 20 秒
-C:/Python314/python.exe 05_模型评估/run_07_final_bagging.py          # 约 25 分钟（14 种子 × 5 折 + 全量训练）
+python 05_模型评估/run_01_oof_threshold.py            # 约 4 秒
+python 05_模型评估/run_02_calibration_segments.py     # 约 25 秒（含 5 种子）
+python 05_模型评估/run_03_cost_curve.py               # 约 1 秒
+python 05_模型评估/run_04_tuning.py                   # 约 2 分钟（24 组搜索）
+python 05_模型评估/run_05_what_is_label.py            # 约 2 秒
+python 05_模型评估/run_06_cost_params.py              # 约 20 秒
+python 05_模型评估/run_07_final_bagging.py          # 约 25 分钟（14 种子 × 5 折 + 全量训练）
 ```
+
+环境：Python 3.12.10（Windows，依赖版本见根目录 `requirements.txt`）。
 
 *2026-10-30*

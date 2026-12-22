@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
-"""用线上 bundle 在本地复算最终模型的测试批全指标（含 Top-K）。"""
+"""用线上 bundle 在本地复算最终模型的测试批全指标（含 Top-K）。
+
+外部依赖（未随仓库交付，不可在本仓库内独立复现，仅作留档）：
+  - AutoML_Studio 工程（pipeline/scorer.py）：本机位于仓库根目录 AutoML_Studio/（已 gitignore），
+    可用环境变量 AUTOML_STUDIO_PIPELINE 覆盖其 pipeline 目录；
+  - 线上 WorkBuddy 应用 host、sharecode 与 job id（见下方常量）。
+"""
 import io
 import json
+import os
 import pathlib
 import sys
 
@@ -14,7 +21,9 @@ BASE = "https://automl-studio.app.workbuddy.host"
 SHARE = "QUV4ZX3EPN"
 JOB = "20261112-145213-ee4da8"
 EXT = str(ROOT / "train" / "score_holdout_test.csv")
-sys.path.insert(0, str(ROOT.parents[1] / "AutoML_Studio" / "pipeline"))
+PIPELINE = os.environ.get("AUTOML_STUDIO_PIPELINE",
+                           str(ROOT.parents[2] / "AutoML_Studio" / "pipeline"))
+sys.path.insert(0, PIPELINE)
 
 import joblib  # noqa: E402
 import scorer  # noqa: E402

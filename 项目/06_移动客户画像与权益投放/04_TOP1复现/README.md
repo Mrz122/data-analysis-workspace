@@ -166,12 +166,12 @@ cell 101 KFold(5, shuffle, seed=2019)，6000 轮上限，早停 100
 ```
 
 ```bash
-C:/Python314/python.exe step0_probe.py     # 约 3 秒
-C:/Python314/python.exe step1_repro.py     # 约 75 秒
-C:/Python314/python.exe step2_ablation.py  # 约 14 分钟（12 组 × 5 折）
+python step0_probe.py     # 约 3 秒
+python step1_repro.py     # 约 75 秒
+python step2_ablation.py  # 约 14 分钟（12 组 × 5 折）
 ```
 
-环境：Python 3.14 + pandas 2.3.3 + lightgbm 4.6.0。**不要用 `default` venv**（其中没有 lightgbm/xgboost）。
+环境：Python 3.12.10 + lightgbm / xgboost（依赖版本见根目录 `requirements.txt`）。
 
 ---
 

@@ -40,12 +40,14 @@
 
 ```bash
 python 00_prep_data.py            # → train/*.csv（正例率须为 0.24252）
-python 10_run_online.py --csv train/train_mobile24.csv --tag run1
+python 10_run_online.py --csv train/train_mobile24.csv --tag run1   # 外部依赖：线上 host + AutoML_Studio 工程，仅留档
 python 20_score_and_validate.py   # → out/local_validation.json、ext_scored_24f.csv
 python 22_policy_24f.py           # → out/policy_table_24f.csv 等
-python 13_significance_test.py    # → 配对 bootstrap（需线上 v2.1 任务号）
+python 13_significance_test.py    # → 配对 bootstrap（外部依赖：线上 v2.1 任务号 + AutoML_Studio 工程，仅留档）
 python 23_口径独立性核查.py       # → out/independence_check.json（标定位置与跨批漂移）
 ```
+
+> 外部依赖（未随仓库交付，不可在本仓库内独立复现，仅作留档）：`10_run_online.py`、`11_verify_v17.py`、`12_final_test_metrics.py`、`12_verify_mobile_raw.py`、`13_significance_test.py` 依赖外部 `AutoML_Studio` 工程（`pipeline/scorer.py`，本机位于仓库根目录 `AutoML_Studio/`，已 gitignore，可用环境变量 `AUTOML_STUDIO_PIPELINE` 覆盖）与线上 WorkBuddy 应用 host（含 sharecode / job id）。本地可复算结论以 `20_score_and_validate.py`、`22_policy_24f.py`、`23_口径独立性核查.py` 为准。
 
 ## 关键口径
 

@@ -52,8 +52,11 @@ def _asof_prior(target, events, keys, event_date_col, with_last=False):
     g = ev.groupby(keys + ["_ev_day"], sort=False).size().reset_index(name="_n")
     g = g.sort_values("_ev_day").reset_index(drop=True)
     g["_cum"] = g.groupby(keys, sort=False)["_n"].cumsum()
-    right = g[keys + ["_ev_day", "_cum"]]
-    left = left.sort_values("_day").reset_index(drop=True)
+    right = g[keys + ["_ev_day", "_cum"]].copy()
+    left = left.sort_values("_day").reset_index(drop=True).copy()
+    for k in keys:
+        left[k] = left[k].astype(object)
+        right[k] = right[k].astype(object)
     m = pd.merge_asof(
         left, right,
         left_on="_day", right_on="_ev_day",

@@ -45,12 +45,12 @@ BEGIN
   FROM (
     SELECT f.customer_unique_id, f.state, f.city, f.first_purchase, f.last_purchase,
            f.frequency, f.monetary, f.aov, f.items, f.review_mean,
-           DATEDIFF(p_snapshot, f.last_purchase) AS recency_days,
-           CASE WHEN DATEDIFF(p_snapshot, f.last_purchase) <= 30 THEN 3
-                WHEN DATEDIFF(p_snapshot, f.last_purchase) <= 90 THEN 2
+           TIMESTAMPDIFF(DAY, f.last_purchase, TIMESTAMP(p_snapshot)) AS recency_days,
+           CASE WHEN TIMESTAMPDIFF(DAY, f.last_purchase, TIMESTAMP(p_snapshot)) <= 30 THEN 3
+                WHEN TIMESTAMPDIFF(DAY, f.last_purchase, TIMESTAMP(p_snapshot)) <= 90 THEN 2
                 ELSE 1 END AS r_score,
            CASE WHEN f.frequency >= 3 THEN 3 WHEN f.frequency = 2 THEN 2 ELSE 1 END AS f_score,
-           CASE WHEN f.monetary >= 151.50 THEN 3 WHEN f.monetary >= 75.16 THEN 2 ELSE 1 END AS m_score
+           CASE WHEN f.monetary >= 151.49666666666658 THEN 3 WHEN f.monetary >= 75.15666666666664 THEN 2 ELSE 1 END AS m_score
     FROM customer_fact f
   ) s;
 

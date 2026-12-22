@@ -71,7 +71,7 @@ RETURN DIVIDE([总GMV] - PreGMV, PreGMV)
 平均评分 = AVERAGE(fact_orders[review_score])
 
 差评率% = DIVIDE(
-    CALCULATE([订单数], fact_orders[review_score] <= 2),
+    CALCULATE([订单数], NOT ISBLANK(fact_orders[review_score]), fact_orders[review_score] <= 2),
     CALCULATE([订单数], NOT ISBLANK(fact_orders[review_score]))
 )
 ```

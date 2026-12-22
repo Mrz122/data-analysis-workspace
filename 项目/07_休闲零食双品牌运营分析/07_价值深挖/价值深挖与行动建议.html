@@ -92,9 +92,10 @@
 <p><code>评价标签</code> 字段的原始形态是 <code>很好吃(13685);价格很便宜(3753);日期没过半(3446)</code> 这样的串——</p>
 <p><strong>平台从商品评价里抽出的买家印象词，括号里是提到这个词的评价条数</strong>。</p>
 <ul><li>老街口：311 / 408 个商品有标签（76.2%），覆盖 <strong>99.3%</strong> 的 GMV</li><li>良品铺子：524 / 570 个商品有标签（91.9%），覆盖 <strong>99.5%</strong> 的 GMV</li></ul>
+<blockquote class="hl">口径说明：以上商品覆盖率与 GMV 覆盖率均以分析样本（老街口 408 / 良品 570）为分母；按原始表 411 / 574 SKU 口径，商品覆盖率为 75.7% / 91.3%，GMV 覆盖率为 98.5% / 96.3%。</blockquote>
 <p>两家合计 368 种标签，其中 161 种两家都有。</p>
-<blockquote class="hl"><strong>和块7 的关系</strong>：块7 那批评价文本，每店只覆盖 <strong>1 个商品</strong>（老街口 <code>539686923712</code>，良品 <code>532655910243</code> 甚至不在商品表内）。标签这一列覆盖 96%+ 的 GMV。<br>所以两边的定位区分如下：<strong>标签是全店顾客之声，块7 按单商品深描口径使用</strong>。</blockquote>
-<h2 id="h6">二 用之前必须先搞清机制</h2>
+<blockquote class="hl"><strong>和块7 的关系</strong>：块7 那批评价文本，每店只覆盖 <strong>1 个商品</strong>（老街口 <code>539686923712</code>，良品 <code>532655910243</code> 甚至不在商品表内）。标签这一列按原始表 GMV 口径覆盖 96%+（分析样本 GMV 口径为 99.3% / 99.5%）。<br>所以两边的定位区分如下：<strong>标签是全店顾客之声，块7 按单商品深描口径使用</strong>。</blockquote>
+<h2 id="h7">二 用之前必须先搞清机制</h2>
 <p>按标签提及次数加总、按主题分「口味 / 品质 / 价格 / 份量 / 包装」所得的主题占比，口味为 67%（老街口）/ 70%（良品）。</p>
 <p><strong>该口径不成立</strong>。一致性检验显示：</p>
 <div class="tw"><table><thead><tr><th>店</th><th>有标签商品</th><th>标签位数_中位</th><th>标签位数_最大</th><th>同时有「很好吃」和「口感味道好」的商品</th></tr></thead><tbody>
@@ -120,7 +121,7 @@
 <p>同义标签谁抢到位置算谁的，所以：</p>
 <ul><li><span class="flag red">✕</span> <strong>不能算主题占比</strong>——口味词种最多，天然更容易抢到位置，占比高是词表结构造成的，不是买家真的更在意口味</li><li><span class="flag red">✕</span> <strong>不能跨标签比提及次数</strong>——「很好吃」13685 次不是因为被提了 13685 次，而是它抢到了 104 个商品的名额</li><li><span class="flag green">✓</span> <strong>能算商品覆盖率</strong>——某标签在多少比例的商品上出现过，这个是二元信息，受名额影响的机制对两家一样</li><li><span class="flag green">✓</span> <strong>能比同一标签跨商品的量级</strong>——比如「质量差」在 A 商品 58 次、B 商品 27 次</li></ul>
 <p>下面全部改用覆盖率口径。<strong>这是本块最重要的一段，后面所有数字都以它为前提。</strong></p>
-<h2 id="h32">三 核心发现：良品的复购意愿表达比老街口弱</h2>
+<h2 id="h33">三 核心发现：良品的复购意愿表达比老街口弱</h2>
 <div class="tw"><table><thead><tr><th>店</th><th>商品数</th><th>「会回购」覆盖率%</th><th>「不会回购」覆盖率%</th><th>净复购意愿_pp</th></tr></thead><tbody>
 <tr><td>老街口</td><td>311</td><td>40.8</td><td>21.5</td><td>19.3</td></tr>
 <tr><td>良品铺子</td><td>524</td><td>31.1</td><td>36.6</td><td>-5.5</td></tr>
@@ -145,7 +146,7 @@
 <p>良品的标签池更大（316 种 vs 老街口 213 种）。池子越大，任何一个词抢到 6 个位置的概率应当越低——</p>
 <p>那样良品的「不会回购」覆盖率应该<strong>更低</strong>才对。实际却高了 15.1pp。</p>
 <blockquote class="hl"><strong>这个混杂的方向与观测相反，因此不构成威胁，反而强化了结论。</strong></blockquote>
-<h2 id="h57">四 两家买家的印象结构差在哪</h2>
+<h2 id="h58">四 两家买家的印象结构差在哪</h2>
 <div class="tw"><table><thead><tr><th>标签</th><th>老街口%</th><th>良品铺子%</th><th>差_pp</th></tr></thead><tbody>
 <tr><td>不会回购</td><td>21.5</td><td>36.6</td><td>-15.1</td></tr>
 <tr><td>适合送人</td><td>0.6</td><td>7.8</td><td>-7.2</td></tr>
@@ -185,19 +186,19 @@
 <tr><td>良品铺子</td><td>9.5</td><td>5.5</td><td>26.3</td><td>21.9</td></tr>
 </tbody></table></div>
 <blockquote class="hl">正反两面是相反的：老街口<strong>正面略高、负面也高</strong>。这不是「口味更差」，是<strong>评价更两极</strong>——<br>原味瓜子/坚果只有「香」和「不香」两档，没有调味去中和；良品大量是调味零食（辣、甜、卤），口味容错度高。<br><span class="flag red">●</span> 这条只说明<strong>印象分布的形状</strong>，不能推断产品谁更好吃。</blockquote>
-<h2 id="h97">五 「质量差」两家其实差不多——别被块7 的印象带偏</h2>
+<h2 id="h98">五 「质量差」两家其实差不多——别被块7 的印象带偏</h2>
 <div class="tw"><table><thead><tr><th>店</th><th>「质量差」覆盖率%</th><th>「质量好」覆盖率%</th><th>「没出现坏果」%</th></tr></thead><tbody>
 <tr><td>老街口</td><td>12.2</td><td>20.3</td><td>4.5</td></tr>
 <tr><td>良品铺子</td><td>11.5</td><td>15.8</td><td>2.9</td></tr>
 </tbody></table></div>
 <blockquote class="hl">「质量差」两家几乎持平（12.2% vs 11.5%），<strong>块7 那 6.55% vs 1.30% 的巨大落差在这份全店口径里并不存在</strong>。<br>原因就是块7 只测了每店 1 个商品。<strong>这份数据里没有「老街口质量更差」的证据。</strong></blockquote>
-<h2 id="h103">六 负面标签是分散的，不是几个爆款拖后腿</h2>
+<h2 id="h104">六 负面标签是分散的，不是几个爆款拖后腿</h2>
 <div class="tw"><table><thead><tr><th>店</th><th>有标签商品</th><th>含任一负面标签的商品%</th><th>负面提及合计</th><th>负面提及占总提及%</th><th>Top10商品占负面%</th><th>Top10商品占GMV%</th></tr></thead><tbody>
 <tr><td>老街口</td><td>311</td><td>83.6</td><td>1,253</td><td>2.6</td><td>20.9</td><td>11.6</td></tr>
 <tr><td>良品铺子</td><td>524</td><td>83.8</td><td>2,899</td><td>1.4</td><td>13.4</td><td>5.0</td></tr>
 </tbody></table></div>
 <blockquote class="hl"><strong>八成以上的商品都带负面标签，Top10 商品只解释 21% / 13% 的负面提及。</strong><br>这意味着质量问题是<strong>摊在长尾上的</strong>——「找出几个差评商品整改一下」这条路走不通，<br>只能靠工艺/批次管控这类系统性动作。</blockquote>
-<h2 id="h109">七 结论边界与替代表述</h2>
+<h2 id="h110">七 结论边界与替代表述</h2>
 <p><strong>可用表述：</strong></p>
 <ol><li>每商品标签位固定 6 个、同义标签互斥（同现商品数 0），所以这一列只能做覆盖率，不能做占比。</li><li>良品「不会回购」覆盖 36.6% 的商品，老街口 21.5%，净复购意愿 -5.5pp 对 +19.3pp；分层控制评价数与类目后方向不变。</li><li>老街口的印象锚点是「很大个 / 包装精致 / 价格便宜」，良品是「适合送人 / 种类繁多」。</li><li>负面标签高度分散，不集中在少数商品。</li></ol>
 <p><strong>不宜表述：</strong></p>
@@ -206,7 +207,7 @@
 <tr><td>「老街口质量更差」</td><td>全店口径「质量差」覆盖率 12.2% vs 11.5%，基本持平；块7 的落差是单商品样本</td></tr>
 <tr><td>「买家提到了 13685 次好吃」</td><td>这个数字是抢到名额的商品上的提及量，不是提及总次数</td></tr>
 <tr><td>「良品复购率比老街口低 5pp」</td><td>这是<strong>评价文本里表达出的意愿</strong>，不是真实复购率，没有订单数据</td></tr>
-<tr><td>「标签反映全部评价」</td><td>标签由平台抽取，只覆盖 75.7% / 91.3% 的商品，且含跨类目噪声</td></tr>
+<tr><td>「标签反映全部评价」</td><td>标签由平台抽取，只覆盖 75.7% / 91.3% 的商品（原始表 411 / 574 SKU 分母；分析样本 408 / 570 分母为 76.2% / 91.9%），且含跨类目噪声</td></tr>
 </tbody></table></div>
 <p><strong>跨类目噪声的实证</strong>：良品「手撕面包」的标签里有「砸开很完整」「不易上头」「没出现坏果」，</p>
 <p>老街口「紫皮腰果仁」里有「饮用方便」「设计大气」——这些词与商品完全不搭，</p>
@@ -375,7 +376,7 @@
 <tr><td>「降低单价能提升良品的件数」</td><td>截面相关，且良品斜率本来就平；要做需 A/B 测试</td></tr>
 <tr><td>「良品靠礼包拉客单」当成因果</td><td>礼包占比高是事实（37.7% GMV），但礼包与客单的因果需要订单数据</td></tr>
 </tbody></table></div></section>
-<section id="b3" class="block" style="--accent:#F0932B"><div class="blabel">块13 · 经营诊断与行动建议</div><blockquote class="hl">前 12 块把这批数据能出的结论都出了。这一份只做一件事：<strong>把结论变成动作</strong>。<br>老街口是改良对象（原参赛作品的主体），良品铺子是对标基准。<br>每条动作都标了<strong>证据强度</strong>：<span class="flag green">●</span> 数据直接支持 / <span class="flag amber">●</span> 合理推断 / <span class="flag red">●</span> 需要补数据才能定。</blockquote>
+<section id="b3" class="block" style="--accent:#F0932B"><div class="blabel">块13 · 经营诊断与行动建议</div><blockquote class="hl">前 12 块把这批数据能出的结论都出了。这一份只做一件事：<strong>把结论变成动作</strong>。<br>老街口是分析对象，良品铺子是对标基准。<br>每条动作都标了<strong>证据强度</strong>：<span class="flag green">●</span> 数据直接支持 / <span class="flag amber">●</span> 合理推断 / <span class="flag red">●</span> 需要补数据才能定。</blockquote>
 <h2 id="h1">一 先看全景：两家到底差在哪</h2>
 <div class="tw"><table><thead><tr><th>维度</th><th>老街口</th><th>良品铺子</th><th>倍数</th></tr></thead><tbody>
 <tr><td>月 GMV</td><td>1,173 万</td><td>9,438 万</td><td>8.0x</td></tr>

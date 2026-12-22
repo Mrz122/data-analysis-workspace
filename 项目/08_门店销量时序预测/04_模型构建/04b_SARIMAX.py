@@ -230,6 +230,11 @@ p(M.md(seq.groupby("档").agg(
 p()
 win = (seq["WAPE_LGB"] < seq["WAPE_SARIMA"]).mean()
 med_s, med_l = float(seq["WAPE_SARIMA"].median()), float(seq["WAPE_LGB"].median())
+mae_s = int((seq["MAE_SARIMA"] < seq["MAE_LGB"]).sum())
+mae_l = int((seq["MAE_LGB"] < seq["MAE_SARIMA"]).sum())
+w_valid = seq.dropna(subset=["WAPE_SARIMA", "WAPE_LGB"])
+w_s = int((w_valid["WAPE_SARIMA"] < w_valid["WAPE_LGB"]).sum())
+w_l = int((w_valid["WAPE_LGB"] < w_valid["WAPE_SARIMA"]).sum())
 p(f"- **逐序列比较：LightGBM 只在 {win:.0%} 的抽样序列上优于 SARIMA**（n = {len(seq)}），"
   f"中位 WAPE {med_l:.2%} vs {med_s:.2%} → **单序列口径上 SARIMA 略优，两者基本打平**")
 p(f"- 分档看：头部 SARIMA {seq[seq['档'].str.startswith('1')]['WAPE_SARIMA'].median():.2%} vs "
@@ -242,7 +247,10 @@ p()
 p("**这条推翻了「树模型必然赢单序列模型」的预设，必须如实写。** 但要注意三件事：")
 p("1. 这里是**每条序列各自算 WAPE 再取中位**，没有按销量加权——中位数对长尾有利，而长尾恰恰是 SARIMA 略好的地方；")
 p(f"2. 抽样的 {len(seq)} 条序列里，LightGBM 与 SARIMA 各有胜负，"
-  f"{1-win:.0%} / {win:.0%} 的胜率差在 n={len(seq)} 上不显著；")
+  f"{1-win:.0%} / {win:.0%} 的胜率差在 n={len(seq)} 上不显著；"
+  f"（MAE 口径：SARIMA {mae_s}/90、{mae_s/90:.1%}，LightGBM {mae_l}/90、{mae_l/90:.1%}；"
+  f"WAPE 口径剔除 {len(seq) - len(w_valid)} 条 NA 后为 {len(w_valid)} 条：SARIMA {w_s}、{w_s / len(w_valid):.1%}，"
+  f"LightGBM {w_l}、{w_l / len(w_valid):.1%}）")
 p("3. SARIMAX 带了促销覆盖率、假日、油价三类外生变量，并非「裸时序」。")
 p()
 p(f"- 计算成本：单条 SARIMAX 约 1~2 秒，{ds.n_seq:,} 条全量需约 "
@@ -296,7 +304,9 @@ p("## 六、结论")
 p()
 p(f"1. SARIMAX 在**全店日总量**上 WAPE {mt_tot['WAPE']:.2%}，是 16 个点的成绩，只能作为量级校验。")
 p(f"2. 拆到**品类日总量**后 WAPE 升到 {agg_wape:.2%}，说明序列越细、统计模型越吃力。")
-p(f"3. **同口径对照的结论分两层**：单序列层 SARIMA 中位 {med_s:.2%} 略优于 LightGBM {med_l:.2%}（胜率 {1-win:.0%} vs {win:.0%}）；"
+p(f"3. **同口径对照的结论分两层**：单序列层 SARIMA 中位 {med_s:.2%} 略优于 LightGBM {med_l:.2%}（胜率 {1-win:.0%} vs {win:.0%}；"
+  f"MAE 口径 SARIMA {mae_s}/90、{mae_s/90:.1%}，LightGBM {mae_l}/90、{mae_l/90:.1%}；"
+  f"WAPE 口径非 NA {len(w_valid)} 条 SARIMA {w_s}、{w_s / len(w_valid):.1%}，LightGBM {w_l}、{w_l / len(w_valid):.1%}）；"
   "但**聚合层 LightGBM 明显更好**（品类级与日总量级见 §五·补充）。"
   "所以「树模型更好」只在聚合口径成立，不能笼统说。")
 p("4. SARIMA 的不可替代价值在**诊断**：残差 Ljung-Box 与解析置信区间能独立验证「周结构是否被吸收」，"

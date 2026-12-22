@@ -5,6 +5,11 @@ Home Credit —— 预期利润曲线：把排序能力走完「决策 → 钱�
 输入：oof_final.npy / oof_base.npy（11 号实验留档的两份 OOF 预测）
      + wide_table_v4.csv 的 AMT_CREDIT（真实授信金额）与 TARGET（真实违约标签）
 
+【版本口径说明】本脚本为 v1 利润曲线版本，读取的 oof_final.npy 属 v1 留档预测；
+仓库归档的 `03_交互可视化/_src/profit_curve.csv`（最终峰值 4.113% @通过率 79%）
+对应 v2 口径，由 15 号脚本（15_holdout_business_v2.py）产出的 profit_curve_v2.csv
+生成。请勿直接重跑本脚本覆盖归档 v2 曲线；如需复现 v2 数字，请以 15 号脚本与 v2 产物为准。
+
 经济模型（显式假设，全部参数化）：
   批准申请人 i 的期望利润 E[i] = (1−p_i)·C_i·r − p_i·C_i·LGD
     C_i = AMT_CREDIT_i（真实授信本金）
@@ -79,6 +84,8 @@ def main():
     dfe = df.loc[eval_idx]
     y = dfe[TARGET].to_numpy(dtype=int)
     amt = dfe["AMT_CREDIT"].fillna(0).to_numpy(dtype=float)
+    # 版本口径：oof_final.npy / oof_base.npy 为 v1 留档 OOF；归档 profit_curve.csv
+    # （峰值 4.113% @79%）对应 v2，见文件头【版本口径说明】。勿重跑覆盖 v2 产物。
     oof_f = np.load(os.path.join(args.out, "oof_final.npy"))
     oof_b = np.load(os.path.join(args.out, "oof_base.npy"))
     assert len(oof_f) == len(oof_b) == len(y)

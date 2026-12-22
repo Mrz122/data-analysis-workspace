@@ -7,7 +7,7 @@ from scipy import stats
 from scipy.stats import chi2_contingency, ttest_ind, norm
 from sklearn.preprocessing import LabelEncoder, StandardScaler, OneHotEncoder
 from sklearn.model_selection import (train_test_split, StratifiedKFold,
-                                     cross_val_score, GridSearchCV)
+                                     cross_val_score)
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import IsolationForest
 from sklearn.metrics import (roc_auc_score, roc_curve, average_precision_score,
@@ -408,33 +408,6 @@ ohe = pipeline.named_steps['preprocessor'].named_transformers_['cat'].named_step
 feature_names = numeric_features + list(ohe.get_feature_names_out(categorical_features))
 selected = [f for f, m in zip(feature_names, selector.get_support()) if m]
 print(f"选中特征 ({len(selected)}个): {selected[:5]}...")
-
-
-
-
-
-print("\n" + "="*60)
-print("【10】超参数调优（GridSearchCV 代码）")
-print("="*60)
-
-print("""
-# GridSearchCV 参数网格（数据量大时建议用RandomizedSearchCV）
-param_grid = {
-    'selector__k': [10, 15, 20],
-    'classifier__n_estimators': [100, 300],
-    'classifier__max_depth': [4, 6, 8],
-    'classifier__learning_rate': [0.05, 0.1],
-    'classifier__subsample': [0.8, 1.0],
-}
-
-grid_search = GridSearchCV(
-    pipeline, param_grid, cv=3, scoring='roc_auc',
-    n_jobs=-1, verbose=1
-)
-grid_search.fit(X_train_p, y_train_p)
-print(f"最优参数: {grid_search.best_params_}")
-print(f"最优CV AUC: {grid_search.best_score_:.4f}")
-""")
 
 
 

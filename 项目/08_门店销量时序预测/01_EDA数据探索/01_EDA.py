@@ -153,8 +153,9 @@ p("## 六、自相关结构：短期强、14 天后衰减")
 p()
 acf = [{"滞后": k, "自相关": float(daily.autocorr(k))} for k in range(1, 15)]
 acf_df = pd.DataFrame(acf)
-p(M.md(acf_df.assign(自相关=lambda d: d["自相关"].round(3)).T.reset_index().rename(
-    columns={"index": "指标"}), "{:,.3f}"))
+_acf_show = acf_df.assign(自相关=lambda d: d["自相关"].round(3)).T
+_acf_show.columns = [int(v) for v in _acf_show.loc["滞后"]]
+p(M.md(_acf_show.reset_index().rename(columns={"index": "指标"}), "{:,.3f}"))
 p()
 p(f"- lag1 = **{acf[0]['自相关']:.3f}**、lag7 = **{acf[6]['自相关']:.3f}** → 天级与周级两重周期")
 p(f"- lag14 = **{acf[13]['自相关']:.3f}** 仍不为 0，但已明显衰减 → 直接多步预测时，"

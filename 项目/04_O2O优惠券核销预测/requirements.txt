@@ -1,5 +1,5 @@
 # 项目 04 · O2O 优惠券核销预测
-# 运行环境：Python 3.14（CPython 3.14.3，Windows）
+# 运行环境：Python 3.12.10（Windows）
 # 安装：python -m pip install -r requirements.txt
 # 说明：采用版本下限；技术栈按代码实际 import 生成
 joblib>=1.3

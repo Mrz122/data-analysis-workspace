@@ -347,10 +347,10 @@
     "installments_c",
     "promised_days"
    ],
-   "auc": 0.5925,
-   "ap": 0.0414,
-   "lift_top10": 1.69,
-   "capture_top10_pct": 16.9
+   "auc": 0.5929,
+   "ap": 0.0421,
+   "lift_top10": 1.67,
+   "capture_top10_pct": 16.7
   },
   {
    "name": "GBDT_buy_post",
@@ -372,10 +372,10 @@
     "review_imp",
     "has_review"
    ],
-   "auc": 0.5897,
-   "ap": 0.0413,
-   "lift_top10": 1.61,
-   "capture_top10_pct": 16.1
+   "auc": 0.5903,
+   "ap": 0.0409,
+   "lift_top10": 1.58,
+   "capture_top10_pct": 15.8
   }
  ],
  "deciles_L_buy": [
@@ -462,55 +462,61 @@
  ],
  "permutation_importance": {
   "method": "GBDT（购前+购后特征）在 5 折首折 holdout 上的 AUC 置换重要性（n_repeats=10, random_state=42）",
-  "holdout_auc": 0.5822,
+  "holdout_auc": 0.5825,
   "features": [
    {
     "feature": "cat_grp",
     "label": "品类",
-    "importance": 0.0324,
-    "std": 0.013
+    "importance": 0.0356,
+    "std": 0.0132
    },
    {
     "feature": "installments_c",
     "label": "分期数",
-    "importance": 0.0279,
-    "std": 0.0061
+    "importance": 0.0283,
+    "std": 0.006
    },
    {
     "feature": "log2_amount",
     "label": "金额(log2)",
-    "importance": 0.0105,
-    "std": 0.0076
+    "importance": 0.0131,
+    "std": 0.0072
    },
    {
     "feature": "purchase_quarter",
     "label": "首单季度",
-    "importance": 0.0047,
-    "std": 0.0026
+    "importance": 0.0059,
+    "std": 0.0029
    },
    {
     "feature": "n_products_c",
     "label": "不同商品数",
-    "importance": 0.0047,
-    "std": 0.0022
+    "importance": 0.0041,
+    "std": 0.0021
    },
    {
     "feature": "delivery_days_10",
     "label": "交付时长(+10 天)",
-    "importance": 0.0046,
-    "std": 0.004
+    "importance": 0.0024,
+    "std": 0.0034
    },
    {
-    "feature": "pay_type",
-    "label": "支付方式",
-    "importance": 0.0019,
-    "std": 0.0007
+    "feature": "freight_share_10pp",
+    "label": "运费占比(+10pp)",
+    "importance": 0.0017,
+    "std": 0.0041
    },
    {
     "feature": "state_grp",
     "label": "州",
-    "importance": 0.0017,
-    "std": 0.0014
+    "importance": 0.0016,
+    "std": 0.0016
+   },
+   {
+    "feature": "pay_type",
+    "label": "支付方式",
+    "importance": 0.0015,
+    "std": 0.0008
    },
    {
     "feature": "late",
@@ -527,26 +533,20 @@
    {
     "feature": "review_imp",
     "label": "评价分(缺失中位数)",
-    "importance": -0.0012,
+    "importance": -0.0007,
     "std": 0.0006
    },
    {
     "feature": "item_cnt_c",
     "label": "商品件数",
-    "importance": -0.0014,
-    "std": 0.0027
-   },
-   {
-    "feature": "freight_share_10pp",
-    "label": "运费占比(+10pp)",
-    "importance": -0.0023,
-    "std": 0.0041
+    "importance": -0.0013,
+    "std": 0.0031
    },
    {
     "feature": "promised_days",
     "label": "承诺时效",
-    "importance": -0.0025,
-    "std": 0.004
+    "importance": -0.0049,
+    "std": 0.0046
    }
   ]
  },
@@ -630,7 +630,7 @@
     "or": 1.306,
     "or_ci_low": 0.987,
     "or_ci_high": 1.727,
-    "p": 0.06171304867951914
+    "p": 0.06171304867951915
    },
    {
     "term": "review_imp",
@@ -657,7 +657,7 @@
     "or": 0.551,
     "or_ci_low": 0.472,
     "or_ci_high": 0.644,
-    "p": 7.527811596071687e-14
+    "p": 7.527811596071685e-14
    },
    {
     "term": "cat_grp_beleza_saude",
@@ -819,7 +819,7 @@
     "or": 1.304,
     "or_ci_low": 1.135,
     "or_ci_high": 1.498,
-    "p": 0.00017973445250552873
+    "p": 0.00017973445250552879
    },
    {
     "term": "pay_type_debit_card",

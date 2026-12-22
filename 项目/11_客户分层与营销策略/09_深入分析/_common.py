@@ -6,7 +6,9 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
-RAW = os.path.join(os.path.dirname(PROJ), "01_跨境电商经营分析", "06_可复现工程", "data", "raw")
+_ROOT = os.path.dirname(os.path.dirname(PROJ))
+RAW = os.environ.get("OLIST_DATA_DIR") or os.path.join(
+    _ROOT, "项目", "01_跨境电商经营分析", "06_可复现工程", "data", "raw")
 OUT = os.path.join(PROJ, "out")
 FIG = os.path.join(HERE, "figs")
 SNAP = pd.Timestamp("2018-09-01")

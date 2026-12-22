@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-02_load_mysql.py — 把 CSV 宽表拆成星型模型并装入 MySQL 5.7
+02_load_mysql.py — 把 CSV 宽表拆成星型模型并装入 MySQL 5.7+ / 8.0
 
 职责边界：只做「建库 + 装数」，不做分析。分析全在 03_reports_mysql.sql。
 运行：python 02_load_mysql.py

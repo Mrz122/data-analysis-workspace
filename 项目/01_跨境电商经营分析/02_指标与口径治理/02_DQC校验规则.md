@@ -23,7 +23,7 @@
 | # | 规则 | 期望 | 实测结果 | 结论 |
 |---|---|---|---|---|
 | C1 | 9 张源表行数 = CSV 行数 | 全部一致 | 9/9 一致 | ✅ 通过 |
-| C2 | `orders.order_delivered_customer_date` 空值 | 仅非妥投订单为空 | 29,651 条为空，其中 delivered 订单仅 **8 条**为空 | ⚠️ 见脏数据台账 D1 |
+| C2 | `orders.order_delivered_customer_date` 空值 | 仅非妥投订单为空 | 2,965 条为空，其中 delivered 订单仅 **8 条**为空 | ⚠️ 见脏数据台账 D1 |
 | C3 | `orders.order_approved_at` 空值 | 极少 | 160 条为空 | ✅ 可接受（不影响主口径） |
 | C4 | `order_reviews.review_comment_message` 空值 | 允许（用户可不填） | 58,247 条为空 | ✅ 业务允许 |
 | C5 | `products.product_category_name` 空值 | 允许 | 610 条为空 | ✅ 归入"(未分类)" |
@@ -75,7 +75,7 @@
 
 | # | 规则 | 结论 |
 |---|---|---|
-| T1 | MySQL 版 8 条查询与 SQLite 版结果一致 | 逻辑等价（仅方言差异），已用 sqlglot 校验语法 |
+| T1 | MySQL 版 8 条查询与 SQLite 版结果一致 | MySQL 8.0.29 实跑结果一致（Q1–Q8 同口径指标数值相同） |
 | T2 | Power BI DAX 差评率 = Python 基准 12.81% | **首次不一致（13.5%）**，根因为 DAX `BLANK<=2=TRUE` 语义，加 `NOT ISBLANK` 后一致 |
 | T3 | Power BI GMV 环比% = `monthly_kpi.csv` 的 `gmv_mom_pct` | 一致（口径对账验收项） |
 

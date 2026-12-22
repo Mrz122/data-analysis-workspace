@@ -4,6 +4,8 @@
 -- 若 CSV 是 CRLF 换行，把 LINES TERMINATED BY '\n' 改成 '\r\n'
 -- 空日期用 NULLIF('', '') 转成 NULL，与 s2 的 pd.to_datetime(errors='coerce') 对齐
 
+USE olist;
+
 -- 1) customers（原表 5 列，列名一一对应）
 LOAD DATA LOCAL INFILE '/path/to/raw/olist_customers_dataset.csv'
 INTO TABLE customers
@@ -34,7 +36,9 @@ CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-(product_id, product_category_name);
+(@product_id, @cat)
+SET product_id = @product_id,
+    product_category_name = NULLIF(@cat, '');
 
 -- 4) order_items
 LOAD DATA LOCAL INFILE '/path/to/raw/olist_order_items_dataset.csv'
@@ -59,7 +63,7 @@ IGNORE 1 LINES
 LOAD DATA LOCAL INFILE '/path/to/raw/olist_order_reviews_dataset.csv'
 INTO TABLE order_reviews
 CHARACTER SET utf8mb4
-FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY ''
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
 (review_id, order_id, review_score, @title, @message, @created, @answered)
@@ -68,7 +72,7 @@ SET review_comment_title    = NULLIF(@title, ''),
     review_creation_date    = NULLIF(@created, ''),
     review_answer_timestamp = NULLIF(@answered, '');
 
--- 载入核对（期望：99441 / 99441 / 32951 / 112650 / 103886 / 99224）
+-- 载入核对（实测：99441 / 99441 / 32951 / 112650 / 103886 / 99224；ESCAPED BY '' 保证含反斜杠/换行评论不跨行合并）
 SELECT 'customers' AS tbl, COUNT(*) AS n FROM customers
 UNION ALL SELECT 'orders', COUNT(*) FROM orders
 UNION ALL SELECT 'products', COUNT(*) FROM products

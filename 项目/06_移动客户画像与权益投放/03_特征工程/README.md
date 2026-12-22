@@ -2,7 +2,7 @@
 
 > 入口：`run_01_baseline.py` → `run_02_batches.py` → `run_02b/02c/02d/02e` → `run_03_selection.py` → `run_04_holdout.py`
 > 依据：`00_文献与依据.md`（每条做法对应的文献 + 本项目实测）
-> 环境：**系统 Python 3.14**（`C:/Python314/python.exe`），xgboost 3.2.0 / scikit-learn 1.8.0
+> 环境：Python 3.12.10 + xgboost / scikit-learn（依赖版本见根目录 `requirements.txt`）。
 > ⚠️ default venv 里没有 xgboost，跑不起来，别混用。
 
 ---
@@ -260,14 +260,14 @@
 
 ```bash
 cd 03_特征工程
-C:/Python314/python.exe run_01_baseline.py        # 基线四口径
-C:/Python314/python.exe run_02_batches.py         # 8 个批次逐批归因
-C:/Python314/python.exe run_02b_significance.py   # E1/E2/E3 + 配对 bootstrap
-C:/Python314/python.exe run_02c_seed_stability.py # 跨 5 种子稳定性
-C:/Python314/python.exe run_02d_fe8_mechanism.py  # 分桶等价性 + 副本度
-C:/Python314/python.exe run_02e_replicate.py      # 复制列对照
-C:/Python314/python.exe run_03_selection.py       # 四道闸门
-C:/Python314/python.exe run_04_holdout.py         # 测试批确认
+python run_01_baseline.py        # 基线四口径
+python run_02_batches.py         # 8 个批次逐批归因
+python run_02b_significance.py   # E1/E2/E3 + 配对 bootstrap
+python run_02c_seed_stability.py # 跨 5 种子稳定性
+python run_02d_fe8_mechanism.py  # 分桶等价性 + 副本度
+python run_02e_replicate.py      # 复制列对照
+python run_03_selection.py       # 四道闸门
+python run_04_holdout.py         # 测试批确认
 ```
 
 顺序有依赖：`run_04` 读 `_输出/03_最终特征集.csv`，其余相互独立。

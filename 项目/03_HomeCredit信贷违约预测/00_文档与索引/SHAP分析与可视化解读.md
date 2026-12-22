@@ -29,7 +29,7 @@
 **1. 模型约三分之一的话事权在外部征信评分，且"聚合列"强于任何单列。**
 ext_mean（18.0%）+ ext_max（5.2%）+ ext_min（3.9%）+ EXT_SOURCE_3（3.5%）+ EXT_SOURCE_1（3.3%）合计 **33.9%**。值得注意的是 EXT_SOURCE_2 没有单独进 Top20——它的信息被 ext_mean/ext_max/ext_min 三个聚合列吸收了。这是特征工程有效性的最直接证据：构造列不仅替代了原始列，还腾出了榜位。
 
-**2. Top20 中 8 席是本项目自建特征，合计约 46.6% 的影响力。**
+**2. Top20 中 8 席是本项目自建特征，合计约 46.5% 的影响力。**
 P0 比率/聚合 6 席（ext_mean、ext_max、ext_min、credit_annuity_ratio、credit_downpayment、debt_credit_ratio）+ P1e 近期窗口 2 席（poslast5_CNT_INSTALMENT_FUTURE_mean、tl_pos_util_fut_mean_mean）。P1 五个批次只有 P1e 有正增益（+0.00115），而 SHAP 里恰好是 P1e 的成员留在榜上——**解释层与归因层互相印证**。
 
 **3. 主效应方向全部符合风控直觉，两条例外反而是讲解点。**

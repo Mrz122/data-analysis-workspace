@@ -69,7 +69,7 @@ ORDER BY s.gmv DESC
 LIMIT 10;
 
 -- Q4 品类 Top10（主品类口径，GMV 占比与订单数）
--- 期望：beleza_saude 9.27% / 8593 单；cama_mesa_banho 8.23% / 9223；relogios_presentes 8.17% / 5446
+-- 实测（与 Python out/03_RFM.json 完全一致）：beleza_saude 9.27% / 8593 单；cama_mesa_banho 8.23% / 9223 单；relogios_presentes 8.17% / 5446 单
 SELECT product_category_name,
        ROUND(100 * SUM(amount) / (SELECT SUM(amount) FROM clean_orders), 2) AS gmv_pct,
        COUNT(DISTINCT order_id) AS orders
@@ -119,7 +119,7 @@ WITH t AS (
   FROM clean_orders
 )
 SELECT pay_type,
-       COUNT(*) AS orders,
+       MAX(n) AS orders,
        ROUND(AVG(amount), 2) AS amount_median
 FROM t
 WHERE rn IN (FLOOR((n + 1) / 2), CEIL((n + 1) / 2))
@@ -131,7 +131,7 @@ ORDER BY orders DESC;
 SELECT COUNT(*) AS customers,
        SUM(frequency >= 2) AS f2,
        SUM(frequency >= 2 AND recency_days > 30) AS f2_not_recent,
-       SUM(frequency >= 2 AND recency_days > 30 AND monetary >= 151.50) AS important_keep
+       SUM(frequency >= 2 AND recency_days > 30 AND monetary >= 151.49666666666658) AS important_keep
 FROM customer_rfm;
 
 -- Q9 季内复购率（同季度内下单 >=2 次的客户占该季度客户比）
