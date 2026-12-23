@@ -59,7 +59,7 @@ for c, vals in {"CODE_GENDER": ["XNA"], "NAME_FAMILY_STATUS": ["Unknown"]}.items
     app.loc[app[c].isin(vals), c] = np.nan
 print("[清洗] 占位类别 XNA / Unknown → NaN")
 
-# ---------- 3. EDA：数据摸底（评审讲"数据理解"就靠这份） ----------
+# ---------- 3. EDA：数据字段分布与质量摸底 ----------
 lines = [f"主表形状: {app.shape[0]:,} 行 x {app.shape[1]} 列"]
 ratio = app[TARGET].value_counts(normalize=True)
 lines.append(f"违约率: {ratio.get(1, 0):.2%}（类别不平衡基准）")

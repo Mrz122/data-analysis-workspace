@@ -80,3 +80,7 @@ Thumbs.db
 desktop.ini
 *.swp
 ~$*
+
+# 本地归档与旧口径目录，不入库
+项目/**/_归档*/
+项目/**/_archive*/

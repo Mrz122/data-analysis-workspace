@@ -45,7 +45,7 @@
 | `02_load_mysql.py` | CSV → 星型模型的装载（含派生字段与信用分档） |
 | `03_reports_mysql.sql` | 10 张业务报表，每条独立可执行 |
 | `04_run_reports.py` | 执行报表并把结果落成 CSV |
-| `05_取数效率实测.md` | **MySQL vs pandas 五组计时实测**（每组 7 次取中位数，含口径对齐与踩坑） |
+| `05_取数效率实测.md` | **MySQL vs pandas 五组计时实测**（每组 7 次取中位数，含口径对齐与问题排查） |
 | `bench_fetch.py` | 上面那份实测的可复跑脚本（约 10s） |
 | `bench_run.log` | 上面那份实测的原始输出留档 |
 | `../02_报告/output/sql/*.csv` | 10 张报表的执行结果留档 |
@@ -155,7 +155,7 @@ SELECT AVG(is_offline_active) FROM fact_billing_month;   -- 0.242522，真值 0.
 SELECT CAST(AVG(x) AS DOUBLE) FROM t;   -- 1064 语法错误，且 pymysql 只给错误码
 ```
 `CAST AS DOUBLE` 是 8.0.17 才加的，5.7 只支持 `SIGNED / UNSIGNED / DECIMAL / CHAR / DATE / DATETIME / BINARY`。
-绕过办法就是坑 5 的 `*1e0`。
+绕过办法就是第 3、4 项 的 `*1e0`。
 
 ---
 

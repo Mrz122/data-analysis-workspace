@@ -233,7 +233,7 @@ p(f"| 要不要用时间衰减权重 | **曾评估，未采纳** —— "
 p(f"| 要不要补近期特征 | {'**要**' if any(x.startswith('M5') for x in w_ok) else '**不要**'} —— "
   f"M5 {m5_['WAPE']:.2%}，基准 {base_w:.2%} |")
 p(f"| 要不要做事后校正 | **不做进模型**。内验集 scale 方向相反（BIAS {m6['BIAS']:+.2%}，更差）；"
-  f"完美 scale 需评估窗真值、本数据口径内不存在。改为对外说明「整体高估约 {abs(tw_b if not np.isnan(tw_b) else base_b):.1%}」 |")
+  f"完美 scale 需评估窗真值、本数据口径内不存在。改为明确标注「整体高估约 {abs(tw_b if not np.isnan(tw_b) else base_b):.1%}」 |")
 p(f"| 最终采用 | **仍是 04c 的 LightGBM-tweedie（WAPE {tw_w:.2%}）**，BIAS 如实报告 |")
 p()
 p("> 这一节留下的是**负结果**：几个改法都没打赢基线。负结果同样要写进项目文档——"

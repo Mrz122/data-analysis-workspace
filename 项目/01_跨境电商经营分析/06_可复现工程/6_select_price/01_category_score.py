@@ -145,7 +145,7 @@ def main():
     out.index.name = "品类"
     out.to_csv(os.path.join(OUT, "01_品类打分卡.csv"), encoding="utf-8-sig")
 
-    # 维度明细长表，便于评审时逐项解释
+    # 维度明细长表，便于逐项核查与解释
     dims = sc[["z_scale", "z_growth", "z_profit", "z_voice", "z_fulfil", "score_raw", "score"]].round(4)
     dims.to_csv(os.path.join(OUT, "02_品类打分卡_维度明细.csv"), encoding="utf-8-sig")
 
